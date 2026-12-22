@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캠프설비 예방보전(PM) 현황 — BNCP Camp Maintenance Portal</title>
+<style>
+:root{
+  --navy:#12315a; --navy-d:#0d2545; --ink:#1e2a3d; --muted:#7b7566; --line:#e5dac4;
+  --paper:#fffdf7; --board:#f7f1e4; --accent:#f26a1b; --accent-d:#d4560f;
+  --done:#1c7449; --doing:#1e56a8; --todo:#77726a; --issue:#b3261e;
+  --shadow:0 10px 30px rgba(18,49,90,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 400px at 50% -120px, #e3ebf5 0%, rgba(227,235,245,0) 70%),
+    #edf0f5;
+  color:var(--ink);
+  font-family:"Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  line-height:1.4; -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:middle}
+
+/* ===== 포털 상단 바 ===== */
+.topbar{background:linear-gradient(180deg,#173a66 0%,#0f2a4d 100%);color:#fff;box-shadow:0 4px 18px rgba(9,25,50,.28);position:relative;z-index:5}
+.topbar-in{max-width:1320px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.logo svg{width:24px;height:24px}
+.brand b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.brand small{display:block;font-size:10.5px;color:#a8c0dc;letter-spacing:.1px;margin-top:-1px;white-space:nowrap}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:#a9c1de;padding-left:18px;border-left:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.crumb i{font-style:normal;opacity:.55}
+.crumb b{color:#fff;font-weight:700}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.6px;background:var(--accent);color:#fff;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.live i{width:6px;height:6px;border-radius:50%;background:#fff;display:inline-block;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.lang{display:inline-flex;border-radius:999px;overflow:hidden;font-size:11px;font-weight:800;border:1px solid rgba(255,255,255,.28)}
+.lang button{background:transparent;border:0;color:#c6d7ec;padding:4px 9px;font-size:11px;font-weight:800;line-height:1.25}
+.lang button.on{background:#fff;color:var(--navy)}
+
+/* ===== 상단 바 — 모드 배지·관리자 버튼 ===== */
+.mode-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.2px;border-radius:999px;padding:4px 10px;white-space:nowrap;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.1);color:#dbe5f1;line-height:1.3}
+.mode-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+.mode-badge.live{background:#1f8a56;border-color:#39a76f;color:#fff}
+.mode-badge.err{background:#8f1d16;border-color:#b8352c;color:#fff}
+.admin-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:800;white-space:nowrap;line-height:1.25;transition:background .15s,border-color .15s,color .15s}
+.admin-btn:hover{background:rgba(255,255,255,.2)}
+.admin-btn .ic{font-size:12px}
+.admin-btn.on{background:#fff;color:var(--navy);border-color:#fff}
+.admin-btn.on:hover{background:#eef3fa}
+
+/* ===== 한지 보드 ===== */
+.board{
+  position:relative;max-width:1320px;margin:18px auto 30px;padding:26px 28px 22px;
+  background:
+    radial-gradient(900px 300px at 8% 0%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+    repeating-linear-gradient(0deg, rgba(150,120,70,.045) 0 1px, rgba(0,0,0,0) 1px 5px),
+    repeating-linear-gradient(90deg, rgba(150,120,70,.035) 0 1px, rgba(0,0,0,0) 1px 6px),
+    linear-gradient(180deg,#fbf6ea 0%,#f5eedf 100%);
+  border:1px solid #e2d6bd;border-radius:24px;
+  box-shadow:0 18px 48px rgba(18,49,90,.13), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.board::before{
+  content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.2 0 0 0 .055 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+.board > *{position:relative;z-index:1}
+
+.board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:16px;border-bottom:1px dashed #d6c8ab}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.4px;color:var(--accent-d);background:#fff3e3;border:1px solid #f2cfa9;border-radius:999px;padding:4px 11px;margin-bottom:8px}
+.eyebrow .ic{font-size:13px}
+h1{margin:0;font-size:31px;line-height:1.2;font-weight:900;letter-spacing:-1px;color:var(--navy)}
+.sub{margin:7px 0 0;font-size:13.5px;color:#5c5a50;font-weight:600}
+.sub .dot{color:#b9ad93;margin:0 4px}
+.head-side{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none}
+.datecard{display:flex;align-items:center;gap:9px;background:#fffdf7;border:1px solid #e3d8c2;border-radius:12px;padding:8px 13px;font-size:12px;color:#6f6a5d;box-shadow:0 2px 8px rgba(90,70,30,.06);white-space:nowrap}
+.datecard .ic{font-size:15px;color:var(--accent)}
+.datecard b{color:var(--navy);font-size:13px;font-weight:800}
+.head-kpis{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hk{display:flex;align-items:baseline;gap:5px;background:#fffdf7;border:1px solid #e3d8c2;border-radius:11px;padding:6px 11px;font-size:11px;color:#6f6a5d;font-weight:700;white-space:nowrap}
+.hk b{font-size:15px;font-weight:900;color:var(--navy)}
+.hk.red b{color:var(--issue)} .hk.amber b{color:#b4690b} .hk.blue b{color:var(--doing)}
+
+/* ===== 필터 ===== */
+.filters{display:flex;flex-direction:column;gap:9px;margin:15px 0 14px}
+.frow{display:flex;align-items:center;gap:10px}
+.frow-tools{justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:1px;padding-top:2px}
+.flabel{flex:none;width:44px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#7b715c;letter-spacing:.2px}
+.flabel .ic{font-size:13px;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #d8ccb4;background:#fffdf8;color:#4a4940;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;line-height:1.3;transition:all .15s;white-space:nowrap}
+.chip:hover{border-color:var(--accent);color:var(--accent-d)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 3px 8px rgba(18,49,90,.22)}
+.chip .cdot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.chip.on .cdot{background:#ffb37e}
+.fnote{font-size:10.5px;color:#8b8371;font-weight:600;line-height:1.4}
+.fnote b{color:#6f6754}
+.reset-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #d8ccb4;background:#fffdf8;color:#5c574a;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:800;white-space:nowrap;transition:all .15s}
+.reset-btn:hover{border-color:var(--accent);color:var(--accent-d)}
+.reset-btn .ic{font-size:12px}
+
+/* ===== 4색 주기 보드 ===== */
+.board-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.col{display:flex;flex-direction:column;border-radius:16px;border:1px solid #e2d6bf;overflow:hidden;background:var(--soft2);box-shadow:0 5px 16px rgba(60,45,15,.08);min-width:0}
+.col-head{padding:14px 15px 12px;color:#fff;background:linear-gradient(135deg,var(--c) 0%,var(--cd) 100%);position:relative;overflow:hidden}
+.col-head::after{content:"";position:absolute;right:8px;top:-26px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+.ch-top{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.ch-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);flex:none}
+.ch-ic .ic{font-size:23px}
+.ch-tt{min-width:0;flex:1}
+.ch-tt b{display:block;font-size:18.5px;font-weight:900;letter-spacing:-.4px;line-height:1.2;white-space:nowrap}
+.ch-tt small{display:block;font-size:10.5px;color:rgba(255,255,255,.88);font-weight:600;margin-top:2px;line-height:1.28;word-break:keep-all}
+.ch-pct{font-size:25px;font-weight:900;letter-spacing:-1px;line-height:1;white-space:nowrap}
+.ch-pct small{font-size:12px;font-weight:800;margin-left:1px;opacity:.9}
+.ch-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.28);margin-top:11px;overflow:hidden;position:relative;z-index:1}
+.ch-bar i{display:block;height:100%;border-radius:999px;background:#fff}
+.ch-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:11px;font-weight:700;color:rgba(255,255,255,.95);white-space:nowrap;position:relative;z-index:1}
+.ch-meta .iss{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.2);border-radius:999px;padding:1px 7px}
+.ch-meta .iss .ic{font-size:11px}
+.col-body{padding:11px;display:flex;flex-direction:column;gap:9px;flex:1}
+
+.ccard{background:var(--paper);border:1px solid #e8dec9;border-radius:13px;padding:9px 11px 8px;display:flex;flex-direction:column;gap:5px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset;min-width:0}
+.ccard.issue{border-color:#e7a59c;background:#fff8f7;box-shadow:0 0 0 1px #f6cbc4 inset}
+.ccard.empty{opacity:.72}
+.cc-top{display:flex;align-items:center;gap:8px;min-width:0}
+.cat-ic{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:var(--soft);color:var(--c);border:1px solid rgba(0,0,0,.05);flex:none}
+.cat-ic .ic{font-size:16px}
+.cc-name{flex:1;min-width:0;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-toggle{appearance:none;background:none;border:0;border-bottom:1px dotted #c9bda3;padding:0 0 1px;margin:0;text-align:left;line-height:1.3}
+.cat-toggle:hover{color:var(--accent-d);border-bottom-color:var(--accent)}
+.due-pill{font-size:10px;font-weight:800;border-radius:999px;padding:2px 6px;background:#fff1d9;color:#a55f06;border:1px solid #f0cf98;white-space:nowrap}
+.st-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap;line-height:1.45;flex:none}
+.st-pill .ic{font-size:11px}
+.st-pill.done{background:#e2f4ea;color:var(--done);border:1px solid #bde3ce}
+.st-pill.doing{background:#e6f0fd;color:var(--doing);border:1px solid #bcd4f7}
+.st-pill.todo{background:#efede6;color:var(--todo);border:1px solid #dedad0}
+.st-pill.issue{background:#fde8e5;color:var(--issue);border:1px solid #f2b7b0}
+.cc-items{display:flex;flex-direction:column;gap:1px}
+button.cc-item{appearance:none;width:100%;margin:0;padding:3px 3px;border:0;border-radius:7px;background:transparent;text-align:left;display:flex;align-items:flex-start;gap:6px;font-size:11.6px;line-height:1.38;color:#3d4757;font-weight:600;transition:background .12s}
+button.cc-item:hover{background:#f3edde}
+button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.cc-item .sti{font-size:13px;margin-top:1px;flex:none}
+.cc-item .sti.done{color:var(--c)}
+.cc-item .sti.doing{color:var(--doing)}
+.cc-item .sti.todo{color:#b3ada0}
+.cc-item .sti.issue{color:var(--issue)}
+.cc-item .tx{min-width:0;flex:1;overflow-wrap:anywhere}
+.cc-item .note{font-style:normal;color:var(--issue);font-weight:800}
+.cc-item .subtxt{display:block;font-style:normal;font-size:10px;line-height:1.35;color:#8b8473;font-weight:600;margin-top:1px}
+.cc-item .stxt{flex:none;font-size:9.3px;font-weight:800;border-radius:999px;padding:1px 5px;margin-top:1px;white-space:nowrap;line-height:1.45}
+.stxt.done{background:#e4f4eb;color:var(--done)}
+.stxt.doing{background:#e8f1fd;color:var(--doing)}
+.stxt.todo{background:#efede6;color:#7d776a}
+.stxt.issue{background:#fde8e5;color:var(--issue)}
+.cc-none{padding:9px 4px 6px;font-size:11px;color:#948c7a;font-weight:700}
+.cc-foot{display:flex;align-items:center;gap:7px;margin-top:1px}
+.cc-bar{flex:1;height:5px;border-radius:999px;background:#ece4d3;overflow:hidden}
+.cc-bar i{display:block;height:100%;border-radius:999px;background:var(--c)}
+.cc-num{font-size:10.5px;font-weight:800;color:#76705f;white-space:nowrap}
+.col-empty{padding:24px 10px;text-align:center;color:#8b8371;font-size:12.5px;font-weight:700;border:1px dashed #d6c8ad;border-radius:12px;background:rgba(255,255,255,.45)}
+
+/* ===== 구역별 달성률 스트립 ===== */
+.zone-strip{margin-top:15px;background:#fffdf7;border:1px solid #e4d9c3;border-radius:16px;padding:13px 16px 14px;box-shadow:0 3px 10px rgba(90,70,30,.05)}
+.zs-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.zs-head b{font-size:13.5px;font-weight:900;color:var(--navy);letter-spacing:-.2px}
+.zs-head span{font-size:11px;color:#8a8270;font-weight:600}
+.zs-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
+.zs-item{border:1px solid #e7dcc6;background:#fffefb;border-radius:11px;padding:8px 9px 8px;text-align:left;display:flex;flex-direction:column;gap:5px;transition:all .15s;min-width:0}
+.zs-item:hover{border-color:var(--accent)}
+.zs-item.on{border-color:var(--navy);background:#f1f5fb;box-shadow:0 0 0 2px rgba(18,49,90,.12)}
+.zs-top{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.zs-name{font-size:11.5px;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.zs-name .warn{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--issue);margin-left:4px;vertical-align:1px;flex:none}
+.zs-pct{font-size:11px;font-weight:900;color:var(--c, var(--doing));white-space:nowrap;flex:none}
+.zs-bar{height:5px;border-radius:999px;background:#ece4d3;overflow:hidden}
+.zs-bar i{display:block;height:100%;border-radius:999px;background:var(--c, var(--doing))}
+.zs-sub{font-size:9.8px;color:#8b8474;font-weight:700;white-space:nowrap}
+
+/* ===== 파트별 업무 소개 ===== */
+.parts-section,.source-section{margin-top:15px;background:#fffdf7;border:1px solid #e4d9c3;border-radius:16px;padding:16px 16px 18px;box-shadow:0 3px 10px rgba(90,70,30,.05)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head b{display:block;font-size:15.5px;font-weight:900;color:var(--navy);letter-spacing:-.2px}
+.sec-head span{display:block;font-size:11.3px;color:#857d6b;font-weight:600;margin-top:2px}
+.part-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pcard{background:#fffefb;border:1px solid #e6dcc7;border-radius:14px;padding:14px 15px 13px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;transition:border-color .15s, box-shadow .15s}
+.pcard:hover{border-color:#d3a260;box-shadow:0 4px 14px rgba(120,80,20,.08)}
+.pcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pcard-top{display:flex;align-items:center;gap:9px}
+.picon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#f4ecdc;color:var(--accent-d);border:1px solid #eadcc0;flex:none}
+.picon .ic{font-size:19px}
+.pcard-tt{min-width:0;flex:1}
+.pcard-tt b{display:block;font-size:15px;font-weight:900;color:var(--navy);line-height:1.2}
+.pcard-tt small{display:block;font-size:10.5px;color:#8a8270;font-weight:700;margin-top:1px}
+.pcard-tag{margin:0;font-size:12px;font-weight:700;color:#3e4959;line-height:1.45;word-break:keep-all}
+.pstats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.pstats li{display:flex;gap:6px;font-size:11.2px;line-height:1.42;color:#4b4a42;font-weight:600;overflow-wrap:anywhere}
+.pstats li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none;margin-top:5px}
+.pcard-src{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:5px}
+.psrc{font-size:9.8px;font-weight:700;color:#7a725f;background:#f5efe0;border:1px solid #e8dcc4;border-radius:6px;padding:2px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:800;align-self:flex-start}
+.pbtn:hover{background:var(--navy-d)}
+.pbtn .ic{font-size:12px}
+
+/* ===== 원본 파일 출처 요약 ===== */
+.src-table{border:1px solid #e4d9c3;border-radius:12px;overflow:hidden;background:#fffefb}
+.src-row{display:grid;grid-template-columns:28px 1.15fr .72fr 2.05fr .78fr;gap:10px;align-items:start;padding:9px 12px;border-top:1px solid #efe6d3;font-size:11.4px;line-height:1.42;color:#47473f;font-weight:600}
+.src-row:first-child{border-top:0}
+.src-row.src-head{background:#f4eddd;color:#6a6455;font-weight:800;font-size:10.8px;letter-spacing:.1px}
+.src-no{color:#988f7d;font-weight:800}
+.src-name{font-weight:800;color:var(--navy);overflow-wrap:anywhere;min-width:0}
+.src-part{display:inline-block;font-size:10px;font-weight:800;color:#a24f0e;background:#fff1df;border:1px solid #f2d2ad;border-radius:999px;padding:2px 7px;justify-self:start;max-width:100%;overflow-wrap:anywhere;line-height:1.35}
+.src-desc{min-width:0;overflow-wrap:anywhere}
+.src-note{color:#7f7767;font-size:10.7px;min-width:0;overflow-wrap:anywhere}
+.src-note.src-old{color:#96520f;font-weight:800}
+.old-note{margin:10px 2px 0;font-size:10.8px;line-height:1.5;color:#8a5a1a;font-weight:600}
+
+/* ===== 하단 흐름 스트립 ===== */
+.flow-strip{margin-top:15px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(43,122,212,.08),rgba(108,66,166,.08));border:1px solid #ddd3c0;border-radius:14px;padding:11px 14px}
+.flow-step{display:inline-flex;align-items:center;gap:7px;background:#fffdf7;border:1px solid #e0d5c0;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:800;color:var(--navy);white-space:nowrap}
+.flow-step .ic{font-size:15px;color:var(--accent)}
+.flow-arrow{color:#a79b84;font-size:16px;display:inline-flex}
+.mock-note{width:100%;text-align:center;margin:2px 0 0;font-size:10.5px;line-height:1.5;color:#8e8676;font-weight:600}
+
+/* ===== 상세 모달 ===== */
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,22,40,.56);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto}
+.modal-backdrop[hidden]{display:none}
+.modal{position:relative;width:100%;max-width:860px;background:#fffdf7;border:1px solid #e2d6bd;border-radius:20px;box-shadow:0 30px 80px rgba(9,25,50,.35);padding:24px 26px 22px}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid #d8ccb4;background:#fffdf8;color:#5d584c;font-size:18px;line-height:1;display:grid;place-items:center}
+.modal-close:hover{border-color:var(--accent);color:var(--accent-d)}
+.m-head{display:flex;align-items:center;gap:12px;padding-right:44px}
+.m-head .picon{width:44px;height:44px;border-radius:13px}
+.m-head .picon .ic{font-size:24px}
+.m-title{font-size:24px;font-weight:900;color:var(--navy);letter-spacing:-.6px;line-height:1.2}
+.m-sub{font-size:11.5px;color:#857d6b;font-weight:700;margin-top:2px}
+.m-intro{margin:12px 0 0;font-size:12.8px;line-height:1.6;color:#3f4a59;font-weight:600;word-break:keep-all}
+.m-sec-t{margin:16px 0 8px;font-size:12.5px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:6px}
+.m-sec-t .ic{font-size:14px;color:var(--accent)}
+.m-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.m-stat{background:#fffefb;border:1px solid #e8dcc5;border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.42;font-weight:600;color:#47473f;overflow-wrap:anywhere}
+.m-stat b{display:block;font-size:10px;color:#988f7d;font-weight:800;margin-bottom:2px;letter-spacing:.4px}
+.m-src{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.m-src li{background:#fffefb;border:1px solid #e8dcc5;border-radius:10px;padding:8px 10px;font-size:11.4px;line-height:1.45}
+.m-src b{color:var(--navy);font-weight:800;overflow-wrap:anywhere}
+.m-src span{display:block;color:#6c6658;font-weight:600;margin-top:2px}
+.m-cycles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.m-cy{background:#fffefb;border:1px solid #e8dcc5;border-radius:11px;padding:9px 10px;min-width:0}
+.m-cy b{display:block;font-size:11.5px;font-weight:900;margin-bottom:5px}
+.m-cy ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.m-cy li{font-size:11px;line-height:1.4;color:#454540;font-weight:600;display:flex;gap:5px;align-items:flex-start}
+.m-cy .dot{width:8px;height:8px;border-radius:50%;flex:none;margin-top:3px;background:#cfc7b6}
+.m-cy .dot.done{background:var(--done)} .m-cy .dot.doing{background:var(--doing)} .m-cy .dot.issue{background:var(--issue)} .m-cy .dot.todo{background:#b9b2a2}
+
+/* ===== 관리자 로그인 모달 ===== */
+.login-modal{max-width:430px;padding:24px 24px 20px}
+.l-head{display:flex;align-items:center;gap:12px;padding-right:44px}
+.l-head .picon{width:44px;height:44px;border-radius:13px}
+.l-head .picon .ic{font-size:22px}
+.l-desc{margin:13px 0 0;font-size:12.6px;line-height:1.6;color:#4a4a42;font-weight:600;word-break:keep-all}
+.l-field{margin-top:14px}
+.l-field label{display:block;font-size:11.5px;font-weight:800;color:#6f6a5d;margin-bottom:6px}
+.l-input{width:100%;border:1px solid #d8ccb4;border-radius:10px;background:#fffefb;padding:11px 12px;font:inherit;font-size:14px;font-weight:700;color:var(--navy);outline:none}
+.l-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,106,27,.15)}
+.l-err{display:none;margin-top:9px;font-size:12px;font-weight:800;color:var(--issue)}
+.l-err.show{display:block}
+.l-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.l-btn{border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:800;border:1px solid transparent;white-space:nowrap}
+.l-btn.ghost{background:#fffdf8;border-color:#d8ccb4;color:#5c574a}
+.l-btn.ghost:hover{border-color:var(--accent);color:var(--accent-d)}
+.l-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.l-btn.primary:hover{background:var(--accent-d)}
+.l-btn[disabled]{opacity:.6;cursor:default}
+
+/* ===== 토스트 ===== */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:80;max-width:min(92vw,540px);background:#12315a;color:#fff;font-size:12.5px;font-weight:700;line-height:1.45;padding:10px 16px;border-radius:12px;box-shadow:0 12px 30px rgba(9,25,50,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center;overflow-wrap:anywhere}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok{background:#1c7449}
+.toast.err{background:#8f1d16}
+
+@media (max-width:1180px){
+  .board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zs-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .brand small,.crumb{display:none}
+  .part-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .src-row{grid-template-columns:22px minmax(0,1fr);gap:4px 8px;padding:10px 12px}
+  .src-row.src-head{display:none}
+  .src-row .src-part,.src-row .src-desc,.src-row .src-note{grid-column:2}
+}
+@media (max-width:760px){
+  .topbar-in{padding:8px 12px;gap:6px 8px;height:auto;flex-wrap:wrap}
+  .brand{gap:8px;flex:1 1 100%}
+  .brand b{font-size:13px;letter-spacing:-.4px}
+  .logo{width:30px;height:30px}
+  .logo svg{width:21px;height:21px}
+  .top-right{width:100%;margin-left:0;justify-content:flex-end;gap:6px}
+  .live{padding:3px 8px;font-size:10px;gap:4px}
+  .mode-badge{padding:3px 8px;font-size:10px;gap:4px}
+  .admin-btn{padding:3px 9px;font-size:10.5px;gap:3px}
+  .lang button{padding:3px 7px;font-size:10.5px}
+  .board-grid{grid-template-columns:1fr}
+  .board{padding:18px 14px;margin-top:12px}
+  .board-head{flex-direction:column;align-items:flex-start}
+  .head-side{align-items:flex-start}
+  .head-kpis{justify-content:flex-start}
+  h1{font-size:25px}
+  .zs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .part-grid{grid-template-columns:1fr}
+  .m-stats,.m-cycles{grid-template-columns:1fr}
+  .modal{padding:20px 16px 18px;border-radius:16px}
+  .m-title{font-size:20px}
+  .flow-step{white-space:normal;text-align:left}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2.2 4.6 13.4H10L9 21.8l8.4-11.2H12L13 2.2Z"/></symbol>
+    <symbol id="ic-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.4 3.9 6 6.6 6 10a6 6 0 0 1-12 0c0-3.4 2.6-6.1 6-10Z"/><path d="M9.4 14.4a2.6 2.6 0 0 0 2.6 2.3"/></symbol>
+    <symbol id="ic-snow" viewBox="0 0 24 24"><path d="M12 2.6v18.8M3.9 7.4l16.2 9.2M20.1 7.4 3.9 16.6M9.4 4.1 12 6.8l2.6-2.7M9.4 19.9 12 17.2l2.6 2.7M3.6 10.6l3.3 1.4-3.3 1.4M20.4 10.6l-3.3 1.4 3.3 1.4"/></symbol>
+    <symbol id="ic-flame" viewBox="0 0 24 24"><path d="M12 2.8c1 3.2 5.4 5.4 5.4 10.2a5.4 5.4 0 0 1-10.8 0c0-2 .9-3.5 2-4.8.4 1.3 1 2 1.9 2.5-.5-2.7.3-5.5 1.5-7.9Z"/><path d="M12 20.8a2.8 2.8 0 0 0 2.8-2.8c0-1.4-1.1-2.4-2.8-4-1.7 1.6-2.8 2.6-2.8 4A2.8 2.8 0 0 0 12 20.8Z"/></symbol>
+    <symbol id="ic-wrench" viewBox="0 0 24 24"><path d="M20.6 6.4a5 5 0 0 1-6.5 4.6l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a5 5 0 0 1 4.6-6.5l-2.8 2.8 1.9 1.9 2.8-2.8a5 5 0 0 1 3 3Z"/></symbol>
+    <symbol id="ic-building" viewBox="0 0 24 24"><path d="M4 21V5.5L12 3v18M12 8.5h8V21M2.5 21h19M7 8h2.2M7 12h2.2M7 16h2.2M15 12h2.2M15 16h2.2"/></symbol>
+    <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3.8" y="3.8" width="6.8" height="6.8" rx="1.6"/><rect x="13.4" y="3.8" width="6.8" height="6.8" rx="1.6"/><rect x="3.8" y="13.4" width="6.8" height="6.8" rx="1.6"/><rect x="13.4" y="13.4" width="6.8" height="6.8" rx="1.6"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.9"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2 17.1 6.9M6.9 17.1l-1.7 1.7"/></symbol>
+    <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4m-7 7.4 2 2 4-4"/></symbol>
+    <symbol id="ic-thermo" viewBox="0 0 24 24"><path d="M14 14.3V5.5a2 2 0 0 0-4 0v8.8a4 4 0 1 0 4 0Z"/><path d="M12 9v7"/></symbol>
+    <symbol id="ic-clipboard" viewBox="0 0 24 24"><path d="M9 4.5H6.5A1.5 1.5 0 0 0 5 6v13.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H15"/><rect x="9" y="2.8" width="6" height="3.4" rx="1.2"/><path d="M9 11h6M9 15h4"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12.6 4.2 4.2L19 7"/></symbol>
+    <symbol id="ic-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16.2 9.5"/></symbol>
+    <symbol id="ic-halfc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-circ" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.4 2.8"/></symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3.2 2.6 20h18.8L12 3.2Z"/><path d="M12 9.5v4.8M12 17.2v.3"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+    <symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.4v6.9c0 4.8 3.2 7.6 7.5 9.2 4.3-1.6 7.5-4.4 7.5-9.2V5.4L12 2.5Z"/><path d="m8.5 12 2.5 2.5 4.5-4.7"/></symbol>
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3.5 11 12 3.5 20.5 11v9.5h-6V14h-5v6.5h-6V11Z"/></symbol>
+    <symbol id="ic-filter" viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 7.6V19l-4-2v-4.4L3.5 5Z"/></symbol>
+    <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4.5M16 20v-6.5M2.5 20h19"/></symbol>
+    <symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4.5v4h-4"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21.2s6.8-5.8 6.8-11.4a6.8 6.8 0 1 0-13.6 0c0 5.6 6.8 11.4 6.8 11.4Z"/><circle cx="12" cy="9.8" r="2.4"/></symbol>
+    <symbol id="ic-doc" viewBox="0 0 24 24"><path d="M6 2.8h8l4 4V21H6V2.8Z"/><path d="M14 2.8V7h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="logo">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="#f26a1b" stroke-width="4.2" stroke-dasharray="44 19" transform="rotate(-50 16 16)"/><circle cx="16" cy="16" r="4" fill="#12315a"/></svg>
+      </span>
+      <div>
+        <b>BNCP Camp Maintenance Portal</b>
+        <small id="brandSub">비스마야 캠프 통합 유지관리 포털</small>
+      </div>
+    </div>
+    <div class="crumb"><span id="crumbHome">홈</span><i>›</i><b id="crumbCur">캠프 설비 예방보전 현황</b></div>
+    <div class="top-right">
+      <span class="live"><i></i>LIVE</span>
+      <span class="mode-badge local" id="modeBadge">로컬 모드</span>
+      <button type="button" class="admin-btn" id="adminBtn"><svg class="ic"><use href="#ic-lock"/></svg>관리자 로그인</button>
+      <span class="lang" id="langSwitch" role="group" aria-label="Language"><button type="button" data-lang="ko" class="on">KR</button><button type="button" data-lang="en">EN</button></span>
+    </div>
+  </div>
+</header>
+
+<main class="board">
+  <section class="board-head">
+    <div>
+      <span class="eyebrow"><svg class="ic"><use href="#ic-shield"/></svg>PREVENTIVE MAINTENANCE · BNCP CAMP</span>
+      <h1 id="h1">캠프설비 예방보전(PM) 현황</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="head-side">
+      <div class="datecard" id="dateCard"></div>
+      <div class="head-kpis">
+        <span class="hk blue" id="kpiDaily"></span>
+        <span class="hk red" id="kpiIssue"></span>
+        <span class="hk amber" id="kpiDoing"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="filters" aria-label="Zone and part filters">
+    <div class="frow"><span class="flabel" id="zoneLabel"><svg class="ic"><use href="#ic-pin"/></svg>구역</span><div id="zoneChips" class="chips"></div></div>
+    <div class="frow"><span class="flabel" id="partLabel"><svg class="ic"><use href="#ic-filter"/></svg>공종</span><div id="catChips" class="chips"></div></div>
+    <div class="frow frow-tools">
+      <span class="fnote" id="filterNote"></span>
+      <button type="button" class="reset-btn" id="resetBtn"></button>
+    </div>
+  </section>
+
+  <section id="boardGrid" class="board-grid" aria-label="Preventive maintenance board"></section>
+
+  <section class="zone-strip">
+    <div class="zs-head">
+      <b id="zsTitle"></b>
+      <span id="zsSub"></span>
+    </div>
+    <div id="zoneStrip" class="zs-grid"></div>
+  </section>
+
+  <section class="parts-section" id="partsSection">
+    <div class="sec-head">
+      <div><b id="partsTitle"></b><span id="partsSub"></span></div>
+    </div>
+    <div id="partGrid" class="part-grid"></div>
+  </section>
+
+  <section class="source-section" id="sourceSection">
+    <div class="sec-head">
+      <div><b id="srcTitle"></b><span id="srcSub"></span></div>
+    </div>
+    <div class="src-table" id="srcTable" role="table"></div>
+    <p class="old-note" id="oldNote"></p>
+  </section>
+
+  <section class="flow-strip">
+    <span class="flow-step"><svg class="ic"><use href="#ic-alert"/></svg><span id="flow1"></span></span>
+    <span class="flow-arrow"><svg class="ic"><use href="#ic-arrow"/></svg></span>
+    <span class="flow-step"><svg class="ic"><use href="#ic-link"/></svg><span id="flow2"></span></span>
+    <span class="flow-arrow"><svg class="ic"><use href="#ic-arrow"/></svg></span>
+    <span class="flow-step"><svg class="ic"><use href="#ic-chart"/></svg><span id="flow3"></span></span>
+    <p class="mock-note" id="footNote"></p>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Close"><svg class="ic"><use href="#ic-close"/></svg></button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="loginBackdrop" hidden>
+  <div class="modal login-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <button type="button" class="modal-close" id="loginClose" aria-label="Close"><svg class="ic"><use href="#ic-close"/></svg></button>
+    <div class="l-head">
+      <span class="picon"><svg class="ic"><use href="#ic-lock"/></svg></span>
+      <div><div class="m-title" id="loginTitle">관리자 로그인</div><div class="m-sub" id="loginSub"></div></div>
+    </div>
+    <p class="l-desc" id="loginDesc"></p>
+    <div class="l-field">
+      <label for="loginPw" id="loginPwLabel"></label>
+      <input class="l-input" id="loginPw" type="password" autocomplete="current-password" placeholder="비밀번호">
+    </div>
+    <div class="l-err" id="loginErr" role="alert"></div>
+    <div class="l-actions">
+      <button type="button" class="l-btn ghost" id="loginCancel">취소</button>
+      <button type="button" class="l-btn primary" id="loginSubmit">로그인</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>window.PM_DATA = {"updated": "2026-12-22 08:30", "zones": ["HENC", "KOREA", "JUNIOR", "PC", "T1", "T2", "T3", "T4", "RE", "부르즈 한화"], "zoneEn": {"부르즈 한화": "Burj Hanwha"}, "cycles": [{"key": "daily", "label": {"ko": "일일 점검", "en": "Daily Check"}, "en": "Daily", "desc": {"ko": "일일 순찰·운전 상태 점검", "en": "patrol & operation status check"}, "color": "#2b7ad4", "dark": "#1b56a4", "soft": "#eaf2fd", "soft2": "#f5f9fe"}, {"key": "monthly", "label": {"ko": "월간 점검", "en": "Monthly Check"}, "en": "Monthly", "desc": {"ko": "기능 시험·정기 계측·예방 정비", "en": "measurement & preventive maintenance"}, "color": "#2f9350", "dark": "#226d3b", "soft": "#e8f5ec", "soft2": "#f4faf6"}, {"key": "quarterly", "label": {"ko": "분기 점검", "en": "Quarterly Check"}, "en": "Quarterly", "desc": {"ko": "정밀 점검·계절 대비", "en": "detailed inspection & seasonal prep"}, "color": "#e07520", "dark": "#b45711", "soft": "#fdf0e3", "soft2": "#fef8f1"}, {"key": "yearly", "label": {"ko": "연간 점검", "en": "Yearly Check"}, "en": "Yearly", "desc": {"ko": "법정 검사·종합 진단·장기 교체", "en": "overhaul & statutory inspection"}, "color": "#6c42a6", "dark": "#52307f", "soft": "#f1eaf9", "soft2": "#f8f4fc"}], "parts": [{"key": "전기", "en": "Electrical", "icon": "ic-bolt", "accent": "#d98a1c", "owner": {"ko": "전기팀", "en": "Electrical Team"}, "tagline": {"ko": "분전함·정류기(Rectifier)·등기구 점검과 절연·접지 측정", "en": "Distribution boards, rectifiers and light fixtures; insulation & earth testing"}, "intro": {"ko": "HENC Camp Office 분전함 정기점검표(21항목)를 기준으로 분전반·정류기 패널·등기구를 점검합니다. 3상 4선식 380V/220V, TN-S 접지 계통에서 절연저항·접지저항·열화상·부하 불평형을 측정하고, 경고 표지·단선도·누전차단기·터미널 러그 상태를 관리합니다.", "en": "Inspects distribution boards, rectifier panels and light fixtures using the 21-item HENC Camp Office checklist. On a 3-phase 4-wire 380V/220V, TN-S system it measures insulation resistance, earth resistance, thermal hotspots and load unbalance, and manages warning signs, single-line diagrams, ELBs and terminal lugs."}, "stats": [{"ko": "분전함 정기점검 21항목 (분기 1회, 3상 4선식 380V/220V, TN-S, 메인 63A) — Camp office 최근 양호 18 · 주의 1 · 조치필요 1 (2026-10-26), 종합판정 '조치 필요'", "en": "21-item distribution board checklist (quarterly, 3-phase 4-wire 380V/220V, TN-S, main 63A) — Camp office latest: Good 18 · Caution 1 · Action 1 (2026-10-26), overall 'Action required'"}, {"ko": "주요 실측: 선간 407/406/404V · 상전압 236.4/236/234.4V · 상전류 17.24/16.11/18.59A · 불평형 14.3% · 절연저항 1,000MΩ · 접지저항 3.5Ω", "en": "Key readings: line 407/406/404V · phase 236.4/236/234.4V · current 17.24/16.11/18.59A · unbalance 14.3% · insulation 1,000MΩ · earth 3.5Ω"}, {"ko": "조치 사항: 63A 누전차단기(ELB) 교체, 메인 차단기 다선 접속 개선 — 중계 단자대·터미널 러그 정비", "en": "Actions: replace 63A ELB, fix main breaker multi-wire connection — intermediate terminal block & terminal lugs"}, {"ko": "Rectifier 패널 14개소 (HENC #1·#2, Korea, Junior, PC, T1~T4, WTP, Security, Clinic, CEQ, Main warehouse) — 측정 4종·점검 8항목", "en": "14 rectifier panel sites (HENC #1/#2, Korea, Junior, PC, T1–T4, WTP, Security, Clinic, CEQ, Main warehouse) — 4 measurements, 8 checks"}, {"ko": "부속 건물 등기구 3,142기 · 전구 8,956등 (숙소 제외): HENC 818기/2,048등 · Junior 403/962 · PC 355/704 · T4 709/1,865 · Main office 771/3,033 · SPT 86/344", "en": "3,142 light fixtures · 8,956 lamps in annex buildings (excl. dorms): HENC 818/2,048 · Junior 403/962 · PC 355/704 · T4 709/1,865 · Main office 771/3,033 · SPT 86/344"}, {"ko": "영빈관 전기: 할로겐 100W 13개·전구 4개 교체, On/Off 스위치 28개 양호, 보안등 18W·배분전반 점검 (작업 2일)", "en": "Yeongbingwan electrical: replace 13 halogen 100W & 4 bulbs, 28 switches OK, 18W security lights & panel boards (2 days)"}], "sourceFiles": [3, 5, 4, 2, 1]}, {"key": "배관", "en": "Plumbing", "icon": "ic-drop", "accent": "#2b7ad4", "owner": {"ko": "배관팀", "en": "Plumbing Team"}, "tagline": {"ko": "HDPE 상수관로 누수 복구와 제수변·전자소켓 이음부 관리", "en": "HDPE drinking water leak repair, gate valves and electrofusion joints"}, "intro": {"ko": "캠프 상수(HDPE) 관로의 누수 복구와 제수변·이음부를 관리합니다. Korea 정문 T-도로 중앙 누수 복구처럼 구간 단수 범위(잔수 제거 시간)와 전자소켓 융착·제수변 교체 자재를 함께 기록하고, 굴곡부 보강과 예비 부속품 재고를 점검합니다.", "en": "Manages HDPE drinking water pipeline leak repairs, gate valves and joints. As with the Korea main gate T-road repair, it records the shutdown scope (residual water removal time) together with electrofusion joints and valve replacement materials, and checks bend protection and spare parts stock."}, "stats": [{"ko": "HDPE 상수 누수 복구: Korea 정문 T-도로 중앙 — 단수 구간 HENC canteen·Camp office, 잔수 제거 4시간 (Suction 차량+인력)", "en": "HDPE water leak repair: Korea main gate T-road center — shutdown covers HENC canteen & Camp office, 4h residual water removal (suction truck + crew)"}, {"ko": "작업: TEE 이음부·Elbow 전자소켓 융착 DN75 5개소, 제수변 교체 DN125/PN16 1EA", "en": "Works: 5 DN75 electrofusion joints at TEE/elbow, 1 DN125/PN16 gate valve replacement"}, {"ko": "투입: 전자소켓 DN50 1EA·DN63 2EA·DN75 3EA, 제수변 DN125/PN16 1EA, 굴착기 160W 1대, 모래 1덤프", "en": "Materials: electrofusion sockets DN50 ×1 · DN63 ×2 · DN75 ×3, gate valve DN125/PN16 ×1, excavator 160W ×1, 1 dump of sand"}, {"ko": "원인·보완: TEE·제수변 방향 관로 굴곡, 굴곡부 콘크리트 처리 3곳, 부속품 예비 재고 필요 — 확인 09-14 → 완료 09-25", "en": "Cause/follow-up: pipe bends near TEE/valve, concrete protection at 3 bends, spare parts needed — checked 09-14 → done 09-25"}], "sourceFiles": [0]}, {"key": "에어컨", "en": "Air Conditioning", "icon": "ic-snow", "accent": "#2f9350", "owner": {"ko": "에어컨팀", "en": "A/C Team"}, "tagline": {"ko": "구역·건물별 4,180대 에어컨의 냉매·필터·컴프레서 정비", "en": "Refrigerant, filter and compressor maintenance for 4,180 A/C units"}, "intro": {"ko": "구역·건물별 에어컨을 대수·초능(ton)·브랜드별로 관리하고, 실내기 필터 소제·누수, 실외기 소제·소음, 냉매(가스) 충전, 4way·PCB·컴프레서 정비 이력을 축적합니다. 2025년 7월 20일 기준 4,180대가 등록되어 있습니다.", "en": "Manages A/C units by zone, building, tonnage and brand, and keeps maintenance history for indoor filter cleaning and leaks, outdoor cleaning and noise, refrigerant charging, and 4-way valve, PCB and compressor work. 4,180 units are registered as of 20 July 2025."}, "stats": [{"ko": "2025.07.20 기준 총 4,180대 (총괄표 2025.05.27): 1.0ton 1,679 · 2.0ton 1,597 · 4.0ton 740 · 1.5ton 144 · 3.0ton 20", "en": "4,180 units as of 2025-07-20 (summary 2025-05-27): 1.0ton 1,679 · 2.0ton 1,597 · 4.0ton 740 · 1.5ton 144 · 3.0ton 20"}, {"ko": "브랜드: Samsung 3,469 · LG 627 · 기타 84 / Uninstalling 표기 622대", "en": "Brands: Samsung 3,469 · LG 627 · other 84 / Uninstalling 622"}, {"ko": "구역별: HENC 759 · JUNIOR 692 · KOREA 622 · T3 474 · T2 449 · T4 375 · T1 265 · PC 218 · RE/HTC 116 · Main office 89 · Clinic 47 · Burj Hanwha 34 · WTP 32 · Bus station 8", "en": "By zone: HENC 759 · JUNIOR 692 · KOREA 622 · T3 474 · T2 449 · T4 375 · T1 265 · PC 218 · RE/HTC 116 · Main office 89 · Clinic 47 · Burj Hanwha 34 · WTP 32 · Bus station 8"}, {"ko": "2020년 정비 요청 1~6월 누적 1,050건 (1월 212 · 2월 192 · 3월 174 · 4월 172 · 5월 236 · 6월 64) — 1월 유형: 단순점검 58·소제 45·Comp 43·GAS 32", "en": "2020 maintenance requests Jan–Jun cumulative 1,050 (Jan 212 · Feb 192 · Mar 174 · Apr 172 · May 236 · Jun 64) — Jan types: simple check 58 · cleaning 45 · Comp 43 · GAS 32"}, {"ko": "HENC_KOR MAP 이력 1,474건(2018~2020) 키워드 매칭(참고): 가스 511 · 컴프레서 382 · 청소 298 · 누수 256 · 이상음 100 · 실외기 92", "en": "HENC_KOR MAP 1,474 records (2018–2020) keyword matches (reference): gas 511 · compressor 382 · cleaning 298 · leak 256 · noise 100 · outdoor unit 92"}, {"ko": "주요 개선: HENC 식당 실외기 밀집구역 Water mist 시험 (2019.09 대지 58℃·실외기 64℃), TCN 공조냉동 직무교육, 정수장 신규 4대(Samsung 4ton 1·2ton 3)", "en": "Improvements: water mist test at HENC canteen outdoor unit cluster (Sep 2019 ground 58°C · unit 64°C), TCN HVAC training, 4 new units at WTP (Samsung 4ton 1 · 2ton 3)"}], "sourceFiles": [12, 11, 10]}, {"key": "보일러", "en": "Boiler", "icon": "ic-flame", "accent": "#d4560f", "owner": {"ko": "보일러팀", "en": "Boiler Team"}, "tagline": {"ko": "경유 보일러 70대와 사우나 증기보일러의 급유·연소·순환 관리", "en": "Fuel, combustion and circulation for 70 diesel boilers plus the sauna steam boiler"}, "intro": {"ko": "경유 온수·증기보일러 70대(설치 71대)의 급유·연소·순환 상태와 사우나 증기보일러를 일일 점검표(36항목)로 관리합니다. 급유 일지에는 구역별 급유 전·후 잔량, 사용량, 온수탱크 온도를 기록하고 순환펌프 누수·모터·안전밸브 이상을 추적합니다.", "en": "Manages fuel, combustion and circulation for 70 diesel hot-water/steam boilers (71 installed) and the sauna steam boiler with a 36-item daily sheet. The fuel log records before/after levels, consumption and hot water tank temperature by zone, and tracks circulation pump leaks, motors and safety valves."}, "stats": [{"ko": "보일러 71대 설치 · 70대 운전 (2019-10-22): T1 No.13 연관 파공 1대 제외", "en": "71 boilers installed · 70 operating (2019-10-22): excl. 1 T1 No.13 flue tube perforation"}, {"ko": "구역별: T1 17 · T2 13 · T3 13 · T4 11 · JUNIOR 7 · PC 4 · HENC 3 (Sauna·Canteen1·Canteen2) · Main laundry 1 · KOREA 1 · 영빈관 1", "en": "By zone: T1 17 · T2 13 · T3 13 · T4 11 · JUNIOR 7 · PC 4 · HENC 3 (Sauna/Canteen1/Canteen2) · Main laundry 1 · KOREA 1 · Yeongbingwan 1"}, {"ko": "모델: Kiturami Turbo-200 150,000kcal/hr (숙소동) · Turbo-400 200,000kcal/hr (식당) · Sauna 80,000kcal/hr 한신 스팀 · Main laundry 80,000kcal/hr Booster · 영빈관 50,000kcal/hr", "en": "Models: Kiturami Turbo-200 150,000kcal/hr (dwellings) · Turbo-400 200,000kcal/hr (canteens) · Sauna 80,000kcal/hr Hanshin steam · Main laundry 80,000kcal/hr booster · Yeongbingwan 50,000kcal/hr"}, {"ko": "2026년 1~8월 디젤유 46,245ℓ — HENC Sauna 10,870 · HENC Canteen 9,495 · Junior 1 8,808 · Junior 3 9,270 · Junior Canteen 7,802 / 월 최고 3월 9,255ℓ", "en": "2026 Jan–Aug diesel 46,245L — HENC Sauna 10,870 · HENC Canteen 9,495 · Junior 1 8,808 · Junior 3 9,270 · Junior Canteen 7,802 / peak Mar 9,255L"}, {"ko": "2020.02 급유 일지 8회 (03·07·10·14·17·21·24·28일): 1회 리필 기준 1,200ℓ, 온수탱크 0~60℃ — T1 No.4·12·13·14 순환펌프 누수 등 반복 지적", "en": "Feb 2020 fuel log, 8 runs (03/07/10/14/17/21/24/28): refill 1,200L, hot water tank 0–60°C — repeated notes on T1 No.4/12/13/14 circulation pump leaks"}, {"ko": "사우나 증기보일러 일일 점검 36항목: 1일 5회(17:00~21:50) / 17회(06:00~21:50) — 급수펌프·버너·수위·증기압·유량계·순환펌프·전기히터", "en": "Sauna steam boiler daily check, 36 items: 5×/day (17:00–21:50) or 17×/day (06:00–21:50) — feed pump, burner, water level, steam pressure, flow meter, circulation pump, electric heater"}], "sourceFiles": [8, 6, 7, 9, 1]}, {"key": "영선", "en": "General Repair", "icon": "ic-wrench", "accent": "#6c42a6", "owner": {"ko": "영선팀", "en": "General Repair Team"}, "tagline": {"ko": "영빈관·부속 건물의 보수 공사 기획과 4개 분야 통합 관리", "en": "Plans repair works for Yeongbingwan and annex buildings across 4 fields"}, "intro": {"ko": "영빈관과 캠프 부속 건물의 보수·개선 공사를 전기·기계·조경·건축·인테리어 분야로 나눠 기획하고, 10일 공정(전기 2·기계 3·조경 3·건축 2)처럼 작업 소요 시간과 공사팀 요청 사항을 통합 관리합니다. 부속 건물 등기구 현황과 HENC/KOR 배치도도 이 파트에서 관리합니다.", "en": "Plans repair and improvement works for Yeongbingwan and camp annex buildings across electrical, mechanical, landscape and building/interior fields, integrating work durations such as the 10-day schedule (electrical 2 · mechanical 3 · landscape 3 · building 2) and construction-team requests. Fixture inventory and the HENC/KOR site map are also managed here."}, "stats": [{"ko": "영빈관 보수 공사 총 10일 예정: 전기 2일 · 기계 3일 · 조경 3일(전지) · 건축·인테리어 2일", "en": "Yeongbingwan repair works, 10 days planned: electrical 2d · mechanical 3d · landscape 3d (pruning) · building/interior 2d"}, {"ko": "건축·인테리어: 전면 보수(외·내) 필요(공사팀 요청) · 지지대 페인트 · 소화전·소화기 점검 · 바닥 몰딩 보수 · 비데·수전 설비 점검 · Solar panel 소제", "en": "Building/interior: full exterior/interior repair needed (construction team request) · paint supports · fire hydrants/extinguishers · floor molding · bidet & plumbing fixtures · solar panel cleaning"}, {"ko": "조경: 잔디 조성·자갈 포설 계획 확정 필요 · 조경수 교체 식재(공사팀 요청) · 조경수 전지", "en": "Landscape: lawn/gravel plan needs confirmation · tree replacement planting (construction team request) · pruning"}, {"ko": "부속 건물 등기구 3,142기(숙소 제외) — HENC 부속건물 34개소 818기 · Main office A~C 771기", "en": "3,142 annex building fixtures (excl. dorms) — HENC 34 annex sites 818 · Main office A–C 771"}, {"ko": "HENC/KOR 배치도: HV-01~03 · HE-01~02(영빈관) · HB-01~05 · HM-01~31 · KM-01~24 · KF-01~20 · FCN01~02", "en": "HENC/KOR site map: HV-01–03 · HE-01–02 (Yeongbingwan) · HB-01–05 · HM-01–31 · KM-01–24 · KF-01–20 · FCN01–02"}], "sourceFiles": [1, 4, 10, 3]}, {"key": "부르즈 한화", "en": "Burj Hanwha", "icon": "ic-building", "accent": "#1e56a8", "owner": {"ko": "부르즈 한화팀", "en": "Burj Hanwha Team"}, "tagline": {"ko": "부르즈 한화 세대·공용부 설비 예방 점검 (에어컨 34대)", "en": "Preventive checks for Burj Hanwha household & common-area systems (34 A/C units)"}, "intro": {"ko": "부르즈 한화 건물의 세대·공용부 설비를 Maintenance 관점에서 예방 점검합니다. 2025년 7월 20일 기준 에어컨 34대(4.0ton Samsung 31, 2.0ton Samsung 3)가 등록되어 있으며, 공용부 조명·누수 순찰과 세대 분전반·공용 배관·세대 에어컨 필터를 점검합니다.", "en": "Preventive checks of Burj Hanwha household and common-area systems from the Maintenance side. 34 A/C units are registered as of 20 July 2025 (4.0ton Samsung 31, 2.0ton Samsung 3); the team patrols common-area lights and leaks and checks household distribution boards, common pipes and household A/C filters."}, "stats": [{"ko": "에어컨 34대 (2025.07.20): 4.0ton Samsung 31대 · 2.0ton Samsung 3대 — 비고 'Samsung System IDU78'", "en": "34 A/C units (2025-07-20): 4.0ton Samsung 31 · 2.0ton Samsung 3 — note 'Samsung System IDU78'"}, {"ko": "세대·공용 설비: 공용부 조명·누수 순찰, 세대 분전반, 공용 배관 압력, 세대 에어컨 필터·냉매 점검", "en": "Household/common systems: common-area light & leak patrol, household distribution boards, common pipe pressure, household A/C filter & refrigerant checks"}, {"ko": "에어컨 정비 기준: 실내기 필터 소제·누수, 실외기 소제·소음, 냉매(가스) 충전", "en": "A/C maintenance basis: indoor filter cleaning & leaks, outdoor cleaning & noise, refrigerant charging"}, {"ko": "부르즈 한화 전용 보일러 없음 (보일러 71대 대장에 미포함) — 2026년 디젤유 사용 기록 없음", "en": "No dedicated boiler (not in the 71-boiler register) — no 2026 diesel usage recorded"}], "sourceFiles": [12]}, {"key": "기타", "en": "Other", "icon": "ic-grid", "accent": "#7b7566", "owner": {"ko": "Maintenance팀", "en": "Maintenance Team"}, "tagline": {"ko": "전 구역 유지보수 이력·배치도·인원·유류 수불 등 공통 업무", "en": "Cross-zone maintenance history, site map, headcount and fuel ledger"}, "intro": {"ko": "구역 공통 유지보수 이력(HENC_KOR MAP 1,474건), HENC 배치도, 인력 현황, 디젤유 수불 등 공종 구분이 어려운 공통 업무를 관리합니다. 2018~2020년 이력의 키워드 추이(가스·컴프레서·누수)를 분석해 개선 계획과 연간 PM 리포트에 반영합니다.", "en": "Handles common tasks that span trades: cross-zone maintenance history (1,474 HENC_KOR MAP records), HENC site map, headcount and diesel fuel ledger. Keyword trends from the 2018–2020 history (gas, compressor, leak) feed improvement plans and the annual PM report."}, "stats": [{"ko": "HENC_KOR MAP: 110시트 (건물별 이력 95시트 + 배치도·구역 현황·인원 15시트) — 2018-03-10~2020-12-29 유지보수 요청 1,474건 (날짜 기록 1,200건)", "en": "HENC_KOR MAP: 110 sheets (95 building logs + 15 site map/zone layout/headcount sheets) — 1,474 maintenance requests, 2018-03-10 to 2020-12-29 (1,200 dated)"}, {"ko": "구역별 이력 상위: KM 653 · HM 298 · HENC Canteen 189 · Club House 61 · KF 49 · Screen Golf 39 · HB 37", "en": "Top areas by records: KM 653 · HM 298 · HENC Canteen 189 · Club House 61 · KF 49 · Screen Golf 39 · HB 37"}, {"ko": "키워드 매칭(참고): 가스 511 · 컴프레서 382 · 청소 298 · 누수 256 · 이상음 100 · 실외기 92 · 팬 77 · 모터 48 · 브레이커 44 · PCB 43", "en": "Keyword matches (reference): gas 511 · compressor 382 · cleaning 298 · leak 256 · noise 100 · outdoor unit 92 · fan 77 · motor 48 · breaker 44 · PCB 43"}, {"ko": "인원 현황(Sheet1): HENC 192 · 협력업체 133 · 합계 325 / 다국적 인원 4,599 (Bangladesh 4,587 · Iraqi 10 · Others 2)", "en": "Headcount (Sheet1): HENC 192 · contractors 133 · total 325 / multinational 4,599 (Bangladesh 4,587 · Iraqi 10 · Others 2)"}, {"ko": "공통 유류 수불: 2026년 1~8월 46,245ℓ · 2020년 2월 급유 8회(70대)", "en": "Common fuel ledger: Jan–Aug 2026 46,245L · Feb 2020 fuel runs 8 (70 boilers)"}], "sourceFiles": [10, 6, 7]}], "files": [{"name": "HDPE PIPE-711fd35212474827b64430e81aad95f9.xlsx", "short": "HDPE PIPE.xlsx", "partTag": {"ko": "배관", "en": "Plumbing"}, "desc": {"ko": "REPAIRMENT REPORT: Korea 정문 T-도로 중앙 상수 누수 — 단수 구간 HENC canteen·Camp office, 잔수 제거 4시간(Suction 차량+인력), TEE·Elbow 전자소켓 융착 DN75 5개소, 제수변 DN125/PN16 교체, 투입 자재·장비·원인 기록", "en": "REPAIRMENT REPORT: drinking water leak at Korea main gate T-road center — shutoff covering HENC canteen & Camp office, 4h residual water removal (suction truck + crew), 5 DN75 electrofusion joints at TEE/elbow, DN125/PN16 gate valve replacement, materials/equipment/cause."}, "note": {"ko": "확인 09-14 → 완료 09-25", "en": "Checked 09-14 → done 09-25"}, "old": false}, {"name": "영빈관 보수 공사-74d04a9fcfc542289334463a67a964ba.pdf", "short": "영빈관 보수 공사.pdf", "partTag": {"ko": "영선 · 전기 · 보일러", "en": "Repair · Electrical · Boiler"}, "desc": {"ko": "7p. HENC 영빈관 보수 공사: 전기 2일·기계 3일·조경 3일(전지)·건축·인테리어 2일 = 10일 예정. 실내등(할로겐 100W 13·전구 4 교체, 스위치 28)·실외등·배분전반, LG 에어컨·증기보일러·온수히터 4기·저장탱크 3기, 소화설비·몰딩·비데·Solar panel", "en": "7p. HENC Yeongbingwan repair works: Electrical 2d · Mechanical 3d · Landscape 3d (pruning) · Building/Interior 2d = 10 days. Indoor lights (13 halogen 100W & 4 bulbs replaced, 28 switches), outdoor lights/panel boards, LG A/C, steam boiler, 4 water heaters, 3 storage tanks, fire hydrants/extinguishers, molding, bidet, solar panels."}, "note": {"ko": "PDF 작성 2023-10-31 · 보수 계획", "en": "PDF dated 2023-10-31 · repair plan"}, "old": false}, {"name": "영빈관 전기 배선도-75942ffe96e54dadab13d8e8ef023256.pdf", "short": "영빈관 전기 배선도.pdf", "partTag": {"ko": "전기", "en": "Electrical"}, "desc": {"ko": "1p 도면 E-EL-101 조명 평면도(이라크 영빈관, 2013-02-19): 천장등 FPL 18W×1·FPL 13W×2·HAL 100W×1, 원웨이 스위치 1~4갱, 16A 심플렉스 팬 소켓, CU/PVC 2.5㎟×2~6 케이블(PVC 20C/25C), 설치높이 FL+1,200~2,100㎜", "en": "1p drawing E-EL-101 lighting plan (Yeongbingwan, Iraq, 2013-02-19): ceiling FPL 18W×1, FPL 13W×2, HAL 100W×1, 1-way switches 1–4 gang, 16A simplex fan socket, CU/PVC 2.5㎟×2–6 cables (PVC 20C/25C), mounting FL+1,200–2,100mm."}, "note": {"ko": "설계 도면 2013-02-19 · 참고 도면", "en": "Design drawing 2013-02-19 · reference"}, "old": true}, {"name": "10_HENC Camp Office-491f0a734c614713be1fc8b443246095.xlsx", "short": "10_HENC Camp Office.xlsx", "partTag": {"ko": "전기", "en": "Electrical"}, "desc": {"ko": "분전함 정기점검 체크리스트(21항목, 분기 1회): HENC Zone Camp office, 2026-10-26, 3상 4선식 380V/220V·TN-S·메인 63A. 양호 18·주의 1·조치필요 1 → 종합판정 '조치 필요'. 실측 선간 407/406/404V, 상전류 17.24/16.11/18.59A, 불평형 14.3%, 절연 1,000MΩ, 접지 3.5Ω. 조치: 63A 누전차단기 교체, 메인 차단기 접속·터미널 러그 정비", "en": "Distribution board periodic checklist (21 items, quarterly): HENC Zone Camp office, 2026-10-26, 3-phase 4-wire 380V/220V · TN-S · main 63A. Good 18 · Caution 1 · Action 1 → overall 'Action required'. Readings line 407/406/404V, phase current 17.24/16.11/18.59A, unbalance 14.3%, insulation 1,000MΩ, earth 3.5Ω. Actions: replace 63A ELB, fix main breaker connection & terminal lugs."}, "note": {"ko": "최신 2026-10-26 (분기 1회)", "en": "Latest 2026-10-26 (quarterly)"}, "old": false}, {"name": "캠프 부속 건물 등기구 현황-9231edfecbf94c42966e5c2ec5cb5dcc.xls", "short": "등기구 현황.xls", "partTag": {"ko": "전기", "en": "Electrical"}, "desc": {"ko": "6개 구역 부속 건물 등기구 현황(숙소 제외): 등기구 3,142기·전구 8,956등 — HENC 818/2,048 · Junior 403/962 · PC 355/704 · T4 709/1,865 · Main office 771/3,033 · SPT 86/344. HENC 유형: Single 8·Double 498·Down 213·Water probe 99 (36W·26W·18W)", "en": "Annex building light fixtures in 6 zones (excl. dorms): 3,142 fixtures · 8,956 lamps — HENC 818/2,048 · Junior 403/962 · PC 355/704 · T4 709/1,865 · Main office 771/3,033 · SPT 86/344. HENC types: single 8, double 498, down 213, water probe 99 (36W/26W/18W)."}, "note": {"ko": "기준일 미표기 · 숙소 제외", "en": "Undated · excl. dorms"}, "old": false}, {"name": "Rectifier check list-08cb6ed65af64ab78cfc097af01d76d4.xlsx", "short": "Rectifier check list.xlsx", "partTag": {"ko": "전기", "en": "Electrical"}, "desc": {"ko": "Rectifier Panel Inspection & Maintenance Log: 점검 대상 14개소(HENC #1·#2, Korea, Junior, PC, T1~T4, WTP, Security, Clinic, CEQ, Main warehouse), 측정 AC 입력 R/S/T 전압·전류·DC 출력·주파수·배터리, 점검 8항목(AC/DC, 배터리, 냉각팬, LCD, 열화상, ELD, 청소)", "en": "Rectifier Panel Inspection & Maintenance Log: 14 sites (HENC #1/#2, Korea, Junior, PC, T1–T4, WTP, Security, Clinic, CEQ, Main warehouse); measures AC input R/S/T V/A, DC output, frequency, battery; 8 checks (AC/DC, battery, fan, LCD, thermal, ELD, cleaning)."}, "note": {"ko": "최근 기록 2026-04-23 (Security)", "en": "Latest record 2026-04-23 (Security)"}, "old": false}, {"name": "Camp Diesel oil list_2026-33a55e4cdfad402c9a61b6c0373786af.xlsx", "short": "Diesel oil 2026.xlsx", "partTag": {"ko": "보일러", "en": "Boiler"}, "desc": {"ko": "Camp Boiler used the diesel oil list 2026: 1~8월 총 46,245ℓ — HENC Sauna 10,870 · HENC Canteen 9,495 · Junior 1 8,808 · Junior 3 9,270 · Junior Canteen 7,802. 월별 8,346 / 6,748 / 9,255 / 6,805 / 4,017 / 5,977 / 3,048 / 2,049 (최고 3월)", "en": "Camp boiler diesel oil list 2026: Jan–Aug total 46,245L — HENC Sauna 10,870 · HENC Canteen 9,495 · Junior 1 8,808 · Junior 3 9,270 · Junior Canteen 7,802. Monthly 8,346 / 6,748 / 9,255 / 6,805 / 4,017 / 5,977 / 3,048 / 2,049 (peak Mar)."}, "note": {"ko": "2026.01~08 (9~12월 미기재)", "en": "Jan–Aug 2026 (Sep–Dec not entered)"}, "old": false}, {"name": "February.Disesel oil list 2020-d865c9b912d04fc8afd9fdf565c913e0.xlsx", "short": "Diesel oil 2020.xlsx", "partTag": {"ko": "보일러", "en": "Boiler"}, "desc": {"ko": "Refill the Diesel Oil 2020.02 일지 8회(03·07·10·14·17·21·24·28일): 보일러 70대 — T1 17·T2 13·T3 13·PC 4·T4 11·Junior 7·HENC 3·Main laundry 1·Korea 1·영빈관 1. 1회 리필 기준 1,200ℓ, 온수탱크 0~60℃. 반복 지적: T1 No.4·12·13·14 순환펌프 누수, No.13 모터, Junior TF-03 누수, T2 canteen 순환펌프 누수", "en": "Refill the Diesel Oil log, Feb 2020, 8 runs (03/07/10/14/17/21/24/28): 70 boilers — T1 17, T2 13, T3 13, PC 4, T4 11, Junior 7, HENC 3, Main laundry 1, Korea 1, Yeongbingwan 1. Refill level 1,200L, hot water tank 0–60°C. Repeated notes: T1 No.4/12/13/14 circulation pump leaks, No.13 motor, Junior TF-03 leak, T2 canteen pump leak."}, "note": {"ko": "2020.02 · 참고 기준치", "en": "Feb 2020 · reference baseline"}, "old": true}, {"name": "BNCB camp Boiler(2019.10.21)-b3853d2d46554456b27df8c6dc31a668.xlsx", "short": "Boiler status 2019.xlsx", "partTag": {"ko": "보일러", "en": "Boiler"}, "desc": {"ko": "BNCB Camp Boiler Status (2019-10-22): 71대 설치·70대 운전(T1 No.13 연관 파공 제외). 구역별 T1 17·T2 13·T3 13·T4 11·Junior 7·PC 4·HENC 3·Main laundry 1·Korea 1·영빈관 1. 모델 Kiturami Turbo-200 150,000kcal/hr·Turbo-400 200,000kcal/hr, Sauna 80,000kcal/hr 한신 스팀, Main laundry 80,000kcal/hr Booster, 영빈관 50,000kcal/hr", "en": "BNCB Camp Boiler Status (2019-10-22): 71 installed, 70 operating (excl. T1 No.13 flue tube perforation). By zone T1 17, T2 13, T3 13, T4 11, Junior 7, PC 4, HENC 3, Main laundry 1, Korea 1, Yeongbingwan 1. Models Kiturami Turbo-200 150,000kcal/hr, Turbo-400 200,000kcal/hr, Sauna 80,000kcal/hr Hanshin steam, Main laundry 80,000kcal/hr booster, Yeongbingwan 50,000kcal/hr."}, "note": {"ko": "2019-10-22 · 참고 기준치", "en": "2019-10-22 · reference baseline"}, "old": true}, {"name": "Sauna check list-528a01b0ab344047ae9e04de1c9abcae.xlsx", "short": "Sauna check list.xlsx", "partTag": {"ko": "보일러", "en": "Boiler"}, "desc": {"ko": "Sauna Steam boiler daily report: 36항목 — 급수펌프 모드·위치(No1/No2), 버너(Local/Remote·High/Low), 블로어, 전압·전류, 유량계 002105㎥, 수위, 배기가스(℃), 연료유 압력·유량계 180089, 차압, 증기압(Bar), 온수·온돌·습식·황토 온도, 오존발생기, 필터 유닛 압력·토출온도, 순환펌프, 전기히터. 1일 5회(17:00~21:50) / 17회(06:00~21:50)", "en": "Sauna steam boiler daily report: 36 items — feed pump mode/position (No1/No2), burner (Local/Remote, High/Low), blower, V/A, flow meter 002105㎥, water level, exhaust gas (°C), fuel oil pressure & meter 180089, differential pressure, steam pressure (Bar), warm/hot/cold/loess/wet temperatures, ozonizer, filter unit pressure/discharge temp, circulation pump, electric heater. 5×/day (17:00–21:50) or 17×/day (06:00–21:50)."}, "note": {"ko": "양식(연도 미표기) · 일일 36항목", "en": "Template (undated) · 36 daily items"}, "old": false}, {"name": "HENC_KOR MAP-84bf8c2ef7cf4d09aabd9710c1036fe6.xlsx", "short": "HENC_KOR MAP.xlsx", "partTag": {"ko": "기타 · 에어컨", "en": "Other · A/C"}, "desc": {"ko": "110시트: 건물별 Maintenance Request & Action Report 95시트(2018-03-10~2020-12-29 요청 1,474건) + 배치도·구역 현황·인원 15시트. Sheet1 인원: HENC 192·협력업체 133·합계 325 / Bangladesh 4,587·Iraqi 10·Others 2 = 4,599. 키워드 매칭(참고): 가스 511·컴프레서 382·청소 298·누수 256·이상음 100·실외기 92·팬 77·모터 48·브레이커 44·PCB 43", "en": "110 sheets: 95 building Maintenance Request & Action Report sheets (1,474 requests, 2018-03-10 to 2020-12-29) + site map, zone layouts and headcount (15 sheets). Sheet1 headcount: HENC 192 · contractors 133 · total 325 / Bangladesh 4,587 · Iraqi 10 · Others 2 = 4,599. Keyword matches (reference): gas 511 · compressor 382 · cleaning 298 · leak 256 · noise 100 · outdoor unit 92 · fan 77 · motor 48 · breaker 44 · PCB 43."}, "note": {"ko": "2018~2020 · 참고 기준치", "en": "2018–2020 · reference baseline"}, "old": true}, {"name": "에어컨 정비 통계 자료 2020-9776264a1aa642afb128a05b63e90b5a.xlsx", "short": "에어컨 정비 통계 2020.xlsx", "partTag": {"ko": "에어컨", "en": "A/C"}, "desc": {"ko": "A/C Maintenance Request 2020: 월별 1월 212·2월 192(2월 통계표 190)·3월 174·4월 172·5월 236·6월 64 → 1~6월 누적 1,050건. 1월 정비 유형: 단순점검 58·소제 45·Comp 43·GAS 32·PCB 13. 주요 흐름: Water mist 시험(2019.09 대지 58℃·실외기 64℃), TCN 공조냉동 교육, 정수장 신규 4대(Samsung 4ton 1·2ton 3)", "en": "A/C Maintenance Request 2020: monthly Jan 212, Feb 192 (Feb sheet 190), Mar 174, Apr 172, May 236, Jun 64 → Jan–Jun cumulative 1,050. Jan types: simple check 58 · cleaning 45 · Comp 43 · GAS 32 · PCB 13. Notes: water mist test (Sep 2019 ground 58°C/outdoor unit 64°C), TCN HVAC training, 4 new units at WTP (Samsung 4ton 1, 2ton 3)."}, "note": {"ko": "2020.02·06 · 참고 기준치", "en": "2020-02/06 · reference baseline"}, "old": true}, {"name": "Air conditioner  Each Building in 2025 (최종본)-5d297aad8d1249e89b61b4c992ecd8bc.xlsx", "short": "Air conditioner 2025.xlsx", "partTag": {"ko": "에어컨 · 부르즈 한화", "en": "A/C · Burj Hanwha"}, "desc": {"ko": "15시트(14개 구역+총괄), 2025.07.20 기준(총괄표 2025.05.27): 총 4,180대, Uninstalling 622대. 1.0ton 1,679·2.0ton 1,597·4.0ton 740·1.5ton 144·3.0ton 20 / Samsung 3,469·LG 627·기타 84. 구역별 HENC 759·JUNIOR 692·KOREA 622·T3 474·T2 449·T4 375·T1 265·PC 218·RE/HTC 116·Main office 89·Clinic 47·Burj Hanwha 34·WTP 32·Bus 8", "en": "15 sheets (14 zones + total), as of 2025-07-20 (summary 2025-05-27): 4,180 units, Uninstalling 622. 1.0ton 1,679 · 2.0ton 1,597 · 4.0ton 740 · 1.5ton 144 · 3.0ton 20 / Samsung 3,469 · LG 627 · other 84. By zone HENC 759 · JUNIOR 692 · KOREA 622 · T3 474 · T2 449 · T4 375 · T1 265 · PC 218 · RE/HTC 116 · Main office 89 · Clinic 47 · Burj Hanwha 34 · WTP 32 · Bus 8."}, "note": {"ko": "2025.07.20 기준 (총괄표 05.27)", "en": "As of 2025-07-20 (summary 05-27)"}, "old": false}], "tasks": [{"id": "el-d1", "part": "전기", "cycle": "daily", "zones": ["HENC", "KOREA", "JUNIOR", "PC", "T1", "T2", "T3", "T4"], "ko": "Rectifier 패널 LCD·계기 지시값 확인", "en": "Check rectifier panel LCD & meter readings", "init": "done", "sub": {"ko": "2026-04-23 점검표 8항목", "en": "8-item checklist, 2026-04-23"}}, {"id": "el-d2", "part": "전기", "cycle": "daily", "zones": "ALL", "ko": "분전반 외관·내부 청결 상태 순찰", "en": "Patrol distribution board exterior & internal cleanliness", "init": "done"}, {"id": "el-d3", "part": "전기", "cycle": "daily", "zones": ["HENC", "KOREA", "JUNIOR", "PC", "T1", "T2", "T3", "T4"], "ko": "정류기 축전지 전압·전해액 누설 확인", "en": "Check rectifier battery voltage & electrolyte leakage", "init": "doing", "sub": {"ko": "점검표 항목 3", "en": "Checklist item 3"}}, {"id": "el-m1", "part": "전기", "cycle": "monthly", "zones": "ALL", "ko": "누전차단기(ELB) 시험 버튼 동작 시험", "en": "Test ELB/ELCB test-button trip operation", "init": "todo", "sub": {"ko": "체크리스트 19번", "en": "Checklist #19"}}, {"id": "el-m2", "part": "전기", "cycle": "monthly", "zones": "ALL", "ko": "분전반 단자대 볼트 조임", "en": "Tighten distribution board terminal bolts", "init": "todo", "sub": {"ko": "Camp office 풀림 25개 조임 (2026-10-26)", "en": "Camp office: 25 loose bolts tightened (2026-10-26)"}}, {"id": "el-m3", "part": "전기", "cycle": "monthly", "zones": ["HENC", "JUNIOR", "PC", "T4"], "ko": "부속 건물 등기구·전구 교체 집계 (3,142기 / 8,956등)", "en": "Track fixture & lamp replacements in annex buildings (3,142 / 8,956)", "init": "doing"}, {"id": "el-q1", "part": "전기", "cycle": "quarterly", "zones": ["HENC"], "ko": "분전함 정기점검 21항목 (분기 1회)", "en": "Distribution board quarterly checklist (21 items)", "init": "issue", "note": {"ko": "Camp office 종합판정 '조치 필요' — 63A 누전차단기 교체·터미널 러그 정비 (2026-10-26)", "en": "Camp office overall 'Action required' — replace 63A ELB, repair terminal lugs (2026-10-26)"}}, {"id": "el-q2", "part": "전기", "cycle": "quarterly", "zones": "ALL", "ko": "절연저항 측정 (메인·분기·동력)", "en": "Insulation resistance test (main/branch/power)", "init": "todo", "sub": {"ko": "메거 500V DC · 기준 1.0MΩ · 실측 10~1,000MΩ", "en": "500V DC megger · ≥1.0MΩ · measured 10–1,000MΩ"}}, {"id": "el-q3", "part": "전기", "cycle": "quarterly", "zones": "ALL", "ko": "접지저항 측정 (기준 100Ω 이하)", "en": "Earth resistance measurement (≤100Ω)", "init": "todo", "sub": {"ko": "Camp office 3.5Ω (2026-10-26)", "en": "Camp office 3.5Ω (2026-10-26)"}}, {"id": "el-y1", "part": "전기", "cycle": "yearly", "zones": "ALL", "ko": "변압기·배전반 정밀 진단", "en": "Annual diagnostic of transformer & switchboard", "init": "todo"}, {"id": "el-y2", "part": "전기", "cycle": "yearly", "zones": ["HENC", "JUNIOR", "PC", "T4"], "ko": "등기구 3,142기 일제 점검·노후 전구 교체", "en": "Full inspection of 3,142 fixtures & lamp replacement", "init": "todo", "sub": {"ko": "숙소 제외 · Main office A~C·SPT 별도", "en": "Excl. dorms · Main office A–C & SPT separate"}}, {"id": "el-y3", "part": "전기", "cycle": "yearly", "zones": ["HENC"], "ko": "영빈관 배선도(E-EL-101) 기준 전등·스위치 전수 점검", "en": "Full check of Yeongbingwan lights & switches per E-EL-101", "init": "todo", "sub": {"ko": "할로겐 100W 13·전구 4 교체, 스위치 28", "en": "Replace 13 halogen 100W & 4 bulbs, 28 switches"}}, {"id": "el-y4", "part": "전기", "cycle": "yearly", "zones": "ALL", "ko": "접지저항·절연저항 최종 측정 및 기록 보관", "en": "Final earth/insulation measurement & archive", "init": "todo"}, {"id": "pl-d1", "part": "배관", "cycle": "daily", "zones": ["KOREA"], "ko": "상수관로 누수 순찰 (Korea 정문 T-도로 등)", "en": "Drinking water pipeline leak patrol (Korea main gate T-road, etc.)", "init": "done", "sub": {"ko": "09-14 누수 복구 → 09-25 완료", "en": "Leak repaired 09-14 → done 09-25"}}, {"id": "pl-d2", "part": "배관", "cycle": "daily", "zones": "ALL", "ko": "제수변·밸브 주변 상태 확인", "en": "Check gate valve & valve surroundings", "init": "done"}, {"id": "pl-m1", "part": "배관", "cycle": "monthly", "zones": "ALL", "ko": "제수변 개폐 작동 점검 (DN125/PN16)", "en": "Operate gate valve DN125/PN16", "init": "todo"}, {"id": "pl-m2", "part": "배관", "cycle": "monthly", "zones": "ALL", "ko": "HDPE 이음부(TEE·Elbow)·전자소켓 융착부 점검", "en": "Inspect HDPE TEE/elbow & electrofusion joints", "init": "todo", "sub": {"ko": "DN50·63·75 전자소켓", "en": "DN50/63/75 electrofusion sockets"}}, {"id": "pl-m3", "part": "배관", "cycle": "monthly", "zones": "ALL", "ko": "급수 압력·수질 상태 확인", "en": "Check water supply pressure & quality", "init": "doing"}, {"id": "pl-q1", "part": "배관", "cycle": "quarterly", "zones": ["KOREA"], "ko": "관로 굴곡부 콘크리트 보강 상태 확인", "en": "Check concrete protection at pipe bends", "init": "todo", "sub": {"ko": "TEE·제수변 방향 굴곡 3곳 (Korea 정문)", "en": "3 bends near TEE/valve (Korea main gate)"}}, {"id": "pl-q2", "part": "배관", "cycle": "quarterly", "zones": "ALL", "ko": "예비 부속품 재고 확인 (전자소켓·제수변)", "en": "Check spare parts stock (sockets, gate valve)", "init": "todo", "sub": {"ko": "DN50 1EA·DN63 2EA·DN75 3EA / 제수변 DN125 1EA", "en": "DN50 ×1 · DN63 ×2 · DN75 ×3 / valve DN125 ×1"}}, {"id": "pl-q3", "part": "배관", "cycle": "quarterly", "zones": "ALL", "ko": "노출 배관 지지대·도장 점검", "en": "Inspect exposed pipe supports & coating", "init": "todo"}, {"id": "pl-y1", "part": "배관", "cycle": "yearly", "zones": "ALL", "ko": "저수조 청소", "en": "Clean water storage tank", "init": "todo"}, {"id": "pl-y2", "part": "배관", "cycle": "yearly", "zones": "ALL", "ko": "노후 HDPE 배관·제수변 교체 계획 수립", "en": "Plan replacement of aged HDPE pipes & valves", "init": "todo"}, {"id": "pl-y3", "part": "배관", "cycle": "yearly", "zones": "ALL", "ko": "동절기 동파 방지 대책·보온재 점검", "en": "Winter freeze protection & insulation check", "init": "todo"}, {"id": "ac-d1", "part": "에어컨", "cycle": "daily", "zones": "ALL", "ko": "실내기 가동 상태 확인", "en": "Check indoor unit operation", "init": "done"}, {"id": "ac-d2", "part": "에어컨", "cycle": "daily", "zones": "ALL", "ko": "실외기 소음·진동 순찰", "en": "Patrol outdoor unit noise & vibration", "init": "doing"}, {"id": "ac-d3", "part": "에어컨", "cycle": "daily", "zones": "ALL", "ko": "실내기 필터·누수 상태 확인", "en": "Check indoor unit filter & leakage", "init": "todo"}, {"id": "ac-m1", "part": "에어컨", "cycle": "monthly", "zones": "ALL", "ko": "필터 소제", "en": "Clean filters", "init": "doing"}, {"id": "ac-m2", "part": "에어컨", "cycle": "monthly", "zones": "ALL", "ko": "드레인 배관 막힘·누수 점검", "en": "Check drain pipe clogging & leaks", "init": "todo"}, {"id": "ac-m3", "part": "에어컨", "cycle": "monthly", "zones": "ALL", "ko": "월별 정비 요청 집계 (2020년 월평균 175건)", "en": "Monthly maintenance request tally (2020 avg. 175/mo)", "init": "done", "sub": {"ko": "2020.01~06 누적 1,050건", "en": "Jan–Jun 2020 cumulative 1,050"}}, {"id": "ac-q1", "part": "에어컨", "cycle": "quarterly", "zones": "ALL", "ko": "냉매(가스) 충전·리크 점검", "en": "Refrigerant charge & leak check", "init": "doing"}, {"id": "ac-q2", "part": "에어컨", "cycle": "quarterly", "zones": "ALL", "ko": "응축기·실외기 세척", "en": "Clean condenser & outdoor unit", "init": "todo"}, {"id": "ac-q3", "part": "에어컨", "cycle": "quarterly", "zones": "ALL", "ko": "4way·PCB·센서·컴프레서 점검", "en": "Inspect 4-way valve, PCB, sensors & compressor", "init": "todo", "sub": {"ko": "2020.01 유형: GAS 32·Comp 43·PCB 13", "en": "Jan 2020: GAS 32 · Comp 43 · PCB 13"}}, {"id": "ac-y1", "part": "에어컨", "cycle": "yearly", "zones": "ALL", "ko": "구역·건물별 에어컨 전수 현황 갱신 (4,180대)", "en": "Update full AC inventory by zone/building (4,180 units)", "init": "done", "sub": {"ko": "2025.07.20 기준 · Uninstalling 622대", "en": "As of 2025-07-20 · Uninstalling 622"}}, {"id": "ac-y2", "part": "에어컨", "cycle": "yearly", "zones": "ALL", "ko": "노후 유닛 교체 계획 (Uninstalling 622대)", "en": "Replacement plan for aged units (Uninstalling 622)", "init": "doing"}, {"id": "ac-y3", "part": "에어컨", "cycle": "yearly", "zones": "ALL", "ko": "냉동기 오버홀·냉매 누설 시험", "en": "Chiller overhaul & refrigerant leak test", "init": "todo"}, {"id": "bo-d1", "part": "보일러", "cycle": "daily", "zones": ["HENC"], "ko": "사우나 증기보일러 일일 점검 36항목", "en": "Sauna steam boiler daily check (36 items)", "init": "done", "sub": {"ko": "06:00~21:50 · 36항목", "en": "06:00–21:50 · 36 items"}}, {"id": "bo-d2", "part": "보일러", "cycle": "daily", "zones": ["HENC", "KOREA", "JUNIOR", "PC", "T1", "T2", "T3", "T4"], "ko": "보일러 급유 전·후 잔량 및 온수탱크 온도 기록", "en": "Log boiler fuel before/after & hot water tank temp", "init": "done", "sub": {"ko": "1회 리필 1,200ℓ · 0~60℃", "en": "Refill 1,200L · 0–60°C"}}, {"id": "bo-d3", "part": "보일러", "cycle": "daily", "zones": ["HENC", "KOREA", "JUNIOR", "PC", "T1", "T2", "T3", "T4"], "ko": "버너·급수펌프·블로어 운전 상태 확인", "en": "Check burner, feed pump & blower operation", "init": "doing"}, {"id": "bo-m1", "part": "보일러", "cycle": "monthly", "zones": ["HENC", "KOREA", "JUNIOR", "PC", "T1", "T2", "T3", "T4"], "ko": "월간 디젤유 사용량 정산 (46,245ℓ)", "en": "Monthly diesel consumption reconciliation (46,245L)", "init": "done", "sub": {"ko": "2026.01~08 · 3월 9,255ℓ 최고", "en": "Jan–Aug 2026 · peak Mar 9,255L"}}, {"id": "bo-m2", "part": "보일러", "cycle": "monthly", "zones": ["HENC", "KOREA", "JUNIOR", "PC", "T1", "T2", "T3", "T4"], "ko": "순환펌프 누수·모터 점검", "en": "Inspect circulation pump leakage & motor", "init": "todo", "sub": {"ko": "2020.02 T1 No.4·12·13·14 누수", "en": "Feb 2020: T1 No.4/12/13/14 leaks"}}, {"id": "bo-m3", "part": "보일러", "cycle": "monthly", "zones": ["HENC", "KOREA", "JUNIOR", "PC", "T1", "T2", "T3", "T4"], "ko": "연료유 위치계·안전밸브 점검", "en": "Check fuel level gauge & safety valves", "init": "todo", "sub": {"ko": "T2 Canteen 위치계 · T1 No.8/14·PC No.5 안전밸브", "en": "T2 Canteen gauge · T1 No.8/14 & PC No.5 safety valves"}}, {"id": "bo-q1", "part": "보일러", "cycle": "quarterly", "zones": ["HENC", "KOREA", "JUNIOR", "PC", "T1", "T2", "T3", "T4"], "ko": "보일러 70대 정기 점검표 갱신", "en": "Update 70-boiler periodic inspection log", "init": "doing", "sub": {"ko": "T1 17 · T2 13 · T3 13 · T4 11 · Junior 7", "en": "T1 17 · T2 13 · T3 13 · T4 11 · Junior 7"}}, {"id": "bo-q2", "part": "보일러", "cycle": "quarterly", "zones": ["HENC"], "ko": "스팀압·차압·수위 계측 점검", "en": "Check steam pressure, differential pressure & water level", "init": "todo"}, {"id": "bo-q3", "part": "보일러", "cycle": "quarterly", "zones": ["HENC"], "ko": "영빈관 증기보일러·온수히터 4기 시운전", "en": "Test-run Yeongbingwan steam boiler & 4 water heaters", "init": "todo"}, {"id": "bo-y1", "part": "보일러", "cycle": "yearly", "zones": ["HENC", "KOREA", "JUNIOR", "PC", "T1", "T2", "T3", "T4"], "ko": "보일러 71대(운전 70대) 전수 점검", "en": "Full inspection of 71 boilers (70 in operation)", "init": "todo", "sub": {"ko": "T1 No.13 연관 파공 제외", "en": "Excl. T1 No.13 (flue tube perforation)"}}, {"id": "bo-y2", "part": "보일러", "cycle": "yearly", "zones": ["HENC"], "ko": "경유저장탱크 점검·소제", "en": "Inspect & clean diesel storage tank", "init": "todo"}, {"id": "bo-y3", "part": "보일러", "cycle": "yearly", "zones": ["HENC"], "ko": "음용수 저장탱크 3기 점검·소제", "en": "Inspect & clean 3 drinking water tanks", "init": "todo"}, {"id": "bu-d1", "part": "영선", "cycle": "daily", "zones": ["HENC", "JUNIOR", "PC", "T4"], "ko": "영빈관·부속 건물 조명·스위치 상태 확인", "en": "Check lights & switches in Yeongbingwan & annex buildings", "init": "done", "sub": {"ko": "영빈관 스위치 28개 양호", "en": "Yeongbingwan 28 switches OK"}}, {"id": "bu-d2", "part": "영선", "cycle": "daily", "zones": "ALL", "ko": "소화전·소화기 상태 확인", "en": "Check fire hydrants & extinguishers", "init": "doing"}, {"id": "bu-m1", "part": "영선", "cycle": "monthly", "zones": ["HENC"], "ko": "영빈관 전면 보수(외·내) 필요 여부 확인", "en": "Check need for full Yeongbingwan repair (ext./int.)", "init": "issue", "note": {"ko": "전면 보수(외·내) 필요 — 공사팀 업무요청", "en": "Full exterior/interior repair needed — requested to Construction Team"}}, {"id": "bu-m2", "part": "영선", "cycle": "monthly", "zones": "ALL", "ko": "문·창호·바닥 몰딩 보수", "en": "Repair doors, windows & floor molding", "init": "todo"}, {"id": "bu-m3", "part": "영선", "cycle": "monthly", "zones": "ALL", "ko": "소모품·자재 재고 확인", "en": "Check consumables & materials stock", "init": "todo"}, {"id": "bu-q1", "part": "영선", "cycle": "quarterly", "zones": ["HENC"], "ko": "영빈관 보수 공사 4개 분야 추진 점검", "en": "Track 4-field Yeongbingwan repair works", "init": "doing", "sub": {"ko": "전기 2일·기계 3일·조경 3일·건축 2일 = 10일", "en": "Electrical 2d · Mechanical 3d · Landscape 3d · Building 2d = 10d"}}, {"id": "bu-q2", "part": "영선", "cycle": "quarterly", "zones": ["HENC"], "ko": "Solar panel 소제·지지대 페인트", "en": "Clean solar panels & paint supports", "init": "todo"}, {"id": "bu-q3", "part": "영선", "cycle": "quarterly", "zones": "ALL", "ko": "건물 균열·누수·방수 상태 점검", "en": "Inspect cracks, leaks & waterproofing", "init": "todo"}, {"id": "bu-y1", "part": "영선", "cycle": "yearly", "zones": "ALL", "ko": "건물별 유지보수 이력 정리 (배치도 갱신)", "en": "Organize maintenance history by building (update map)", "init": "todo", "sub": {"ko": "HENC/KOR 배치도 110시트", "en": "HENC/KOR map, 110 sheets"}}, {"id": "bu-y2", "part": "영선", "cycle": "yearly", "zones": "ALL", "ko": "옥상 방수층·구조 안전 진단", "en": "Roof waterproofing & structural safety diagnosis", "init": "todo"}, {"id": "bu-y3", "part": "영선", "cycle": "yearly", "zones": ["HENC"], "ko": "조경수 전지·잔디 조성 계획", "en": "Tree pruning & lawn restoration plan", "init": "todo", "sub": {"ko": "잔디·자갈 포설 계획 확정 필요", "en": "Lawn/gravel plan needs confirmation"}}, {"id": "bh-d1", "part": "부르즈 한화", "cycle": "daily", "zones": ["부르즈 한화"], "ko": "공용부 조명·누수 순찰", "en": "Patrol common area lights & leaks", "init": "doing"}, {"id": "bh-d2", "part": "부르즈 한화", "cycle": "daily", "zones": ["부르즈 한화"], "ko": "세대 에어컨 실내기 가동 상태 확인", "en": "Check household AC indoor units", "init": "todo"}, {"id": "bh-m1", "part": "부르즈 한화", "cycle": "monthly", "zones": ["부르즈 한화"], "ko": "세대 분전반 점검", "en": "Inspect household distribution boards", "init": "todo"}, {"id": "bh-m2", "part": "부르즈 한화", "cycle": "monthly", "zones": ["부르즈 한화"], "ko": "공용 배관 압력 점검", "en": "Check common pipe pressure", "init": "todo"}, {"id": "bh-m3", "part": "부르즈 한화", "cycle": "monthly", "zones": ["부르즈 한화"], "ko": "세대 에어컨 필터 소제", "en": "Clean household AC filters", "init": "todo"}, {"id": "bh-q1", "part": "부르즈 한화", "cycle": "quarterly", "zones": ["부르즈 한화"], "ko": "에어컨 34대 정기 점검 (4.0ton 31·2.0ton 3)", "en": "Periodic check of 34 AC units (4.0ton 31, 2.0ton 3)", "init": "doing", "sub": {"ko": "2025.07.20 기준 · Samsung System IDU78", "en": "As of 2025-07-20 · Samsung System IDU78"}}, {"id": "bh-q2", "part": "부르즈 한화", "cycle": "quarterly", "zones": ["부르즈 한화"], "ko": "공용부 도장·타일 보수", "en": "Repaint & retile common areas", "init": "todo"}, {"id": "bh-q3", "part": "부르즈 한화", "cycle": "quarterly", "zones": ["부르즈 한화"], "ko": "옥상 방수 상태 점검", "en": "Check roof waterproofing", "init": "todo"}, {"id": "bh-y1", "part": "부르즈 한화", "cycle": "yearly", "zones": ["부르즈 한화"], "ko": "연간 자재 소요 분석", "en": "Annual material demand analysis", "init": "todo"}, {"id": "bh-y2", "part": "부르즈 한화", "cycle": "yearly", "zones": ["부르즈 한화"], "ko": "노후 설비 일괄 교체", "en": "Batch replacement of aged equipment", "init": "todo"}, {"id": "bh-y3", "part": "부르즈 한화", "cycle": "yearly", "zones": ["부르즈 한화"], "ko": "연간 PM 리포트 발행", "en": "Issue annual PM report", "init": "todo"}, {"id": "et-d1", "part": "기타", "cycle": "daily", "zones": "ALL", "ko": "건물별 유지보수 요청 접수·처리 이력 등록", "en": "Register building maintenance requests & actions", "init": "doing", "sub": {"ko": "HENC_KOR MAP 양식 (2018~2020 1,474건)", "en": "HENC_KOR MAP format (1,474 records 2018–2020)"}}, {"id": "et-d2", "part": "기타", "cycle": "daily", "zones": "ALL", "ko": "일일 순찰 사진·기록 보관", "en": "File daily patrol photos & records", "init": "doing"}, {"id": "et-m1", "part": "기타", "cycle": "monthly", "zones": "ALL", "ko": "월간 유지보수 이력 정리·보고", "en": "Compile & report monthly maintenance history", "init": "todo"}, {"id": "et-m2", "part": "기타", "cycle": "monthly", "zones": ["HENC", "JUNIOR"], "ko": "유류 수불 장부 마감 (디젤 46,245ℓ)", "en": "Close monthly fuel ledger (diesel 46,245L)", "init": "done", "sub": {"ko": "2026.01~08", "en": "Jan–Aug 2026"}}, {"id": "et-q1", "part": "기타", "cycle": "quarterly", "zones": "ALL", "ko": "구역 설비 대장·배치도 최신화 (110시트)", "en": "Update zone equipment ledger & site map (110 sheets)", "init": "todo"}, {"id": "et-q2", "part": "기타", "cycle": "quarterly", "zones": "ALL", "ko": "요청 키워드 분석 (가스 511·컴프레서 382·누수 256)", "en": "Analyze request keywords (gas 511 · compressor 382 · leak 256)", "init": "todo"}, {"id": "et-q3", "part": "기타", "cycle": "quarterly", "zones": "ALL", "ko": "분기 개선 계획 수립", "en": "Prepare quarterly improvement plan", "init": "todo"}, {"id": "et-y1", "part": "기타", "cycle": "yearly", "zones": "ALL", "ko": "전구역 유지보수 이력 1,474건 연간 분석", "en": "Annual analysis of 1,474 maintenance records", "init": "todo"}, {"id": "et-y2", "part": "기타", "cycle": "yearly", "zones": "ALL", "ko": "법정 검사·장기 수선 계획", "en": "Statutory inspections & long-term repair plan", "init": "todo"}, {"id": "et-y3", "part": "기타", "cycle": "yearly", "zones": "ALL", "ko": "연간 PM 리포트 발행", "en": "Issue annual PM report", "init": "todo"}]};</script>
+<script>
+(function(){
+  var D = window.PM_DATA;
+  var LS_STATE = 'bncp-pm-state-v1';
+  var LS_LANG = 'bncp-pm-lang-v1';
+  var ST_ORDER = ['todo','doing','done','issue'];
+
+  /* ===== 구글 시트 연동 설정 =====
+   * CONFIG.sheetUrl 이 비어 있으면 로컬 모드(localStorage 전용)로 100% 동작합니다.
+   * Apps Script 배포(/exec) 주소를 아래 '' 안에 붙여넣으면 즉시 시트 연동(LIVE) 모드로 바뀝니다. */
+  var CONFIG = { sheetUrl: '' };
+  var SHEET_URL = String(CONFIG.sheetUrl || '').trim();
+  var LIVE = SHEET_URL.length > 0;
+  var SS_TOK = 'bncp-pm-token';
+  var ST_ICON = { done:'ic-checkc', doing:'ic-halfc', todo:'ic-circ', issue:'ic-alert' };
+  var CYCLE_ICON = { daily:'ic-sun', monthly:'ic-cal', quarterly:'ic-thermo', yearly:'ic-clipboard' };
+
+  var UI = {
+    ko: {
+      brandSub:'비스마야 캠프 통합 유지관리 포털',
+      crumbHome:'홈', crumbCur:'캠프 설비 예방보전 현황',
+      h1:'캠프설비 예방보전(PM) 현황',
+      sub:'전기 · 배관 · 에어컨 · 보일러 · 영선 · 부르즈 한화 · 기타 | 일일 / 월간 / 분기 / 연간 주기별 점검 체계',
+      dateToday:'오늘', dateAsOf:'기준',
+      zone:'구역', part:'공종', allZones:'전체 구역', allParts:'전체 공종',
+      kpiDaily:'오늘 일일 완료율', kpiIssue:'이상 발견', kpiDoing:'점검 중',
+      filterNote:'항목을 클릭하면 상태가 바뀝니다 (예정 → 점검 중 → 완료 → 이상) · 브라우저에 자동 저장',
+      reset:'초기화', resetTitle:'저장된 점검 상태를 초기 상태로 되돌립니다',
+      done:'완료', doing:'점검 중', todo:'예정', issue:'이상',
+      colItems:'항목', colDone:'완료',
+      zsTitle:'구역별 점검 달성률', zsSub:'구역 카드를 누르면 해당 구역 기준으로 보드가 바뀝니다 · 빨간 점 = 이상 발견 구역',
+      partsTitle:'파트별 업무 소개 · 설비 현황', partsSub:'7개 파트 카드를 누르면 상세 소개와 점검 항목·근거 자료를 볼 수 있습니다',
+      viewDetail:'상세 보기',
+      srcTitle:'원본 파일 출처 요약 (13개)', srcSub:'첨부된 실제 현장 자료 13개가 각 파트의 어떤 기준 자료로 쓰였는지 정리했습니다',
+      thNo:'#', thFile:'파일명', thPart:'사용 파트', thDesc:'추출 핵심 내용', thNote:'기준 시점 · 비고',
+      oldNote:'※ 2019~2020년 자료(보일러 대장·디젤유 일지·정비 통계·유지보수 이력)와 2013년 배선도는 참고 기준치이며, 최신 기준은 2025.07.20 에어컨 현황과 2026년 점검 기록입니다.',
+      flow1:'실시간 이상 발생', flow2:'모바일 작업지시(Work Order) 연동', flow3:'종합 분석 리포트',
+      footNote:'본 화면은 실제 현장 자료 13개를 기반으로 구성한 예방보전(PM) 현황판입니다. 항목 상태는 브라우저(localStorage)에 자동 저장되며, 구글 시트 연동 시 같은 항목 ID로 이관할 수 있습니다.',
+      noTasks:'해당 구역에 이 파트 항목이 없습니다',
+      modalStats:'주요 설비 현황 · 핵심 수치', modalChecks:'점검 항목', modalSrc:'근거 자료',
+      clickHint:'클릭: 상태 변경 (예정 → 점검 중 → 완료 → 이상)',
+      dateText:'2026-12-22 (화)',
+      modeLocal:'로컬 모드', modeLive:'시트 연동됨', modeError:'시트 연결 오류',
+      adminLogin:'관리자 로그인', adminLogout:'로그아웃',
+      adminLoginTitle:'관리자로 로그인하여 상태를 Google 시트에 저장합니다',
+      adminLogoutTitle:'관리자 로그아웃 (읽기 전용으로 전환)',
+      adminLocalTitle:'로컬 모드 안내',
+      adminLocalMsg:'로컬 모드에서는 이 브라우저에만 저장됩니다. 구글 시트(/exec)를 연결하면 관리자 로그인으로 모든 기기와 실시간 공유할 수 있어요.',
+      loginTitle:'관리자 로그인',
+      loginSub:'Google 시트 연동 · 관리자만 상태 변경',
+      loginDesc:'비밀번호를 입력하면 상태 변경과 초기화를 Google 시트에 바로 저장할 수 있습니다. 로그인하지 않으면 읽기 전용으로 볼 수 있습니다.',
+      loginPwLabel:'관리자 비밀번호', loginPwHint:'비밀번호 입력',
+      loginSubmit:'로그인', loginCancel:'취소', loginChecking:'확인 중…',
+      loginEmpty:'비밀번호를 입력해 주세요.',
+      loginFail:'로그인하지 못했습니다. 연결을 확인해 주세요.',
+      loginOk:'관리자로 로그인했습니다. 이제 항목을 클릭하면 Google 시트에 저장됩니다.',
+      logoutOk:'로그아웃했습니다. 읽기 전용 모드로 전환됩니다.',
+      loginNeeded:'상태를 변경하려면 관리자 로그인이 필요합니다.',
+      loginNeededReset:'초기화하려면 관리자 로그인이 필요합니다.',
+      unauthorized:'관리자 로그인이 만료되었습니다. 다시 로그인해 주세요.',
+      saveOk:'Google 시트에 저장되었습니다.',
+      saveFail:'저장하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.',
+      resetDone:'모든 항목을 초기 상태로 되돌렸습니다 (Google 시트 반영).',
+      liveLoadFail:'Google 시트 상태를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.',
+      roNote:'읽기 전용 · 항목 상태를 바꾸려면 오른쪽 위 [관리자 로그인]이 필요합니다 · Google 시트와 실시간 공유',
+      adminNote:'관리자 모드 · 항목을 클릭하면 상태가 바뀌고 Google 시트에 즉시 저장됩니다 (예정 → 점검 중 → 완료 → 이상)',
+      footNoteLive:'본 화면은 실제 현장 자료 13개를 기반으로 구성한 예방보전(PM) 현황판입니다. 항목 상태는 Google 시트(PM_Status)에 저장되어 모든 기기에서 실시간으로 공유되고, 변경 이력은 PM_Logs에 기록됩니다.',
+      resetTitleLiveAdmin:'모든 항목을 초기 상태로 되돌립니다 (Google 시트에 반영)',
+      resetTitleLiveRo:'관리자 로그인 후 초기화할 수 있습니다'
+    },
+    en: {
+      brandSub:'Bismayah Camp Integrated Maintenance Portal',
+      crumbHome:'Home', crumbCur:'Camp Facility PM Status',
+      h1:'Camp Facility Preventive Maintenance (PM) Status',
+      sub:'Electrical · Plumbing · Air Conditioning · Boiler · General Repair · Burj Hanwha · Other | Daily / Monthly / Quarterly / Yearly PM',
+      dateToday:'Today', dateAsOf:'as of',
+      zone:'Zone', part:'Part', allZones:'All Zones', allParts:'All Parts',
+      kpiDaily:'Daily completion', kpiIssue:'Issues found', kpiDoing:'In progress',
+      filterNote:'Click an item to change its state (Planned → In progress → Done → Issue) · saved automatically in this browser',
+      reset:'Reset', resetTitle:'Reset saved check states to initial values',
+      done:'Done', doing:'In progress', todo:'Planned', issue:'Issue',
+      colItems:'items', colDone:'Done',
+      zsTitle:'Completion by Zone', zsSub:'Click a zone card to filter the board · red dot = zone with issues',
+      partsTitle:'Part Overview & Equipment Status', partsSub:'Click one of the 7 part cards for details, checklist items and source files',
+      viewDetail:'View details',
+      srcTitle:'Source File Summary (13 files)', srcSub:'How each of the 13 attached field files is used as the basis for each part',
+      thNo:'#', thFile:'File', thPart:'Part', thDesc:'Key content extracted', thNote:'As of · Note',
+      oldNote:'※ Data from 2019–2020 (boiler register, diesel logs, maintenance statistics, maintenance history) and the 2013 wiring drawing are reference baselines; the latest baseline is the 2025-07-20 AC inventory and 2026 inspection records.',
+      flow1:'Real-time issue raised', flow2:'Mobile Work Order link', flow3:'Analysis report',
+      footNote:'This PM status board is built from 13 actual field files. Item states are saved in the browser (localStorage) and can be migrated to Google Sheets using the same item IDs.',
+      noTasks:'No items for this part in this zone',
+      modalStats:'Equipment status · Key figures', modalChecks:'Checklist items', modalSrc:'Source files',
+      clickHint:'Click to change state (Planned → In progress → Done → Issue)',
+      dateText:'2026-12-22 (Tue)',
+      modeLocal:'Local mode', modeLive:'Sheet connected', modeError:'Sheet error',
+      adminLogin:'Admin sign in', adminLogout:'Sign out',
+      adminLoginTitle:'Sign in as admin to save states to Google Sheets',
+      adminLogoutTitle:'Sign out of admin (back to read-only)',
+      adminLocalTitle:'Local mode info',
+      adminLocalMsg:'In local mode, states are saved only in this browser. Connect the Google Sheet (/exec) URL to sign in as admin and share states live across devices.',
+      loginTitle:'Admin sign in',
+      loginSub:'Google Sheets live · admins only can change states',
+      loginDesc:'Enter the password to save state changes and resets directly to Google Sheets. Without signing in, the board is read-only.',
+      loginPwLabel:'Admin password', loginPwHint:'Enter password',
+      loginSubmit:'Sign in', loginCancel:'Cancel', loginChecking:'Checking…',
+      loginEmpty:'Please enter the password.',
+      loginFail:'Sign-in failed. Please check your connection.',
+      loginOk:'Signed in as admin. Clicking an item now saves to Google Sheets.',
+      logoutOk:'Signed out. Switched back to read-only mode.',
+      loginNeeded:'Admin sign-in is required to change an item state.',
+      loginNeededReset:'Admin sign-in is required to reset.',
+      unauthorized:'Your admin session has expired. Please sign in again.',
+      saveOk:'Saved to Google Sheets.',
+      saveFail:'Could not save. Check the connection and try again.',
+      resetDone:'All items were reset to their initial states (saved to Google Sheets).',
+      liveLoadFail:'Could not load the Google Sheets status. Please refresh in a moment.',
+      roNote:'Read-only · use [Admin sign in] at the top right to change item states · shared live via Google Sheets',
+      adminNote:'Admin mode · click an item to change state and save to Google Sheets immediately (Planned → In progress → Done → Issue)',
+      footNoteLive:'This PM status board is built from 13 actual field files. Item states are saved in Google Sheets (PM_Status) and shared live across devices; every change is logged in PM_Logs.',
+      resetTitleLiveAdmin:'Reset all items to their initial states (saved to Google Sheets)',
+      resetTitleLiveRo:'Sign in as admin to reset'
+    }
+  };
+
+  var state = { zone:'ALL', part:'ALL', lang:'ko' };
+  var modalPart = null;
+  var admin = false, token = '';
+  var liveLoaded = false, liveError = '';
+  var confirmed = {}, chain = {}, toastTimer = null;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_STATE) || '{}') || {}; } catch(e){ saved = {}; }
+  try { var sl = localStorage.getItem(LS_LANG); if(sl==='en'||sl==='ko') state.lang = sl; } catch(e){}
+  var states = {};
+  D.tasks.forEach(function(t){
+    states[t.id] = ST_ORDER.indexOf(saved[t.id]) >= 0 ? saved[t.id] : (t.init || 'todo');
+  });
+
+  function $(s){ return document.querySelector(s); }
+  function T(o){ if(o==null) return ''; if(typeof o === 'string') return o; return (o[state.lang] != null) ? o[state.lang] : (o.ko || ''); }
+  function esc(s){ return String(s==null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function ui(){ return UI[state.lang]; }
+  function partByKey(k){ for(var i=0;i<D.parts.length;i++) if(D.parts[i].key===k) return D.parts[i]; return null; }
+  function cycleByKey(k){ for(var i=0;i<D.cycles.length;i++) if(D.cycles[i].key===k) return D.cycles[i]; return null; }
+  function partName(p){ return state.lang === 'en' ? p.en : p.key; }
+  function zoneName(z){ return state.lang === 'en' ? (D.zoneEn[z] || z) : z; }
+  function saveStates(){ try { localStorage.setItem(LS_STATE, JSON.stringify(states)); } catch(e){} }
+  function saveLang(){ try { localStorage.setItem(LS_LANG, state.lang); } catch(e){} }
+
+  /* ===== 구글 시트 연동 (LIVE) / 로컬 모드 ===== */
+  function uid(){ return 'pm-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9); }
+  function toast(msg, kind){
+    var el = $('#toast'); if(!el) return;
+    el.textContent = msg;
+    el.className = 'toast show' + (kind ? ' ' + kind : '');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.className = 'toast'; }, 3200);
+  }
+  function apiUrl(params){
+    var q = [];
+    for(var k in params) if(params[k] !== undefined && params[k] !== null) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+    return SHEET_URL + (SHEET_URL.indexOf('?') >= 0 ? '&' : '?') + q.join('&');
+  }
+  async function apiPost(body){
+    var res;
+    try {
+      res = await fetch(SHEET_URL, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body) });
+    } catch(e){ var ne = new Error('network'); ne.code = 'NET'; throw ne; }
+    var data = null;
+    try { data = await res.json(); } catch(e){ var pe = new Error('network'); pe.code = 'NET'; throw pe; }
+    if(!data || !data.ok){
+      var err = new Error((data && (data.error || data.message)) || 'error');
+      err.code = (data && data.error) || 'error';
+      throw err;
+    }
+    return data;
+  }
+  function applyServerStatuses(map){
+    D.tasks.forEach(function(t){
+      var e = map && map[t.id];
+      var st = (e && typeof e === 'object') ? e.status : e;
+      if(ST_ORDER.indexOf(st) >= 0){ states[t.id] = st; confirmed[t.id] = st; }
+      else { states[t.id] = t.init || 'todo'; confirmed[t.id] = states[t.id]; }
+    });
+  }
+  function loadLiveStatuses(){
+    return fetch(apiUrl({ action:'status', t: String(Date.now()) }), { method:'GET', redirect:'follow', cache:'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(!data || !data.ok) throw new Error('load failed');
+        liveError = '';
+        liveLoaded = true;
+        applyServerStatuses(data.statuses || {});
+        renderAll();
+      })
+      .catch(function(){
+        liveError = 'err';
+        renderAll();
+        toast(ui().liveLoadFail, 'err');
+      });
+  }
+
+  function toggleTask(id){
+    var prev = states[id];
+    var next = ST_ORDER[(ST_ORDER.indexOf(prev) + 1) % ST_ORDER.length];
+    if(!LIVE){
+      states[id] = next; saveStates(); renderAll(); return;
+    }
+    if(!liveLoaded){ toast(ui().liveLoadFail, 'err'); return; }
+    if(!admin){ toast(ui().loginNeeded, 'err'); return; }
+    states[id] = next; renderAll();                 // 낙관적 반영
+    chain[id] = (chain[id] || Promise.resolve()).then(function(){ return sendUpdate(id); }, function(){ return sendUpdate(id); });
+  }
+  function sendUpdate(id){
+    var desired = states[id];
+    if(!admin || confirmed[id] === desired) return Promise.resolve();
+    return apiPost({ action:'update', token: token, itemId: id, status: desired, actor: 'admin', uid: uid() })
+      .then(function(res){
+        confirmed[id] = (res && res.status) ? res.status : desired;
+        toast(ui().saveOk, 'ok');
+      })
+      .catch(function(err){
+        if(err && err.code === 'UNAUTHORIZED'){
+          admin = false; token = '';
+          try { sessionStorage.removeItem(SS_TOK); } catch(e){}
+          if(confirmed[id] !== undefined) states[id] = confirmed[id];
+          renderAll(); toast(ui().unauthorized, 'err'); return;
+        }
+        if(confirmed[id] !== undefined) states[id] = confirmed[id];   // 실패 시 롤백
+        renderAll(); toast(ui().saveFail, 'err');
+      });
+  }
+  function resetAll(){
+    var u = ui();
+    if(!LIVE){
+      states = {};
+      D.tasks.forEach(function(t){ states[t.id] = t.init || 'todo'; });
+      try { localStorage.removeItem(LS_STATE); } catch(e){}
+      renderAll();
+      return;
+    }
+    if(!liveLoaded){ toast(u.liveLoadFail, 'err'); return; }
+    if(!admin){ toast(u.loginNeededReset, 'err'); return; }
+    var payload = {};
+    D.tasks.forEach(function(t){ var init = t.init || 'todo'; states[t.id] = init; payload[t.id] = init; });
+    renderAll();
+    apiPost({ action:'bulkReset', token: token, statuses: payload, actor: 'admin', uid: uid() })
+      .then(function(){
+        D.tasks.forEach(function(t){ confirmed[t.id] = states[t.id]; });
+        renderAll(); toast(u.resetDone, 'ok');
+      })
+      .catch(function(err){
+        D.tasks.forEach(function(t){ states[t.id] = (confirmed[t.id] !== undefined) ? confirmed[t.id] : (t.init || 'todo'); });
+        var unauth = err && err.code === 'UNAUTHORIZED';
+        if(unauth){ admin = false; token = ''; try { sessionStorage.removeItem(SS_TOK); } catch(e){} }
+        renderAll(); toast(unauth ? u.unauthorized : u.saveFail, 'err');
+      });
+  }
+
+  function fillLoginTexts(){
+    var u = ui();
+    $('#loginTitle').textContent = u.loginTitle;
+    $('#loginSub').textContent = u.loginSub;
+    $('#loginDesc').textContent = u.loginDesc;
+    $('#loginPwLabel').textContent = u.loginPwLabel;
+    $('#loginPw').placeholder = u.loginPwHint;
+    $('#loginSubmit').textContent = u.loginSubmit;
+    $('#loginCancel').textContent = u.loginCancel;
+    $('#loginClose').setAttribute('aria-label', state.lang === 'en' ? 'Close' : '닫기');
+  }
+  function openLogin(){
+    if(!LIVE){ toast(ui().adminLocalMsg); return; }
+    var errEl = $('#loginErr'); errEl.textContent = ''; errEl.className = 'l-err';
+    fillLoginTexts();
+    $('#loginPw').value = '';
+    $('#loginSubmit').disabled = false;
+    $('#loginBackdrop').hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ try { $('#loginPw').focus(); } catch(e){} }, 30);
+  }
+  function closeLogin(){
+    $('#loginBackdrop').hidden = true;
+    if(!modalPart) document.body.style.overflow = '';
+  }
+  function doLogin(){
+    var u = ui();
+    var pw = $('#loginPw').value || '';
+    var errEl = $('#loginErr');
+    function showErr(m){ errEl.textContent = m; errEl.className = 'l-err show'; }
+    if(!pw){ showErr(u.loginEmpty); return; }
+    var btn = $('#loginSubmit');
+    btn.disabled = true; btn.textContent = u.loginChecking;
+    apiPost({ action:'login', password: pw, uid: uid() })
+      .then(function(data){
+        token = data.token || ''; admin = true;
+        try { sessionStorage.setItem(SS_TOK, token); } catch(e){}
+        btn.disabled = false; btn.textContent = u.loginSubmit;
+        closeLogin(); renderAll();
+        toast(u.loginOk, 'ok');
+        loadLiveStatuses();
+      })
+      .catch(function(err){
+        btn.disabled = false; btn.textContent = u.loginSubmit;
+        var msg = (err && err.code && err.code !== 'NET' && err.code !== 'error' && err.message) ? err.message : u.loginFail;
+        showErr(msg);
+      });
+  }
+  function doLogout(){
+    admin = false; token = '';
+    try { sessionStorage.removeItem(SS_TOK); } catch(e){}
+    renderAll();
+    toast(ui().logoutOk);
+    if(LIVE && liveLoaded) loadLiveStatuses();
+  }
+
+  function filterNoteText(){
+    var u = ui();
+    if(!LIVE) return u.filterNote;
+    return admin ? u.adminNote : u.roNote;
+  }
+  function renderHeaderState(){
+    var u = ui();
+    var mb = $('#modeBadge');
+    if(!LIVE){ mb.className = 'mode-badge local'; mb.textContent = u.modeLocal; }
+    else if(liveError){ mb.className = 'mode-badge err'; mb.textContent = u.modeError; }
+    else { mb.className = 'mode-badge live'; mb.textContent = u.modeLive; }
+    var ab = $('#adminBtn');
+    if(LIVE){
+      ab.className = 'admin-btn' + (admin ? ' on' : '');
+      ab.innerHTML = '<svg class="ic"><use href="#' + (admin ? 'ic-check' : 'ic-lock') + '"/></svg>' + esc(admin ? u.adminLogout : u.adminLogin);
+      ab.setAttribute('title', admin ? u.adminLogoutTitle : u.adminLoginTitle);
+    } else {
+      ab.className = 'admin-btn';
+      ab.innerHTML = '<svg class="ic"><use href="#ic-lock"/></svg>' + esc(u.adminLogin);
+      ab.setAttribute('title', u.adminLocalTitle);
+    }
+  }
+
+  function applicable(t, zone){ if(zone === 'ALL') return true; return t.zones === 'ALL' || t.zones.indexOf(zone) >= 0; }
+
+  function agg(list){
+    var done=0, doing=0, issue=0, todo=0;
+    list.forEach(function(t){
+      var s = states[t.id];
+      if(s === 'done') done++; else if(s === 'doing') doing++; else if(s === 'issue') issue++; else todo++;
+    });
+    var total = list.length;
+    var status = 'todo';
+    if(total && issue > 0) status = 'issue';
+    else if(total && done === total) status = 'done';
+    else if(done > 0 || doing > 0) status = 'doing';
+    return { done:done, doing:doing, issue:issue, todo:todo, total:total, status:status, pct: total ? Math.round(done/total*100) : 0 };
+  }
+
+  function activeTasks(){
+    return D.tasks.filter(function(t){
+      return (state.part === 'ALL' || t.part === state.part) && applicable(t, state.zone);
+    });
+  }
+
+  function renderStatic(){
+    var u = ui();
+    document.documentElement.lang = state.lang === 'en' ? 'en' : 'ko';
+    document.title = (state.lang === 'en' ? 'Camp Facility PM Status' : '캠프설비 예방보전(PM) 현황') + ' — BNCP Camp Maintenance Portal';
+    $('#brandSub').textContent = u.brandSub;
+    $('#crumbHome').textContent = u.crumbHome;
+    $('#crumbCur').textContent = u.crumbCur;
+    $('#h1').textContent = u.h1;
+    $('#sub').textContent = u.sub;
+    $('#dateCard').innerHTML = '<svg class="ic"><use href="#ic-clock"/></svg>' + esc(u.dateToday) + ' <b>' + esc(u.dateText) + '</b> · 08:30 ' + esc(u.dateAsOf);
+    $('#zoneLabel').innerHTML = '<svg class="ic"><use href="#ic-pin"/></svg>' + esc(u.zone);
+    $('#partLabel').innerHTML = '<svg class="ic"><use href="#ic-filter"/></svg>' + esc(u.part);
+    $('#filterNote').innerHTML = '<b>' + esc(filterNoteText()) + '</b>';
+    $('#resetBtn').innerHTML = '<svg class="ic"><use href="#ic-refresh"/></svg>' + esc(u.reset);
+    $('#resetBtn').setAttribute('title', LIVE ? (admin ? u.resetTitleLiveAdmin : u.resetTitleLiveRo) : u.resetTitle);
+    renderHeaderState();
+    $('#zsTitle').textContent = u.zsTitle;
+    $('#zsSub').textContent = u.zsSub;
+    $('#partsTitle').textContent = u.partsTitle;
+    $('#partsSub').textContent = u.partsSub;
+    $('#srcTitle').textContent = u.srcTitle;
+    $('#srcSub').textContent = u.srcSub;
+    $('#oldNote').textContent = u.oldNote;
+    $('#flow1').textContent = u.flow1;
+    $('#flow2').textContent = u.flow2;
+    $('#flow3').textContent = u.flow3;
+    $('#footNote').textContent = LIVE ? u.footNoteLive : u.footNote;
+    $('#modalClose').setAttribute('aria-label', state.lang === 'en' ? 'Close' : '닫기');
+    var lb = document.querySelectorAll('#langSwitch [data-lang]');
+    Array.prototype.forEach.call(lb, function(b){ b.className = (b.getAttribute('data-lang') === state.lang ? 'on' : ''); });
+    if(!$('#loginBackdrop').hidden) fillLoginTexts();
+  }
+
+  function renderChips(){
+    var u = ui();
+    var h = '<button type="button" class="chip' + (state.zone === 'ALL' ? ' on' : '') + '" data-zone="ALL">' + esc(u.allZones) + '</button>';
+    D.zones.forEach(function(z){
+      h += '<button type="button" class="chip' + (state.zone === z ? ' on' : '') + '" data-zone="' + esc(z) + '">' + esc(zoneName(z)) + '</button>';
+    });
+    $('#zoneChips').innerHTML = h;
+    var c = '<button type="button" class="chip' + (state.part === 'ALL' ? ' on' : '') + '" data-part="ALL">' + esc(u.allParts) + '</button>';
+    D.parts.forEach(function(p){
+      c += '<button type="button" class="chip' + (state.part === p.key ? ' on' : '') + '" data-part="' + esc(p.key) + '"><span class="cdot" style="background:' + (state.part === p.key ? '#ffb37e' : p.accent) + '"></span>' + esc(partName(p)) + '</button>';
+    });
+    $('#catChips').innerHTML = c;
+  }
+
+  function renderKPIs(){
+    var u = ui();
+    var list = activeTasks();
+    var ad = agg(list.filter(function(t){ return t.cycle === 'daily'; }));
+    var all = agg(list);
+    $('#kpiDaily').innerHTML = esc(u.kpiDaily) + ' <b>' + ad.pct + '%</b>';
+    $('#kpiIssue').innerHTML = esc(u.kpiIssue) + ' <b>' + all.issue + '</b>';
+    $('#kpiDoing').innerHTML = esc(u.kpiDoing) + ' <b>' + all.doing + '</b>';
+  }
+
+  function renderColumn(cy, parts){
+    var u = ui();
+    var colList = [];
+    var cards = parts.map(function(p){
+      var list = D.tasks.filter(function(t){ return t.cycle === cy.key && t.part === p.key && applicable(t, state.zone); });
+      colList = colList.concat(list);
+      if(!list.length){
+        return '<article class="ccard empty"><div class="cc-top"><span class="cat-ic"><svg class="ic"><use href="#' + p.icon + '"/></svg></span><span class="cc-name" style="border-bottom:0">' + esc(partName(p)) + '</span></div><div class="cc-none">' + esc(u.noTasks) + '</div></article>';
+      }
+      var a = agg(list);
+      var pillText = a.status === 'issue' ? (u.issue + (a.issue > 1 ? ' ' + a.issue : '')) : u[a.status];
+      var itemsHtml = list.map(function(t){
+        var st = states[t.id];
+        var noteHtml = (st === 'issue' && t.note) ? ' <em class="note">– ' + esc(T(t.note)) + '</em>' : '';
+        var subHtml = t.sub ? '<em class="subtxt">' + esc(T(t.sub)) + '</em>' : '';
+        return '<button type="button" class="cc-item" data-task="' + esc(t.id) + '" title="' + esc(u.clickHint) + '">'
+          + '<svg class="ic sti ' + st + '"><use href="#' + ST_ICON[st] + '"/></svg>'
+          + '<span class="tx">' + esc(T(t)) + noteHtml + subHtml + '</span>'
+          + '<span class="stxt ' + st + '">' + esc(u[st]) + '</span>'
+          + '</button>';
+      }).join('');
+      return '<article class="ccard' + (a.status === 'issue' ? ' issue' : '') + '">'
+        + '<div class="cc-top">'
+        +   '<span class="cat-ic"><svg class="ic"><use href="#' + p.icon + '"/></svg></span>'
+        +   '<button type="button" class="cc-name cat-toggle" data-part="' + esc(p.key) + '" title="' + esc(u.viewDetail) + '">' + esc(partName(p)) + '</button>'
+        +   '<span class="st-pill ' + a.status + '"><svg class="ic"><use href="#' + ST_ICON[a.status] + '"/></svg>' + esc(pillText) + '</span>'
+        + '</div>'
+        + '<div class="cc-items">' + itemsHtml + '</div>'
+        + '<div class="cc-foot"><span class="cc-bar"><i style="width:' + a.pct + '%"></i></span><span class="cc-num">' + a.done + '/' + a.total + '</span></div>'
+        + '</article>';
+    }).join('');
+    var col = agg(colList);
+    var issBadge = col.issue > 0 ? '<span class="iss"><svg class="ic"><use href="#ic-alert"/></svg>' + (state.lang === 'ko' ? '이상 ' + col.issue + '건' : 'Issue ' + col.issue) + '</span>' : '';
+    return '<section class="col" style="--c:' + cy.color + ';--cd:' + cy.dark + ';--soft:' + cy.soft + ';--soft2:' + cy.soft2 + '">'
+      + '<header class="col-head">'
+      +   '<div class="ch-top">'
+      +     '<span class="ch-ic"><svg class="ic"><use href="#' + CYCLE_ICON[cy.key] + '"/></svg></span>'
+      +     '<div class="ch-tt"><b>' + esc(T(cy.label)) + '</b><small>' + esc(cy.en + ' · ' + T(cy.desc)) + '</small></div>'
+      +     '<div class="ch-pct">' + col.pct + '<small>%</small></div>'
+      +   '</div>'
+      +   '<div class="ch-bar"><i style="width:' + col.pct + '%"></i></div>'
+      +   '<div class="ch-meta"><span>' + esc(u.colDone) + ' ' + col.done + ' / ' + col.total + ' ' + esc(u.colItems) + '</span>' + issBadge + '</div>'
+      + '</header>'
+      + '<div class="col-body">' + cards + '</div>'
+      + '</section>';
+  }
+
+  function renderBoard(){
+    var parts = D.parts.filter(function(p){ return state.part === 'ALL' || p.key === state.part; });
+    $('#boardGrid').innerHTML = D.cycles.map(function(cy){ return renderColumn(cy, parts); }).join('');
+  }
+
+  function renderZoneStrip(){
+    var u = ui();
+    var html = D.zones.map(function(z){
+      var list = D.tasks.filter(function(t){
+        return (state.part === 'ALL' || t.part === state.part) && applicable(t, z);
+      });
+      var a = agg(list);
+      var cyc = D.cycles[0];
+      return '<button type="button" class="zs-item' + (state.zone === z ? ' on' : '') + '" data-zone="' + esc(z) + '" style="--c:' + cyc.color + '">'
+        + '<span class="zs-top"><span class="zs-name">' + esc(zoneName(z)) + (a.issue > 0 ? '<i class="warn"></i>' : '') + '</span><span class="zs-pct">' + a.pct + '%</span></span>'
+        + '<span class="zs-bar"><i style="width:' + a.pct + '%"></i></span>'
+        + '<span class="zs-sub">' + a.done + ' / ' + a.total + ' ' + esc(u.colItems) + '</span>'
+        + '</button>';
+    }).join('');
+    $('#zoneStrip').innerHTML = html;
+  }
+
+  function renderParts(){
+    var u = ui();
+    $('#partGrid').innerHTML = D.parts.map(function(p){
+      var stats = p.stats.map(function(s){ return '<li>' + esc(T(s)) + '</li>'; }).join('');
+      var srcs = p.sourceFiles.map(function(i){ return '<span class="psrc">' + esc(D.files[i].short) + '</span>'; }).join('');
+      return '<article class="pcard" data-part="' + esc(p.key) + '" tabindex="0" role="button" aria-label="' + esc(partName(p) + ' ' + u.viewDetail) + '">'
+        + '<div class="pcard-top"><span class="picon"><svg class="ic"><use href="#' + p.icon + '"/></svg></span>'
+        + '<div class="pcard-tt"><b>' + esc(partName(p)) + '</b><small>' + esc((state.lang === 'en' ? p.key : p.en) + ' · ' + T(p.owner)) + '</small></div></div>'
+        + '<p class="pcard-tag">' + esc(T(p.tagline)) + '</p>'
+        + '<ul class="pstats">' + stats + '</ul>'
+        + '<div class="pcard-src">' + srcs + '</div>'
+        + '<button type="button" class="pbtn" data-part="' + esc(p.key) + '">' + esc(u.viewDetail) + ' <svg class="ic"><use href="#ic-arrow"/></svg></button>'
+        + '</article>';
+    }).join('');
+  }
+
+  function renderSources(){
+    var u = ui();
+    var head = '<div class="src-row src-head" role="row">'
+      + '<span class="src-no">' + esc(u.thNo) + '</span>'
+      + '<span>' + esc(u.thFile) + '</span>'
+      + '<span>' + esc(u.thPart) + '</span>'
+      + '<span>' + esc(u.thDesc) + '</span>'
+      + '<span>' + esc(u.thNote) + '</span></div>';
+    var rows = D.files.map(function(f, i){
+      return '<div class="src-row" role="row">'
+        + '<span class="src-no">' + (i + 1) + '</span>'
+        + '<span class="src-name">' + esc(f.name) + '</span>'
+        + '<span class="src-part">' + esc(T(f.partTag)) + '</span>'
+        + '<span class="src-desc">' + esc(T(f.desc)) + '</span>'
+        + '<span class="src-note' + (f.old ? ' src-old' : '') + '">' + esc(T(f.note)) + '</span>'
+        + '</div>';
+    }).join('');
+    $('#srcTable').innerHTML = head + rows;
+  }
+
+  function renderModal(key){
+    var p = partByKey(key);
+    if(!p) return;
+    var u = ui();
+    var partTasks = D.tasks.filter(function(t){ return t.part === p.key; });
+    var cyclesHtml = D.cycles.map(function(cy){
+      var list = partTasks.filter(function(t){ return t.cycle === cy.key; });
+      if(!list.length) return '';
+      return '<div class="m-cy"><b style="color:' + cy.dark + '">' + esc(T(cy.label)) + ' · ' + list.length + '</b><ul>' + list.map(function(t){
+        var st = states[t.id];
+        return '<li><span class="dot ' + st + '"></span><span>' + esc(T(t)) + '</span></li>';
+      }).join('') + '</ul></div>';
+    }).join('');
+    var statsHtml = p.stats.map(function(s, i){
+      return '<div class="m-stat"><b>0' + (i + 1) + '</b>' + esc(T(s)) + '</div>';
+    }).join('');
+    var srcHtml = p.sourceFiles.map(function(i){
+      var f = D.files[i];
+      return '<li><b>' + esc(f.name) + '</b><span>' + esc(T(f.desc)) + '</span></li>';
+    }).join('');
+    var subLine = state.lang === 'en' ? (p.key + ' · ' + T(p.owner)) : (p.en + ' · ' + T(p.owner));
+    $('#modalContent').innerHTML = '<div class="m-head"><span class="picon"><svg class="ic"><use href="#' + p.icon + '"/></svg></span>'
+      + '<div><div class="m-title" id="modalTitle">' + esc(partName(p)) + '</div>'
+      + '<div class="m-sub">' + esc(subLine) + '</div></div></div>'
+      + '<p class="m-intro">' + esc(T(p.intro)) + '</p>'
+      + '<div class="m-sec-t"><svg class="ic"><use href="#ic-chart"/></svg>' + esc(u.modalStats) + '</div>'
+      + '<div class="m-stats">' + statsHtml + '</div>'
+      + '<div class="m-sec-t"><svg class="ic"><use href="#ic-clipboard"/></svg>' + esc(u.modalChecks) + ' (' + partTasks.length + ')</div>'
+      + '<div class="m-cycles">' + cyclesHtml + '</div>'
+      + '<div class="m-sec-t"><svg class="ic"><use href="#ic-doc"/></svg>' + esc(u.modalSrc) + '</div>'
+      + '<ul class="m-src">' + srcHtml + '</ul>';
+  }
+
+  function openModal(key){
+    modalPart = key;
+    renderModal(key);
+    $('#modalBackdrop').hidden = false;
+    document.body.style.overflow = 'hidden';
+    var m = $('#modalClose'); if(m) m.focus();
+  }
+  function closeModal(){
+    modalPart = null;
+    $('#modalBackdrop').hidden = true;
+    document.body.style.overflow = $('#loginBackdrop').hidden ? '' : 'hidden';
+  }
+
+  function renderAll(){
+    renderStatic();
+    renderChips();
+    renderKPIs();
+    renderBoard();
+    renderZoneStrip();
+    renderParts();
+    renderSources();
+    if(modalPart) renderModal(modalPart);
+  }
+
+  $('#zoneChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-zone]'); if(!b) return;
+    state.zone = b.getAttribute('data-zone'); renderAll();
+  });
+  $('#catChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-part]'); if(!b) return;
+    state.part = b.getAttribute('data-part'); renderAll();
+  });
+  $('#zoneStrip').addEventListener('click', function(e){
+    var b = e.target.closest('.zs-item'); if(!b) return;
+    var z = b.getAttribute('data-zone');
+    state.zone = (state.zone === z) ? 'ALL' : z; renderAll();
+  });
+  $('#boardGrid').addEventListener('click', function(e){
+    var item = e.target.closest('[data-task]');
+    if(item){ toggleTask(item.getAttribute('data-task')); return; }
+    var pb = e.target.closest('.cat-toggle');
+    if(pb) openModal(pb.getAttribute('data-part'));
+  });
+  $('#partGrid').addEventListener('click', function(e){
+    var b = e.target.closest('[data-part]'); if(!b) return;
+    openModal(b.getAttribute('data-part'));
+  });
+  $('#partGrid').addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){
+      var b = e.target.closest('.pcard');
+      if(b){ e.preventDefault(); openModal(b.getAttribute('data-part')); }
+    }
+  });
+  $('#resetBtn').addEventListener('click', resetAll);
+  $('#langSwitch').addEventListener('click', function(e){
+    var b = e.target.closest('[data-lang]'); if(!b) return;
+    state.lang = b.getAttribute('data-lang'); saveLang(); renderAll();
+  });
+  $('#modalClose').addEventListener('click', closeModal);
+  $('#modalBackdrop').addEventListener('click', function(e){ if(e.target === this) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    if(!$('#loginBackdrop').hidden){ closeLogin(); return; }
+    if(modalPart) closeModal();
+  });
+  $('#adminBtn').addEventListener('click', function(){
+    if(!LIVE){ toast(ui().adminLocalMsg); return; }
+    if(admin) doLogout(); else openLogin();
+  });
+  $('#loginClose').addEventListener('click', closeLogin);
+  $('#loginCancel').addEventListener('click', closeLogin);
+  $('#loginSubmit').addEventListener('click', doLogin);
+  $('#loginPw').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doLogin(); } });
+  $('#loginBackdrop').addEventListener('click', function(e){ if(e.target === this) closeLogin(); });
+
+  if(LIVE){
+    try { var savedTok = sessionStorage.getItem(SS_TOK); if(savedTok){ token = savedTok; admin = true; } } catch(e){}
+  }
+  renderAll();
+  if(LIVE) loadLiveStatuses();
+})();
+</script>
+</body>
+</html>

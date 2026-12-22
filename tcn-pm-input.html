@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12315a">
+<title>BNCP PM Field Checklist · ফিল্ড চেকলিস্ট · 현장 점검 체크리스트</title>
+<style>
+:root{
+  --navy:#12315a; --navy-d:#0d2545; --accent:#f26a1b; --accent-d:#d4560f;
+  --ink:#182334; --muted:#66758c; --line:#dfe6f0; --bg:#eef2f8; --card:#fff;
+  --ok:#1c7449; --ng:#b3261e; --na:#5d6b80; --doing:#1e56a8;
+  --r:16px; --shadow:0 1px 2px rgba(16,36,70,.06),0 6px 18px rgba(16,36,70,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Noto Sans Bengali','Hind Siliguri','Pretendard','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif;
+  background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+
+/* ---------- header ---------- */
+.top{background:linear-gradient(140deg,#173a66 0%,#0f2a4d 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;box-shadow:0 6px 20px rgba(9,25,50,.25)}
+.top-row{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.3px;flex:none;color:#ffb37e}
+.tt{flex:1;min-width:0;line-height:1.25}
+.tt h1{font-size:17.5px;font-weight:900;letter-spacing:-.2px}
+.tt .sub{font-size:11.5px;color:#b9cde4;font-weight:600;margin-top:1px}
+.lang-btn{flex:none;min-width:46px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#dbe7f5;font-size:12px;font-weight:900;letter-spacing:.4px;padding:0 10px}
+.lang-btn.on{background:#fff;color:var(--navy);border-color:#fff}
+.state{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.18);border-radius:999px;padding:5px 11px;width:fit-content;max-width:100%}
+.state i{width:8px;height:8px;border-radius:50%;background:#ffe0a8;flex:none}
+.state.ok i{background:#8ef0b8}.state.bad i{background:#ffb3b3}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 15px;box-shadow:var(--shadow);margin-top:12px}
+.lab{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lab .n{width:22px;height:22px;border-radius:7px;background:var(--accent);color:#fff;font-size:12px;display:grid;place-items:center;flex:none;font-weight:900}
+.lab .bn{font-size:12.5px;font-weight:600;color:var(--muted);display:block}
+.lab .hd{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.lab .cnt{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--navy);background:#f4ecdc;border:1px solid #eadcc0;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.lab .ko{font-size:12.5px;color:var(--muted);font-weight:700}
+.hint{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+.hint b{color:var(--ink)}
+
+.field{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:#fff;margin-top:9px;min-width:0}
+.field:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,106,27,.16)}
+select.field{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2366758c' stroke-width='2.4'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px;text-overflow:ellipsis}
+textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;line-height:1.45}
+.flab{display:block;font-size:12.5px;font-weight:800;color:#3e4b5d;margin-top:11px}
+.flab .bn{font-size:11.5px;color:var(--muted);font-weight:600}
+
+/* chips */
+.part-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.pchip{min-height:54px;border:1.5px solid var(--line);background:#fff;border-radius:12px;text-align:left;padding:8px 10px;line-height:1.25;transition:border-color .12s,background .12s;min-width:0}
+.pchip b{display:block;font-size:13.5px;font-weight:800;overflow-wrap:anywhere}
+.pchip span{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:1px;overflow-wrap:anywhere}
+.pchip.on{border-color:var(--accent);background:#fff4ea;box-shadow:0 0 0 2px rgba(242,106,27,.14)}
+.pchip.on b{color:var(--accent-d)}
+.cyc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+.cchip{min-height:58px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:6px 4px;text-align:center;line-height:1.2;min-width:0}
+.cchip b{display:block;font-size:12.5px;font-weight:800}
+.cchip span{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:1px;overflow-wrap:anywhere}
+.cchip.on{border-color:var(--navy);background:#eef4fc;box-shadow:0 0 0 2px rgba(18,49,90,.12)}
+.cchip.on b{color:var(--navy)}
+
+/* checklist */
+.prog-wrap{margin-top:10px}
+.prog-tx{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#4b586b;gap:8px}
+.prog-bar{height:7px;border-radius:999px;background:#e7edf6;overflow:hidden;margin-top:5px}
+.prog-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2b7ad4,#1c7449);width:0;transition:width .2s}
+.prog-legend{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.chk-list{display:flex;flex-direction:column;gap:9px;margin-top:11px}
+.ci{border:1.5px solid var(--line);border-radius:13px;padding:10px 11px 11px;background:#fff}
+.ci.ok{border-color:#a9d9bd;background:#f5fbf7}
+.ci.ng{border-color:#e7a59c;background:#fff8f7}
+.ci.na{border-color:#c8d3e2;background:#f7f9fc}
+.ci-head{display:flex;align-items:flex-start;gap:8px}
+.ci-num{width:22px;height:22px;border-radius:7px;background:#eef2f8;color:var(--navy);font-size:11.5px;font-weight:900;display:grid;place-items:center;flex:none;margin-top:1px}
+.ci-tx{min-width:0;flex:1;line-height:1.34}
+.ci-tx b{display:block;font-size:14px;font-weight:800;overflow-wrap:anywhere}
+.ci-tx .bn{display:block;font-size:12.5px;color:#5c6a7f;font-weight:600;margin-top:1px;overflow-wrap:anywhere}
+.ci-tx .std{display:inline-block;font-size:10.5px;font-weight:800;color:#8a5a1a;background:#fff3e0;border:1px solid #f0d4ac;border-radius:999px;padding:1px 7px;margin-top:4px}
+.ci-res{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.rb{height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:900;letter-spacing:.2px;color:#5d6b80;transition:all .12s}
+.rb.ok.on{background:#e2f4ea;border-color:#1c7449;color:#145c39;box-shadow:0 0 0 2px rgba(28,116,73,.16)}
+.rb.ng.on{background:#fde8e5;border-color:#b3261e;color:#8f1d16;box-shadow:0 0 0 2px rgba(179,38,30,.16)}
+.rb.na.on{background:#eef2f8;border-color:#5d6b80;color:#3f4c60;box-shadow:0 0 0 2px rgba(93,107,128,.16)}
+.ci-extra{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.mini{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 9px;font-size:13px;background:#fff;min-width:0}
+.mini:focus{outline:0;border-color:var(--accent)}
+@media(max-width:360px){.ci-extra{grid-template-columns:1fr}}
+
+/* error */
+.err{display:none;margin-top:11px;border-radius:12px;padding:11px 13px;background:#fdecec;color:#8f2020;font-size:13px;line-height:1.45;border:1px solid #f6c9c9}
+.err.on{display:block}
+.err b{display:block;font-size:13.5px}
+.err .bn{display:block;font-size:12px;opacity:.9;margin-top:2px}
+
+/* queue banner */
+.queue{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;background:#fff7e8;border:1px solid #f0d4ac;border-radius:13px;padding:10px 12px;font-size:12.5px;font-weight:700;color:#7a4b08}
+.queue[hidden]{display:none}
+.queue .qt{flex:1;min-width:160px;line-height:1.4}
+.queue .qt .bn{display:block;font-size:11.5px;font-weight:600;color:#8a5a1a}
+.queue button{height:36px;border-radius:999px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;padding:0 13px;white-space:nowrap}
+.queue button:active{background:var(--accent-d)}
+
+/* submit bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar .wrap{padding:0}
+.send{width:100%;min-height:56px;border-radius:14px;background:var(--accent);color:#fff;font-size:16.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px rgba(242,106,27,.3)}
+.send:active{background:var(--accent-d)}
+.send[disabled]{opacity:.65;box-shadow:none}
+.send .bn{font-size:12px;font-weight:600;opacity:.92}
+.send .sp{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;display:none}
+.send.busy .sp{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sum{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px;min-height:15px;font-weight:700}
+
+/* receipt */
+.receipt{display:none;padding:16px 0 12px}
+.receipt.on{display:block}
+.ok-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 16px;text-align:center;box-shadow:var(--shadow)}
+.ok-ic{width:64px;height:64px;border-radius:50%;background:#e6f7ef;color:var(--ok);display:grid;place-items:center;margin:0 auto 10px;font-size:31px;font-weight:900;border:2px solid #bfe1cd}
+.ok-card h2{font-size:19px;font-weight:900}
+.ok-card .rsub{font-size:13px;color:var(--muted);margin-top:2px;font-weight:600}
+.sumbox{text-align:left;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.sumbox .r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px;border-bottom:1px solid #f0f4fa;font-weight:700}
+.sumbox .r:last-child{border-bottom:0}
+.sumbox .r span{color:var(--muted);font-weight:700;flex:none}
+.sumbox .r b{text-align:right;overflow-wrap:anywhere;min-width:0}
+.pid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#eef2f8;border-radius:8px;padding:2px 7px}
+.rc-st{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:900;border:1px solid transparent}
+.rc-st.ok{color:#145c39;background:#e2f4ea;border-color:#bfe1cd}
+.rc-st.ng{color:#8f1d16;background:#fde8e5;border-color:#f2b7b0}
+.rc-st.na{color:#3f4c60;background:#eef2f8;border-color:#d6dfec}
+.rc-items{margin-top:12px;text-align:left;display:flex;flex-direction:column;gap:5px}
+.rc-it{font-size:12px;font-weight:700;color:#4b4a42;background:#f7f4ec;border:1px solid #e8e0d1;border-radius:9px;padding:6px 8px;line-height:1.4}
+.rc-it b{display:inline-block;min-width:34px;font-weight:900}
+.rc-it.ok b{color:var(--ok)} .rc-it.ng b{color:var(--ng)} .rc-it.na b{color:var(--na)}
+.again{width:100%;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15.5px;font-weight:900;margin-top:12px}
+.again:active{background:#f4f7fc}
+.again .bn{font-size:12px;font-weight:600;color:var(--muted);display:block}
+.foot{text-align:center;font-size:11px;color:#93a1b5;margin:16px 0 8px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div class="logo">BNCP</div>
+    <div class="tt">
+      <h1 id="hTitle">PM Field Checklist</h1>
+      <div class="sub" id="hSub">প্রতিরোধমূলক রক্ষণাবেক্ষণ ফিল্ড চেকলিস্ট</div>
+    </div>
+    <button type="button" class="lang-btn" id="langBtn" aria-pressed="false" aria-label="Language toggle">KR</button>
+  </div>
+  <div class="wrap">
+    <div class="state" id="netState"><i></i><span id="netTxt">Ready · প্রস্তুত</span></div>
+  </div>
+</header>
+
+<div class="wrap" id="formView">
+  <div class="queue" id="queueBox" hidden>
+    <div class="qt" id="queueTxt"></div>
+    <button type="button" id="retryQueue"></button>
+  </div>
+
+  <section class="card">
+    <div class="lab"><span class="n">1</span><span class="hd" id="labInspector"></span></div>
+    <input class="field" id="inspector" type="text" autocomplete="name" maxlength="60" />
+  </section>
+
+  <section class="card">
+    <div class="lab"><span class="n">2</span><span class="hd" id="labDate"></span></div>
+    <input class="field" id="date" type="date" />
+  </section>
+
+  <section class="card">
+    <div class="lab"><span class="n">3</span><span class="hd" id="labPart"></span></div>
+    <div class="part-grid" id="partChips"></div>
+  </section>
+
+  <section class="card">
+    <div class="lab"><span class="n">4</span><span class="hd" id="labCycle"></span></div>
+    <div class="cyc-grid" id="cycleChips"></div>
+  </section>
+
+  <section class="card">
+    <div class="lab"><span class="n">5</span><span class="hd" id="labLoc"></span></div>
+    <label class="flab" for="zone" id="flabZone"></label>
+    <select class="field" id="zone"></select>
+    <label class="flab" for="building" id="flabBuilding"></label>
+    <input class="field" id="building" type="text" maxlength="60" autocomplete="off" />
+    <label class="flab" for="locType" id="flabLocType"></label>
+    <select class="field" id="locType"></select>
+  </section>
+
+  <section class="card">
+    <div class="lab"><span class="n">6</span><span class="hd" id="labChecklist"></span><span class="cnt" id="chkCount"></span></div>
+    <div class="prog-wrap">
+      <div class="prog-tx"><span id="progTx"></span></div>
+      <div class="prog-bar"><i id="progBar"></i></div>
+      <div class="prog-legend" id="progLegend"></div>
+    </div>
+    <div id="chkList" class="chk-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="lab"><span class="n">7</span><span class="hd" id="labRemarks"></span></div>
+    <textarea class="field" id="remarks" maxlength="500"></textarea>
+  </section>
+
+  <div class="err" id="err"><b id="errT"></b><span id="errB"></span></div>
+  <p class="foot" id="footTxt">BNCP Camp Maintenance · TCN PM Field Input</p>
+</div>
+
+<div class="wrap receipt" id="receipt" hidden>
+  <div class="ok-card">
+    <div class="ok-ic">✓</div>
+    <h2 id="rcTitle"></h2>
+    <div class="rsub" id="rcSub"></div>
+    <div class="sumbox" id="rcBox"></div>
+    <div class="rc-items" id="rcItems"></div>
+  </div>
+  <button type="button" class="again" id="againBtn"></button>
+  <p class="foot" style="margin-top:12px" id="rcFoot"></p>
+</div>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <button type="button" class="send" id="sendBtn"><span class="sp"></span><span class="tx" id="sendTx"></span></button>
+    <div class="sum" id="sumLine"></div>
+  </div>
+</div>
+
+<script>window.PM_TCN_DATA = {"zones": ["HENC", "KOREA", "JUNIOR", "PC", "T1", "T2", "T3", "T4", "RE", "부르즈 한화"], "zoneEn": {"부르즈 한화": "Burj Hanwha"}, "cycles": [{"key": "daily", "ko": "일일 점검", "en": "Daily", "bn": "দৈনিক"}, {"key": "monthly", "ko": "월간 점검", "en": "Monthly", "bn": "মাসিক"}, {"key": "quarterly", "ko": "분기 점검", "en": "Quarterly", "bn": "ত্রৈমাসিক"}, {"key": "yearly", "ko": "연간 점검", "en": "Yearly", "bn": "বার্ষিক"}], "parts": [{"key": "전기", "en": "Electrical", "bn": "বিদ্যুৎ", "accent": "#d98a1c", "icon": "ic-bolt"}, {"key": "배관", "en": "Plumbing", "bn": "পানি সরবরাহ", "accent": "#2b7ad4", "icon": "ic-drop"}, {"key": "에어컨", "en": "Air Conditioning", "bn": "এয়ার কন্ডিশনার", "accent": "#2f9350", "icon": "ic-snow"}, {"key": "보일러", "en": "Boiler", "bn": "বয়লার", "accent": "#d4560f", "icon": "ic-flame"}, {"key": "영선", "en": "General Repair", "bn": "সাধারণ মেরামত", "accent": "#6c42a6", "icon": "ic-wrench"}, {"key": "부르즈 한화", "en": "Burj Hanwha", "bn": "বুর্জ হানওয়া", "accent": "#1e56a8", "icon": "ic-building"}, {"key": "기타", "en": "Other", "bn": "অন্যান্য", "accent": "#7b7566", "icon": "ic-grid"}], "locations": {"전기": [{"id": "el-l1", "ko": "숙소동 배·분전함", "en": "Dorm DB & Panel Board", "bn": "ডরমিটরি ডিস্ট্রিবিউশন বোর্ড ও প্যানেল"}, {"id": "el-l2", "ko": "전기실·수변전반", "en": "Electrical Room & Switchgear", "bn": "ইলেকট্রিক্যাল রুম ও সুইচগিয়ার"}, {"id": "el-l3", "ko": "정류기실(Rectifier)", "en": "Rectifier Room", "bn": "রেক্টিফায়ার রুম"}], "배관": [{"id": "pl-l1", "ko": "숙소동 급수·배수관", "en": "Dorm Water Supply & Drain Pipes", "bn": "ডরমিটরি পানি সরবরাহ ও ড্রেন পাইপ"}, {"id": "pl-l2", "ko": "옥외 HDPE 상수관로·제수변", "en": "Outdoor HDPE Water Main & Gate Valves", "bn": "আউটডোর HDPE পানির লাইন ও গেট ভালভ"}, {"id": "pl-l3", "ko": "저수조·펌프실", "en": "Water Tank & Pump Room", "bn": "পানি ট্যাংক ও পাম্প রুম"}], "에어컨": [{"id": "ac-l1", "ko": "숙소동·사무실 실내기", "en": "Dorm & Office Indoor Units", "bn": "ডরমিটরি ও অফিসের ইনডোর ইউনিট"}, {"id": "ac-l2", "ko": "실외기(야외)", "en": "Outdoor Units", "bn": "আউটডোর ইউনিট"}, {"id": "ac-l3", "ko": "공조·전산실", "en": "HVAC & Server Room", "bn": "এএইচইউ ও সার্ভার রুম"}], "보일러": [{"id": "bo-l1", "ko": "경유 보일러실", "en": "Diesel Boiler Room", "bn": "ডিজেল বয়লার রুম"}, {"id": "bo-l2", "ko": "사우나 증기보일러실", "en": "Sauna Steam Boiler Room", "bn": "সনা স্টিম বয়লার রুম"}, {"id": "bo-l3", "ko": "유류 탱크·배관", "en": "Fuel Tank & Piping", "bn": "ফুয়েল ট্যাংক ও পাইপিং"}], "영선": [{"id": "re-l1", "ko": "숙소동·공용부", "en": "Dorm & Common Area", "bn": "ডরমিটরি ও কমন এরিয়া"}, {"id": "re-l2", "ko": "영빈관·부속 건물", "en": "Yeongbingwan & Annex Buildings", "bn": "ইয়ংবিনগোয়ান ও অ্যানেক্স বিল্ডিং"}, {"id": "re-l3", "ko": "소방·피난설비", "en": "Fire & Evacuation Facilities", "bn": "ফায়ার ও ইভাকুয়েশন ফ্যাসিলিটি"}], "부르즈 한화": [{"id": "bu-l1", "ko": "세대 설비", "en": "Household Units", "bn": "হাউসহোল্ড ইউনিট"}, {"id": "bu-l2", "ko": "공용부·복도", "en": "Common Area & Corridor", "bn": "কমন এরিয়া ও করিডোর"}, {"id": "bu-l3", "ko": "승강기·기계실", "en": "Elevator & Machine Room", "bn": "লিফট ও মেশিন রুম"}], "기타": [{"id": "ot-l1", "ko": "공구·자재 창고", "en": "Tool & Material Store", "bn": "টুল ও ম্যাটেরিয়াল স্টোর"}, {"id": "ot-l2", "ko": "현장 안전(TBM·LOTO)", "en": "Site Safety (TBM · LOTO)", "bn": "সাইট সেফটি (টিবিএম · লটো)"}, {"id": "ot-l3", "ko": "차량·장비·공통", "en": "Vehicles, Equipment & Common", "bn": "যানবাহন, যন্ত্রপাতি ও সাধারণ"}]}, "checklists": {"전기": {"el-l1": {"daily": [{"id": "el-l1-d-c1", "ko": "점검 구역 외관 청결·통행로 확보 및 위험 표지 상태 확인", "en": "Check area cleanliness, clear access and warning signs", "bn": "পরিষ্কার-পরিচ্ছন্নতা, প্রবেশপথ ও সতর্কতা সাইন পরীক্ষা করুন", "std": ""}, {"id": "el-l1-d-c2", "ko": "이상음·타는 냄새·과열 흔적 여부 확인", "en": "Check for abnormal noise, burning smell or overheating traces", "bn": "অস্বাভাবিক শব্দ, পোড়া গন্ধ বা অতিরিক্ত গরমের চিহ্ন আছে কি না দেখুন", "std": ""}, {"id": "el-l1-d-s1", "ko": "분전함 도어 잠금·외관 손상·내부 누수 여부 확인", "en": "Check DB door lock, physical damage and water ingress", "bn": "ডিবির দরজার লক, বাহ্যিক ক্ষতি ও ভেতরে পানি প্রবেশ পরীক্ষা করুন", "std": ""}, {"id": "el-l1-d-s2", "ko": "누전차단기(ELB) 투입 상태·트립 표시 및 부하 차단기 ON 확인", "en": "Check ELB status/trip indicator and branch breakers ON", "bn": "ইএলবি ও ব্রাঞ্চ ব্রেকারের অবস্থা (ট্রিপ হয়েছে কি না) দেখুন", "std": ""}], "monthly": [{"id": "el-l1-m-c1", "ko": "월간 절연·접지 측정값 기록 및 전월 대비 추세 비교", "en": "Record monthly insulation/earth readings and compare with last month", "bn": "মাসিক ইনসুলেশন ও আর্থিং পাঠ রেকর্ড করে গত মাসের সাথে তুলনা করুন", "std": "≥1 MΩ · ≤5 Ω"}, {"id": "el-l1-m-s1", "ko": "누전차단기(ELB) 시험 버튼 동작 시험 및 단자 조임", "en": "Test ELB test button trip and tighten terminals", "bn": "ইএলবি টেস্ট বাটন চেপে দেখা ও টার্মিনাল টাইট করুন", "std": "즉시 트립"}, {"id": "el-l1-m-s2", "ko": "분전함 내부 먼지 청소 및 배선 피복 손상 확인", "en": "Clean dust inside DB and check cable insulation damage", "bn": "ডিবি ভেতরের ধুলো পরিষ্কার ও তারের ইনসুলেশন ক্ষতি পরীক্ষা করুন", "std": ""}], "quarterly": [{"id": "el-l1-q-c1", "ko": "분기 열화상 촬영 및 접속부 온도차(ΔT) 확인", "en": "Quarterly thermal scan and connection temperature difference (ΔT)", "bn": "ত্রৈমাসিক থার্মাল স্ক্যান ও সংযোগস্থলের তাপমাত্রার পার্থক্য পরীক্ষা করুন", "std": "ΔT ≤5 ℃"}, {"id": "el-l1-q-s1", "ko": "분전함 정기점검 21항목 실시(체결·온도·표시)", "en": "Complete 21-item quarterly DB inspection (torque, temp, labels)", "bn": "ত্রৈমাসিক ২১-দফা ডিবি পরিদর্শন (টর্ক, তাপমাত্রা, লেবেল)", "std": "21항목"}, {"id": "el-l1-q-s2", "ko": "분기 부하 전류 측정 및 상별 불평형 확인", "en": "Measure branch load current and phase unbalance", "bn": "ব্রাঞ্চ লোড কারেন্ট মাপা ও ফেজের আন্সামতা পরীক্ষা করুন", "std": "불평형 ≤30%"}], "yearly": [{"id": "el-l1-y-c1", "ko": "연간 정밀점검(절연저항·접지저항·차단기 동작시험) 및 기록 보관", "en": "Annual overhaul (insulation, earth resistance, breaker trip test) and records", "bn": "বার্ষিক পূর্ণ পরিদর্শন (ইনসুলেশন, আর্থ রেজিস্ট্যান্স, ব্রেকার ট্রিপ টেস্ট) ও রেকর্ড সংরক্ষণ", "std": "기록 4년 보관"}, {"id": "el-l1-y-s1", "ko": "숙소동 배·분전함 전수 점검 및 노후 차단기 교체", "en": "Full inspection of dorm DBs and replace aged breakers", "bn": "ডরমিটরির সব ডিবি পরিদর্শন ও পুরনো ব্রেকার প্রতিস্থাপন", "std": ""}, {"id": "el-l1-y-s2", "ko": "접지단자·케이블 러그 체결 상태 및 도면 갱신", "en": "Check earth terminals/cable lugs and update drawings", "bn": "আর্থ টার্মিনাল ও কেবল লাগ পরীক্ষা এবং ড্রয়িং হালনাগাদ করুন", "std": ""}]}, "el-l2": {"daily": [{"id": "el-l2-d-c1", "ko": "점검 구역 외관 청결·통행로 확보 및 위험 표지 상태 확인", "en": "Check area cleanliness, clear access and warning signs", "bn": "পরিষ্কার-পরিচ্ছন্নতা, প্রবেশপথ ও সতর্কতা সাইন পরীক্ষা করুন", "std": ""}, {"id": "el-l2-d-c2", "ko": "이상음·타는 냄새·과열 흔적 여부 확인", "en": "Check for abnormal noise, burning smell or overheating traces", "bn": "অস্বাভাবিক শব্দ, পোড়া গন্ধ বা অতিরিক্ত গরমের চিহ্ন আছে কি না দেখুন", "std": ""}, {"id": "el-l2-d-s1", "ko": "수배전반 계기 지시값(전압 380/220V·전류·역률) 확인", "en": "Check switchgear meters (380/220 V, current, power factor)", "bn": "সুইচগিয়ার মিটারের রিডিং দেখুন (৩৮০/২২০ ভোল্ট, কারেন্ট, পাওয়ার ফ্যাক্টর)", "std": "380/220 V ±10%"}, {"id": "el-l2-d-s2", "ko": "변압기·차단기 이상음, 온도, 트립 표시 확인", "en": "Check transformer/breaker noise, temperature and trip indicators", "bn": "ট্রান্সফরমার ও ব্রেকারের শব্দ, তাপমাত্রা ও ট্রিপ ইন্ডিকেটর দেখুন", "std": ""}], "monthly": [{"id": "el-l2-m-c1", "ko": "월간 절연·접지 측정값 기록 및 전월 대비 추세 비교", "en": "Record monthly insulation/earth readings and compare with last month", "bn": "মাসিক ইনসুলেশন ও আর্থিং পাঠ রেকর্ড করে গত মাসের সাথে তুলনা করুন", "std": "≥1 MΩ · ≤5 Ω"}, {"id": "el-l2-m-s1", "ko": "차단기 접속부 열화상 점검 및 단자 조임", "en": "Thermal check of breaker connections and tighten terminals", "bn": "ব্রেকার সংযোগস্থলের থার্মাল পরীক্ষা ও টার্মিনাল টাইট করুন", "std": "ΔT ≤5 ℃"}, {"id": "el-l2-m-s2", "ko": "축전지·UPS 상태 점검(전압·누액·팬)", "en": "Inspect battery/UPS (voltage, leakage, fan)", "bn": "ব্যাটারি ও ইউপিএস পরীক্ষা করুন (ভোল্টেজ, লিক, ফ্যান)", "std": ""}], "quarterly": [{"id": "el-l2-q-c1", "ko": "분기 열화상 촬영 및 접속부 온도차(ΔT) 확인", "en": "Quarterly thermal scan and connection temperature difference (ΔT)", "bn": "ত্রৈমাসিক থার্মাল স্ক্যান ও সংযোগস্থলের তাপমাত্রার পার্থক্য পরীক্ষা করুন", "std": "ΔT ≤5 ℃"}, {"id": "el-l2-q-s1", "ko": "절연저항(500V 메거) 및 접지저항 측정", "en": "Measure insulation (500V megger) and earth resistance", "bn": "৫০০ ভোল্ট মেগার দিয়ে ইনসুলেশন ও আর্থ রেজিস্ট্যান্স মাপুন", "std": "≥1 MΩ · ≤5 Ω"}, {"id": "el-l2-q-s2", "ko": "차단기 동작 시험 및 보호계전기 정정값 확인", "en": "Breaker operation test and relay settings check", "bn": "ব্রেকার অপারেশন টেস্ট ও প্রোটেকশন রিলে সেটিং পরীক্ষা করুন", "std": ""}], "yearly": [{"id": "el-l2-y-c1", "ko": "연간 정밀점검(절연저항·접지저항·차단기 동작시험) 및 기록 보관", "en": "Annual overhaul (insulation, earth resistance, breaker trip test) and records", "bn": "বার্ষিক পূর্ণ পরিদর্শন (ইনসুলেশন, আর্থ রেজিস্ট্যান্স, ব্রেকার ট্রিপ টেস্ট) ও রেকর্ড সংরক্ষণ", "std": "기록 4년 보관"}, {"id": "el-l2-y-s1", "ko": "수배전반·변압기 정밀 진단 및 청소", "en": "Annual diagnostic and cleaning of switchgear/transformer", "bn": "সুইচগিয়ার ও ট্রান্সফরমারের বার্ষিক ডায়াগনস্টিক ও পরিষ্কার", "std": "연 1회"}, {"id": "el-l2-y-s2", "ko": "차단기 동작 시험·절연유/부싱 점검 및 보고서 보관", "en": "Breaker trip test, oil/bushing check and report keeping", "bn": "ব্রেকার ট্রিপ টেস্ট, তেল ও বুশিং পরীক্ষা এবং রিপোর্ট সংরক্ষণ", "std": ""}]}, "el-l3": {"daily": [{"id": "el-l3-d-c1", "ko": "점검 구역 외관 청결·통행로 확보 및 위험 표지 상태 확인", "en": "Check area cleanliness, clear access and warning signs", "bn": "পরিষ্কার-পরিচ্ছন্নতা, প্রবেশপথ ও সতর্কতা সাইন পরীক্ষা করুন", "std": ""}, {"id": "el-l3-d-c2", "ko": "이상음·타는 냄새·과열 흔적 여부 확인", "en": "Check for abnormal noise, burning smell or overheating traces", "bn": "অস্বাভাবিক শব্দ, পোড়া গন্ধ বা অতিরিক্ত গরমের চিহ্ন আছে কি না দেখুন", "std": ""}, {"id": "el-l3-d-s1", "ko": "패널 LCD·계기 지시값 및 고장 표시(알람) 확인", "en": "Check panel LCD, meter readings and fault alarms", "bn": "প্যানেল এলসিডি, মিটার রিডিং ও ফল্ট অ্যালার্ম দেখুন", "std": ""}, {"id": "el-l3-d-s2", "ko": "축전지 전압·누액·팽창 여부 및 냉각팬 가동 확인", "en": "Check battery voltage/leak/swelling and cooling fan operation", "bn": "ব্যাটারির ভোল্টেজ, লিক, ফুলে ওঠা ও কুলিং ফ্যান চলছে কি না দেখুন", "std": "부동충전 유지"}], "monthly": [{"id": "el-l3-m-c1", "ko": "월간 절연·접지 측정값 기록 및 전월 대비 추세 비교", "en": "Record monthly insulation/earth readings and compare with last month", "bn": "মাসিক ইনসুলেশন ও আর্থিং পাঠ রেকর্ড করে গত মাসের সাথে তুলনা করুন", "std": "≥1 MΩ · ≤5 Ω"}, {"id": "el-l3-m-s1", "ko": "정류기 AC 입력 R/S/T 전압·전류, DC 출력 전압·전류 기록", "en": "Record rectifier AC input (R/S/T) and DC output voltage/current", "bn": "রেক্টিফায়ারের এসি ইনপুট ও ডিসি আউটপুট ভোল্টেজ-কারেন্ট রেকর্ড করুন", "std": "R/S/T 380V ±10%"}, {"id": "el-l3-m-s2", "ko": "패널 내부 먼지 청소 및 필터 상태 확인", "en": "Clean inside panel and check filter condition", "bn": "প্যানেলের ভেতর পরিষ্কার ও ফিল্টারের অবস্থা পরীক্ষা করুন", "std": ""}], "quarterly": [{"id": "el-l3-q-c1", "ko": "분기 열화상 촬영 및 접속부 온도차(ΔT) 확인", "en": "Quarterly thermal scan and connection temperature difference (ΔT)", "bn": "ত্রৈমাসিক থার্মাল স্ক্যান ও সংযোগস্থলের তাপমাত্রার পার্থক্য পরীক্ষা করুন", "std": "ΔT ≤5 ℃"}, {"id": "el-l3-q-s1", "ko": "접속부 열화상 점검·단자 조임·부식 확인", "en": "Thermal check, tighten terminals and check corrosion", "bn": "সংযোগস্থলের থার্মাল পরীক্ষা, টার্মিনাল টাইট ও ক্ষয় পরীক্ষা করুন", "std": "ΔT ≤5 ℃"}, {"id": "el-l3-q-s2", "ko": "누전검출기(ELD)·시스템 알람 시험", "en": "Test earth leakage detector (ELD) and system alarms", "bn": "ইএলডি ও সিস্টেম অ্যালার্ম পরীক্ষা করুন", "std": ""}], "yearly": [{"id": "el-l3-y-c1", "ko": "연간 정밀점검(절연저항·접지저항·차단기 동작시험) 및 기록 보관", "en": "Annual overhaul (insulation, earth resistance, breaker trip test) and records", "bn": "বার্ষিক পূর্ণ পরিদর্শন (ইনসুলেশন, আর্থ রেজিস্ট্যান্স, ব্রেকার ট্রিপ টেস্ট) ও রেকর্ড সংরক্ষণ", "std": "기록 4년 보관"}, {"id": "el-l3-y-s1", "ko": "정류기 모듈·축전지 용량 시험 및 노후 교체", "en": "Rectifier module/battery capacity test and aged replacement", "bn": "রেক্টিফায়ার মডিউল ও ব্যাটারি ক্যাপাসিটি টেস্ট এবং পুরনো বদল", "std": "연 1회"}, {"id": "el-l3-y-s2", "ko": "정류기실 환기·항온·소화기 상태 종합 점검", "en": "Check rectifier room ventilation, temperature control and extinguisher", "bn": "রেক্টিফায়ার রুমের বাতাস চলাচল, তাপমাত্রা নিয়ন্ত্রণ ও ফায়ার এক্সটিংগুইশার পরীক্ষা", "std": ""}]}}, "배관": {"pl-l1": {"daily": [{"id": "pl-l1-d-c1", "ko": "급수·배수 구간 누수·습윤·악취 여부 순찰", "en": "Patrol supply/drain lines for leaks, wet spots and odor", "bn": "পানি সরবরাহ ও ড্রেন লাইনে লিক, ভেজা জায়গা ও দুর্গন্ধ আছে কি না দেখুন", "std": ""}, {"id": "pl-l1-d-c2", "ko": "밸브·배관 지지대 이완 및 단열재 손상 확인", "en": "Check valve/pipe support looseness and insulation damage", "bn": "ভালভ ও পাইপ সাপোর্ট ঢিলা এবং ইনসুলেশন ক্ষতি পরীক্ষা করুন", "std": ""}, {"id": "pl-l1-d-s1", "ko": "세면대·샤워·화장실 배수구 막힘 및 물샘 확인", "en": "Check washbasin/shower/toilet drain blockage and dripping", "bn": "বেসিন, শাওয়ার ও টয়লেটের ড্রেন ব্লক এবং চোয়ানো পানি দেখুন", "std": ""}, {"id": "pl-l1-d-s2", "ko": "노출 급수관·밸브 주변 누수 및 녹슴 확인", "en": "Check exposed supply pipes/valves for leaks and rust", "bn": "বাইরের পানি পাইপ ও ভালভের চারপাশে লিক ও মরিচা দেখুন", "std": ""}], "monthly": [{"id": "pl-l1-m-c1", "ko": "월간 수질 점검(잔류염소·탁도) 기록", "en": "Record monthly water quality (free chlorine, turbidity)", "bn": "মাসিক পানির গুণমান (ফ্রি ক্লোরিন, ঘোলাত্ব) রেকর্ড করুন", "std": "0.1–4.0 mg/L · ≤0.5 NTU"}, {"id": "pl-l1-m-s1", "ko": "세대별 급수 밸브 개폐 시험 및 수전 필터 청소", "en": "Test household stop valves and clean faucet filters", "bn": "বাসার স্টপ ভালভ খোলা-বন্ধ পরীক্ষা ও কলের ফিল্টার পরিষ্কার করুন", "std": ""}, {"id": "pl-l1-m-s2", "ko": "배수 트랩·맨홀 뚜껑 밀폐 상태 점검", "en": "Check drain traps and manhole cover sealing", "bn": "ড্রেন ট্র্যাপ ও ম্যানহোল ঢাকনার সিলিং পরীক্ষা করুন", "std": ""}], "quarterly": [{"id": "pl-l1-q-c1", "ko": "분기 배관 수압시험 및 누수 이력 점검", "en": "Quarterly pressure test and leak history review", "bn": "ত্রৈমাসিক পাইপ প্রেশার টেস্ট ও লিকের ইতিহাস পর্যালোচনা করুন", "std": "4 bar 유지"}, {"id": "pl-l1-q-s1", "ko": "숙소동 입상관·횡주관 누수 점검 및 보온재 보수", "en": "Check dorm risers/branches for leaks and repair insulation", "bn": "ডরমিটরির রাইজার ও ব্রাঞ্চ পাইপে লিক পরীক্ষা ও ইনসুলেশন মেরামত করুন", "std": ""}, {"id": "pl-l1-q-s2", "ko": "배수관 경사·유속 확인 및 고압세척", "en": "Check drain slope/flow and jet-clean", "bn": "ড্রেন পাইপের ঢাল ও প্রবাহ পরীক্ষা এবং হাই-প্রেশার ক্লিনিং করুন", "std": ""}], "yearly": [{"id": "pl-l1-y-c1", "ko": "연간 저수조 청소·수질검사(반기 1회 이상) 및 배관 대장 갱신", "en": "Annual tank cleaning/water test (≥2×/yr) and pipe register update", "bn": "বার্ষিক ট্যাংক পরিষ্কার ও পানি পরীক্ষা (বছরে ২ বার) এবং পাইপ তালিকা হালনাগাদ", "std": "연 2회"}, {"id": "pl-l1-y-s1", "ko": "숙소동 급배수 배관 전수 점검 및 노후 밸브 교체", "en": "Full dorm plumbing inspection and aged valve replacement", "bn": "ডরমিটরির সব পানি পাইপ পরিদর্শন ও পুরনো ভালভ বদল করুন", "std": ""}, {"id": "pl-l1-y-s2", "ko": "겨울철 보온·배수(동파 대비) 조치 확인", "en": "Check winter insulation and drain-down (freeze protection)", "bn": "শীতকালীন ইনসুলেশন ও পানি নিষ্কাশন ব্যবস্থা পরীক্ষা করুন", "std": ""}]}, "pl-l2": {"daily": [{"id": "pl-l2-d-c1", "ko": "급수·배수 구간 누수·습윤·악취 여부 순찰", "en": "Patrol supply/drain lines for leaks, wet spots and odor", "bn": "পানি সরবরাহ ও ড্রেন লাইনে লিক, ভেজা জায়গা ও দুর্গন্ধ আছে কি না দেখুন", "std": ""}, {"id": "pl-l2-d-c2", "ko": "밸브·배관 지지대 이완 및 단열재 손상 확인", "en": "Check valve/pipe support looseness and insulation damage", "bn": "ভালভ ও পাইপ সাপোর্ট ঢিলা এবং ইনসুলেশন ক্ষতি পরীক্ষা করুন", "std": ""}, {"id": "pl-l2-d-s1", "ko": "상수관로 노면 습윤·함몰·누수 흔적 순찰", "en": "Patrol water main route for wet pavement, subsidence and leaks", "bn": "পানির লাইন বরাবর রাস্তায় ভেজা, ধস ও লিকের চিহ্ন খুঁজুন", "std": ""}, {"id": "pl-l2-d-s2", "ko": "제수변(DN125/PN16) 핸들·밸브실 침수·이물 확인", "en": "Check gate valve handles and chamber flooding/debris", "bn": "গেট ভালভের হাতল ও ভালভ চেম্বারে পানি-আবর্জনা আছে কি না দেখুন", "std": "DN125/PN16"}], "monthly": [{"id": "pl-l2-m-c1", "ko": "월간 수질 점검(잔류염소·탁도) 기록", "en": "Record monthly water quality (free chlorine, turbidity)", "bn": "মাসিক পানির গুণমান (ফ্রি ক্লোরিন, ঘোলাত্ব) রেকর্ড করুন", "std": "0.1–4.0 mg/L · ≤0.5 NTU"}, {"id": "pl-l2-m-s1", "ko": "제수변 개폐 시험 및 밸브실 청소", "en": "Test gate valve operation and clean chamber", "bn": "গেট ভালভ খোলা-বন্ধ পরীক্ষা ও চেম্বার পরিষ্কার করুন", "std": ""}, {"id": "pl-l2-m-s2", "ko": "HDPE 전자소켓(DN50·63·75) 융착부 육안 점검", "en": "Visual check of HDPE electrofusion joints", "bn": "HDPE ইলেকট্রোফিউশন জয়েন্ট চোখে পরীক্ষা করুন", "std": "DN50·63·75"}], "quarterly": [{"id": "pl-l2-q-c1", "ko": "분기 배관 수압시험 및 누수 이력 점검", "en": "Quarterly pressure test and leak history review", "bn": "ত্রৈমাসিক পাইপ প্রেশার টেস্ট ও লিকের ইতিহাস পর্যালোচনা করুন", "std": "4 bar 유지"}, {"id": "pl-l2-q-s1", "ko": "상수관로 수압·유량 측정 및 굴곡부 보강 확인", "en": "Measure main pressure/flow and check bend protection", "bn": "মেইন পাইপের প্রেশার ও ফ্লো মাপা এবং বাঁকের সুরক্ষা পরীক্ষা করুন", "std": "4 bar 유지"}, {"id": "pl-l2-q-s2", "ko": "노후 제수변·이음부 교체 계획 수립", "en": "Plan replacement of aged valves and joints", "bn": "পুরনো ভালভ ও জয়েন্ট বদলের পরিকল্পনা তৈরি করুন", "std": ""}], "yearly": [{"id": "pl-l2-y-c1", "ko": "연간 저수조 청소·수질검사(반기 1회 이상) 및 배관 대장 갱신", "en": "Annual tank cleaning/water test (≥2×/yr) and pipe register update", "bn": "বার্ষিক ট্যাংক পরিষ্কার ও পানি পরীক্ষা (বছরে ২ বার) এবং পাইপ তালিকা হালনাগাদ", "std": "연 2회"}, {"id": "pl-l2-y-s1", "ko": "HDPE 관로 전 구간 누수탐지 및 내시경 점검", "en": "Leak survey and CCTV inspection of the full HDPE route", "bn": "পুরো HDPE লাইনে লিক ডিটেকশন ও সিসিটিভি পরীক্ষা করুন", "std": ""}, {"id": "pl-l2-y-s2", "ko": "제수변·TEE·Elbow 융착 이음부 전수 재점검", "en": "Recheck all gate valves and fusion joints", "bn": "সব গেট ভালভ ও ফিউশন জয়েন্ট পুনরায় পরীক্ষা করুন", "std": ""}]}, "pl-l3": {"daily": [{"id": "pl-l3-d-c1", "ko": "급수·배수 구간 누수·습윤·악취 여부 순찰", "en": "Patrol supply/drain lines for leaks, wet spots and odor", "bn": "পানি সরবরাহ ও ড্রেন লাইনে লিক, ভেজা জায়গা ও দুর্গন্ধ আছে কি না দেখুন", "std": ""}, {"id": "pl-l3-d-c2", "ko": "밸브·배관 지지대 이완 및 단열재 손상 확인", "en": "Check valve/pipe support looseness and insulation damage", "bn": "ভালভ ও পাইপ সাপোর্ট ঢিলা এবং ইনসুলেশন ক্ষতি পরীক্ষা করুন", "std": ""}, {"id": "pl-l3-d-s1", "ko": "저수조 수위·수질(투명도) 및 누수 확인", "en": "Check tank level, clarity and leakage", "bn": "ট্যাংকের পানির লেভেল, স্বচ্ছতা ও লিক দেখুন", "std": "수위 70% 이상"}, {"id": "pl-l3-d-s2", "ko": "급수펌프 가동 상태·이상음·압력계 확인", "en": "Check supply pump operation, noise and pressure gauge", "bn": "পাম্পের চলা, শব্দ ও প্রেশার গেজ দেখুন", "std": "3–4 bar"}], "monthly": [{"id": "pl-l3-m-c1", "ko": "월간 수질 점검(잔류염소·탁도) 기록", "en": "Record monthly water quality (free chlorine, turbidity)", "bn": "মাসিক পানির গুণমান (ফ্রি ক্লোরিন, ঘোলাত্ব) রেকর্ড করুন", "std": "0.1–4.0 mg/L · ≤0.5 NTU"}, {"id": "pl-l3-m-s1", "ko": "펌프 커플링·베어링 윤활·축 정렬 점검", "en": "Check pump coupling, bearing lubrication and alignment", "bn": "পাম্প কাপলিং, বিয়ারিং গ্রিজ ও অ্যালাইনমেন্ট পরীক্ষা করুন", "std": ""}, {"id": "pl-l3-m-s2", "ko": "저수조 맨홀·환기구·잠금장치 상태 확인", "en": "Check tank manhole, vent and lock", "bn": "ট্যাংকের ম্যানহোল, ভেন্ট ও তালা পরীক্ষা করুন", "std": ""}], "quarterly": [{"id": "pl-l3-q-c1", "ko": "분기 배관 수압시험 및 누수 이력 점검", "en": "Quarterly pressure test and leak history review", "bn": "ত্রৈমাসিক পাইপ প্রেশার টেস্ট ও লিকের ইতিহাস পর্যালোচনা করুন", "std": "4 bar 유지"}, {"id": "pl-l3-q-s1", "ko": "예비펌프 자동 절체 시험 및 전류 측정", "en": "Test standby pump auto-changeover and measure current", "bn": "স্ট্যান্ডবাই পাম্প অটো-সুইচ পরীক্ষা ও কারেন্ট মাপুন", "std": "정격 이내"}, {"id": "pl-l3-q-s2", "ko": "저수조 내부 청소 상태·잔류염소 측정", "en": "Check tank cleanliness and free chlorine", "bn": "ট্যাংকের ভেতরের পরিচ্ছন্নতা ও ফ্রি ক্লোরিন মাপুন", "std": "0.1–4.0 mg/L"}], "yearly": [{"id": "pl-l3-y-c1", "ko": "연간 저수조 청소·수질검사(반기 1회 이상) 및 배관 대장 갱신", "en": "Annual tank cleaning/water test (≥2×/yr) and pipe register update", "bn": "বার্ষিক ট্যাংক পরিষ্কার ও পানি পরীক্ষা (বছরে ২ বার) এবং পাইপ তালিকা হালনাগাদ", "std": "연 2회"}, {"id": "pl-l3-y-s1", "ko": "저수조 청소·수질검사(반기 1회 이상) 및 펌프 오버홀", "en": "Tank cleaning/water test (≥2×/yr) and pump overhaul", "bn": "ট্যাংক পরিষ্কার ও পানি পরীক্ষা (বছরে ২ বার) এবং পাম্প ওভারহল", "std": "연 2회"}, {"id": "pl-l3-y-s2", "ko": "펌프 임펠러·체크밸브·압력탱크 정밀 점검", "en": "Precision check of impeller, check valve and pressure tank", "bn": "ইম্পেলার, চেক ভালভ ও প্রেশার ট্যাংক নিখুঁত পরীক্ষা করুন", "std": ""}]}}, "에어컨": {"ac-l1": {"daily": [{"id": "ac-l1-d-c1", "ko": "가동·냉방 상태 및 리모컨 설정 온도 확인", "en": "Check operation, cooling and remote set temperature", "bn": "চলছে কি না, ঠান্ডা করছে কি না ও রিমোটের তাপমাত্রা দেখুন", "std": "24 ℃"}, {"id": "ac-l1-d-c2", "ko": "이상음·진동·타는 냄새 여부 확인", "en": "Check abnormal noise, vibration or burning smell", "bn": "অস্বাভাবিক শব্দ, কম্পন বা পোড়া গন্ধ আছে কি না দেখুন", "std": ""}, {"id": "ac-l1-d-s1", "ko": "실내기 송풍구 결로·물방울 낙하 여부 확인", "en": "Check indoor air outlet condensation and dripping", "bn": "ইনডোর ইউনিটের বাতাস বের হওয়ার জায়গায় পানি জমা বা ফোঁটা পড়া দেখুন", "std": ""}, {"id": "ac-l1-d-s2", "ko": "모래폭풍 후 24시간 내 필터 먼지 상태 확인", "en": "Check filter dust within 24 h after sandstorm", "bn": "ধুলোঝড়ের ২৪ ঘণ্টার মধ্যে ফিল্টারে ধুলো পরীক্ষা করুন", "std": ""}], "monthly": [{"id": "ac-l1-m-c1", "ko": "월간 필터 세척 및 드레인 배관 배수 상태 점검", "en": "Monthly filter cleaning and drain line check", "bn": "মাসিক ফিল্টার পরিষ্কার ও ড্রেন পাইপে পানি বের হওয়া পরীক্ষা করুন", "std": ""}, {"id": "ac-l1-m-s1", "ko": "실내기 필터 탈거·세척·건조 후 재장착", "en": "Remove, wash, dry and refit indoor filters", "bn": "ইনডোর ফিল্টার খুলে ধুয়ে শুকিয়ে আবার লাগান", "std": ""}, {"id": "ac-l1-m-s2", "ko": "드레인 호스·펌프 막힘 및 누수 확인", "en": "Check drain hose/pump blockage and leaks", "bn": "ড্রেন হোস ও পাম্প ব্লক এবং লিক পরীক্ষা করুন", "std": ""}], "quarterly": [{"id": "ac-l1-q-c1", "ko": "분기 냉매 누설·압력 측정 및 열교환기 세척", "en": "Quarterly refrigerant leak/pressure check and coil cleaning", "bn": "ত্রৈমাসিক রেফ্রিজারেন্ট লিক ও প্রেশার মাপা এবং কয়েল পরিষ্কার করুন", "std": "누설 없음"}, {"id": "ac-l1-q-s1", "ko": "실내기 응축수 팬·드레인 팬 청소 및 곰팡이 제거", "en": "Clean indoor fan/drain pan and remove mold", "bn": "ইনডোর ফ্যান, ড্রেন প্যান পরিষ্কার ও ছত্রাক দূর করুন", "std": ""}, {"id": "ac-l1-q-s2", "ko": "송풍 온도차(흡입·토출) 측정", "en": "Measure supply/return air temperature difference", "bn": "ইনটেক ও আউটলেট বাতাসের তাপমাত্রার পার্থক্য মাপুন", "std": "8–12 ℃"}], "yearly": [{"id": "ac-l1-y-c1", "ko": "연간 에어컨 대장 갱신 및 냉방 성능 종합 점검", "en": "Annual AC register update and performance check", "bn": "বার্ষিক এসি তালিকা হালনাগাদ ও কর্মক্ষমতা পরীক্ষা করুন", "std": "4,180대 기준"}, {"id": "ac-l1-y-s1", "ko": "숙소동·사무실 전체 실내기 전수 점검 및 대장 갱신", "en": "Full inspection of all dorm/office indoor units and register update", "bn": "ডরমিটরি ও অফিসের সব ইনডোর ইউনিট পরিদর্শন ও তালিকা হালনাগাদ", "std": "4,180대 기준"}, {"id": "ac-l1-y-s2", "ko": "노후 실내기 교체·수리 이력 정리", "en": "Review replacement/repair history of aged units", "bn": "পুরনো ইউনিট বদল ও মেরামতের ইতিহাস পর্যালোচনা করুন", "std": ""}]}, "ac-l2": {"daily": [{"id": "ac-l2-d-c1", "ko": "가동·냉방 상태 및 리모컨 설정 온도 확인", "en": "Check operation, cooling and remote set temperature", "bn": "চলছে কি না, ঠান্ডা করছে কি না ও রিমোটের তাপমাত্রা দেখুন", "std": "24 ℃"}, {"id": "ac-l2-d-c2", "ko": "이상음·진동·타는 냄새 여부 확인", "en": "Check abnormal noise, vibration or burning smell", "bn": "অস্বাভাবিক শব্দ, কম্পন বা পোড়া গন্ধ আছে কি না দেখুন", "std": ""}, {"id": "ac-l2-d-s1", "ko": "실외기 팬 회전·토출 열기·이상음 확인", "en": "Check outdoor fan rotation, hot-air discharge and noise", "bn": "আউটডোর ফ্যানের ঘোরা, গরম বাতাস বের হওয়া ও শব্দ দেখুন", "std": ""}, {"id": "ac-l2-d-s2", "ko": "실외기 주변 장애물·직사광선 가림 상태 확인", "en": "Check obstacles and shade around outdoor units", "bn": "আউটডোর ইউনিটের চারপাশে বাধা ও রোদ আড়াল পরীক্ষা করুন", "std": ""}], "monthly": [{"id": "ac-l2-m-c1", "ko": "월간 필터 세척 및 드레인 배관 배수 상태 점검", "en": "Monthly filter cleaning and drain line check", "bn": "মাসিক ফিল্টার পরিষ্কার ও ড্রেন পাইপে পানি বের হওয়া পরীক্ষা করুন", "std": ""}, {"id": "ac-l2-m-s1", "ko": "응축기 핀 먼지(모래) 제거 및 세척", "en": "Remove sand/dust from condenser fins and wash", "bn": "কনডেনসার ফিনের ধুলো-বালি পরিষ্কার ও ধুয়ে ফেলুন", "std": ""}, {"id": "ac-l2-m-s2", "ko": "실외기 고정 앵글·배관 프로텍터 손상 확인", "en": "Check mounting brackets and pipe protector damage", "bn": "মাউন্টিং ব্র্যাকেট ও পাইপ প্রোটেক্টরের ক্ষতি পরীক্ষা করুন", "std": ""}], "quarterly": [{"id": "ac-l2-q-c1", "ko": "분기 냉매 누설·압력 측정 및 열교환기 세척", "en": "Quarterly refrigerant leak/pressure check and coil cleaning", "bn": "ত্রৈমাসিক রেফ্রিজারেন্ট লিক ও প্রেশার মাপা এবং কয়েল পরিষ্কার করুন", "std": "누설 없음"}, {"id": "ac-l2-q-s1", "ko": "실외기 운전전류·압력 측정 및 냉매 충전량 확인", "en": "Measure outdoor running current/pressure and refrigerant charge", "bn": "আউটডোর কারেন্ট ও প্রেশার মাপা এবং রেফ্রিজারেন্টের পরিমাণ দেখুন", "std": "정격 이내"}, {"id": "ac-l2-q-s2", "ko": "밀집구역(식당 등) 열기 배출·워터 미스트 확인", "en": "Check heat discharge and water mist in clusters (canteens)", "bn": "ভিড় জায়গায় (ক্যান্টিন) বাতাস বের হওয়া ও ওয়াটার মিস্ট পরীক্ষা করুন", "std": "실외기 ≤45 ℃"}], "yearly": [{"id": "ac-l2-y-c1", "ko": "연간 에어컨 대장 갱신 및 냉방 성능 종합 점검", "en": "Annual AC register update and performance check", "bn": "বার্ষিক এসি তালিকা হালনাগাদ ও কর্মক্ষমতা পরীক্ষা করুন", "std": "4,180대 기준"}, {"id": "ac-l2-y-s1", "ko": "실외기 전수 점검·컴프레서 상태 및 노후 교체", "en": "Full outdoor unit check, compressor condition and replacement", "bn": "সব আউটডোর ইউনিট, কম্প্রেসরের অবস্থা ও পুরনো বদল পরীক্ষা করুন", "std": ""}, {"id": "ac-l2-y-s2", "ko": "하절기 대비 실외기 집중 점검·부품 재고 확보", "en": "Pre-summer outdoor unit focus check and spare parts stock", "bn": "গরমকালের আগে আউটডোর ইউনিট বিশেষ পরীক্ষা ও পার্টস স্টক নিশ্চিত করুন", "std": ""}]}, "ac-l3": {"daily": [{"id": "ac-l3-d-c1", "ko": "가동·냉방 상태 및 리모컨 설정 온도 확인", "en": "Check operation, cooling and remote set temperature", "bn": "চলছে কি না, ঠান্ডা করছে কি না ও রিমোটের তাপমাত্রা দেখুন", "std": "24 ℃"}, {"id": "ac-l3-d-c2", "ko": "이상음·진동·타는 냄새 여부 확인", "en": "Check abnormal noise, vibration or burning smell", "bn": "অস্বাভাবিক শব্দ, কম্পন বা পোড়া গন্ধ আছে কি না দেখুন", "std": ""}, {"id": "ac-l3-d-s1", "ko": "공조기(AHU) 가동·필터 차압·온습도 확인", "en": "Check AHU operation, filter DP and temperature/humidity", "bn": "এএইচইউ চলা, ফিল্টার ডিফারেনশিয়াল প্রেশার ও তাপমাত্রা-আর্দ্রতা দেখুন", "std": "22–26 ℃ · 40–60%"}, {"id": "ac-l3-d-s2", "ko": "전산실 항온항습기 알람·실내 온도 확인", "en": "Check server room CRAC alarms and room temperature", "bn": "সার্ভার রুমের সিআরএসি অ্যালার্ম ও ঘরের তাপমাত্রা দেখুন", "std": "20–24 ℃"}], "monthly": [{"id": "ac-l3-m-c1", "ko": "월간 필터 세척 및 드레인 배관 배수 상태 점검", "en": "Monthly filter cleaning and drain line check", "bn": "মাসিক ফিল্টার পরিষ্কার ও ড্রেন পাইপে পানি বের হওয়া পরীক্ষা করুন", "std": ""}, {"id": "ac-l3-m-s1", "ko": "공조 필터 교체·드레인팬 청소 및 벨트 장력 점검", "en": "Replace AHU filters, clean drain pan and check belt tension", "bn": "এএইচইউ ফিল্টার বদল, ড্রেন প্যান পরিষ্কার ও বেল্টের টান পরীক্ষা করুন", "std": ""}, {"id": "ac-l3-m-s2", "ko": "전산실 항온항습기 필터·가습기 상태 점검", "en": "Check CRAC filter and humidifier condition", "bn": "সিআরএসি ফিল্টার ও হিউমিডিফায়ারের অবস্থা পরীক্ষা করুন", "std": ""}], "quarterly": [{"id": "ac-l3-q-c1", "ko": "분기 냉매 누설·압력 측정 및 열교환기 세척", "en": "Quarterly refrigerant leak/pressure check and coil cleaning", "bn": "ত্রৈমাসিক রেফ্রিজারেন্ট লিক ও প্রেশার মাপা এবং কয়েল পরিষ্কার করুন", "std": "누설 없음"}, {"id": "ac-l3-q-s1", "ko": "공조 코일 세척·냉수 온도·밸브 동작 확인", "en": "Clean AHU coil, check chilled water temperature and valve operation", "bn": "এএইচইউ কয়েল পরিষ্কার, চিলড ওয়াটারের তাপমাত্রা ও ভালভ পরীক্ষা করুন", "std": "7–12 ℃"}, {"id": "ac-l3-q-s2", "ko": "전산실 이중화(예비기) 절체 시험 및 알람 연동 확인", "en": "Test server room redundancy changeover and alarm link", "bn": "সার্ভার রুমের ব্যাকআপ সুইচ ও অ্যালার্ম লিংক পরীক্ষা করুন", "std": ""}], "yearly": [{"id": "ac-l3-y-c1", "ko": "연간 에어컨 대장 갱신 및 냉방 성능 종합 점검", "en": "Annual AC register update and performance check", "bn": "বার্ষিক এসি তালিকা হালনাগাদ ও কর্মক্ষমতা পরীক্ষা করুন", "std": "4,180대 기준"}, {"id": "ac-l3-y-s1", "ko": "공조기·항온항습기 정밀 점검 및 컴프레서 오버홀", "en": "Precision service of AHU/CRAC and compressor overhaul", "bn": "এএইচইউ ও সিআরএসি নিখুঁত পরিষেবা এবং কম্প্রেসর ওভারহল", "std": ""}, {"id": "ac-l3-y-s2", "ko": "덕트 청소·풍량 측정 및 소음 점검", "en": "Duct cleaning, airflow measurement and noise check", "bn": "ডাক্ট পরিষ্কার, বাতাসের পরিমাণ মাপা ও শব্দ পরীক্ষা করুন", "std": ""}]}}, "보일러": {"bo-l1": {"daily": [{"id": "bo-l1-d-c1", "ko": "보일러실 환기·누유 냄새·소화기 비치 확인", "en": "Check ventilation, fuel odor and extinguisher in boiler room", "bn": "বয়লার রুমের বাতাস চলাচল, তেলের গন্ধ ও ফায়ার এক্সটিংগুইশার দেখুন", "std": ""}, {"id": "bo-l1-d-c2", "ko": "급수·순환펌프 가동 및 배관 누수 확인", "en": "Check feed/circulation pump operation and pipe leaks", "bn": "ফিড ও সার্কুলেশন পাম্প চলা এবং পাইপে লিক আছে কি না দেখুন", "std": ""}, {"id": "bo-l1-d-s1", "ko": "보일러 온수 온도(0~60℃)·수위·버너 착화 확인", "en": "Check hot-water temp (0–60°C), water level and burner ignition", "bn": "বয়লারের গরম পানির তাপমাত্রা (০–৬০°সে), পানির লেভেল ও বার্নার জ্বলছে কি না দেখুন", "std": "0–60 ℃"}, {"id": "bo-l1-d-s2", "ko": "급유 전·후 잔량 및 압력계 지시값 확인", "en": "Check fuel level before/after filling and pressure gauge", "bn": "তেল ভরার আগে-পরে লেভেল ও প্রেশার গেজ দেখুন", "std": ""}], "monthly": [{"id": "bo-l1-m-c1", "ko": "월간 연료(경유) 사용량 정산 및 누유 흔적 점검", "en": "Monthly diesel reconciliation and leak trace check", "bn": "মাসিক ডিজেল হিসাব মিলিয়ে নেওয়া ও তেল লিকের চিহ্ন পরীক্ষা করুন", "std": ""}, {"id": "bo-l1-m-s1", "ko": "순환펌프·안전밸브·압력계 동작 점검", "en": "Check circulation pump, safety valve and pressure gauge", "bn": "সার্কুলেশন পাম্প, সেফটি ভালভ ও প্রেশার গেজ পরীক্ষা করুন", "std": "2–3 bar"}, {"id": "bo-l1-m-s2", "ko": "보일러 본체 청소·배기통·단열재 상태 확인", "en": "Clean boiler body and check flue and insulation", "bn": "বয়লার পরিষ্কার এবং ফ্লু ও ইনসুলেশনের অবস্থা পরীক্ষা করুন", "std": ""}], "quarterly": [{"id": "bo-l1-q-c1", "ko": "분기 수위전극봉 청소 및 저수위 연소차단(LWC) 시험", "en": "Quarterly electrode cleaning and low-water cutoff (LWC) test", "bn": "ত্রৈমাসিক ইলেকট্রোড পরিষ্কার ও লো-ওয়াটার কাটঅফ (এলডব্লিউসি) টেস্ট", "std": ""}, {"id": "bo-l1-q-s1", "ko": "수위전극봉 청소 및 저수위 연소차단(LWC) 시험", "en": "Clean water-level electrode and test LWC", "bn": "ওয়াটার লেভেল ইলেকট্রোড পরিষ্কার ও এলডব্লিউসি টেস্ট করুন", "std": ""}, {"id": "bo-l1-q-s2", "ko": "버너 노즐·전극 청소 및 연소 상태 확인", "en": "Clean burner nozzle/electrode and check combustion", "bn": "বার্নারের নজল ও ইলেকট্রোড পরিষ্কার এবং দহন পরীক্ষা করুন", "std": ""}], "yearly": [{"id": "bo-l1-y-c1", "ko": "연간 버너 오버홀·배기가스 분석·저장탱크 청소", "en": "Annual burner overhaul, flue gas analysis and tank cleaning", "bn": "বার্ষিক বার্নার ওভারহল, ফ্লু গ্যাস বিশ্লেষণ ও ট্যাংক পরিষ্কার", "std": "연 1회"}, {"id": "bo-l1-y-s1", "ko": "버너 오버홀·배기가스 분석 및 효율 점검", "en": "Burner overhaul, flue gas analysis and efficiency check", "bn": "বার্নার ওভারহল, ফ্লু গ্যাস বিশ্লেষণ ও দক্ষতা পরীক্ষা করুন", "std": "CO₂ 정상범위"}, {"id": "bo-l1-y-s2", "ko": "보일러 본체 수압시험·노후 부품 교체", "en": "Hydraulic test of boiler body and aged parts replacement", "bn": "বয়লার বডির প্রেশার টেস্ট ও পুরনো পার্টস বদল করুন", "std": ""}]}, "bo-l2": {"daily": [{"id": "bo-l2-d-c1", "ko": "보일러실 환기·누유 냄새·소화기 비치 확인", "en": "Check ventilation, fuel odor and extinguisher in boiler room", "bn": "বয়লার রুমের বাতাস চলাচল, তেলের গন্ধ ও ফায়ার এক্সটিংগুইশার দেখুন", "std": ""}, {"id": "bo-l2-d-c2", "ko": "급수·순환펌프 가동 및 배관 누수 확인", "en": "Check feed/circulation pump operation and pipe leaks", "bn": "ফিড ও সার্কুলেশন পাম্প চলা এবং পাইপে লিক আছে কি না দেখুন", "std": ""}, {"id": "bo-l2-d-s1", "ko": "증기압(bar)·수위(H/L)·급수펌프 모드 확인", "en": "Check steam pressure (bar), water level and feed pump mode", "bn": "স্টিম প্রেশার, পানির লেভেল ও ফিড পাম্প মোড দেখুন", "std": "3–5 bar · 수위 정상"}, {"id": "bo-l2-d-s2", "ko": "버너·블로어·연도 배기가스 온도 확인", "en": "Check burner, blower and flue gas temperature", "bn": "বার্নার, ব্লোয়ার ও ফ্লু গ্যাসের তাপমাত্রা দেখুন", "std": ""}], "monthly": [{"id": "bo-l2-m-c1", "ko": "월간 연료(경유) 사용량 정산 및 누유 흔적 점검", "en": "Monthly diesel reconciliation and leak trace check", "bn": "মাসিক ডিজেল হিসাব মিলিয়ে নেওয়া ও তেল লিকের চিহ্ন পরীক্ষা করুন", "std": ""}, {"id": "bo-l2-m-s1", "ko": "유량계·연료유 압력·차압계 지시값 확인", "en": "Check flow meter, fuel pressure and differential pressure gauge", "bn": "ফ্লো মিটার, তেলের প্রেশার ও ডিফারেনশিয়াল প্রেশার গেজ দেখুন", "std": "0.5–1.0 kgf/cm²"}, {"id": "bo-l2-m-s2", "ko": "순환펌프·온수온도(온/냉/탕) 및 전기히터 상태 확인", "en": "Check circulation pump, hot/cold water temps and electric heater", "bn": "সার্কুলেশন পাম্প, গরম-ঠান্ডা পানির তাপমাত্রা ও ইলেকট্রিক হিটার দেখুন", "std": ""}], "quarterly": [{"id": "bo-l2-q-c1", "ko": "분기 수위전극봉 청소 및 저수위 연소차단(LWC) 시험", "en": "Quarterly electrode cleaning and low-water cutoff (LWC) test", "bn": "ত্রৈমাসিক ইলেকট্রোড পরিষ্কার ও লো-ওয়াটার কাটঅফ (এলডব্লিউসি) টেস্ট", "std": ""}, {"id": "bo-l2-q-s1", "ko": "수위전극봉·플로트 스위치 청소 및 LWC 시험", "en": "Clean electrode/float switch and test LWC", "bn": "ইলেকট্রোড ও ফ্লোট সুইচ পরিষ্কার এবং এলডব্লিউসি টেস্ট করুন", "std": ""}, {"id": "bo-l2-q-s2", "ko": "안전밸브·압력계·증기 트랩 동작 점검", "en": "Check safety valve, pressure gauge and steam trap operation", "bn": "সেফটি ভালভ, প্রেশার গেজ ও স্টিম ট্র্যাপ পরীক্ষা করুন", "std": ""}], "yearly": [{"id": "bo-l2-y-c1", "ko": "연간 버너 오버홀·배기가스 분석·저장탱크 청소", "en": "Annual burner overhaul, flue gas analysis and tank cleaning", "bn": "বার্ষিক বার্নার ওভারহল, ফ্লু গ্যাস বিশ্লেষণ ও ট্যাংক পরিষ্কার", "std": "연 1회"}, {"id": "bo-l2-y-s1", "ko": "증기보일러 내부 스케일 제거·수압시험", "en": "Descale steam boiler and hydraulic test", "bn": "স্টিম বয়লারের ভেতরের স্কেল পরিষ্কার ও প্রেশার টেস্ট করুন", "std": "연 1회"}, {"id": "bo-l2-y-s2", "ko": "버너·배기가스 분석·전기히터 절연 점검", "en": "Burner/flue gas analysis and heater insulation check", "bn": "বার্নার, ফ্লু গ্যাস বিশ্লেষণ ও হিটারের ইনসুলেশন পরীক্ষা করুন", "std": ""}]}, "bo-l3": {"daily": [{"id": "bo-l3-d-c1", "ko": "보일러실 환기·누유 냄새·소화기 비치 확인", "en": "Check ventilation, fuel odor and extinguisher in boiler room", "bn": "বয়লার রুমের বাতাস চলাচল, তেলের গন্ধ ও ফায়ার এক্সটিংগুইশার দেখুন", "std": ""}, {"id": "bo-l3-d-c2", "ko": "급수·순환펌프 가동 및 배관 누수 확인", "en": "Check feed/circulation pump operation and pipe leaks", "bn": "ফিড ও সার্কুলেশন পাম্প চলা এবং পাইপে লিক আছে কি না দেখুন", "std": ""}, {"id": "bo-l3-d-s1", "ko": "유류 탱크 잔량·누유·통기관(벤트) 상태 확인", "en": "Check fuel tank level, leaks and vent pipe", "bn": "ফুয়েল ট্যাংকের লেভেল, লিক ও ভেন্ট পাইপ দেখুন", "std": ""}, {"id": "bo-l3-d-s2", "ko": "급유 배관·밸브 누유 및 부식 확인", "en": "Check fuel piping/valve leaks and corrosion", "bn": "ফুয়েল পাইপ ও ভালভে লিক ও মরিচা আছে কি না দেখুন", "std": ""}], "monthly": [{"id": "bo-l3-m-c1", "ko": "월간 연료(경유) 사용량 정산 및 누유 흔적 점검", "en": "Monthly diesel reconciliation and leak trace check", "bn": "মাসিক ডিজেল হিসাব মিলিয়ে নেওয়া ও তেল লিকের চিহ্ন পরীক্ষা করুন", "std": ""}, {"id": "bo-l3-m-s1", "ko": "탱크 레벨계·과류 방지(오버플로) 장치 점검", "en": "Check tank level gauge and overflow prevention device", "bn": "ট্যাংক লেভেল গেজ ও ওভারফ্লো প্রতিরোধ যন্ত্র পরীক্ষা করুন", "std": ""}, {"id": "bo-l3-m-s2", "ko": "급유 필터·스트레이너 청소 및 이음부 조임", "en": "Clean fuel filter/strainer and tighten joints", "bn": "ফুয়েল ফিল্টার ও স্ট্রেইনার পরিষ্কার এবং জয়েন্ট টাইট করুন", "std": ""}], "quarterly": [{"id": "bo-l3-q-c1", "ko": "분기 수위전극봉 청소 및 저수위 연소차단(LWC) 시험", "en": "Quarterly electrode cleaning and low-water cutoff (LWC) test", "bn": "ত্রৈমাসিক ইলেকট্রোড পরিষ্কার ও লো-ওয়াটার কাটঅফ (এলডব্লিউসি) টেস্ট", "std": ""}, {"id": "bo-l3-q-s1", "ko": "탱크 침하·부식·지지대 상태 및 접지 확인", "en": "Check tank settlement, corrosion, supports and grounding", "bn": "ট্যাংকের বসে যাওয়া, ক্ষয়, সাপোর্ট ও আর্থিং পরীক্ষা করুন", "std": "접지 ≤10 Ω"}, {"id": "bo-l3-q-s2", "ko": "누유 검지기·화재 소화 설비 작동 확인", "en": "Check leak detector and fire suppression equipment", "bn": "লিক ডিটেক্টর ও অগ্নিনির্বাপণ যন্ত্র পরীক্ষা করুন", "std": ""}], "yearly": [{"id": "bo-l3-y-c1", "ko": "연간 버너 오버홀·배기가스 분석·저장탱크 청소", "en": "Annual burner overhaul, flue gas analysis and tank cleaning", "bn": "বার্ষিক বার্নার ওভারহল, ফ্লু গ্যাস বিশ্লেষণ ও ট্যাংক পরিষ্কার", "std": "연 1회"}, {"id": "bo-l3-y-s1", "ko": "저장탱크 내부 청소·수분 제거 및 수압시험", "en": "Clean storage tank inside, remove water and hydraulic test", "bn": "স্টোরেজ ট্যাংকের ভেতর পরিষ্কার, পানি অপসারণ ও প্রেশার টেস্ট", "std": "연 1회"}, {"id": "bo-l3-y-s2", "ko": "배관 두께 측정·부식 방지 도장 및 밸브 교체", "en": "Measure pipe thickness, anti-corrosion coating and valve replacement", "bn": "পাইপের পুরুত্ব মাপা, মরিচা রোধ রং ও ভালভ বদল করুন", "std": ""}]}}, "영선": {"re-l1": {"daily": [{"id": "re-l1-d-c1", "ko": "건물 외관·복도·계단 청결 및 시설 파손 여부 순찰", "en": "Patrol buildings for cleanliness and damage in corridors/stairs", "bn": "ভবনের বাইরের অংশ, করিডোর ও সিঁড়ির পরিচ্ছন্নতা ও ক্ষতি দেখুন", "std": ""}, {"id": "re-l1-d-c2", "ko": "문·창·자물쇠·경첩 이상 및 누수 흔적 확인", "en": "Check doors/windows/locks/hinges and water stains", "bn": "দরজা, জানালা, তালা, কব্জা ও পানির দাগ পরীক্ষা করুন", "std": ""}, {"id": "re-l1-d-s1", "ko": "복도·계단 조명 점등 상태 및 비상등 확인", "en": "Check corridor/stair lighting and emergency lights", "bn": "করিডোর ও সিঁড়ির আলো এবং ইমার্জেন্সি লাইট দেখুন", "std": ""}, {"id": "re-l1-d-s2", "ko": "공용 샤워실·화장실 타일·배관 누수 및 미끄럼 확인", "en": "Check common shower/toilet tiles, leaks and slip hazards", "bn": "কমন শাওয়ার ও টয়লেটের টাইলস, লিক ও পিছলানোর ঝুঁকি দেখুন", "std": ""}], "monthly": [{"id": "re-l1-m-c1", "ko": "월간 소화기·소화전 압력 및 비치 상태 점검", "en": "Monthly extinguisher/hydrant pressure and placement check", "bn": "মাসিক ফায়ার এক্সটিংগুইশার ও হাইড্র্যান্টের প্রেশার ও অবস্থান পরীক্ষা করুন", "std": "압력 녹색 범위"}, {"id": "re-l1-m-s1", "ko": "문짝·도어클로저·방충망 파손 및 도장 상태 점검", "en": "Check doors, closers, screens and paint condition", "bn": "দরজা, ডোর ক্লোজার, নেট ও রংয়ের অবস্থা পরীক্ষা করুন", "std": ""}, {"id": "re-l1-m-s2", "ko": "공용부 전등·스위치·콘센트 점검 및 전구 교체", "en": "Check common lights/switches/sockets and replace bulbs", "bn": "কমন এরিয়ার লাইট, সুইচ, সকেট পরীক্ষা ও বাল্ব বদল করুন", "std": ""}], "quarterly": [{"id": "re-l1-q-c1", "ko": "분기 옥상 방수·우수 배수구·균열 점검", "en": "Quarterly roof waterproofing, drains and crack check", "bn": "ত্রৈমাসিক ছাদের ওয়াটারপ্রুফিং, বৃষ্টির পানি নিষ্কাশন ও ফাটল পরীক্ষা করুন", "std": "균열 0.3 mm 이상 기록"}, {"id": "re-l1-q-s1", "ko": "옥상 방수층·배수구·환기구 청소 및 보수", "en": "Clean/repair roof membrane, drains and vents", "bn": "ছাদের ওয়াটারপ্রুফিং, ড্রেন ও ভেন্ট পরিষ্কার ও মেরামত করুন", "std": ""}, {"id": "re-l1-q-s2", "ko": "벽체 균열·몰딩·천장 누수 흔적 점검", "en": "Check wall cracks, molding and ceiling stains", "bn": "দেয়ালের ফাটল, মোল্ডিং ও ছাদের পানির দাগ পরীক্ষা করুন", "std": "균열 0.3 mm 이상 기록"}], "yearly": [{"id": "re-l1-y-c1", "ko": "연간 건축물 정기점검(3년 주기)·외벽 도장 및 보수 계획", "en": "Annual building inspection (3-yr cycle), facade paint and repair plan", "bn": "বার্ষিক ভবন পরিদর্শন (৩ বছর চক্র), বাইরের রং ও মেরামত পরিকল্পনা", "std": "3년 주기"}, {"id": "re-l1-y-s1", "ko": "숙소동 공용부 전수 점검 및 대수선 계획 수립", "en": "Full common-area inspection and major repair plan", "bn": "ডরমিটরির সব কমন এরিয়া পরিদর্শন ও বড় মেরামত পরিকল্পনা", "std": ""}, {"id": "re-l1-y-s2", "ko": "외벽 마감·창호 실링·계단 난간 안전 점검", "en": "Check facade, window sealing and stair rail safety", "bn": "বাইরের দেয়াল, জানালার সিল ও সিঁড়ির রেলিংয়ের নিরাপত্তা পরীক্ষা করুন", "std": ""}]}, "re-l2": {"daily": [{"id": "re-l2-d-c1", "ko": "건물 외관·복도·계단 청결 및 시설 파손 여부 순찰", "en": "Patrol buildings for cleanliness and damage in corridors/stairs", "bn": "ভবনের বাইরের অংশ, করিডোর ও সিঁড়ির পরিচ্ছন্নতা ও ক্ষতি দেখুন", "std": ""}, {"id": "re-l2-d-c2", "ko": "문·창·자물쇠·경첩 이상 및 누수 흔적 확인", "en": "Check doors/windows/locks/hinges and water stains", "bn": "দরজা, জানালা, তালা, কব্জা ও পানির দাগ পরীক্ষা করুন", "std": ""}, {"id": "re-l2-d-s1", "ko": "영빈관 실내 조명·에어컨·스위치 상태 확인", "en": "Check Yeongbingwan lights, AC and switches", "bn": "ইয়ংবিনগোয়ানের আলো, এসি ও সুইচ পরীক্ষা করুন", "std": ""}, {"id": "re-l2-d-s2", "ko": "부속 건물 출입문·지붕 누수·배수 상태 순찰", "en": "Patrol annex doors, roof leaks and drainage", "bn": "অ্যানেক্স ভবনের দরজা, ছাদের লিক ও নিষ্কাশন পরীক্ষা করুন", "std": ""}], "monthly": [{"id": "re-l2-m-c1", "ko": "월간 소화기·소화전 압력 및 비치 상태 점검", "en": "Monthly extinguisher/hydrant pressure and placement check", "bn": "মাসিক ফায়ার এক্সটিংগুইশার ও হাইড্র্যান্টের প্রেশার ও অবস্থান পরীক্ষা করুন", "std": "압력 녹색 범위"}, {"id": "re-l2-m-s1", "ko": "영빈관·부속 건물 전등·소켓·분전반 상태 점검", "en": "Check Yeongbingwan/annex lights, sockets and DB", "bn": "ইয়ংবিনগোয়ান ও অ্যানেক্সের লাইট, সকেট ও ডিবি পরীক্ষা করুন", "std": ""}, {"id": "re-l2-m-s2", "ko": "목공·도장·수전·비데 등 설비 보수 상태 확인", "en": "Check carpentry, paint, faucets and bidet repairs", "bn": "কাঠের কাজ, রং, কল ও বিডেট মেরামতের অবস্থা দেখুন", "std": ""}], "quarterly": [{"id": "re-l2-q-c1", "ko": "분기 옥상 방수·우수 배수구·균열 점검", "en": "Quarterly roof waterproofing, drains and crack check", "bn": "ত্রৈমাসিক ছাদের ওয়াটারপ্রুফিং, বৃষ্টির পানি নিষ্কাশন ও ফাটল পরীক্ষা করুন", "std": "균열 0.3 mm 이상 기록"}, {"id": "re-l2-q-s1", "ko": "영빈관 보수 공사 진행·품질 및 안전 확인", "en": "Check repair work progress, quality and safety", "bn": "ইয়ংবিনগোয়ানের মেরামত কাজের অগ্রগতি, গুণমান ও নিরাপত্তা দেখুন", "std": "공정 10일"}, {"id": "re-l2-q-s2", "ko": "부속 건물 등기구(3,142기) 점검 및 노후 전구 교체", "en": "Check annex fixtures (3,142) and replace aged lamps", "bn": "অ্যানেক্স ভবনের ৩,১৪২টি লাইট পরীক্ষা ও পুরনো বাল্ব বদল করুন", "std": ""}], "yearly": [{"id": "re-l2-y-c1", "ko": "연간 건축물 정기점검(3년 주기)·외벽 도장 및 보수 계획", "en": "Annual building inspection (3-yr cycle), facade paint and repair plan", "bn": "বার্ষিক ভবন পরিদর্শন (৩ বছর চক্র), বাইরের রং ও মেরামত পরিকল্পনা", "std": "3년 주기"}, {"id": "re-l2-y-s1", "ko": "영빈관·부속 건물 건축 정기점검 및 보수 계획 갱신", "en": "Regular building inspection and repair plan update", "bn": "ইয়ংবিনগোয়ান ও অ্যানেক্স ভবনের নিয়মিত পরিদর্শন ও মেরামত পরিকল্পনা হালনাগাদ", "std": "3년 주기"}, {"id": "re-l2-y-s2", "ko": "외벽·지붕 방수·페인트 전수 점검 및 보수", "en": "Full facade, roof waterproofing and paint check", "bn": "বাইরের দেয়াল, ছাদের ওয়াটারপ্রুফিং ও রং সম্পূর্ণ পরীক্ষা করুন", "std": ""}]}, "re-l3": {"daily": [{"id": "re-l3-d-c1", "ko": "건물 외관·복도·계단 청결 및 시설 파손 여부 순찰", "en": "Patrol buildings for cleanliness and damage in corridors/stairs", "bn": "ভবনের বাইরের অংশ, করিডোর ও সিঁড়ির পরিচ্ছন্নতা ও ক্ষতি দেখুন", "std": ""}, {"id": "re-l3-d-c2", "ko": "문·창·자물쇠·경첩 이상 및 누수 흔적 확인", "en": "Check doors/windows/locks/hinges and water stains", "bn": "দরজা, জানালা, তালা, কব্জা ও পানির দাগ পরীক্ষা করুন", "std": ""}, {"id": "re-l3-d-s1", "ko": "소화기·소화전 비치 위치·압력·도어 개방 상태 확인", "en": "Check extinguisher/hydrant position, pressure and door access", "bn": "ফায়ার এক্সটিংগুইশার ও হাইড্র্যান্টের অবস্থান, প্রেশার ও দরজা খোলা আছে কি না দেখুন", "std": ""}, {"id": "re-l3-d-s2", "ko": "피난계단·비상구·유도등 장애물 및 점등 확인", "en": "Check evacuation stairs, exits and guide lights", "bn": "ইভাকুয়েশন সিঁড়ি, এক্সিট ও গাইড লাইটে বাধা ও জ্বলছে কি না দেখুন", "std": ""}], "monthly": [{"id": "re-l3-m-c1", "ko": "월간 소화기·소화전 압력 및 비치 상태 점검", "en": "Monthly extinguisher/hydrant pressure and placement check", "bn": "মাসিক ফায়ার এক্সটিংগুইশার ও হাইড্র্যান্টের প্রেশার ও অবস্থান পরীক্ষা করুন", "std": "압력 녹색 범위"}, {"id": "re-l3-m-s1", "ko": "소화기 압력계·안전핀·호스 상태 점검 및 서명", "en": "Check extinguisher gauge, pin and hose, then sign", "bn": "এক্সটিংগুইশারের প্রেশার গেজ, পিন ও হোস পরীক্ষা করে সই করুন", "std": ""}, {"id": "re-l3-m-s2", "ko": "비상등·유도등 배터리 시험 및 예비전원 확인", "en": "Test emergency/guide light battery and backup power", "bn": "ইমার্জেন্সি ও গাইড লাইটের ব্যাটারি এবং ব্যাকআপ পাওয়ার পরীক্ষা করুন", "std": "30분 이상"}], "quarterly": [{"id": "re-l3-q-c1", "ko": "분기 옥상 방수·우수 배수구·균열 점검", "en": "Quarterly roof waterproofing, drains and crack check", "bn": "ত্রৈমাসিক ছাদের ওয়াটারপ্রুফিং, বৃষ্টির পানি নিষ্কাশন ও ফাটল পরীক্ষা করুন", "std": "균열 0.3 mm 이상 기록"}, {"id": "re-l3-q-s1", "ko": "소방 펌프·스프링클러·화재경보기 작동 시험", "en": "Test fire pump, sprinkler and fire alarm", "bn": "ফায়ার পাম্প, স্প্রিংকলার ও ফায়ার অ্যালার্ম পরীক্ষা করুন", "std": ""}, {"id": "re-l3-q-s2", "ko": "피난 통로·방화문(자동폐쇄) 작동 및 표지 점검", "en": "Check evacuation route, fire door self-closing and signs", "bn": "ইভাকুয়েশন পথ, ফায়ার ডোর অটো-ক্লোজ ও সাইন পরীক্ষা করুন", "std": ""}], "yearly": [{"id": "re-l3-y-c1", "ko": "연간 건축물 정기점검(3년 주기)·외벽 도장 및 보수 계획", "en": "Annual building inspection (3-yr cycle), facade paint and repair plan", "bn": "বার্ষিক ভবন পরিদর্শন (৩ বছর চক্র), বাইরের রং ও মেরামত পরিকল্পনা", "std": "3년 주기"}, {"id": "re-l3-y-s1", "ko": "소방시설 종합 정밀점검(법정) 및 결과 보고", "en": "Statutory annual fire facility inspection and report", "bn": "আইন অনুযায়ী বার্ষিক ফায়ার সিস্টেম পরিদর্শন ও রিপোর্ট", "std": "연 1회"}, {"id": "re-l3-y-s2", "ko": "피난 대피 훈련·대피도 최신화 및 소방장비 교체", "en": "Evacuation drill, map update and fire equipment replacement", "bn": "ইভাকুয়েশন ড্রিল, ম্যাপ হালনাগাদ ও ফায়ার যন্ত্রপাতি বদল", "std": ""}]}}, "부르즈 한화": {"bu-l1": {"daily": [{"id": "bu-l1-d-c1", "ko": "세대·공용부 누수·누전·이상음 징후 순찰", "en": "Patrol households/common areas for leaks, short circuits and noise", "bn": "বাসা ও কমন এরিয়ায় লিক, কারেন্ট লিক ও অস্বাভাবিক শব্দের লক্ষণ দেখুন", "std": ""}, {"id": "bu-l1-d-c2", "ko": "건물 출입구·복도·계단 청결 및 조명 확인", "en": "Check entrance, corridor and stair cleanliness and lighting", "bn": "প্রবেশপথ, করিডোর ও সিঁড়ির পরিচ্ছন্নতা ও আলো পরীক্ষা করুন", "std": ""}, {"id": "bu-l1-d-s1", "ko": "세대 분전반 차단기·ELB 상태 및 누전 흔적 확인", "en": "Check household DB breakers/ELB and short-circuit traces", "bn": "বাসার ডিবি ব্রেকার, ইএলবি ও কারেন্ট লিকের চিহ্ন দেখুন", "std": ""}, {"id": "bu-l1-d-s2", "ko": "세대 에어컨(34대) 가동·필터·물샘 확인", "en": "Check household AC (34 units) operation, filter and drips", "bn": "বাসার এসি (৩৪টি) চলা, ফিল্টার ও পানি পড়া দেখুন", "std": ""}], "monthly": [{"id": "bu-l1-m-c1", "ko": "공용 배관 압력·밸브 및 옥상 방수 상태 점검", "en": "Check common pipe pressure, valves and roof waterproofing", "bn": "কমন পাইপের প্রেশার, ভালভ ও ছাদের ওয়াটারপ্রুফিং পরীক্ষা করুন", "std": "3–4 bar"}, {"id": "bu-l1-m-s1", "ko": "세대 ELB 시험 버튼 동작 시험 및 단자 조임", "en": "Test household ELB button and tighten terminals", "bn": "বাসার ইএলবি টেস্ট বাটন চেপে দেখা ও টার্মিনাল টাইট করুন", "std": "즉시 트립"}, {"id": "bu-l1-m-s2", "ko": "세대 에어컨 필터 청소 및 드레인 확인", "en": "Clean household AC filters and check drains", "bn": "বাসার এসি ফিল্টার পরিষ্কার ও ড্রেন পরীক্ষা করুন", "std": ""}], "quarterly": [{"id": "bu-l1-q-c1", "ko": "분기 승강기 정기검사 유효일·안전점검 확인", "en": "Check elevator statutory inspection validity and safety", "bn": "লিফটের নিয়মিত পরিদর্শনের মেয়াদ ও নিরাপত্তা পরীক্ষা করুন", "std": "유효기간 내"}, {"id": "bu-l1-q-s1", "ko": "세대 배관·수전·온수기 누수 및 압력 점검", "en": "Check household pipes, faucets and heaters for leaks/pressure", "bn": "বাসার পাইপ, কল ও ওয়াটার হিটারে লিক ও প্রেশার পরীক্ষা করুন", "std": ""}, {"id": "bu-l1-q-s2", "ko": "세대 에어컨 냉매·압력 점검 및 실외기(4.0ton) 세척", "en": "Check household AC refrigerant/pressure and clean outdoor unit", "bn": "বাসার এসির রেফ্রিজারেন্ট ও প্রেশার পরীক্ষা এবং আউটডোর ইউনিট পরিষ্কার করুন", "std": ""}], "yearly": [{"id": "bu-l1-y-c1", "ko": "연간 건축·설비 종합점검 및 장기 수선 계획 갱신", "en": "Annual building/system inspection and long-term repair plan", "bn": "বার্ষিক ভবন ও সিস্টেম পরিদর্শন এবং দীর্ঘমেয়াদি মেরামত পরিকল্পনা হালনাগাদ", "std": ""}, {"id": "bu-l1-y-s1", "ko": "세대 설비 전수 점검 및 노후 설비 교체 계획", "en": "Full household system inspection and replacement plan", "bn": "সব বাসার সিস্টেম পরিদর্শন ও পুরনো বদলের পরিকল্পনা করুন", "std": ""}, {"id": "bu-l1-y-s2", "ko": "세대 전기 안전점검(절연·접지) 및 기록 갱신", "en": "Household electrical safety check (insulation/earth) and records", "bn": "বাসার বিদ্যুৎ নিরাপত্তা পরীক্ষা (ইনসুলেশন, আর্থিং) ও রেকর্ড হালনাগাদ", "std": ""}]}, "bu-l2": {"daily": [{"id": "bu-l2-d-c1", "ko": "세대·공용부 누수·누전·이상음 징후 순찰", "en": "Patrol households/common areas for leaks, short circuits and noise", "bn": "বাসা ও কমন এরিয়ায় লিক, কারেন্ট লিক ও অস্বাভাবিক শব্দের লক্ষণ দেখুন", "std": ""}, {"id": "bu-l2-d-c2", "ko": "건물 출입구·복도·계단 청결 및 조명 확인", "en": "Check entrance, corridor and stair cleanliness and lighting", "bn": "প্রবেশপথ, করিডোর ও সিঁড়ির পরিচ্ছন্নতা ও আলো পরীক্ষা করুন", "std": ""}, {"id": "bu-l2-d-s1", "ko": "복도·로비 조명 점등 및 파손 상태 확인", "en": "Check corridor/lobby lights and damage", "bn": "করিডোর ও লবির আলো জ্বলছে কি না এবং ক্ষতি দেখুন", "std": ""}, {"id": "bu-l2-d-s2", "ko": "방화문·피난계단·승강기 홀 청결 및 장애물 확인", "en": "Check fire doors, stairs and elevator lobby cleanliness/obstacles", "bn": "ফায়ার ডোর, সিঁড়ি ও লিফট লবির পরিচ্ছন্নতা ও বাধা দেখুন", "std": ""}], "monthly": [{"id": "bu-l2-m-c1", "ko": "공용 배관 압력·밸브 및 옥상 방수 상태 점검", "en": "Check common pipe pressure, valves and roof waterproofing", "bn": "কমন পাইপের প্রেশার, ভালভ ও ছাদের ওয়াটারপ্রুফিং পরীক্ষা করুন", "std": "3–4 bar"}, {"id": "bu-l2-m-s1", "ko": "공용부 조명·스위치·콘센트 점검 및 전구 교체", "en": "Check common lights/switches/sockets and replace bulbs", "bn": "কমন এরিয়ার লাইট, সুইচ, সকেট পরীক্ষা ও বাল্ব বদল করুন", "std": ""}, {"id": "bu-l2-m-s2", "ko": "공용부 누수·도장·타일 파손 및 미끄럼 점검", "en": "Check common leaks, paint, tile damage and slips", "bn": "কমন এরিয়ায় লিক, রং, টাইলসের ক্ষতি ও পিছলানো দেখুন", "std": ""}], "quarterly": [{"id": "bu-l2-q-c1", "ko": "분기 승강기 정기검사 유효일·안전점검 확인", "en": "Check elevator statutory inspection validity and safety", "bn": "লিফটের নিয়মিত পরিদর্শনের মেয়াদ ও নিরাপত্তা পরীক্ষা করুন", "std": "유효기간 내"}, {"id": "bu-l2-q-s1", "ko": "공용 배관·소화전·방화셔터 작동 점검", "en": "Check common pipes, hydrants and fire shutter", "bn": "কমন পাইপ, হাইড্র্যান্ট ও ফায়ার শাটার পরীক্ষা করুন", "std": ""}, {"id": "bu-l2-q-s2", "ko": "옥상 방수·배수구·외벽 타일 점검", "en": "Check roof waterproofing, drains and facade tiles", "bn": "ছাদের ওয়াটারপ্রুফিং, ড্রেন ও বাইরের টাইলস পরীক্ষা করুন", "std": ""}], "yearly": [{"id": "bu-l2-y-c1", "ko": "연간 건축·설비 종합점검 및 장기 수선 계획 갱신", "en": "Annual building/system inspection and long-term repair plan", "bn": "বার্ষিক ভবন ও সিস্টেম পরিদর্শন এবং দীর্ঘমেয়াদি মেরামত পরিকল্পনা হালনাগাদ", "std": ""}, {"id": "bu-l2-y-s1", "ko": "공용부 전수 점검·도장·방수 보수 계획", "en": "Full common-area inspection and paint/waterproofing plan", "bn": "সব কমন এরিয়া পরিদর্শন ও রং-ওয়াটারপ্রুফিং পরিকল্পনা", "std": ""}, {"id": "bu-l2-y-s2", "ko": "공용 소방·피난설비 정밀점검 및 표지 갱신", "en": "Precision check of common fire/evacuation systems and signs", "bn": "কমন ফায়ার ও ইভাকুয়েশন সিস্টেম নিখুঁত পরীক্ষা ও সাইন হালনাগাদ", "std": ""}]}, "bu-l3": {"daily": [{"id": "bu-l3-d-c1", "ko": "세대·공용부 누수·누전·이상음 징후 순찰", "en": "Patrol households/common areas for leaks, short circuits and noise", "bn": "বাসা ও কমন এরিয়ায় লিক, কারেন্ট লিক ও অস্বাভাবিক শব্দের লক্ষণ দেখুন", "std": ""}, {"id": "bu-l3-d-c2", "ko": "건물 출입구·복도·계단 청결 및 조명 확인", "en": "Check entrance, corridor and stair cleanliness and lighting", "bn": "প্রবেশপথ, করিডোর ও সিঁড়ির পরিচ্ছন্নতা ও আলো পরীক্ষা করুন", "std": ""}, {"id": "bu-l3-d-s1", "ko": "승강기 운행·문 개폐·비상통화 상태 확인", "en": "Check elevator operation, door and emergency call", "bn": "লিফট চলা, দরজা ও ইমার্জেন্সি কল পরীক্ষা করুন", "std": ""}, {"id": "bu-l3-d-s2", "ko": "기계실 온도·환기·이상음·누수 여부 확인", "en": "Check machine room temperature, ventilation, noise and leaks", "bn": "মেশিন রুমের তাপমাত্রা, বাতাস চলাচল, শব্দ ও লিক দেখুন", "std": "≤40 ℃"}], "monthly": [{"id": "bu-l3-m-c1", "ko": "공용 배관 압력·밸브 및 옥상 방수 상태 점검", "en": "Check common pipe pressure, valves and roof waterproofing", "bn": "কমন পাইপের প্রেশার, ভালভ ও ছাদের ওয়াটারপ্রুফিং পরীক্ষা করুন", "std": "3–4 bar"}, {"id": "bu-l3-m-s1", "ko": "승강기 정기점검일·검사 스티커·기록 확인", "en": "Check elevator inspection schedule, sticker and log", "bn": "লিফট পরিদর্শনের তারিখ, স্টিকার ও লগ দেখুন", "std": "유효기간 내"}, {"id": "bu-l3-m-s2", "ko": "기계실 펌프·제어반·조명·소화기 상태 점검", "en": "Check machine room pump, panel, light and extinguisher", "bn": "মেশিন রুমের পাম্প, প্যানেল, আলো ও ফায়ার এক্সটিংগুইশার পরীক্ষা করুন", "std": ""}], "quarterly": [{"id": "bu-l3-q-c1", "ko": "분기 승강기 정기검사 유효일·안전점검 확인", "en": "Check elevator statutory inspection validity and safety", "bn": "লিফটের নিয়মিত পরিদর্শনের মেয়াদ ও নিরাপত্তা পরীক্ষা করুন", "std": "유효기간 내"}, {"id": "bu-l3-q-s1", "ko": "승강기 도어 센서·평탄도·비상정지 시험 확인", "en": "Check elevator door sensor, leveling and emergency stop", "bn": "লিফটের ডোর সেন্সর, লেভেলিং ও ইমার্জেন্সি স্টপ পরীক্ষা করুন", "std": ""}, {"id": "bu-l3-q-s2", "ko": "기계실 전기 절연·접지·환기팬 점검", "en": "Check machine room insulation, earth and exhaust fan", "bn": "মেশিন রুমের ইনসুলেশন, আর্থিং ও এক্সহস্ট ফ্যান পরীক্ষা করুন", "std": ""}], "yearly": [{"id": "bu-l3-y-c1", "ko": "연간 건축·설비 종합점검 및 장기 수선 계획 갱신", "en": "Annual building/system inspection and long-term repair plan", "bn": "বার্ষিক ভবন ও সিস্টেম পরিদর্শন এবং দীর্ঘমেয়াদি মেরামত পরিকল্পনা হালনাগাদ", "std": ""}, {"id": "bu-l3-y-s1", "ko": "승강기 법정 정기검사 수검 및 불합격 항목 보완", "en": "Statutory annual elevator inspection and remedy of failures", "bn": "আইন অনুযায়ী বার্ষিক লিফট পরিদর্শন ও ত্রুটি সংশোধন", "std": "연 1회"}, {"id": "bu-l3-y-s2", "ko": "기계실 설비 오버홀·승강기 부품 교체 계획", "en": "Machine room overhaul and elevator parts replacement plan", "bn": "মেশিন রুম ওভারহল ও লিফট পার্টস বদলের পরিকল্পনা করুন", "std": ""}]}}, "기타": {"ot-l1": {"daily": [{"id": "ot-l1-d-c1", "ko": "작업장 정리정돈 및 통행로·소화기 확보 확인", "en": "Check housekeeping, walkways and extinguisher access", "bn": "কাজের জায়গা গোছানো, চলার পথ ও ফায়ার এক্সটিংগুইশার প্রস্তুত আছে কি না দেখুন", "std": ""}, {"id": "ot-l1-d-c2", "ko": "당일 작업 위험요인·이상 상황 보고 여부 확인", "en": "Check daily hazard briefing and issue reporting", "bn": "দিনের কাজের ঝুঁকি ও সমস্যা রিপোর্ট হয়েছে কি না দেখুন", "std": ""}, {"id": "ot-l1-d-s1", "ko": "공구·자재 재고 및 출입 기록 확인", "en": "Check tool/material stock and in-out records", "bn": "টুল ও ম্যাটেরিয়ালের স্টক এবং ঢোকা-বের হওয়ার রেকর্ড দেখুন", "std": ""}, {"id": "ot-l1-d-s2", "ko": "창고 잠금·조명·환기·화재 위험물 보관 확인", "en": "Check store lock, lighting, ventilation and flammable storage", "bn": "স্টোরের তালা, আলো, বাতাস চলাচল ও আগুনে ঝুঁকিপূর্ণ পণ্য রাখা দেখুন", "std": ""}], "monthly": [{"id": "ot-l1-m-c1", "ko": "월간 유지보수 이력·반복 고장 키워드 분석", "en": "Monthly maintenance history and repeat-fault keyword review", "bn": "মাসিক রক্ষণাবেক্ষণ ইতিহাস ও বারবার হওয়া ত্রুটির বিশ্লেষণ করুন", "std": ""}, {"id": "ot-l1-m-s1", "ko": "공구·장비 대장 대조 및 파손·분실 확인", "en": "Reconcile tool/equipment register for damage or loss", "bn": "টুল ও যন্ত্রপাতির তালিকা মিলিয়ে ক্ষতি ও হারানো পরীক্ষা করুন", "std": ""}, {"id": "ot-l1-m-s2", "ko": "소모품·예비품 최소 재고 확인 및 보충 요청", "en": "Check consumables/spares minimum stock and request refill", "bn": "সামগ্রী ও স্পেয়ার পার্টসের ন্যূনতম স্টক দেখে চাহিদা জানান", "std": ""}], "quarterly": [{"id": "ot-l1-q-c1", "ko": "분기 설비 대장·배치도 최신화 상태 점검", "en": "Quarterly equipment register and site map update check", "bn": "ত্রৈমাসিক যন্ত্রপাতির তালিকা ও সাইট ম্যাপ হালনাগাদ পরীক্ষা করুন", "std": ""}, {"id": "ot-l1-q-s1", "ko": "창고 선반·적재 안전·소화기·전기 상태 점검", "en": "Check racking, stacking safety, extinguisher and electrics", "bn": "র্যাক, মালপত্র রাখার নিরাপত্তা, ফায়ার এক্সটিংগুইশার ও বিদ্যুৎ পরীক্ষা করুন", "std": ""}, {"id": "ot-l1-q-s2", "ko": "불용품·폐자재 정리 및 재고 실사", "en": "Clear obsolete/scrap items and count stock", "bn": "অপ্রয়োজনীয় ও বর্জ্য মালামাল সরানো এবং স্টক গণনা করুন", "std": ""}], "yearly": [{"id": "ot-l1-y-c1", "ko": "연간 PM 리포트·법정검사 일정 및 장기 수선 계획 수립", "en": "Annual PM report, statutory inspection schedule and long-term repair plan", "bn": "বার্ষিক পিএম রিপোর্ট, আইনি পরিদর্শনের সময়সূচি ও দীর্ঘমেয়াদি মেরামত পরিকল্পনা তৈরি", "std": ""}, {"id": "ot-l1-y-s1", "ko": "창고 연간 재고 실사·장부 마감 및 설비 개선", "en": "Annual stock take, ledger closing and improvement", "bn": "বার্ষিক স্টক গণনা, খাতা বন্ধ ও ব্যবস্থার উন্নতি করুন", "std": ""}, {"id": "ot-l1-y-s2", "ko": "공구·장비 정밀 점검 및 노후 공구 교체", "en": "Precision inspection of tools/equipment and replacement", "bn": "টুল ও যন্ত্রপাতির সূক্ষ্ম পরীক্ষা ও পুরনো টুল বদল করুন", "std": ""}]}, "ot-l2": {"daily": [{"id": "ot-l2-d-c1", "ko": "작업장 정리정돈 및 통행로·소화기 확보 확인", "en": "Check housekeeping, walkways and extinguisher access", "bn": "কাজের জায়গা গোছানো, চলার পথ ও ফায়ার এক্সটিংগুইশার প্রস্তুত আছে কি না দেখুন", "std": ""}, {"id": "ot-l2-d-c2", "ko": "당일 작업 위험요인·이상 상황 보고 여부 확인", "en": "Check daily hazard briefing and issue reporting", "bn": "দিনের কাজের ঝুঁকি ও সমস্যা রিপোর্ট হয়েছে কি না দেখুন", "std": ""}, {"id": "ot-l2-d-s1", "ko": "TBM(작업 전 안전점검)·작업 허가서 확인", "en": "Check TBM (pre-task briefing) and work permit", "bn": "টিবিএম (কাজের আগে নিরাপত্তা ব্রিফিং) ও ওয়ার্ক পারমিট দেখুন", "std": ""}, {"id": "ot-l2-d-s2", "ko": "안전모·장갑·안전화·보안경 착용 상태 점검", "en": "Check helmet, gloves, boots and goggles are worn", "bn": "হেলমেট, গ্লাভস, বুট ও গগলস পরা আছে কি না দেখুন", "std": ""}], "monthly": [{"id": "ot-l2-m-c1", "ko": "월간 유지보수 이력·반복 고장 키워드 분석", "en": "Monthly maintenance history and repeat-fault keyword review", "bn": "মাসিক রক্ষণাবেক্ষণ ইতিহাস ও বারবার হওয়া ত্রুটির বিশ্লেষণ করুন", "std": ""}, {"id": "ot-l2-m-s1", "ko": "LOTO(잠금·표찰) 장비·자물쇠 수량 및 기록 점검", "en": "Check LOTO device/lock count and records", "bn": "লটো (লকআউট-ট্যাগআউট) যন্ত্র, তালা ও রেকর্ড পরীক্ষা করুন", "std": ""}, {"id": "ot-l2-m-s2", "ko": "소화기·응급함·구명 장비 비치 상태 확인", "en": "Check extinguisher, first-aid kit and rescue gear", "bn": "ফায়ার এক্সটিংগুইশার, ফার্স্ট এইড বক্স ও উদ্ধার সরঞ্জাম দেখুন", "std": ""}], "quarterly": [{"id": "ot-l2-q-c1", "ko": "분기 설비 대장·배치도 최신화 상태 점검", "en": "Quarterly equipment register and site map update check", "bn": "ত্রৈমাসিক যন্ত্রপাতির তালিকা ও সাইট ম্যাপ হালনাগাদ পরীক্ষা করুন", "std": ""}, {"id": "ot-l2-q-s1", "ko": "추락 방지·가설 전기·용접 작업 안전 점검", "en": "Check fall protection, temporary electrics and welding safety", "bn": "পড়ে যাওয়া প্রতিরোধ, অস্থায়ী বিদ্যুৎ ও ওয়েল্ডিং নিরাপত্তা পরীক্ষা করুন", "std": ""}, {"id": "ot-l2-q-s2", "ko": "밀폐공간(저수조·탱크) 작업 허가 및 산소농도 확인", "en": "Check confined-space permit and oxygen level", "bn": "বদ্ধ জায়গায় (ট্যাংক) কাজের পারমিট ও অক্সিজেনের মাত্রা দেখুন", "std": "O₂ 19.5–23.5%"}], "yearly": [{"id": "ot-l2-y-c1", "ko": "연간 PM 리포트·법정검사 일정 및 장기 수선 계획 수립", "en": "Annual PM report, statutory inspection schedule and long-term repair plan", "bn": "বার্ষিক পিএম রিপোর্ট, আইনি পরিদর্শনের সময়সূচি ও দীর্ঘমেয়াদি মেরামত পরিকল্পনা তৈরি", "std": ""}, {"id": "ot-l2-y-s1", "ko": "연간 안전교육 이수·자격증 유효성 점검", "en": "Check annual safety training and certificate validity", "bn": "বার্ষিক নিরাপত্তা প্রশিক্ষণ ও সার্টিফিকেটের বৈধতা পরীক্ষা করুন", "std": ""}, {"id": "ot-l2-y-s2", "ko": "비상대응 훈련·대피로 점검 및 안전 장비 교체", "en": "Emergency drill, evacuation route check and gear replacement", "bn": "জরুরি ড্রিল, বের হওয়ার পথ পরীক্ষা ও নিরাপত্তা সরঞ্জাম বদল", "std": ""}]}, "ot-l3": {"daily": [{"id": "ot-l3-d-c1", "ko": "작업장 정리정돈 및 통행로·소화기 확보 확인", "en": "Check housekeeping, walkways and extinguisher access", "bn": "কাজের জায়গা গোছানো, চলার পথ ও ফায়ার এক্সটিংগুইশার প্রস্তুত আছে কি না দেখুন", "std": ""}, {"id": "ot-l3-d-c2", "ko": "당일 작업 위험요인·이상 상황 보고 여부 확인", "en": "Check daily hazard briefing and issue reporting", "bn": "দিনের কাজের ঝুঁকি ও সমস্যা রিপোর্ট হয়েছে কি না দেখুন", "std": ""}, {"id": "ot-l3-d-s1", "ko": "차량·발전기·압축기 외관·누유·이상음 확인", "en": "Check vehicle/generator/compressor exterior, leaks and noise", "bn": "গাড়ি, জেনারেটর ও কম্প্রেসরের বাইরের অবস্থা, তেল লিক ও শব্দ দেখুন", "std": ""}, {"id": "ot-l3-d-s2", "ko": "장비 사용 일지·연료·키 관리 상태 확인", "en": "Check equipment log, fuel and key control", "bn": "যন্ত্রপাতির লগ, জ্বালানি ও চাবির ব্যবস্থাপনা দেখুন", "std": ""}], "monthly": [{"id": "ot-l3-m-c1", "ko": "월간 유지보수 이력·반복 고장 키워드 분석", "en": "Monthly maintenance history and repeat-fault keyword review", "bn": "মাসিক রক্ষণাবেক্ষণ ইতিহাস ও বারবার হওয়া ত্রুটির বিশ্লেষণ করুন", "std": ""}, {"id": "ot-l3-m-s1", "ko": "차량·장비 정기 소모품(오일·필터) 및 타이어 점검", "en": "Check vehicle/equipment consumables (oil/filter) and tires", "bn": "গাড়ি ও যন্ত্রের তেল-ফিল্টার এবং টায়ার পরীক্ষা করুন", "std": ""}, {"id": "ot-l3-m-s2", "ko": "예방점검 일정·법정검사 만료일 확인", "en": "Check PM schedule and statutory inspection expiry", "bn": "পিএম সময়সূচি ও আইনি পরিদর্শনের মেয়াদ দেখুন", "std": ""}], "quarterly": [{"id": "ot-l3-q-c1", "ko": "분기 설비 대장·배치도 최신화 상태 점검", "en": "Quarterly equipment register and site map update check", "bn": "ত্রৈমাসিক যন্ত্রপাতির তালিকা ও সাইট ম্যাপ হালনাগাদ পরীক্ষা করুন", "std": ""}, {"id": "ot-l3-q-s1", "ko": "발전기 무부하·부하 시운전 및 연료 점검", "en": "Generator no-load/load test run and fuel check", "bn": "জেনারেটরের লোড ছাড়া ও লোড দিয়ে টেস্ট এবং জ্বালানি পরীক্ষা করুন", "std": "30분 이상"}, {"id": "ot-l3-q-s2", "ko": "장비 안전장치(비상정지·경보) 작동 점검", "en": "Check equipment safety devices (e-stop, alarm)", "bn": "যন্ত্রপাতির নিরাপত্তা যন্ত্র (ইমার্জেন্সি স্টপ, অ্যালার্ম) পরীক্ষা করুন", "std": ""}], "yearly": [{"id": "ot-l3-y-c1", "ko": "연간 PM 리포트·법정검사 일정 및 장기 수선 계획 수립", "en": "Annual PM report, statutory inspection schedule and long-term repair plan", "bn": "বার্ষিক পিএম রিপোর্ট, আইনি পরিদর্শনের সময়সূচি ও দীর্ঘমেয়াদি মেরামত পরিকল্পনা তৈরি", "std": ""}, {"id": "ot-l3-y-s1", "ko": "차량·장비 종합 정비·법정검사 수검", "en": "Full vehicle/equipment service and statutory inspection", "bn": "গাড়ি ও যন্ত্রপাতির পূর্ণ সার্ভিসিং ও আইনি পরিদর্শন", "std": "연 1회"}, {"id": "ot-l3-y-s2", "ko": "공용 설비(정수·조명·통신) 연간 종합 점검", "en": "Annual check of shared systems (water, lighting, comms)", "bn": "সাধারণ ব্যবস্থা (পানি, আলো, যোগাযোগ) বার্ষিক পরীক্ষা করুন", "std": ""}]}}}};</script>
+<script>
+(function(){
+  'use strict';
+  var D = window.PM_TCN_DATA;
+  var CONFIG = { sheetUrl: 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec' };
+  var SHEET_URL = String(CONFIG.sheetUrl || '').trim();
+  var LS_NAME = 'bncp-pm-tcn-name-v1';
+  var LS_QUEUE = 'bncp-pm-tcn-queue-v2';
+  var LS_LANG = 'bncp-pm-tcn-lang-v1';
+
+  function $(s){ return document.querySelector(s); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function baghdadToday(){
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Baghdad', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+    } catch(e){
+      var d = new Date(Date.now() + 3 * 3600 * 1000);
+      return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+    }
+  }
+  function fmtDT(iso){
+    if(!iso) return '—';
+    try {
+      var d = new Date(iso); if(isNaN(d.getTime())) return String(iso);
+      var p = {};
+      new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Baghdad', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }).formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
+      return p.year + '-' + p.month + '-' + p.day + ' ' + (p.hour === '24' ? '00' : p.hour) + ':' + p.minute;
+    } catch(e){ return String(iso).slice(0, 16).replace('T', ' '); }
+  }
+  function uid(){ return 'tcn-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9); }
+
+  /* ---------- 문구 (EN · BN 병기 기본, KR 토글) ---------- */
+  var TXT = {
+    hTitle:{en:'PM Field Checklist', bn:'পিএম ফিল্ড চেকলিস্ট', ko:'PM 현장 점검 체크리스트'},
+    hSub:{en:'Bismayah Camp · Preventive Maintenance (TCN)', bn:'বিসমায়াহ ক্যাম্প · প্রতিরোধমূলক রক্ষণাবেক্ষণ (টিসিএন)', ko:'비스마야 캠프 · 예방보전(PM) 현장 체크리스트'},
+    inspector:{en:'Inspector Name', bn:'পরিদর্শকের নাম', ko:'점검자 이름'},
+    inspectorPh:{en:'e.g. Rahim Uddin', bn:'যেমন: রহিম উদ্দিন', ko:'예: Rahim Uddin'},
+    date:{en:'Date', bn:'তারিখ', ko:'점검 날짜'},
+    part:{en:'Part', bn:'বিভাগ', ko:'파트'},
+    cycle:{en:'Cycle', bn:'সময়কাল', ko:'주기'},
+    location:{en:'Location', bn:'জায়গা', ko:'장소'},
+    zone:{en:'Zone', bn:'জোন', ko:'구역'},
+    building:{en:'Building / No.', bn:'বিল্ডিং / নম্বর', ko:'건물 / 동·호수'},
+    buildingPh:{en:'e.g. B-30 · T1 No.4', bn:'যেমন: B-30 · T1 No.4', ko:'예: B-30 · T1 No.4'},
+    locType:{en:'Location type', bn:'স্থানের ধরন', ko:'장소 유형'},
+    checklist:{en:'Detailed Checklist', bn:'বিস্তারিত চেকলিস্ট', ko:'세부 점검 항목'},
+    measurePh:{en:'Measured value', bn:'পরিমাপকৃত মান', ko:'측정값'},
+    memoPh:{en:'Memo / action', bn:'মন্তব্য / ব্যবস্থা', ko:'메모 / 조치'},
+    remarks:{en:'Remarks', bn:'মন্তব্য', ko:'전체 비고'},
+    remarksPh:{en:'Optional — issues found, action taken', bn:'ঐচ্ছিক — সমস্যা ও নেওয়া ব্যবস্থা', ko:'선택 — 이상 내용·조치 사항'},
+    submit:{en:'Submit Checklist', bn:'জমা দিন', ko:'체크리스트 제출'},
+    sending:{en:'Sending…', bn:'পাঠানো হচ্ছে…', ko:'전송 중…'},
+    prog:{en:'{a} / {t} checked', bn:'{a} / {t} পরীক্ষা হয়েছে', ko:'{a} / {t}항목 체크'},
+    progLegend:{en:'Tap OK / NG / N/A on each item. Unanswered items are saved as In progress.', bn:'প্রতিটি আইটেমে OK / NG / N/A চাপুন। না দেওয়া আইটেম “চলমান” হিসেবে জমা হবে।', ko:'항목마다 OK / NG / N/A 원탭 체크 · 미입력 항목이 있으면 “진행 중”으로 저장됩니다.'},
+    errName:{en:'Enter inspector name.', bn:'পরিদর্শকের নাম লিখুন।', ko:'점검자 이름을 입력하세요.'},
+    errNoItems:{en:'Check at least one item (OK / NG / N/A).', bn:'অন্তত একটি আইটেম পরীক্ষা করুন (OK / NG / N/A)।', ko:'항목을 최소 1개 이상 OK / NG / N/A로 체크하세요.'},
+    partialWarn:{en:'{n} item(s) not checked — will be saved as In progress.', bn:'{n} টি আইটেম পরীক্ষা হয়নি — “চলমান” হিসেবে জমা হবে।', ko:'{n}개 항목이 비어 있어 “진행 중”으로 저장됩니다.'},
+    submittedTitle:{en:'Checklist submitted', bn:'চেকলিস্ট জমা হয়েছে', ko:'점검 기록이 제출되었습니다'},
+    submittedSub:{en:'Appears on the PM dashboard automatically', bn:'পিএম ড্যাশবোর্ডে স্বয়ংক্রিয়ভাবে দেখা যাবে', ko:'PM 종합창에 자동으로 반영됩니다'},
+    rcId:{en:'Submission No.', bn:'জমা নম্বর', ko:'제출번호'},
+    rcTime:{en:'Submitted at', bn:'জমার সময়', ko:'제출 시각'},
+    rcInspector:{en:'Inspector', bn:'পরিদর্শক', ko:'점검자'},
+    rcDate:{en:'Date', bn:'তারিখ', ko:'점검일'},
+    rcPart:{en:'Part', bn:'বিভাগ', ko:'파트'},
+    rcCycle:{en:'Cycle', bn:'সময়কাল', ko:'주기'},
+    rcPlace:{en:'Place', bn:'স্থান', ko:'장소'},
+    rcSummary:{en:'Summary', bn:'সারসংক্ষেপ', ko:'결과 요약'},
+    rcStatus:{en:'Status', bn:'অবস্থা', ko:'판정'},
+    rcRemarks:{en:'Remarks', bn:'মন্তব্য', ko:'비고'},
+    again:{en:'Register another', bn:'আরেকটি নিবন্ধন করুন', ko:'다른 점검 등록'},
+    stDone:{en:'All OK · Done', bn:'সব ঠিক · সম্পন্ন', ko:'모두 양호 · 완료'},
+    stIssue:{en:'Issue found · NG', bn:'সমস্যা পাওয়া গেছে · এনজি', ko:'이상 발견 · NG'},
+    stProgress:{en:'Partially checked · In progress', bn:'আংশিক পরীক্ষা · চলমান', ko:'일부만 입력 · 진행 중'},
+    queueBanner:{en:'{n} pending submission(s) on this phone — will be sent automatically.', bn:'{n} টি জমা অপেক্ষমাণ — স্বয়ংক্রিয়ভাবে পাঠানো হবে।', ko:'{n}건이 이 폰의 전송 대기열에 있습니다. 연결되면 자동으로 전송됩니다.'},
+    queueRetry:{en:'Send now', bn:'এখনই পাঠান', ko:'지금 재전송'},
+    queueSaved:{en:'Saved to the pending queue on this phone.', bn:'এই ফোনের অপেক্ষমাণ তালিকায় সংরক্ষিত হয়েছে।', ko:'이 폰의 전송 대기열에 저장했습니다.'},
+    queueOld:{en:'The server is an older Code.gs (no submitInspection yet). Deploy the new version, then tap “Send now”.', bn:'সার্ভারটি পুরনো Code.gs — নতুন সংস্করণ ডিপ্লয় করে “এখনই পাঠান” চাপুন।', ko:'서버(Code.gs)가 아직 구버전입니다. 새 버전을 배포한 뒤 “지금 재전송”을 눌러 주세요.'},
+    queueFlushed:{en:'Pending submissions sent ({n}).', bn:'অপেক্ষমাণ জমা পাঠানো হয়েছে ({n})।', ko:'대기열 {n}건을 전송했습니다.'},
+    errSend:{en:'Could not send the checklist.', bn:'চেকলিস্ট পাঠানো যায়নি।', ko:'체크리스트를 제출하지 못했습니다.'},
+    netReady:{en:'Ready · {n} items', bn:'প্রস্তুত · {n} আইটেম', ko:'준비됨 · {n}항목'},
+    netSending:{en:'Sending…', bn:'পাঠানো হচ্ছে…', ko:'전송 중…'},
+    netSent:{en:'Submitted ✓', bn:'জমা হয়েছে ✓', ko:'제출 완료 ✓'},
+    netQueued:{en:'Offline · saved in queue ({n})', bn:'অফলাইন · তালিকায় সংরক্ষিত ({n})', ko:'오프라인 · 대기열 저장 ({n})'},
+    langName:{en:'English + বাংলা', bn:'English + বাংলা', ko:'한국어'},
+    rcFoot:{en:'BNCP Camp Maintenance · TCN PM Field Input', bn:'বিএনসিপি ক্যাম্প রক্ষণাবেক্ষণ · টিসিএন পিএম ফিল্ড ইনপুট', ko:'BNCP 캠프 Maintenance · TCN PM 현장 입력'},
+    footTxt:{en:'BNCP Camp Maintenance · TCN PM Field Input', bn:'বিএনসিপি ক্যাম্প রক্ষণাবেক্ষণ · টিসিএন পিএম ফিল্ড ইনপুট', ko:'BNCP 캠프 Maintenance · TCN PM 현장 입력'}
+  };
+
+  var st = {
+    lang: 'bi', part: D.parts[0].key, cycle: 'daily', zone: D.zones[0], loc: '',
+    inspector: '', date: baghdadToday(), building: '', remarks: '',
+    results: {}, values: {}, memos: {}, busy: false
+  };
+  try {
+    var sl = localStorage.getItem(LS_LANG); if(sl === 'bi' || sl === 'kr') st.lang = sl;
+    var sn = localStorage.getItem(LS_NAME); if(sn) st.inspector = sn;
+  } catch(e){}
+
+  /* URL 파라미터 프리필 (메인 모달의 "+ 점검 기록 작성" 링크) */
+  try {
+    var q = new URLSearchParams(location.search);
+    var qp = q.get('part'); if(qp && partByKey(qp)) st.part = qp;
+    var qc = q.get('cycle'); if(qc && cycleByKey(qc)) st.cycle = qc;
+    var qz = q.get('zone'); if(qz && D.zones.indexOf(qz) >= 0) st.zone = qz;
+    var ql = q.get('loc'); var qlocs = D.locations[st.part] || [];
+    if(ql && qlocs.some(function(l){ return l.id === ql; })) st.loc = ql;
+  } catch(e){}
+  if(!st.loc){ var firstLocs = D.locations[st.part] || []; st.loc = firstLocs.length ? firstLocs[0].id : ''; }
+
+  function partByKey(k){ for(var i=0;i<D.parts.length;i++) if(D.parts[i].key === k) return D.parts[i]; return null; }
+  function cycleByKey(k){ for(var i=0;i<D.cycles.length;i++) if(D.cycles[i].key === k) return D.cycles[i]; return null; }
+  function locsFor(part){ return D.locations[part] || []; }
+  function locById(part, id){ var a = locsFor(part); for(var i=0;i<a.length;i++) if(a[i].id === id) return a[i]; return null; }
+  function itemsFor(){ var p = D.checklists[st.part] || {}; var l = p[st.loc] || {}; return l[st.cycle] || []; }
+  function zoneName(z){ return (D.zoneEn && D.zoneEn[z]) ? D.zoneEn[z] + (st.lang === 'kr' ? '' : '') : z; }
+  function zoneLabel(z){
+    var en = (D.zoneEn && D.zoneEn[z]) ? D.zoneEn[z] : z;
+    if(st.lang === 'kr') return z;
+    if(en !== z) return en + ' (' + z + ')';
+    return z;
+  }
+
+  /* ---------- i18n 렌더 도우미 ---------- */
+  function tx(key, vars){
+    var o = TXT[key] || { en:key, bn:'', ko:key };
+    var out;
+    if(st.lang === 'kr') out = o.ko;
+    else out = esc(o.en) + (o.bn ? '<span class="bn">' + esc(o.bn) + '</span>' : '');
+    if(vars){ Object.keys(vars).forEach(function(k){ out = out.split('{' + k + '}').join(esc(vars[k])); }); }
+    return out;
+  }
+  function txPlain(key, vars){
+    var o = TXT[key] || { en:key, bn:'', ko:key };
+    var out = st.lang === 'kr' ? o.ko : (o.en + (o.bn ? ' · ' + o.bn : ''));
+    if(vars){ Object.keys(vars).forEach(function(k){ out = out.split('{' + k + '}').join(vars[k]); }); }
+    return out;
+  }
+  function labHtml(key){
+    var o = TXT[key] || {};
+    if(st.lang === 'kr') return '<b>' + esc(o.ko || key) + '</b><span class="ko">' + esc(o.en || '') + '</span>';
+    return '<b>' + esc(o.en || key) + '</b><span class="bn">' + esc(o.bn || '') + '</span>';
+  }
+  function plainLabel(key){
+    var o = TXT[key] || {};
+    return st.lang === 'kr' ? (o.ko || key) : ((o.en || key) + ' · ' + (o.bn || ''));
+  }
+  function partLabel(p){ return st.lang === 'kr' ? p.key : (p.en + ' · ' + p.bn); }
+  function cycleLabel(c){ return st.lang === 'kr' ? c.ko : (c.en + ' · ' + c.bn); }
+  function locLabel(l){ return st.lang === 'kr' ? l.ko : (l.en + ' · ' + l.bn); }
+
+  function applyStatic(){
+    document.documentElement.lang = st.lang === 'kr' ? 'ko' : 'en';
+    $('#hTitle').textContent = st.lang === 'kr' ? TXT.hTitle.ko : TXT.hTitle.en;
+    $('#hSub').textContent = st.lang === 'kr' ? TXT.hSub.ko : (TXT.hSub.en + ' · ' + TXT.hSub.bn);
+    var lb = $('#langBtn');
+    lb.className = 'lang-btn' + (st.lang === 'kr' ? ' on' : '');
+    lb.setAttribute('aria-pressed', st.lang === 'kr' ? 'true' : 'false');
+    lb.textContent = 'KR';
+    lb.title = st.lang === 'kr' ? 'Switch to English + বাংলা' : '한국어로 보기';
+
+    $('#labInspector').innerHTML = labHtml('inspector');
+    $('#labDate').innerHTML = labHtml('date');
+    $('#labPart').innerHTML = labHtml('part');
+    $('#labCycle').innerHTML = labHtml('cycle');
+    $('#labLoc').innerHTML = labHtml('location');
+    $('#labChecklist').innerHTML = labHtml('checklist');
+    $('#labRemarks').innerHTML = labHtml('remarks');
+    $('#flabZone').innerHTML = tx('zone');
+    $('#flabBuilding').innerHTML = tx('building');
+    $('#flabLocType').innerHTML = tx('locType');
+    $('#inspector').placeholder = txPlain('inspectorPh');
+    $('#building').placeholder = txPlain('buildingPh');
+    $('#remarks').placeholder = txPlain('remarksPh');
+    $('#progLegend').textContent = txPlain('progLegend');
+    $('#retryQueue').textContent = txPlain('queueRetry');
+    $('#againBtn').innerHTML = st.lang === 'kr' ? esc(TXT.again.ko) : (esc(TXT.again.en) + ' · <span class="bn">' + esc(TXT.again.bn) + '</span>');
+    $('#rcFoot').textContent = txPlain('rcFoot');
+    $('#footTxt').textContent = txPlain('footTxt');
+    $('#sendTx').innerHTML = st.busy ? esc(txPlain('sending')) : tx('submit');
+  }
+
+  function renderPartChips(){
+    $('#partChips').innerHTML = D.parts.map(function(p){
+      return '<button type="button" class="pchip' + (p.key === st.part ? ' on' : '') + '" data-part="' + esc(p.key) + '">'
+        + '<b>' + esc(st.lang === 'kr' ? p.key : p.en) + '</b>'
+        + '<span>' + esc(st.lang === 'kr' ? p.en : p.bn) + '</span></button>';
+    }).join('');
+  }
+  function renderCycleChips(){
+    $('#cycleChips').innerHTML = D.cycles.map(function(c){
+      return '<button type="button" class="cchip' + (c.key === st.cycle ? ' on' : '') + '" data-cycle="' + esc(c.key) + '">'
+        + '<b>' + esc(st.lang === 'kr' ? c.ko.replace(/ 점검$/, '') : c.en) + '</b>'
+        + '<span>' + esc(st.lang === 'kr' ? c.en : c.bn) + '</span></button>';
+    }).join('');
+  }
+  function renderSelects(){
+    var zSel = $('#zone');
+    var zHtml = D.zones.map(function(z){ return '<option value="' + esc(z) + '"' + (z === st.zone ? ' selected' : '') + '>' + esc(zoneLabel(z)) + '</option>'; }).join('');
+    zSel.innerHTML = zHtml;
+    var locs = locsFor(st.part);
+    if(!locs.some(function(l){ return l.id === st.loc; })) st.loc = locs.length ? locs[0].id : '';
+    var lSel = $('#locType');
+    lSel.innerHTML = locs.map(function(l){ return '<option value="' + esc(l.id) + '"' + (l.id === st.loc ? ' selected' : '') + '>' + esc(locLabel(l)) + '</option>'; }).join('');
+    $('#inspector').value = st.inspector;
+    $('#date').value = st.date;
+    $('#building').value = st.building;
+    $('#remarks').value = st.remarks;
+  }
+  function itemTextHtml(it){
+    if(st.lang === 'kr'){
+      return '<b>' + esc(it.ko) + '</b><span class="bn">' + esc(it.en) + '</span>';
+    }
+    return '<b>' + esc(it.en) + '</b><span class="bn">' + esc(it.bn) + '</span>';
+  }
+  function renderChecklist(){
+    var items = itemsFor();
+    $('#chkCount').textContent = items.length + (st.lang === 'kr' ? '항목' : ' items');
+    $('#chkList').innerHTML = items.map(function(it, i){
+      var r = st.results[it.id] || '';
+      var val = st.values[it.id] || '';
+      var memo = st.memos[it.id] || '';
+      return '<div class="ci' + (r ? ' ' + r : '') + '" data-item="' + esc(it.id) + '">'
+        + '<div class="ci-head"><span class="ci-num">' + (i + 1) + '</span>'
+        + '<div class="ci-tx">' + itemTextHtml(it) + (it.std ? '<span class="std">' + esc(it.std) + '</span>' : '') + '</div></div>'
+        + '<div class="ci-res" role="group" aria-label="Result">'
+        +   '<button type="button" class="rb ok' + (r === 'ok' ? ' on' : '') + '" data-res="ok" aria-pressed="' + (r === 'ok') + '">OK</button>'
+        +   '<button type="button" class="rb ng' + (r === 'ng' ? ' on' : '') + '" data-res="ng" aria-pressed="' + (r === 'ng') + '">NG</button>'
+        +   '<button type="button" class="rb na' + (r === 'na' ? ' on' : '') + '" data-res="na" aria-pressed="' + (r === 'na') + '">N/A</button>'
+        + '</div>'
+        + '<div class="ci-extra">'
+        +   '<input class="mini" data-k="value" type="text" maxlength="60" placeholder="' + esc(txPlain('measurePh')) + '" value="' + esc(val) + '">'
+        +   '<input class="mini" data-k="memo" type="text" maxlength="200" placeholder="' + esc(txPlain('memoPh')) + '" value="' + esc(memo) + '">'
+        + '</div>'
+        + '</div>';
+    }).join('');
+    updateProgress();
+  }
+  function updateProgress(){
+    var items = itemsFor();
+    var answered = items.filter(function(it){ return !!st.results[it.id]; }).length;
+    var total = items.length;
+    $('#progTx').textContent = txPlain('prog', { a: answered, t: total });
+    $('#progBar').style.width = total ? Math.round(answered / total * 100) + '%' : '0%';
+    $('#sendTx').innerHTML = st.busy ? esc(txPlain('sending')) : tx('submit');
+    var sum = st.lang === 'kr'
+      ? (st.part + ' · ' + (cycleByKey(st.cycle) || {}).ko + ' · ' + (locById(st.part, st.loc) || {}).ko + ' — ' + answered + '/' + total + '항목')
+      : ((partByKey(st.part) || {}).en + ' · ' + (cycleByKey(st.cycle) || {}).en + ' · ' + (locById(st.part, st.loc) || {}).en + ' — ' + answered + '/' + total);
+    $('#sumLine').textContent = sum;
+  }
+
+  /* ---------- 네트워크 상태 · 대기열 ---------- */
+  function setNet(kind, txtKey, vars){
+    var el = $('#netState'); el.className = 'state' + (kind ? ' ' + kind : '');
+    $('#netTxt').textContent = txPlain(txtKey, vars);
+  }
+  function readQueue(){
+    try { var q = JSON.parse(localStorage.getItem(LS_QUEUE) || '[]'); return Array.isArray(q) ? q : []; } catch(e){ return []; }
+  }
+  function saveQueue(q){ try { localStorage.setItem(LS_QUEUE, JSON.stringify(q)); } catch(e){} }
+  function updateQueueBox(){
+    var q = readQueue();
+    var box = $('#queueBox');
+    if(!q.length){ box.hidden = true; return; }
+    box.hidden = false;
+    var t = TXT.queueBanner;
+    var txt = st.lang === 'kr' ? t.ko.replace('{n}', q.length) : (t.en.replace('{n}', q.length) + ' ');
+    $('#queueTxt').innerHTML = '<span>' + esc(txt) + '</span>' + (st.lang === 'kr' ? '' : '<span class="bn">' + esc(t.bn.replace('{n}', q.length)) + '</span>');
+    if(!st.busy) setNet('', 'netQueued', { n: q.length });
+  }
+
+  function postJson(payload){
+    return fetch(SHEET_URL, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) })
+      .then(function(res){
+        return res.json().catch(function(){ var pe = new Error('network'); pe.code = 'NET'; throw pe; });
+      })
+      .catch(function(err){
+        if(err && err.code === 'NET') throw err;
+        var ne = new Error('network'); ne.code = 'NET'; throw ne;
+      });
+  }
+
+  var flushing = false;
+  function flushQueue(){
+    if(flushing) return Promise.resolve();
+    var q = readQueue();
+    if(!q.length) return Promise.resolve();
+    flushing = true;
+    var sent = 0;
+    function next(i){
+      if(i >= q.length){
+        flushing = false;
+        if(sent > 0){
+          saveQueue(q.slice(i));
+          updateQueueBox();
+          setNet('ok', 'netReady', { n: itemsFor().length });
+          showErr('', '', '', true);
+          var msg = txPlain('queueFlushed', { n: sent });
+          $('#sumLine').textContent = msg;
+        } else flushing = false;
+        return;
+      }
+      return postJson(q[i]).then(function(data){
+        if(data && data.ok){
+          q.splice(i, 1); saveQueue(q); sent++;
+          return next(i);
+        }
+        if(data && /unknown action/i.test(String(data.error || ''))){ throw Object.assign(new Error(data.error), { code:'OLD_SERVER' }); }
+        // 검증 오류 등 영구 실패 → 대기열에서 제거하지 않고 중단
+        flushing = false;
+        updateQueueBox();
+        return;
+      }).catch(function(){
+        flushing = false;
+        updateQueueBox();
+      });
+    }
+    return next(0);
+  }
+
+  function showErr(titleKey, bodyText, extraKey, clear){
+    var el = $('#err');
+    if(clear){ el.className = 'err'; return; }
+    var t = TXT[titleKey] || { en:titleKey, bn:'', ko:titleKey };
+    var title = st.lang === 'kr' ? t.ko : t.en;
+    var bn = st.lang === 'kr' ? '' : t.bn;
+    $('#errT').textContent = title;
+    var body = bodyText || '';
+    if(extraKey){
+      var e = TXT[extraKey]; var ex = st.lang === 'kr' ? e.ko : e.en;
+      body = (body ? body + ' ' : '') + ex;
+      if(st.lang !== 'kr' && e.bn) body += ' · ' + e.bn;
+    }
+    $('#errB').innerHTML = esc(body) + (bn ? '<span class="bn">' + esc(bn) + '</span>' : '');
+    el.className = 'err on';
+  }
+
+  function setBusy(b){
+    st.busy = b;
+    var btn = $('#sendBtn');
+    btn.disabled = b; btn.className = 'send' + (b ? ' busy' : '');
+    $('#sendTx').innerHTML = b ? esc(txPlain('sending')) : tx('submit');
+    if(b) setNet('', 'netSending');
+  }
+
+  function showReceipt(res){
+    $('#formView').hidden = true;
+    $('#bar').hidden = true;
+    var rc = $('#receipt'); rc.hidden = false; rc.className = 'wrap receipt on';
+    var stK = res.overallStatus === 'issue' ? 'ng' : (res.overallStatus === 'done' ? 'ok' : 'na');
+    var stKey = res.overallStatus === 'issue' ? 'stIssue' : (res.overallStatus === 'done' ? 'stDone' : 'stProgress');
+    $('#rcTitle').textContent = st.lang === 'kr' ? TXT.submittedTitle.ko : TXT.submittedTitle.en;
+    $('#rcSub').textContent = st.lang === 'kr' ? TXT.submittedSub.ko : (TXT.submittedSub.en + ' · ' + TXT.submittedSub.bn);
+    var p = partByKey(res.part) || { key: res.part, en: res.part, bn: '' };
+    var c = cycleByKey(res.cycle) || { key: res.cycle, ko: res.cycle, en: res.cycle, bn: '' };
+    var l = locById(res.part, res.locationType) || { ko: res.locationType, en: res.locationType, bn: '' };
+    var place = zoneLabel(res.zone) + (res.building ? ' · ' + res.building : '') + (res.locationType ? ' · ' + locLabel(l) : '');
+    function row(k, v){ return '<div class="r"><span>' + esc(txPlain(k)) + '</span><b>' + v + '</b></div>'; }
+    $('#rcBox').innerHTML = ''
+      + row('rcId', '<span class="pid">' + esc(res.submissionId || '—') + '</span>')
+      + row('rcTime', esc(fmtDT(res.submittedAt)))
+      + row('rcInspector', esc(res.inspectorName))
+      + row('rcDate', esc(res.date))
+      + row('rcPart', esc(st.lang === 'kr' ? p.key : p.en))
+      + row('rcCycle', esc(cycleLabel(c)))
+      + row('rcPlace', esc(place))
+      + row('rcSummary', 'OK ' + (res.okCount || 0) + ' · NG ' + (res.ngCount || 0) + ' · N/A ' + (res.naCount || 0) + ' / ' + (res.totalCount || (res.items || []).length))
+      + row('rcStatus', '<span class="rc-st ' + stK + '">' + esc(st.lang === 'kr' ? TXT[stKey].ko : TXT[stKey].en) + '</span>')
+      + (res.remarks ? row('rcRemarks', esc(res.remarks)) : '');
+    var items = res.items || [];
+    $('#rcItems').innerHTML = items.map(function(it){
+      var def = (D.checklists[res.part] || {})[res.locationType] && ((D.checklists[res.part][res.locationType] || {})[res.cycle] || []);
+      var found = null;
+      if(def){ for(var i=0;i<def.length;i++) if(def[i].id === it.id){ found = def[i]; break; } }
+      var label = found ? (st.lang === 'kr' ? found.ko : found.en) : it.id;
+      var r = it.result || '';
+      var extras = [it.value, it.memo].filter(function(x){ return x; }).join(' · ');
+      return '<div class="rc-it ' + esc(r) + '"><b>' + esc(r ? r.toUpperCase() : '—') + '</b>' + esc(label) + (extras ? ' (' + esc(extras) + ')' : '') + '</div>';
+    }).join('');
+    setNet('ok', 'netSent');
+    window.scrollTo(0, 0);
+  }
+
+  function resetForm(){
+    st.results = {}; st.values = {}; st.memos = {}; st.remarks = '';
+    $('#remarks').value = '';
+    $('#receipt').hidden = true; $('#receipt').className = 'wrap receipt';
+    $('#formView').hidden = false;
+    $('#bar').hidden = false;
+    renderChecklist();
+    setNet('', 'netReady', { n: itemsFor().length });
+    window.scrollTo(0, 0);
+  }
+
+  function submit(){
+    if(st.busy) return;
+    showErr('', '', '', true);
+    var name = String(st.inspector || '').trim();
+    if(!name){ showErr('errName'); try { $('#inspector').focus(); } catch(e){} return; }
+    var items = itemsFor();
+    var payloadItems = items.map(function(it){
+      return { id: it.id, result: st.results[it.id] || '', value: String(st.values[it.id] || '').trim(), memo: String(st.memos[it.id] || '').trim() };
+    });
+    var answered = payloadItems.filter(function(x){ return x.result; }).length;
+    if(!answered){ showErr('errNoItems'); return; }
+    try { localStorage.setItem(LS_NAME, name); } catch(e){}
+    var payload = {
+      action: 'submitInspection',
+      inspectorName: name,
+      date: st.date || baghdadToday(),
+      part: st.part,
+      cycle: st.cycle,
+      zone: st.zone,
+      building: String(st.building || '').trim(),
+      locationType: st.loc,
+      items: payloadItems,
+      remarks: String(st.remarks || '').trim(),
+      uid: uid()
+    };
+    setBusy(true);
+    postJson(payload).then(function(res){
+      setBusy(false);
+      if(res && res.ok && !res.duplicate){
+        showReceipt(res);
+        return;
+      }
+      if(res && res.ok && res.duplicate){
+        var total = payloadItems.length, ok = payloadItems.filter(function(x){ return x.result === 'ok'; }).length;
+        var ng = payloadItems.filter(function(x){ return x.result === 'ng'; }).length;
+        var na = payloadItems.filter(function(x){ return x.result === 'na'; }).length;
+        var ans = ok + ng + na;
+        showReceipt(Object.assign({}, payload, {
+          submissionId: 'DUPLICATE', submittedAt: new Date().toISOString(),
+          overallStatus: ng > 0 ? 'issue' : (ans < total ? 'progress' : 'done'),
+          okCount: ok, ngCount: ng, naCount: na, totalCount: total
+        }));
+        return;
+      }
+      if(res && res.error && /unknown action/i.test(String(res.error))){
+        var q = readQueue(); q.push(payload); saveQueue(q); updateQueueBox(); showErr('queueOld');
+        return;
+      }
+      // 서버 검증 오류 등
+      var msg = (res && (res.error || res.message)) || '';
+      showErr('errSend', msg);
+    }).catch(function(err){
+      setBusy(false);
+      if(err && err.code === 'NET'){
+        var q = readQueue(); q.push(payload); saveQueue(q); updateQueueBox(); showErr('queueSaved');
+      } else if(err && err.code === 'OLD_SERVER'){
+        var q2 = readQueue(); q2.push(payload); saveQueue(q2); updateQueueBox(); showErr('queueOld');
+      } else {
+        showErr('errSend', err && err.message ? err.message : '');
+      }
+    });
+  }
+
+  function renderAll(){
+    applyStatic();
+    renderPartChips();
+    renderCycleChips();
+    renderSelects();
+    renderChecklist();
+    updateQueueBox();
+    if(!st.busy && readQueue().length === 0) setNet('', 'netReady', { n: itemsFor().length });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $('#langBtn').addEventListener('click', function(){
+    st.lang = st.lang === 'kr' ? 'bi' : 'kr';
+    try { localStorage.setItem(LS_LANG, st.lang); } catch(e){}
+    renderAll();
+  });
+  $('#inspector').addEventListener('input', function(){
+    st.inspector = this.value;
+    try { localStorage.setItem(LS_NAME, st.inspector.trim()); } catch(e){}
+  });
+  $('#date').addEventListener('change', function(){ st.date = this.value || baghdadToday(); });
+  $('#building').addEventListener('input', function(){ st.building = this.value; });
+  $('#remarks').addEventListener('input', function(){ st.remarks = this.value; });
+  $('#zone').addEventListener('change', function(){ st.zone = this.value; updateProgress(); });
+  $('#locType').addEventListener('change', function(){
+    st.loc = this.value;
+    renderChecklist();
+    updateProgress();
+  });
+  $('#partChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-part]'); if(!b) return;
+    var np = b.getAttribute('data-part');
+    if(np === st.part) return;
+    st.part = np;
+    var ls = locsFor(st.part); st.loc = ls.length ? ls[0].id : '';
+    st.results = {}; st.values = {}; st.memos = {};
+    renderAll();
+  });
+  $('#cycleChips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-cycle]'); if(!b) return;
+    st.cycle = b.getAttribute('data-cycle');
+    st.results = {}; st.values = {}; st.memos = {};
+    renderCycleChips();
+    renderChecklist();
+    updateProgress();
+  });
+  $('#chkList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-res]'); if(!b) return;
+    var card = b.closest('.ci'); var id = card.getAttribute('data-item');
+    var res = b.getAttribute('data-res');
+    if(st.results[id] === res) delete st.results[id]; else st.results[id] = res;
+    var cur = st.results[id] || '';
+    card.className = 'ci' + (cur ? ' ' + cur : '');
+    var bs = card.querySelectorAll('[data-res]');
+    Array.prototype.forEach.call(bs, function(x){
+      var on = x.getAttribute('data-res') === cur;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updateProgress();
+  });
+  $('#chkList').addEventListener('input', function(e){
+    var t = e.target; if(!t || !t.getAttribute) return;
+    var card = t.closest('.ci'); if(!card) return;
+    var id = card.getAttribute('data-item'); var k = t.getAttribute('data-k');
+    if(k === 'value') st.values[id] = t.value;
+    else if(k === 'memo') st.memos[id] = t.value;
+  });
+  $('#sendBtn').addEventListener('click', submit);
+  $('#againBtn').addEventListener('click', resetForm);
+  $('#retryQueue').addEventListener('click', function(){ flushQueue(); });
+  window.addEventListener('online', function(){ flushQueue(); });
+  window.addEventListener('offline', function(){ updateQueueBox(); });
+
+  renderAll();
+  if(readQueue().length) flushQueue();
+  window.addEventListener('load', function(){
+    if(readQueue().length === 0){ setNet('', 'netReady', { n: itemsFor().length }); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -883,7 +883,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .rep-li-empty{font-size:12px;color:#8a8270;font-weight:700;padding:18px 8px;text-align:center}
 
 /* ===== v5: A4 리포트 시트 (화면 미리보기 = 인쇄 동일) ===== */
-.rep-sheet{--rs-scale:1;width:190mm;height:277mm;box-sizing:border-box;border:0.4mm solid #1f2a3a;background:#fff;color:#111;font-family:"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:calc(8.4pt * var(--rs-scale));line-height:1.32;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 34px rgba(9,25,50,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rep-sheet{--rs-scale:1;width:190mm;height:277mm;box-sizing:border-box;border:0.4mm solid #1f2a3a;background:#fff;color:#111;font-family:"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:calc(8.4pt * var(--rs-scale));line-height:1.32;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 34px rgba(9,25,50,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
 .rep-sheet.rs-t1{--rs-scale:.94}
 .rep-sheet.rs-t2{--rs-scale:.88}
 .rep-sheet.rs-t3{--rs-scale:.82}
@@ -899,25 +899,18 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .rs-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .rs-meta{flex:none;height:17mm}
 .rs-meta th{background:#f1f4f8;font-size:.8em;font-weight:800;color:#12315a;text-align:left;padding:0.4mm 1.4mm;border:0.25mm solid #333;letter-spacing:.1px;line-height:1.18}
-.rs-meta td{font-size:.95em;font-weight:600;padding:0.4mm 1.4mm;border:0.25mm solid #333;overflow-wrap:anywhere;line-height:1.22;vertical-align:middle}
+.rs-meta td{font-size:.95em;font-weight:600;padding:0.4mm 1.4mm;border:0.25mm solid #333;line-height:1.22;vertical-align:middle}
 .rs-desc{flex:none;height:8mm}
-.rs-desc th{width:34mm;background:#f1f4f8;font-size:.86em;font-weight:800;color:#12315a;text-align:left;padding:0.4mm 1.4mm;border:0.25mm solid #333;line-height:1.15}
-.rs-desc td{font-size:1.02em;font-weight:800;padding:0.4mm 1.5mm;border:0.25mm solid #333;overflow-wrap:anywhere;vertical-align:middle;line-height:1.25}
-.rs-main{flex:none;height:73mm;display:flex;align-items:stretch}
+.rs-desc th{width:55mm;background:#f1f4f8;font-size:.86em;font-weight:800;color:#12315a;text-align:left;padding:0.4mm 1.4mm;border:0.25mm solid #333;line-height:1.15}
+.rs-desc td{font-size:1.02em;font-weight:800;padding:0.4mm 1.5mm;border:0.25mm solid #333;vertical-align:middle;line-height:1.25}
+.rs-main{flex:none;height:62mm;display:flex;align-items:stretch}
 .rs-rows{flex:1;min-width:0;border-collapse:collapse;table-layout:fixed;height:100%}
-.rs-rows th{width:34mm;background:#f1f4f8;font-size:.86em;font-weight:800;color:#12315a;text-align:left;padding:0.6mm 1.4mm;border:0.25mm solid #333;vertical-align:middle;line-height:1.25}
-.rs-rows td{font-size:.97em;font-weight:600;padding:0.6mm 1.5mm;border:0.25mm solid #333;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.36}
-.rs-appr{flex:none;width:36mm;border:0.25mm solid #333;border-left:none;display:flex;flex-direction:column;min-height:0}
-.rs-appr-h{flex:none;background:#f1f4f8;border-bottom:0.25mm solid #333;text-align:center;font-size:.82em;font-weight:800;color:#12315a;padding:0.6mm 0;line-height:1.2}
-.rs-sign{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0.5mm;border-bottom:0.25mm solid #333;padding:0.5mm 1.2mm;min-height:0}
-.rs-sign:last-child{border-bottom:none}
-.rs-sign small{font-size:.76em;font-weight:800;color:#555;letter-spacing:.2px}
-.rs-sign b{font-size:.98em;font-weight:800;color:#111;min-height:3.4mm;text-align:center;overflow-wrap:anywhere;line-height:1.2}
-.rs-sign .rs-signline{width:70%;border-bottom:0.22mm solid #8a8a8a;height:2.6mm}
+.rs-rows th{width:55mm;background:#f1f4f8;font-size:.86em;font-weight:800;color:#12315a;text-align:left;padding:0.6mm 1.4mm;border:0.25mm solid #333;vertical-align:middle;line-height:1.25}
+.rs-rows td{font-size:.97em;font-weight:600;padding:0.6mm 1.5mm;border:0.25mm solid #333;vertical-align:top;white-space:pre-wrap;line-height:1.36}
 .rs-mats{flex:none}
 .rs-sec-h{background:#f1f4f8;font-size:.82em;font-weight:800;color:#12315a;text-align:left;padding:0.45mm 1.4mm;border:0.25mm solid #333;letter-spacing:.15px;line-height:1.2}
 .rs-subh{background:#fafbfd;font-size:.76em;font-weight:800;color:#333;text-align:center;padding:0.3mm 1mm;border:0.25mm solid #333;line-height:1.15}
-.rs-mat-t td{font-size:.9em;font-weight:600;padding:0.35mm 1.2mm;border:0.25mm solid #333;overflow-wrap:anywhere;line-height:1.22;height:4.5mm}
+.rs-mat-t td{font-size:.9em;font-weight:600;padding:0.35mm 1.2mm;border:0.25mm solid #333;line-height:1.22;height:4.5mm}
 .rs-mat-t td.c{text-align:center}
 .rs-photos{flex:1 1 auto;min-height:52mm;display:flex;flex-direction:column;min-width:0}
 .rs-photos-t{flex:none;background:#f1f4f8;font-size:.82em;font-weight:800;color:#12315a;padding:0.45mm 1.4mm;border:0.25mm solid #333;border-bottom:none;letter-spacing:.15px;line-height:1.2}
@@ -928,13 +921,13 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .rs-photo-img{flex:1;min-height:0;display:grid;place-items:center;background:#fbfbfb;border:0.2mm dashed #c2c2c2;overflow:hidden}
 .rs-photo-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 .rs-photo-img span{font-size:.84em;font-weight:800;color:#b0b0b0;letter-spacing:.4px}
-.rs-photo-cap{flex:none;font-size:.84em;font-weight:700;color:#222;padding-top:0.5mm;min-height:3.6mm;line-height:1.22;overflow-wrap:anywhere;white-space:pre-wrap}
+.rs-photo-cap{flex:none;font-size:.84em;font-weight:700;color:#222;padding-top:0.5mm;min-height:3.6mm;line-height:1.22;white-space:pre-wrap}
 .rs-remarks{flex:none;min-height:13mm}
-.rs-remarks th{width:34mm;background:#f1f4f8;font-size:.86em;font-weight:800;color:#12315a;text-align:left;padding:0.5mm 1.4mm;border:0.25mm solid #333;line-height:1.25}
-.rs-remarks td{font-size:.95em;font-weight:600;padding:0.5mm 1.5mm;border:0.25mm solid #333;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.36;vertical-align:top}
+.rs-remarks th{width:55mm;background:#f1f4f8;font-size:.86em;font-weight:800;color:#12315a;text-align:left;padding:0.5mm 1.4mm;border:0.25mm solid #333;line-height:1.25}
+.rs-remarks td{font-size:.95em;font-weight:600;padding:0.5mm 1.5mm;border:0.25mm solid #333;white-space:pre-wrap;line-height:1.36;vertical-align:top}
 .rs-foot-t{flex:none;height:10mm}
 .rs-foot-t th{background:#f1f4f8;font-size:.78em;font-weight:800;color:#12315a;text-align:center;padding:0.3mm 1mm;border:0.25mm solid #333;line-height:1.15}
-.rs-foot-t td{font-size:.95em;font-weight:700;text-align:center;padding:0.3mm 1mm;border:0.25mm solid #333;overflow-wrap:anywhere;vertical-align:middle;line-height:1.2}
+.rs-foot-t td{font-size:.95em;font-weight:700;text-align:center;padding:0.3mm 1mm;border:0.25mm solid #333;vertical-align:middle;line-height:1.2}
 
 @media screen and (max-width:900px){
   .rep-body{flex-direction:column;overflow:auto}
@@ -2646,7 +2639,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       materials: [{ name:'', spec:'', qty:'', note:'' }],
       crewCount: '', crewHours: '', crewNote: '',
       photos: [null, null, null, null],
-      writer: '', reviewer: '', approver: '', dueDate: '', doneDate: '', remarks: '',
+      writer: '', dueDate: '', doneDate: '', remarks: '',
       createdAt: '', updatedAt: ''
     };
   }
@@ -2711,7 +2704,8 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     var p = REP_PARTS[r.part] || REP_PARTS['전기'];
     var en = state.lang === 'en';
     var L = function(ko, enTxt){ return en ? enTxt : ko; };
-    var zoneList = visibleZones();
+    // v6: 리포트 장소 선택은 숨김(hiddenZones) 여부와 무관하게 전체 구역 + 추가 장소 + 직접 추가 장소를 항상 표시
+    var zoneList = allZones();
     var zoneOpts = '<option value="">' + esc(rt('zonePh')) + '</option>' + zoneList.map(function(z){
       return '<option value="' + esc(z) + '"' + (r.zone === z ? ' selected' : '') + '>' + esc(repZoneLabel(z)) + '</option>';
     }).join('');
@@ -2757,11 +2751,9 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       + '</section>';
 
     h += '<section class="rep-form-card">'
-      + '<div class="rf-sec-t"><span class="n">5</span>' + esc(L('결재란 · 일정', 'Approval · dates')) + '</div>'
+      + '<div class="rf-sec-t"><span class="n">5</span>' + esc(L('일정 · 작업자', 'Dates · field worker')) + '</div>'
       + '<div class="rf-grid">'
-      + repFormVal('writer', L('담당 (Writer)', 'Writer'), 'text', { max: 40 })
-      + repFormVal('reviewer', L('검토 (Reviewer)', 'Reviewer'), 'text', { max: 40 })
-      + repFormVal('approver', L('승인 (Approver)', 'Approver'), 'text', { max: 40 })
+      + repFormVal('writer', L('작업자 (FIELD WORKER · TCN)', 'Field worker (TCN)'), 'text', { max: 40 })
       + repFormVal('dueDate', L('완료 예정일', 'Required / due date'), 'date')
       + repFormVal('doneDate', L('완료일', 'Completed date'), 'date')
       + '</div></section>';
@@ -2835,7 +2827,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       +   '<div class="rs-sub">' + esc(L('공용부 하자보수 리포트', 'Public-area Defect Repair Report')) + ' <i>·</i> <b>' + esc(partLine) + '</b></div>'
       + '</div>'
       + '<table class="rs-table rs-meta">'
-      +   '<colgroup><col style="width:27mm"><col><col style="width:21mm"><col><col style="width:19mm"><col style="width:24mm"></colgroup>'
+      +   '<colgroup><col style="width:27mm"><col><col style="width:21mm"><col><col style="width:22mm"><col style="width:24mm"></colgroup>'
       +   '<tr><th>SITE / TEAM NAME</th><td>' + val(r.teamName) + '</td><th>BY ACTION</th><td>' + val(r.actionBy) + '</td><th>' + esc(L('일자', 'DATE')) + '</th><td>' + val(r.date) + '</td></tr>'
       +   '<tr><th>WORKING PLACE</th><td colspan="3">' + val(zoneTxt) + '</td><th>BY REQUESTED</th><td>' + val(r.requestBy) + '</td></tr>'
       +   '<tr><th>' + esc(L('문서번호', 'DOC NO.')) + '</th><td colspan="3">' + val(r.docNo) + '</td><th>' + esc(L('완료 예정', 'DUE DATE')) + '</th><td>' + val(r.dueDate) + '</td></tr>'
@@ -2843,12 +2835,6 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       + '<table class="rs-table rs-desc"><tr><th>DESCRIPTION<br>' + esc(L('하자 · 보수 제목', 'Defect / repair title')) + '</th><td>' + val(r.title) + '</td></tr></table>'
       + '<div class="rs-main">'
       +   '<table class="rs-rows">' + rowsHtml + '</table>'
-      +   '<aside class="rs-appr">'
-      +     '<div class="rs-appr-h">' + esc(L('결재 · APPROVAL', 'APPROVAL · 결재')) + '</div>'
-      +     '<div class="rs-sign"><small>' + esc(L('담당 · Writer', 'Writer · 담당')) + '</small><b>' + val(r.writer) + '</b><span class="rs-signline"></span></div>'
-      +     '<div class="rs-sign"><small>' + esc(L('검토 · Reviewer', 'Reviewer · 검토')) + '</small><b>' + val(r.reviewer) + '</b><span class="rs-signline"></span></div>'
-      +     '<div class="rs-sign"><small>' + esc(L('승인 · Approver', 'Approver · 승인')) + '</small><b>' + val(r.approver) + '</b><span class="rs-signline"></span></div>'
-      +   '</aside>'
       + '</div>'
       + '<div class="rs-mats"><table class="rs-table rs-mat-t">'
       +   '<colgroup><col style="width:8mm"><col style="width:34%"><col style="width:27%"><col style="width:16mm"><col></colgroup>'

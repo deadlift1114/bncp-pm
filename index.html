@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>캠프설비 예방보전(PM) 현황 — BNCP Camp Maintenance Portal</title>
 <style>
 :root{
@@ -798,7 +798,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .m-rep-btn:hover{background:var(--navy);color:#fff}
 
 /* ===== v5: 공용부 하자보수 리포트 워크스페이스 ===== */
-.rep-backdrop{position:fixed;inset:0;z-index:70;background:#0b1c33;display:block}
+.rep-backdrop{position:fixed;inset:0;top:var(--rep-vvtop,0px);height:var(--rep-vvh,100%);z-index:70;background:#0b1c33;display:block;overscroll-behavior:contain}
 .rep-backdrop[hidden]{display:none !important}
 .rep-workspace{position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;background:#e9edf3}
 .rep-top{flex:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 18px;background:linear-gradient(180deg,#173a66,#0f2a4d);color:#fff;box-shadow:0 4px 14px rgba(9,25,50,.25);z-index:2}
@@ -830,6 +830,13 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .rf-f.full{grid-column:1 / -1}
 .rf-f label{font-size:10.8px;font-weight:800;color:#6f6a5d;display:flex;align-items:center;gap:4px;line-height:1.3}
 .rf-f label em{font-style:normal;font-size:9.8px;color:#a39a86;font-weight:700}
+.rf-item-head{display:flex;align-items:center;gap:5px;min-width:0}
+.rf-item-head .rf-num{flex:none;font-size:11px;font-weight:900;color:var(--navy);line-height:1}
+.rf-f .rf-label-inp{flex:1;min-width:0;width:auto;border:1px dashed #d8ccb4;border-radius:7px;background:#fdfbf5;padding:2px 6px;font:inherit;font-size:10.8px;font-weight:800;color:#5c574a;outline:none}
+.rf-f .rf-label-inp:focus{border-color:var(--accent);border-style:solid;background:#fffefb;box-shadow:0 0 0 2px rgba(242,106,27,.12)}
+.rf-f .rf-label-inp::placeholder{color:#9a907b;font-weight:700;opacity:1}
+.rf-label-reset{margin-left:auto;border:1px solid #d8ccb4;background:#fffdf8;color:#6f6754;border-radius:999px;padding:2px 9px;font-size:10.2px;font-weight:800;line-height:1.5;white-space:nowrap}
+.rf-label-reset:hover{border-color:var(--accent);color:var(--accent-d)}
 .rf-f input,.rf-f select,.rf-f textarea{width:100%;border:1px solid #d8ccb4;border-radius:9px;background:#fffefb;padding:7px 9px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);outline:none;min-width:0}
 .rf-f input:focus,.rf-f select:focus,.rf-f textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,106,27,.14)}
 .rf-f input[readonly]{background:#f4efe2;color:#6f6754}
@@ -924,7 +931,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .rs-desc td{font-size:1.02em;font-weight:800;padding:0.4mm 1.5mm;border:0.25mm solid #333;vertical-align:middle;line-height:1.25}
 .rs-main{flex:none;height:62mm;display:flex;align-items:stretch}
 .rs-rows{flex:1;min-width:0;border-collapse:collapse;table-layout:fixed;height:100%}
-.rs-rows th{width:55mm;background:#f1f4f8;font-size:.86em;font-weight:800;color:#12315a;text-align:left;padding:0.6mm 1.4mm;border:0.25mm solid #333;vertical-align:middle;line-height:1.25}
+.rs-rows th{width:55mm;background:#f1f4f8;font-size:.86em;font-weight:800;color:#12315a;text-align:left;padding:0.6mm 1.4mm;border:0.25mm solid #333;vertical-align:middle;line-height:1.25;word-break:keep-all;text-wrap:balance;overflow-wrap:anywhere}
 .rs-rows td{font-size:.97em;font-weight:600;padding:0.6mm 1.5mm;border:0.25mm solid #333;vertical-align:middle;white-space:pre-wrap;line-height:1.36}
 .rs-mats{flex:none}
 .rs-sec-h{background:#f1f4f8;font-size:.82em;font-weight:800;color:#12315a;text-align:left;padding:0.45mm 1.4mm;border:0.25mm solid #333;letter-spacing:.15px;line-height:1.2;vertical-align:middle}
@@ -949,7 +956,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .rs-foot-t td{font-size:.95em;font-weight:700;text-align:center;padding:0.3mm 1mm;border:0.25mm solid #333;vertical-align:middle;line-height:1.2}
 
 @media screen and (max-width:900px){
-  .rep-body{flex-direction:column;overflow:auto}
+  .rep-body{flex-direction:column;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   .rep-editor{width:100%;overflow:visible;border-right:none}
   .rep-preview{flex:none;overflow:visible;padding:12px;justify-content:center}
   .rep-sheet{zoom:.48}
@@ -1616,11 +1623,12 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         liveError = '';
         liveLoaded = true;
         applyServerStatuses(data.statuses || {});
+        if(repWorkspaceOpen()) return;   // 리포트 작성 중에는 배경 갱신만 하고 폼을 다시 그리지 않음(포커스·IME 보존)
         renderAll();
       })
       .catch(function(){
         liveError = 'err';
-        renderAll();
+        if(!repWorkspaceOpen()) renderAll();
         toast(ui().liveLoadFail, 'err');
       });
   }
@@ -1647,9 +1655,10 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         if(!data || !data.ok) throw new Error('load failed');
         submissions = (data.items || []).map(normSubmission);
         subLoaded = true; subError = false;
+        if(repWorkspaceOpen()) return;
         renderAll();
       })
-      .catch(function(){ subError = true; renderAll(); });
+      .catch(function(){ subError = true; if(!repWorkspaceOpen()) renderAll(); });
   }
   function subLocName(sub){
     var locs = D.locations || {};
@@ -1806,7 +1815,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     repServer = { list: [], loading: false, error: '', ready: false };
     repSyncPromise = null;
     loadReports();
-    if(!$('#repBackdrop').hidden) closeReport();
+    if(!$('#repBackdrop').hidden) closeReport(true);
     if(!$('#gateBackdrop').hidden) closeGate();
     if(!$('#zmBackdrop').hidden) closeZoneManager();
     if(modalPart || modalZone) closeModal();
@@ -2325,7 +2334,8 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     if(modalPart) renderModal(modalPart);
     else if(modalZone) renderZoneModal(modalZone);
     if(!$('#zmBackdrop').hidden) renderZoneManager();
-    if(!$('#repBackdrop').hidden && repCur) renderReportAll();
+    // 리포트 워크스페이스가 열려 있을 때는 여기서 리포트 폼을 다시 그리지 않는다
+    // (renderRepForm 이 #repForm.innerHTML 을 교체하면 입력 중인 포커스·한글 IME 조합·모바일 키보드가 끊김 → closeReport 에서 한 번에 갱신)
   }
 
   /* ===== v4: 구역 달성/미달성 상세 모달 ===== */
@@ -2545,7 +2555,11 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       saveServerOk:'☁ 구글 시트에 저장했습니다.',
       saveFail:'시트 저장 실패 — 브라우저에 임시 저장했습니다. 나중에 다시 저장하세요.',
       saveLocalDone:'브라우저에 저장했습니다.',
-      photoN:'사진 {n}장', statusDone:'완료', statusOpen:'진행 중'
+      photoN:'사진 {n}장', statusDone:'완료', statusOpen:'진행 중',
+      discardEsc:'작성 중인 내용이 있어 닫지 않았습니다. 닫으려면 ✕ 버튼을 누르세요.',
+      discardClose:'저장하지 않은 내용이 있습니다. 저장하지 않고 닫으시겠습니까?',
+      discardNew:'저장하지 않은 내용이 있습니다. 새 리포트로 바꾸시겠습니까?',
+      discardOpen:'저장하지 않은 내용이 있습니다. 다른 리포트를 여시겠습니까?'
     },
     en: {
       title:'Public-area Defect Repair Report', sub:'Based on HDPE PIPE Excel form · 7 part-specific layouts · A4 print ready',
@@ -2572,7 +2586,11 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       saveServerOk:'☁ Saved to Google Sheet.',
       saveFail:'Sheet save failed — saved locally in this browser. Press Save again later.',
       saveLocalDone:'Saved in this browser.',
-      photoN:'{n} photos', statusDone:'Done', statusOpen:'In progress'
+      photoN:'{n} photos', statusDone:'Done', statusOpen:'In progress',
+      discardEsc:'Unsaved changes — not closed. Use the ✕ button to close.',
+      discardClose:'You have unsaved changes. Close without saving?',
+      discardNew:'You have unsaved changes. Start a new report anyway?',
+      discardOpen:'You have unsaved changes. Open another report anyway?'
     }
   };
   var REP_PART_ORDER = ['전기', '배관', '에어컨', '보일러', '영선', '부르즈 한화', '기타'];
@@ -2658,6 +2676,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   };
 
   var repCur = null, repEditingId = '', repPreviewOn = false, repListShown = false;
+  var repDirty = false, repEditSeq = 0, repSheetTimer = null, repComposing = false, repBackdropDown = false;
   var reports = [];
   var repLocal = [];                                                  // localStorage 캐시/구버전 로컬 데이터
   var repServer = { list: [], loading: false, error: '', ready: false }; // 서버(PM_Reports) 메타 목록
@@ -2670,11 +2689,62 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   }
   function markRepDirty(){
     if(!repCur) return;
+    repDirty = true; repEditSeq++;
     var el = $('#repSyncBadge'); if(!el) return;
     var cur = el.getAttribute('data-state');
     if(cur === 'saving' || cur === 'loading') return;
     if(cur === 'local' || cur === 'localOnly') return;
     setRepSync('dirty', repSyncText('syncDirty'));
+  }
+  function clearRepDirty(){ repDirty = false; }
+  function repHasUnsaved(){ return !!repCur && repDirty; }
+  function repWorkspaceOpen(){ var b = $('#repBackdrop'); return !!b && !b.hidden; }
+  // 미리보기 시트 렌더는 타이핑 연타 시 1회로 합침(입력값 자체는 input 이벤트에서 즉시 repCur 에 반영)
+  function renderRepSheetSoon(immediate){
+    if(immediate){
+      if(repSheetTimer){ clearTimeout(repSheetTimer); repSheetTimer = null; }
+      if(repCur) renderReportSheet();
+      return;
+    }
+    if(repSheetTimer) return;
+    repSheetTimer = setTimeout(function(){
+      repSheetTimer = null;
+      if(repCur) renderReportSheet();
+    }, 90);
+  }
+  // 입력 요소의 값을 repCur 로 동기화 (IME 조합 중에도 값 유실 없음)
+  function repFieldFromEl(el){
+    if(!repCur || !el || !el.getAttribute) return false;
+    var rf = el.getAttribute('data-rf');
+    if(rf && rf !== 'docNo'){ repCur[rf] = el.value; return true; }
+    var rmat = el.getAttribute('data-rmat');
+    if(rmat){
+      var mi = parseInt(el.getAttribute('data-idx'), 10);
+      if(repCur.materials[mi]){ repCur.materials[mi][rmat] = el.value; return true; }
+      return false;
+    }
+    var cap = el.getAttribute('data-photo-cap');
+    if(cap != null){
+      var pi = parseInt(cap, 10);
+      repCur.photos[pi] = repCur.photos[pi] || { data:'', caption:'' };
+      repCur.photos[pi].caption = el.value;
+      return true;
+    }
+    return false;
+  }
+  // 모바일 가상 키보드: visualViewport 가 줄어들면 리포트 워크스페이스 높이를 그 가시 영역에 맞춤
+  function syncRepViewport(){
+    var root = document.documentElement; if(!root) return;
+    if(!repWorkspaceOpen()){ root.style.removeProperty('--rep-vvh'); root.style.removeProperty('--rep-vvtop'); return; }
+    var vv = window.visualViewport;
+    if(!vv) return;
+    if(vv.height && vv.height < window.innerHeight - 80){
+      root.style.setProperty('--rep-vvh', Math.round(vv.height) + 'px');
+      root.style.setProperty('--rep-vvtop', Math.round(vv.offsetTop || 0) + 'px');
+    } else {
+      root.style.removeProperty('--rep-vvh');
+      root.style.removeProperty('--rep-vvtop');
+    }
   }
   function isRepServerMode(){ return LIVE && admin; }
   function loadReports(){
@@ -2812,6 +2882,51 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     if(!en) return z;
     return en !== z ? en + ' (' + z + ')' : z;
   }
+  var REP_LABEL_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦'];
+  // ①~⑦ 항목 기본 제목(파트별 템플릿) — 사용자가 고친 제목은 repCur.labels[i] 에 저장(빈 문자열이면 기본값 사용)
+  function repDefaultLabels(partKey, en){
+    var p = REP_PARTS[partKey] || REP_PARTS['전기'];
+    return [
+      en ? p.specEn : p.specLabel,
+      en ? p.measureEn : p.measureLabel,
+      en ? 'Cause' : '발생 원인',
+      en ? 'Before' : '조치 전 (Before)',
+      en ? 'After' : '조치 후 (After)',
+      en ? p.checkEn : p.checkLabel,
+      en ? 'Manpower · Hours' : '투입 인원 · 시간'
+    ];
+  }
+  function normLabels(arr){
+    var out = ['', '', '', '', '', '', ''];
+    if(Object.prototype.toString.call(arr) === '[object Array]'){
+      for(var i = 0; i < 7; i++) out[i] = (arr[i] == null) ? '' : String(arr[i]).slice(0, 40);
+    }
+    return out;
+  }
+  function repSheetLabels(r){
+    var defs = repDefaultLabels(r.part, state.lang === 'en');
+    var labs = normLabels(r.labels);
+    var out = [];
+    for(var i = 0; i < 7; i++){ var v = String(labs[i] || '').trim(); out.push(v || defs[i]); }
+    return out;
+  }
+  function repItemHead(i, defLabel, aria){
+    var r = repCur;
+    var custom = (r && r.labels && r.labels[i]) || '';
+    return '<div class="rf-item-head"><span class="rf-num" aria-hidden="true">' + REP_LABEL_NUMS[i] + '</span>'
+      + '<input class="rf-label-inp" type="text" data-rf-label="' + i + '" maxlength="40" value="' + esc(custom) + '" placeholder="' + esc(defLabel) + '" aria-label="' + esc(aria) + '" title="' + esc(aria) + '"></div>';
+  }
+  function refreshRepLabelInputs(){
+    if(!repCur) return;
+    var defs = repDefaultLabels(repCur.part, state.lang === 'en');
+    var list = document.querySelectorAll('#repForm [data-rf-label]');
+    for(var k = 0; k < list.length; k++){
+      var idx = parseInt(list[k].getAttribute('data-rf-label'), 10);
+      var custom = (repCur.labels && repCur.labels[idx]) || '';
+      if(document.activeElement !== list[k]) list[k].value = custom;
+      if(defs[idx] != null) list[k].placeholder = defs[idx];
+    }
+  }
   function newReport(partKey, zone){
     var today = baghdadToday();
     var part = REP_PARTS[partKey] ? partKey : '전기';
@@ -2822,6 +2937,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       materials: [{ name:'', spec:'', qty:'', note:'' }],
       crewCount: '', crewHours: '', crewNote: '',
       photos: [null, null, null, null],
+      labels: ['', '', '', '', '', '', ''],
       writer: '', dueDate: '', doneDate: '', remarks: '',
       createdAt: '', updatedAt: ''
     };
@@ -2867,20 +2983,58 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     h += '<button type="button" class="rf-mat-add" data-rmat-add="1">' + esc(rt('matAdd')) + '</button>';
     return h;
   }
-  function renderPhotoSlots(r){
+  function photoSlotHtml(r, i){
     var en = state.lang === 'en';
-    return REP_STAGES.map(function(st, i){
-      var ph = (r.photos || [])[i] || null;
-      var src = safePhotoSrc(ph && ph.data);
-      var label = en ? st[1] : st[0];
-      var box = src ? '<img src="' + src + '" alt="' + esc(label) + '">' : '<span>' + esc(label + ' · ' + (en ? 'No photo' : '사진 없음')) + '</span>';
-      return '<div class="rf-photo" data-photo-slot="' + i + '">'
-        + '<div class="rf-photo-h"><b>' + esc(label) + '</b>' + (src ? '<button type="button" class="rf-photo-del" data-photo-del="' + i + '">' + esc(en ? 'Remove' : '삭제') + '</button>' : '') + '</div>'
-        + '<div class="rf-photo-box">' + box + '</div>'
-        + '<label class="rf-photo-pick"><input type="file" accept="image/*" data-photo-file="' + i + '"><i>' + esc(en ? 'Choose photo' : '사진 선택') + '</i></label>'
-        + '<input class="rf-cap" type="text" data-photo-cap="' + i + '" maxlength="60" value="' + esc(ph && ph.caption ? ph.caption : '') + '" placeholder="' + esc(en ? 'Caption' : '사진 설명 (캡션)') + '">'
-        + '</div>';
-    }).join('');
+    var st = REP_STAGES[i] || ['', ''];
+    var ph = (r.photos || [])[i] || null;
+    var src = safePhotoSrc(ph && ph.data);
+    var label = en ? st[1] : st[0];
+    var box = src ? '<img src="' + src + '" alt="' + esc(label) + '">' : '<span>' + esc(label + ' · ' + (en ? 'No photo' : '사진 없음')) + '</span>';
+    return '<div class="rf-photo" data-photo-slot="' + i + '">'
+      + '<div class="rf-photo-h"><b>' + esc(label) + '</b>' + (src ? '<button type="button" class="rf-photo-del" data-photo-del="' + i + '">' + esc(en ? 'Remove' : '삭제') + '</button>' : '') + '</div>'
+      + '<div class="rf-photo-box">' + box + '</div>'
+      + '<label class="rf-photo-pick"><input type="file" accept="image/*" data-photo-file="' + i + '"><i>' + esc(en ? 'Choose photo' : '사진 선택') + '</i></label>'
+      + '<input class="rf-cap" type="text" data-photo-cap="' + i + '" maxlength="60" value="' + esc(ph && ph.caption ? ph.caption : '') + '" placeholder="' + esc(en ? 'Caption' : '사진 설명 (캡션)') + '">'
+      + '</div>';
+  }
+  function renderPhotoSlots(r){
+    var out = [];
+    for(var i = 0; i < REP_STAGES.length; i++) out.push(photoSlotHtml(r, i));
+    return out.join('');
+  }
+  // 사진 1칸만 갱신 — 다른 칸의 파일 입력·캡션 입력칸은 DOM에서 떼어내지 않음
+  // (다음 칸의 파일 선택창이 열린 사이 다른 칸이 통째로 재렌더되면 change 가 버블되지 않아 사진이 조용히 무시됨)
+  function refreshPhotoSlot(i){
+    if(!repCur) return;
+    var slot = document.querySelector('#repPhotos [data-photo-slot="' + i + '"]');
+    if(!slot) return;
+    var en = state.lang === 'en';
+    var st = REP_STAGES[i] || ['', ''];
+    var ph = (repCur.photos || [])[i] || null;
+    var src = safePhotoSrc(ph && ph.data);
+    var label = en ? st[1] : st[0];
+    var hEl = slot.querySelector('.rf-photo-h');
+    if(hEl) hEl.innerHTML = '<b>' + esc(label) + '</b>' + (src ? '<button type="button" class="rf-photo-del" data-photo-del="' + i + '">' + esc(en ? 'Remove' : '삭제') + '</button>' : '');
+    var bEl = slot.querySelector('.rf-photo-box');
+    if(bEl) bEl.innerHTML = src ? '<img src="' + src + '" alt="' + esc(label) + '">' : '<span>' + esc(label + ' · ' + (en ? 'No photo' : '사진 없음')) + '</span>';
+    var cap = slot.querySelector('input[data-photo-cap="' + i + '"]');
+    if(cap && document.activeElement !== cap) cap.value = (ph && ph.caption) ? ph.caption : '';
+  }
+  // 파일 입력칸마다 change 를 직접 연결 — 입력칸이 DOM에서 떨어져도 동작하고, 선택 직후 value 를 비워 같은 파일 재선택도 가능
+  function bindPhotoInputs(){
+    var list = document.querySelectorAll('#repPhotos input[data-photo-file]');
+    for(var i = 0; i < list.length; i++){
+      (function(inp){
+        if(inp.getAttribute('data-photo-bound') === '1') return;
+        inp.setAttribute('data-photo-bound', '1');
+        inp.addEventListener('change', function(){
+          var f = inp.files && inp.files[0];
+          var idx = parseInt(inp.getAttribute('data-photo-file'), 10);
+          try { inp.value = ''; } catch(e){}    // 같은 파일을 다시 선택해도 change 가 발생하도록 초기화
+          if(f && repCur) processPhotoFile(f, idx);
+        });
+      })(list[i]);
+    }
   }
   function renderRepForm(){
     var r = repCur; if(!r) return;
@@ -2910,14 +3064,16 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       + '</div></section>';
 
     h += '<section class="rep-form-card">'
-      + '<div class="rf-sec-t"><span class="n">2</span>' + esc(L('하자 · 보수 내용', 'Defect & repair details')) + ' <small>' + esc(en ? p.en : p.category) + '</small></div>'
+      + '<div class="rf-sec-t"><span class="n">2</span>' + esc(L('하자 · 보수 내용', 'Defect & repair details')) + ' <small>' + esc(en ? p.en : p.category) + '</small>'
+      + '<button type="button" class="rf-label-reset" data-rf-label-reset="1" title="' + esc(L('①~⑦ 항목 제목을 이 파트의 기본 문구로 되돌립니다', 'Reset ①–⑦ item titles to this part defaults')) + '">' + esc(L('↺ 기본 문구로 복원', '↺ Reset titles')) + '</button></div>'
       + '<div class="rf-grid">'
-      + '<div class="rf-f full"><label>' + esc(L(p.specLabel, p.specEn)) + '</label><input type="text" data-rf="spec" maxlength="140" value="' + esc(r.spec) + '" placeholder="' + esc(p.specOpts[0] || '') + '">' + rfChips(p.specOpts, 'spec') + '</div>'
-      + '<div class="rf-f full"><label>' + esc(L(p.measureLabel, p.measureEn)) + '</label><textarea data-rf="measure" maxlength="220" rows="2" placeholder="' + esc(p.measurePh || '') + '">' + esc(r.measure) + '</textarea>' + rfChips(p.measureOpts, 'measure') + '</div>'
-      + '<div class="rf-f full"><label>' + esc(L('발생 원인', 'Cause')) + '</label><textarea data-rf="cause" maxlength="220" rows="2" placeholder="' + esc(L('예: TEE 이음부와 제수변 방향 관로 굴곡 현상', 'e.g. Pipe curvature at TEE joint toward gate valve')) + '">' + esc(r.cause) + '</textarea></div>'
-      + '<div class="rf-f full"><label>' + esc(L('조치 전 (Before)', 'Before')) + '</label><textarea data-rf="before" maxlength="260" rows="2" placeholder="' + esc(L('예: 누수 확인 · 단수 후 잔수 제거', 'e.g. Leak confirmed · residual water removed after shutoff')) + '">' + esc(r.before) + '</textarea></div>'
-      + '<div class="rf-f full"><label>' + esc(L('조치 후 (After)', 'After')) + '</label><textarea data-rf="after" maxlength="300" rows="2" placeholder="' + esc(L('예: 전자소켓 융착 · 제수변 교체 · 되메우기', 'e.g. Electrofusion joints · valve replaced · backfilled')) + '">' + esc(r.after) + '</textarea></div>'
-      + '<div class="rf-f full"><label>' + esc(L(p.checkLabel, p.checkEn)) + '</label><textarea data-rf="check" maxlength="260" rows="2" placeholder="' + esc(p.checkPh || '') + '">' + esc(r.check) + '</textarea>' + rfChips(p.checkOpts, 'check') + '</div>'
+      + '<div class="rf-f full">' + repItemHead(0, L(p.specLabel, p.specEn), L('① 항목 제목 (수정 가능)', 'Item ① title (editable)')) + '<input type="text" data-rf="spec" maxlength="140" value="' + esc(r.spec) + '" placeholder="' + esc(p.specOpts[0] || '') + '">' + rfChips(p.specOpts, 'spec') + '</div>'
+      + '<div class="rf-f full">' + repItemHead(1, L(p.measureLabel, p.measureEn), L('② 항목 제목 (수정 가능)', 'Item ② title (editable)')) + '<textarea data-rf="measure" maxlength="220" rows="2" placeholder="' + esc(p.measurePh || '') + '">' + esc(r.measure) + '</textarea>' + rfChips(p.measureOpts, 'measure') + '</div>'
+      + '<div class="rf-f full">' + repItemHead(2, L('발생 원인', 'Cause'), L('③ 항목 제목 (수정 가능)', 'Item ③ title (editable)')) + '<textarea data-rf="cause" maxlength="220" rows="2" placeholder="' + esc(L('예: TEE 이음부와 제수변 방향 관로 굴곡 현상', 'e.g. Pipe curvature at TEE joint toward gate valve')) + '">' + esc(r.cause) + '</textarea></div>'
+      + '<div class="rf-f full">' + repItemHead(3, L('조치 전 (Before)', 'Before'), L('④ 항목 제목 (수정 가능)', 'Item ④ title (editable)')) + '<textarea data-rf="before" maxlength="260" rows="2" placeholder="' + esc(L('예: 누수 확인 · 단수 후 잔수 제거', 'e.g. Leak confirmed · residual water removed after shutoff')) + '">' + esc(r.before) + '</textarea></div>'
+      + '<div class="rf-f full">' + repItemHead(4, L('조치 후 (After)', 'After'), L('⑤ 항목 제목 (수정 가능)', 'Item ⑤ title (editable)')) + '<textarea data-rf="after" maxlength="300" rows="2" placeholder="' + esc(L('예: 전자소켓 융착 · 제수변 교체 · 되메우기', 'e.g. Electrofusion joints · valve replaced · backfilled')) + '">' + esc(r.after) + '</textarea></div>'
+      + '<div class="rf-f full">' + repItemHead(5, L(p.checkLabel, p.checkEn), L('⑥ 항목 제목 (수정 가능)', 'Item ⑥ title (editable)')) + '<textarea data-rf="check" maxlength="260" rows="2" placeholder="' + esc(p.checkPh || '') + '">' + esc(r.check) + '</textarea>' + rfChips(p.checkOpts, 'check') + '</div>'
+      + '<div class="rf-f full">' + repItemHead(6, L('투입 인원 · 시간', 'Manpower · Hours'), L('⑦ 항목 제목 (수정 가능)', 'Item ⑦ title (editable)')) + '</div>'
       + '<div class="rf-f"><label>' + esc(L('인원 (명)', 'Manpower (person)')) + '</label><input type="number" min="0" data-rf="crewCount" value="' + esc(r.crewCount) + '" placeholder="4"></div>'
       + '<div class="rf-f"><label>' + esc(L('시간 (h)', 'Hours (h)')) + '</label><input type="number" min="0" step="0.5" data-rf="crewHours" value="' + esc(r.crewHours) + '" placeholder="4"></div>'
       + repFormVal('crewNote', L('장비 · 비고', 'Equipment / notes'), 'text', { full: true, max: 100, ph: L('예: Suction 차량 1대 · 굴착기 160W 1대', 'e.g. Suction truck 1 · excavator 1') })
@@ -2947,6 +3103,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       + '</section>';
 
     $('#repForm').innerHTML = h;
+    bindPhotoInputs();
   }
   function fitSheet(){
     var sh = $('#repSheet'); if(!sh) return;
@@ -2987,14 +3144,15 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       return '<div class="rs-photo"><div class="rs-photo-img">' + box + '</div><div class="rs-photo-cap">' + esc(cap) + '</div></div>';
     }).join('');
 
+    var labs = repSheetLabels(r);
     var rows = [
-      ['①', L(p.specLabel, p.specEn), r.spec],
-      ['②', L(p.measureLabel, p.measureEn), r.measure],
-      ['③', L('발생 원인', 'Cause'), r.cause],
-      ['④', L('조치 전 (Before)', 'Before'), r.before],
-      ['⑤', L('조치 후 (After)', 'After'), r.after],
-      ['⑥', L(p.checkLabel, p.checkEn), r.check],
-      ['⑦', L('투입 인원 · 시간', 'Manpower · Hours'), crewLine]
+      ['①', labs[0], r.spec],
+      ['②', labs[1], r.measure],
+      ['③', labs[2], r.cause],
+      ['④', labs[3], r.before],
+      ['⑤', labs[4], r.after],
+      ['⑥', labs[5], r.check],
+      ['⑦', labs[6], crewLine]
     ];
     var rowsHtml = rows.map(function(rw){
       return '<tr><th>' + esc(rw[0] + ' ' + rw[1]) + '</th><td>' + val(rw[2]) + '</td></tr>';
@@ -3113,7 +3271,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     repPreviewOn = false; $('#repBackdrop').classList.remove('preview-on');
     if(reportId && findLocalReport(reportId)){
       var found = findLocalReport(reportId);
-      repCur = repClone(found); repCur.photos = normPhotos(repCur.photos); repEditingId = repCur.id || '';
+      repCur = repClone(found); repCur.photos = normPhotos(repCur.photos); repCur.labels = normLabels(repCur.labels); repEditingId = repCur.id || '';
       setRepSync(isRepServerMode() ? 'local' : (LIVE ? 'localOnly' : 'localOnly'), isRepServerMode() ? repSyncText('syncLocalFail') : repSyncText('syncLocalOnly'));
     } else {
       var pk = partKey || (state.part !== 'ALL' ? state.part : REP_PART_ORDER[0]);
@@ -3122,22 +3280,27 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       setRepSync(LIVE ? 'unsaved' : 'localOnly', LIVE ? repSyncText('syncUnsaved') : repSyncText('syncLocalOnly'));
     }
     renderReportAll();
+    clearRepDirty();
     $('#repBackdrop').hidden = false;
     syncBodyLock();
+    syncRepViewport();
     if(LIVE && admin) refreshReportsFromServer();
     try { $('#repCloseBtn').focus(); } catch(e){}
   }
   function openReportById(id, doPrint){
     if(!admin || !id) return;
     var t = REP_TXT[state.lang] || REP_TXT.ko;
+    if(repHasUnsaved()){
+      if(!window.confirm(t.discardOpen)) return;
+    }
     var entry = null;
     reports.forEach(function(x){ if(x.id === id) entry = x; });
     // 로컬 임시 저장본이 서버보다 최신이면 로컬 우선(저장 실패 후 유실 방지)
     if(isRepServerMode() && entry && entry._localNewer){
       var lfN = findLocalReport(id);
       if(lfN){
-        repCur = repClone(lfN); repCur.photos = normPhotos(repCur.photos); repEditingId = repCur.id;
-        toggleRepList(false); renderReportAll();
+        repCur = repClone(lfN); repCur.photos = normPhotos(repCur.photos); repCur.labels = normLabels(repCur.labels); repEditingId = repCur.id;
+        toggleRepList(false); renderReportAll(); clearRepDirty();
         setRepSync('local', t.syncLocalFail);
         if(doPrint) setTimeout(printReport, 120);
         return;
@@ -3150,19 +3313,20 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
           if(!data || !data.report) throw new Error('no report');
           var r = data.report;
           r.photos = normPhotos(r.photos);
+          r.labels = normLabels(r.labels);
           r.date = r.date || r.reportDate || '';
           r.id = r.id || id;
           repCur = r; repEditingId = r.id;
           cacheReportLocal(repClone(r));
-          toggleRepList(false); renderReportAll();
+          toggleRepList(false); renderReportAll(); clearRepDirty();
           setRepSync('saved', t.syncSaved);
           if(doPrint) setTimeout(printReport, 120);
         })
         .catch(function(err){
           var lf = findLocalReport(id);
           if(lf){
-            repCur = repClone(lf); repCur.photos = normPhotos(repCur.photos); repEditingId = repCur.id;
-            toggleRepList(false); renderReportAll();
+            repCur = repClone(lf); repCur.photos = normPhotos(repCur.photos); repCur.labels = normLabels(repCur.labels); repEditingId = repCur.id;
+            toggleRepList(false); renderReportAll(); clearRepDirty();
             setRepSync('local', t.syncLocalFail);
             toast(t.openLocalFallback, 'err');
             if(doPrint) setTimeout(printReport, 120);
@@ -3178,13 +3342,19 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     }
     var lf2 = findLocalReport(id);
     if(lf2){
-      repCur = repClone(lf2); repCur.photos = normPhotos(repCur.photos); repEditingId = repCur.id;
-      toggleRepList(false); renderReportAll();
+      repCur = repClone(lf2); repCur.photos = normPhotos(repCur.photos); repCur.labels = normLabels(repCur.labels); repEditingId = repCur.id;
+      toggleRepList(false); renderReportAll(); clearRepDirty();
       setRepSync(isRepServerMode() ? 'local' : 'localOnly', isRepServerMode() ? repSyncText('syncLocalFail') : repSyncText('syncLocalOnly'));
       if(doPrint) setTimeout(printReport, 120);
     }
   }
-  function closeReport(){
+  function closeReport(force){
+    if(force !== true && repHasUnsaved()){
+      var tc = REP_TXT[state.lang] || REP_TXT.ko;
+      if(!window.confirm(tc.discardClose)) return false;
+    }
+    if(repSheetTimer){ clearTimeout(repSheetTimer); repSheetTimer = null; }
+    repComposing = false; repBackdropDown = false;
     $('#repBackdrop').hidden = true;
     $('#repListDrawer').hidden = true; repListShown = false;
     repPreviewOn = false; $('#repBackdrop').classList.remove('preview-on');
@@ -3193,18 +3363,29 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     $('#repList').innerHTML = '';
     $('#repPartTabs').innerHTML = '';
     repCur = null; repEditingId = '';
+    clearRepDirty();
     setRepSync('idle', '');
     document.title = baseDocTitle();
     syncBodyLock();
+    syncRepViewport();
+    // 작성 중 배경 갱신을 건너뛰었던 보드 상태를 닫으면서 한 번 반영
+    try { renderAll(); } catch(e){}
+    return true;
   }
   function newReportAction(){
     if(!admin || !repCur) return;
+    if(repHasUnsaved()){
+      var tc = REP_TXT[state.lang] || REP_TXT.ko;
+      if(!window.confirm(tc.discardNew)) return;
+    }
+    if(repSheetTimer){ clearTimeout(repSheetTimer); repSheetTimer = null; }
     loadReports();
     repEditingId = '';
     repCur = newReport(repCur.part, repCur.zone);
     repListShown = false; $('#repListDrawer').hidden = true;
-    setRepSync(LIVE ? 'unsaved' : 'localOnly', LIVE ? repSyncText('syncUnsaved') : repSyncText('syncLocalOnly'));
     renderReportAll();
+    clearRepDirty();
+    setRepSync(LIVE ? 'unsaved' : 'localOnly', LIVE ? repSyncText('syncUnsaved') : repSyncText('syncLocalOnly'));
     toast(rt('newOk'));
   }
   function toggleRepPreview(){
@@ -3247,6 +3428,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   async function prepareReportPayload(){
     var copy = repClone(repCur);
     copy.photos = normPhotos(repCur.photos);
+    copy.labels = normLabels(repCur.labels);
     var out = [];
     for(var i = 0; i < 4; i++){
       var p = copy.photos[i];
@@ -3266,6 +3448,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       return;
     }
     repSaving = true;
+    var saveSeq = repEditSeq;
     var btn = $('#repSaveBtn'); if(btn) btn.disabled = true;
     try {
       var copy = await prepareReportPayload();
@@ -3282,9 +3465,18 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
           copy.id = srv.id || copy.id;
           copy.createdAt = srv.createdAt || copy.createdAt;
           copy.updatedAt = srv.updatedAt || copy.updatedAt;
-          repCur = repClone(copy); repEditingId = copy.id;
-          cacheReportLocal(copy);
-          var meta = { id: copy.id, part: copy.part, zone: copy.zone, docNo: copy.docNo, title: copy.title, reportDate: copy.date, status: copy.status, photoCount: (res && res.photoCount != null) ? res.photoCount : countRepPhotos(copy), updatedAt: copy.updatedAt, createdAt: copy.createdAt };
+          var typedMore = (repEditSeq !== saveSeq);
+          if(typedMore && repCur){
+            // 저장 중 계속 입력한 내용 보존 — 메타만 반영하고 dirty 유지
+            repCur.id = copy.id; repCur.createdAt = repCur.createdAt || copy.createdAt; repCur.updatedAt = copy.updatedAt;
+            repEditingId = copy.id;
+            cacheReportLocal(repClone(repCur));
+          } else {
+            repCur = repClone(copy); repEditingId = copy.id;
+            cacheReportLocal(copy);
+            clearRepDirty();
+          }
+          var meta = { id: copy.id, part: copy.part, zone: copy.zone, docNo: copy.docNo, title: (typedMore && repCur ? repCur.title : copy.title), reportDate: copy.date, status: copy.status, photoCount: (res && res.photoCount != null) ? res.photoCount : countRepPhotos(copy), updatedAt: copy.updatedAt, createdAt: copy.createdAt };
           var list = (repServer.list || []).slice();
           var found = -1;
           for(var i = 0; i < list.length; i++) if(list[i].id === meta.id){ found = i; break; }
@@ -3292,11 +3484,17 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
           repServer.list = list; repServer.ready = true;
           mergeReportsList();
           renderRepList(); updateRepTopTexts();
-          setRepSync('saved', t.syncSaved);
+          setRepSync(typedMore ? 'dirty' : 'saved', typedMore ? t.syncDirty : t.syncSaved);
           toast(t.saveServerOk, 'ok');
         } catch(err){
-          var cached = cacheReportLocal(copy);
-          repCur = repClone(copy); repEditingId = copy.id;
+          var cached;
+          if(repEditSeq !== saveSeq && repCur){
+            repCur.id = copy.id; repEditingId = copy.id;
+            cached = cacheReportLocal(repClone(repCur));
+          } else {
+            cached = cacheReportLocal(copy);
+            repCur = repClone(copy); repEditingId = copy.id;
+          }
           mergeReportsList(); renderRepList(); updateRepTopTexts();
           setRepSync('local', t.syncLocalFail);
           if(err && err.code === 'UNAUTHORIZED'){
@@ -3308,8 +3506,17 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         return;
       }
       // 로컬 전용 모드(!LIVE) — 기존 localStorage 저장 그대로
-      if(cacheReportLocal(copy)){
+      if(repEditSeq !== saveSeq && repCur){
+        repCur.id = copy.id; repCur.createdAt = repCur.createdAt || copy.createdAt; repCur.updatedAt = copy.updatedAt;
+        repEditingId = copy.id;
+        if(cacheReportLocal(repClone(repCur))){
+          mergeReportsList(); renderRepList(); updateRepTopTexts();
+          setRepSync('dirty', t.syncDirty);
+          toast(t.saveOk, 'ok');
+        } else toast(t.saveQuota, 'err');
+      } else if(cacheReportLocal(copy)){
         repCur = repClone(copy); repEditingId = copy.id;
+        clearRepDirty();
         mergeReportsList(); renderRepList(); updateRepTopTexts();
         setRepSync('localOnly', t.syncLocalOnly);
         toast(t.saveOk, 'ok');
@@ -3399,7 +3606,9 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   }
   function processPhotoFile(file, idx){
     if(!file || !repCur) return;
-    if(!/^image\//.test(file.type || '')){ toast(rt('photoErr'), 'err'); return; }
+    // MIME 이 비어 있는 파일(일부 모바일·메신저 경유 사진)도 확장자로 허용
+    var isImg = /^image\//i.test(file.type || '') || /\.(jpe?g|png|webp|gif)$/i.test(file.name || '');
+    if(!isImg){ toast(rt('photoErr'), 'err'); return; }
     var reader = new FileReader();
     reader.onload = function(ev){
       var img = new Image();
@@ -3417,8 +3626,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
           if(!repCur) return;
           repCur.photos = repCur.photos || [null, null, null, null];
           repCur.photos[idx] = { data: data, caption: (repCur.photos[idx] && repCur.photos[idx].caption) || '' };
-          var rp = $('#repPhotos');
-          if(rp) rp.innerHTML = renderPhotoSlots(repCur);
+          refreshPhotoSlot(idx);
           renderReportSheet();
           markRepDirty();
           toast(rt('savedPhoto'), 'ok');
@@ -3825,7 +4033,16 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
   /* ===== v5: 공용부 하자보수 리포트 이벤트 ===== */
   $('#reportOpenBtn').addEventListener('click', function(){ openReport(); });
-  $('#repCloseBtn').addEventListener('click', closeReport);
+  $('#repCloseBtn').addEventListener('click', function(){ closeReport(); });
+  // 배경(overlay) 클릭: pointerdown 과 click 이 모두 배경 자체에서 일어났고 작성 중 내용이 없을 때만 닫음
+  // (입력칸 안에서 드래그해 배경에서 마우스를 떼어도 닫히지 않음)
+  $('#repBackdrop').addEventListener('pointerdown', function(e){ repBackdropDown = (e.target === this); });
+  $('#repBackdrop').addEventListener('click', function(e){
+    if(e.target !== this){ repBackdropDown = false; return; }
+    var fromBackdrop = repBackdropDown; repBackdropDown = false;
+    if(!fromBackdrop || repHasUnsaved()) return;
+    closeReport(true);
+  });
   $('#repPreviewBtn').addEventListener('click', toggleRepPreview);
   $('#repPrintBtn').addEventListener('click', printReport);
   $('#repPrintBtn2').addEventListener('click', printReport);
@@ -3837,29 +4054,44 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   $('#repListClose').addEventListener('click', function(){ toggleRepList(false); });
   $('#repPartTabs').addEventListener('click', function(e){
     var b = e.target.closest('[data-rpart]'); if(!b || !repCur) return;
-    repCur.part = b.getAttribute('data-rpart');
+    var np = b.getAttribute('data-rpart');
+    if(np === repCur.part) return;   // 같은 파트 탭 재클릭 시 폼 재렌더(포커스 상실) 방지
+    repCur.part = np;
     renderRepTabs(); renderRepForm(); renderReportSheet(); markRepDirty();
   });
   $('#repForm').addEventListener('input', function(e){
     if(!repCur) return;
-    var el = e.target;
     markRepDirty();
-    var rf = el.getAttribute && el.getAttribute('data-rf');
-    if(rf && rf !== 'docNo'){ repCur[rf] = el.value; renderReportSheet(); return; }
-    var rmat = el.getAttribute && el.getAttribute('data-rmat');
-    if(rmat){
-      var mi = parseInt(el.getAttribute('data-idx'), 10);
-      if(repCur.materials[mi]){ repCur.materials[mi][rmat] = el.value; renderReportSheet(); }
+    var el = e.target;
+    var lab = el.getAttribute && el.getAttribute('data-rf-label');
+    if(lab != null){
+      var li = parseInt(lab, 10);
+      if(li >= 0 && li < 7){
+        repCur.labels = normLabels(repCur.labels);
+        repCur.labels[li] = String(el.value || '').slice(0, 40);
+        renderRepSheetSoon(false);
+      }
       return;
     }
-    var cap = el.getAttribute && el.getAttribute('data-photo-cap');
-    if(cap != null){
-      var pi = parseInt(cap, 10);
-      repCur.photos[pi] = repCur.photos[pi] || { data:'', caption:'' };
-      repCur.photos[pi].caption = el.value;
-      renderReportSheet();
-      return;
-    }
+    if(repFieldFromEl(el)) renderRepSheetSoon(false);
+  });
+  $('#repForm').addEventListener('compositionstart', function(){ repComposing = true; });
+  $('#repForm').addEventListener('compositionend', function(e){
+    repComposing = false;
+    if(!repCur) return;
+    if(repFieldFromEl(e.target)){ markRepDirty(); renderRepSheetSoon(true); }
+  });
+  // 모바일 가상 키보드가 올라오면 포커스된 입력칸이 보이도록 그 칸을 화면 중앙으로 스크롤
+  $('#repForm').addEventListener('focusin', function(e){
+    var el = e.target;
+    if(!el || !el.tagName) return;
+    var tg = el.tagName;
+    if(tg !== 'INPUT' && tg !== 'TEXTAREA' && tg !== 'SELECT') return;
+    if(tg === 'INPUT' && el.type === 'file') return;
+    setTimeout(function(){
+      try { if(document.activeElement === el && repWorkspaceOpen()) el.scrollIntoView({ block:'center', inline:'nearest' }); }
+      catch(err){ try { el.scrollIntoView(); } catch(e2){} }
+    }, 260);
   });
   $('#repForm').addEventListener('change', function(e){
     if(!repCur) return;
@@ -3875,11 +4107,18 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       renderReportSheet();
       return;
     }
-    var pf = el.getAttribute && el.getAttribute('data-photo-file');
-    if(pf != null && el.files && el.files[0]){ processPhotoFile(el.files[0], parseInt(pf, 10)); return; }
+    // 사진 파일 입력은 bindPhotoInputs() 가 입력칸마다 직접 처리한다(버블 의존 없음 · value 초기화 포함)
   });
   $('#repForm').addEventListener('click', function(e){
     if(!repCur) return;
+    var lr = e.target.closest('[data-rf-label-reset]');
+    if(lr){
+      repCur.labels = ['', '', '', '', '', '', ''];
+      refreshRepLabelInputs();
+      renderReportSheet();
+      markRepDirty();
+      return;
+    }
     var add = e.target.closest('[data-rmat-add]');
     if(add){
       repCur.materials.push({ name:'', spec:'', qty:'', note:'' });
@@ -3901,7 +4140,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     if(pdel){
       var pi = parseInt(pdel.getAttribute('data-photo-del'), 10);
       repCur.photos[pi] = null;
-      $('#repPhotos').innerHTML = renderPhotoSlots(repCur);
+      refreshPhotoSlot(pi);
       renderReportSheet();
       markRepDirty();
       return;
@@ -3941,13 +4180,24 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   $('#langSwitch').addEventListener('click', function(e){
     var b = e.target.closest('[data-lang]'); if(!b) return;
     state.lang = b.getAttribute('data-lang'); saveLang(); renderAll();
+    if(repWorkspaceOpen() && repCur) renderReportAll();
   });
   $('#modalClose').addEventListener('click', closeModal);
   $('#modalBackdrop').addEventListener('click', function(e){ if(e.target === this) closeModal(); });
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
+    // 한글 IME 조합 취소용 Esc(isComposing / keyCode 229)는 전역 닫기로 처리하지 않음
+    if(e.isComposing || e.keyCode === 229 || e.defaultPrevented) return;
     if(!$('#repListDrawer').hidden){ toggleRepList(false); return; }
-    if(!$('#repBackdrop').hidden){ closeReport(); return; }
+    if(!$('#repBackdrop').hidden){
+      if(repHasUnsaved()){
+        // 작성 중 내용이 있으면 Esc 한 번으로 닫지 않음(실수 방지). 닫기는 ✕ 버튼 확인창으로만.
+        var tEsc = REP_TXT[state.lang] || REP_TXT.ko;
+        toast(tEsc.discardEsc, '');
+        return;
+      }
+      closeReport(true); return;
+    }
     if(!$('#gateBackdrop').hidden){ closeGate(); return; }
     if(!$('#zmBackdrop').hidden){ closeZoneManager(); return; }
     if(!$('#loginBackdrop').hidden){ closeLogin(); return; }
@@ -3973,6 +4223,10 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     setInterval(function(){ if(!document.hidden){ loadLiveStatuses(); loadLiveSubmissions(); } }, 30000);
     window.addEventListener('focus', function(){ loadLiveStatuses(); loadLiveSubmissions(); });
     document.addEventListener('visibilitychange', function(){ if(!document.hidden){ loadLiveStatuses(); loadLiveSubmissions(); } });
+  }
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize', syncRepViewport);
+    window.visualViewport.addEventListener('scroll', syncRepViewport);
   }
 })();
 </script>

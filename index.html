@@ -581,6 +581,14 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .cal-dsub-st.issue{background:#fde8e5;color:var(--issue)}
 .cal-dsub-ok{margin-left:auto;font-size:10px;font-weight:800;color:#5f5a4e;white-space:nowrap}
 .cal-dsub-rem{flex-basis:100%;font-weight:600;color:#6c6658;overflow-wrap:anywhere}
+/* ===== v9: TCN 제출 기록 삭제 버튼 (관리자 전용) ===== */
+.sub-del{display:inline-flex;align-items:center;gap:3px;border:1px solid #f0bcb5;background:#fff5f3;color:#b3261e;border-radius:8px;padding:2px 8px;font-size:10px;font-weight:800;line-height:1.5;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,opacity .15s}
+.sub-del:hover{background:#fde8e5;border-color:#e39187}
+.sub-del:focus-visible{outline:2px solid var(--issue);outline-offset:1px}
+.sub-del:disabled,.cal-dsub-del:disabled{opacity:.55;cursor:default}
+.cal-dsub-del{display:inline-flex;align-items:center;gap:2px;border:1px solid #f0bcb5;background:#fff5f3;color:#b3261e;border-radius:7px;padding:1px 7px;font-size:9.6px;font-weight:800;line-height:1.5;white-space:nowrap;cursor:pointer;flex:none;transition:background .15s,border-color .15s,opacity .15s}
+.cal-dsub-del:hover{background:#fde8e5;border-color:#e39187}
+.cal-dsub-del:focus-visible{outline:2px solid var(--issue);outline-offset:1px}
 .cal-detail.locked{display:flex;align-items:center;gap:7px;background:#f9f6ee;border-style:dashed;color:#7f7767;font-size:11.4px;font-weight:800;line-height:1.45}
 .cal-year-sum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px;padding:9px 11px;border:1px solid #e3d8c2;border-radius:11px;background:#fffefb}
 .cal-year-sum b{font-size:14.5px;font-weight:900;color:var(--navy)}
@@ -1418,7 +1426,13 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       calDetailNow:'현재 일일 점검 현황(전체): 완료 {d} · 진행 중 {u} · 예정 {t} · 이상 {i}',
       calDetailTcn:'TCN 제출 {n}건', calTcnN:'TCN {n}',
       calYearCardMonth:'월간', calYearCardQuarter:'분기', calYearCardYear:'연간',
-      calLockedDetail:'🔒 날짜별 일일 점검 상세와 TCN 제출 내역은 관리자 로그인 후 열람할 수 있습니다.'
+      calLockedDetail:'🔒 날짜별 일일 점검 상세와 TCN 제출 내역은 관리자 로그인 후 열람할 수 있습니다.',
+      subDelBtn:'🗑 삭제', subDelDeleting:'삭제 중…',
+      subDelTitle:'TCN 제출 기록 삭제 (관리자 전용 · 되돌릴 수 없음)',
+      subDelConfirm:'{name} 점검자의 {date} · {place} TCN 제출 기록을 삭제할까요?\n\n제출 ID: {id}\n삭제하면 되돌릴 수 없습니다.',
+      subDelOk:'TCN 제출 기록을 삭제했습니다.',
+      subDelFail:'TCN 제출 기록을 삭제하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.',
+      subDelNotFound:'이미 삭제되었거나 찾을 수 없는 TCN 제출 기록입니다.'
     },
     en: {
       brandSub:'Bismayah Camp Integrated Maintenance Portal',
@@ -1536,7 +1550,13 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       calDetailNow:'Current daily status (all): Done {d} · In progress {u} · Planned {t} · Issue {i}',
       calDetailTcn:'TCN submissions {n}', calTcnN:'TCN {n}',
       calYearCardMonth:'Monthly', calYearCardQuarter:'Quarterly', calYearCardYear:'Yearly',
-      calLockedDetail:'🔒 Daily check detail and TCN submission records can be viewed after admin sign-in.'
+      calLockedDetail:'🔒 Daily check detail and TCN submission records can be viewed after admin sign-in.',
+      subDelBtn:'🗑 Delete', subDelDeleting:'Deleting…',
+      subDelTitle:'Delete TCN submission record (admin only · cannot be undone)',
+      subDelConfirm:'Delete the TCN submission by {name} on {date} · {place}?\n\nSubmission ID: {id}\nThis cannot be undone.',
+      subDelOk:'TCN submission deleted.',
+      subDelFail:'Could not delete the TCN submission. Check the connection and try again.',
+      subDelNotFound:'This TCN submission was already deleted or could not be found.'
     }
   };
 
@@ -1818,6 +1838,47 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     var z = zoneName(s.zone);
     var dt = subDetail(s);
     return z + (s.building ? ' · ' + s.building : '') + (s.loc ? ' · ' + subLocName(s) : '') + (dt ? ' · ' + dt : '');
+  }
+  /* ===== v9: TCN 제출 기록 삭제 (관리자 전용 · POST deleteSubmission) ===== */
+  var deletingSubs = {};
+  function findSubById(id){ for(var i=0;i<submissions.length;i++) if(submissions[i].id === id) return submissions[i]; return null; }
+  function deleteSubmissionFlow(id, btn){
+    if(!admin){ openGate(ui().lockCal); return; }
+    if(!id || deletingSubs[id]) return;
+    var u = ui();
+    var s = findSubById(id);
+    if(!s){ toast(u.subDelNotFound, 'err'); return; }
+    var pt = partByKey(s.part), cy = cycleByKey(s.cycle);
+    var msg = u.subDelConfirm
+      .replace('{name}', s.name || '—')
+      .replace('{date}', s.date || '—')
+      .replace('{place}', (pt ? partName(pt) : s.part) + ' · ' + (cy ? T(cy.label) : s.cycle) + ' · ' + placeText(s))
+      .replace('{id}', s.id);
+    if(!window.confirm(msg)) return;
+    if(!LIVE){ toast(u.subDelFail, 'err'); return; }
+    deletingSubs[id] = true;
+    if(btn){ btn.disabled = true; btn.textContent = u.subDelDeleting; }
+    apiPost({ action:'deleteSubmission', token: token, id: id, uid: uid() })
+      .then(function(){
+        delete deletingSubs[id];
+        submissions = submissions.filter(function(x){ return x.id !== id; });
+        renderAll();
+        toast(u.subDelOk, 'ok');
+      })
+      .catch(function(err){
+        delete deletingSubs[id];
+        if(err && err.code === 'UNAUTHORIZED'){
+          admin = false; token = '';
+          try { sessionStorage.removeItem(SS_TOK); } catch(e){}
+          if(modalPart || modalZone) closeModal();
+          renderAll();
+          toast(u.unauthorized, 'err');
+          openLogin();
+          return;
+        }
+        if(btn){ btn.disabled = false; btn.textContent = u.subDelBtn; }
+        toast((err && err.code === 'NOT_FOUND') ? u.subDelNotFound : u.subDelFail, 'err');
+      });
   }
   /* 파트·주기(+구역 필터)별 TCN 집계: NG 있음 → issue / 모두 완료 → done / 그 외 → doing */
   function tcnFor(part, cycle, zone){
@@ -2292,7 +2353,9 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     }).join('');
     return '<div class="sub-card' + (st === 'issue' ? ' issue' : '') + '" data-sid="' + esc(s.id) + '">'
       + '<div class="sub-top"><b>' + esc(s.name) + '</b><span class="sub-st ' + st + '">' + esc(statusLabel(st)) + '</span>'
-      + '<span class="sub-id">' + esc(s.id) + '</span></div>'
+      + '<span class="sub-id">' + esc(s.id) + '</span>'
+      + (admin ? '<button type="button" class="sub-del" data-sub-del="' + esc(s.id) + '" title="' + esc(u.subDelTitle) + '">' + esc(u.subDelBtn) + '</button>' : '')
+      + '</div>'
       + '<div class="sub-meta">'
       +   '<span>' + esc(u.mInspector) + ' <b>' + esc(s.name) + '</b></span>'
       +   '<span>' + esc(u.mInspectDate) + ' <b>' + esc(s.date) + '</b></span>'
@@ -2413,8 +2476,10 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
     /* ----- TCN 제출 기록 (PM_Submissions) ----- */
     var subHtml = subs.length ? subs.map(subCardHtml).join('') : '<p class="m-empty">' + esc(u.mNoSub) + '</p>';
+    var oldFoldOpen = false;
+    try { var ofEl = $('#subOldFold'); oldFoldOpen = !!(ofEl && ofEl.open); } catch(e){}
     var oldHtml = oldSubs.length
-      ? '<details class="sub-old" id="subOldFold"><summary>' + esc(u.mOldSubs) + ' (' + oldSubs.length + ')</summary><div class="sub-list">' + oldSubs.map(subCardHtml).join('') + '</div></details>'
+      ? '<details class="sub-old" id="subOldFold"' + (oldFoldOpen ? ' open' : '') + '><summary>' + esc(u.mOldSubs) + ' (' + oldSubs.length + ')</summary><div class="sub-list">' + oldSubs.map(subCardHtml).join('') + '</div></details>'
       : '';
     var subSection = '<div class="m-sec-t"><svg class="ic"><use href="#ic-doc"/></svg>' + esc(u.mSubmissions) + ' (' + subs.length + ')</div>'
       + '<div class="sub-list" id="subList">' + subHtml + '</div>' + oldHtml;
@@ -3984,12 +4049,13 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         var sst = statusOfSub(s);
         var cy = cycleByKey(s.cycle);
         var pt = partByKey(s.part);
-        return '<div class="cal-dsub ' + sst + '">'
+        return '<div class="cal-dsub ' + sst + '" data-sid="' + esc(s.id) + '">'
           + '<span class="cal-dsub-st ' + sst + '">' + esc(statusLabel(sst)) + '</span>'
           + '<b>' + esc(s.name || '—') + '</b>'
           + '<span>' + esc((pt ? partName(pt) : s.part) + ' · ' + (cy ? T(cy.label) : s.cycle)) + '</span>'
           + '<span>' + esc(placeText(s)) + '</span>'
           + '<span class="cal-dsub-ok">OK ' + s.ok + ' · NG ' + s.ng + ' · N/A ' + s.na + '</span>'
+          + (admin ? '<button type="button" class="cal-dsub-del" data-sub-del="' + esc(s.id) + '" title="' + esc(u.subDelTitle) + '">' + esc(u.subDelBtn) + '</button>' : '')
           + (s.remarks ? '<span class="cal-dsub-rem">' + esc(s.remarks) + '</span>' : '')
           + '</div>';
       }).join('') + '</div>';
@@ -4157,6 +4223,8 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     openModal(b.getAttribute('data-part'), 'daily');
   });
   $('#modalContent').addEventListener('click', function(e){
+    var sdb = e.target.closest('[data-sub-del]');
+    if(sdb){ e.preventDefault(); deleteSubmissionFlow(sdb.getAttribute('data-sub-del'), sdb); return; }
     var ro = e.target.closest('[data-rep-open]');
     if(ro){ openReport(ro.getAttribute('data-rep-open'), state.zone !== 'ALL' ? state.zone : ''); return; }
     var mt = e.target.closest('[data-mtask]');
@@ -4177,6 +4245,8 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     }
   });
   $('#calSection').addEventListener('click', function(e){
+    var sdb = e.target.closest('[data-sub-del]');
+    if(sdb){ e.preventDefault(); deleteSubmissionFlow(sdb.getAttribute('data-sub-del'), sdb); return; }
     var tv = e.target.closest('[data-calview]');
     if(tv){ calView = tv.getAttribute('data-calview'); renderCalendar(); return; }
     var nv = e.target.closest('[data-calnav]');

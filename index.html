@@ -784,6 +784,22 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .frow-tools .tool-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
 .report-open-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:5px 13px;font-size:11.5px;font-weight:800;white-space:nowrap;line-height:1.3;transition:all .15s;flex:none;box-shadow:0 3px 10px rgba(18,49,90,.18)}
 .report-open-btn:hover{background:#1b477c}
+.sauna-open-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #f37321;background:#f37321;color:#fff;border-radius:999px;padding:5px 13px;font-size:11.5px;font-weight:800;white-space:nowrap;line-height:1.3;transition:all .15s;flex:none;box-shadow:0 3px 10px rgba(243,115,33,.22);text-decoration:none}
+.sauna-open-btn:hover{background:#cf5c10}
+.m-tcn-add.sauna-btn{background:#f37321;border-color:#f37321}
+.m-tcn-add.sauna-btn:hover{background:#cf5c10;border-color:#cf5c10}
+.sauna-list{display:flex;flex-direction:column;gap:6px}
+.sauna-rec{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #eadfce;background:#fffaf4;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700}
+.sauna-rec.has-fault{border-color:#e7a59c;background:#fff5f3}
+.sauna-rec>b{font-size:12.5px;font-weight:900;color:var(--navy);font-family:ui-monospace,Menlo,monospace}
+.sauna-rec .sr-by{color:#5d6b80;font-weight:700;overflow-wrap:anywhere}
+.sauna-rec .sr-fc{color:#1c7449;font-weight:800}
+.sauna-rec.has-fault .sr-fc{color:#b3261e}
+.sauna-rec .sr-act{margin-left:auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sr-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid #d5dbe6;background:#fff;color:var(--navy);border-radius:999px;padding:4px 9px;font-size:10.8px;font-weight:800;text-decoration:none;white-space:nowrap;line-height:1.3}
+.sr-btn:hover{border-color:var(--accent);color:var(--accent-d)}
+.sr-btn.primary{background:#f37321;border-color:#f37321;color:#fff}
+.sr-del{border:1px solid #e7a59c;background:#fff8f7;color:var(--issue);border-radius:999px;padding:4px 8px;font-size:10.5px;font-weight:800;line-height:1.25}
 .zm-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-items:stretch;margin-top:4px}
 .zm-list-wrap{max-height:min(68vh,640px);overflow-y:auto;padding-right:2px;margin-top:4px}
 .zm-item{padding:4px 9px;gap:7px}
@@ -1113,6 +1129,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     <div class="frow frow-tools">
       <span class="fnote" id="filterNote"></span>
       <div class="tool-actions">
+        <a class="sauna-open-btn" id="saunaOpenBtn" href="tcn-sauna-boiler.html" target="_blank" rel="noopener"><span aria-hidden="true">🔥</span> <span id="saunaOpenTx">Sauna boiler 기록</span></a>
         <button type="button" class="report-open-btn" id="reportOpenBtn"><span aria-hidden="true">📝</span> <span id="reportOpenTx">공용부 하자보수 리포트</span></button>
         <button type="button" class="reset-btn" id="resetBtn"></button>
       </div>
@@ -1432,7 +1449,17 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       subDelConfirm:'{name} 점검자의 {date} · {place} TCN 제출 기록을 삭제할까요?\n\n제출 ID: {id}\n삭제하면 되돌릴 수 없습니다.',
       subDelOk:'TCN 제출 기록을 삭제했습니다.',
       subDelFail:'TCN 제출 기록을 삭제하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.',
-      subDelNotFound:'이미 삭제되었거나 찾을 수 없는 TCN 제출 기록입니다.'
+      subDelNotFound:'이미 삭제되었거나 찾을 수 없는 TCN 제출 기록입니다.',
+      saunaOpen:'Sauna boiler 기록',
+      saunaSecTitle:'Sauna boiler 일일 기록',
+      saunaNoRec:'아직 저장된 Sauna boiler 기록이 없습니다.',
+      saunaFaultN:'고장 {n}',
+      saunaNoFault:'이상 없음',
+      saunaOpenRec:'열기',
+      saunaDel:'삭제',
+      saunaDelConfirm:'{date} Sauna boiler 일일 점검 기록을 삭제할까요?\n\n삭제하면 되돌릴 수 없습니다.',
+      saunaDelOk:'Sauna boiler 기록을 삭제했습니다.',
+      saunaDelFail:'Sauna boiler 기록을 삭제하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.'
     },
     en: {
       brandSub:'Bismayah Camp Integrated Maintenance Portal',
@@ -1556,7 +1583,17 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       subDelConfirm:'Delete the TCN submission by {name} on {date} · {place}?\n\nSubmission ID: {id}\nThis cannot be undone.',
       subDelOk:'TCN submission deleted.',
       subDelFail:'Could not delete the TCN submission. Check the connection and try again.',
-      subDelNotFound:'This TCN submission was already deleted or could not be found.'
+      subDelNotFound:'This TCN submission was already deleted or could not be found.',
+      saunaOpen:'Sauna boiler record',
+      saunaSecTitle:'Sauna boiler daily records',
+      saunaNoRec:'No Sauna boiler record saved yet.',
+      saunaFaultN:'{n} fault(s)',
+      saunaNoFault:'No fault',
+      saunaOpenRec:'Open',
+      saunaDel:'Delete',
+      saunaDelConfirm:'Delete the Sauna boiler daily record for {date}?\n\nThis cannot be undone.',
+      saunaDelOk:'Sauna boiler record deleted.',
+      saunaDelFail:'Could not delete the Sauna boiler record. Check the connection and try again.'
     }
   };
 
@@ -1600,6 +1637,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   var admin = false, token = '';
   var liveLoaded = false, liveError = '';
   var submissions = [], subLoaded = false, subError = false;
+  var saunaDates = [], saunaLoaded = false;
   var confirmed = {}, chain = {}, toastTimer = null, prevMeta = {};
   var LS_STATE_AT = 'bncp-pm-state-at-v1';
   var saved = {}, savedAt = {};
@@ -1880,6 +1918,49 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         toast((err && err.code === 'NOT_FOUND') ? u.subDelNotFound : u.subDelFail, 'err');
       });
   }
+  /* ===== v10: Sauna boiler 일일 기록 (PM_SaunaBoilerLogs) ===== */
+  function normSaunaDate(raw){ raw = raw || {}; return { date: String(raw.date || ''), faultCount: Number(raw.faultCount || 0), actionBy: String(raw.actionBy || ''), updatedAt: String(raw.updatedAt || '') }; }
+  function loadSaunaDates(){
+    if(!LIVE) return Promise.resolve();
+    return fetch(apiUrl({ action:'saunaBoilerDates', t: String(Date.now()) }), { method:'GET', redirect:'follow', cache:'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(!data || !data.ok) throw new Error('load failed');
+        saunaDates = (data.items || []).map(normSaunaDate).filter(function(x){ return x.date; });
+        saunaLoaded = true;
+        if(admin && modalPart === '보일러') renderModal('보일러');
+      })
+      .catch(function(){});
+  }
+  var deletingSauna = {};
+  function deleteSaunaRec(date, btn){
+    if(!admin){ openGate(ui().lockPart); return; }
+    if(!date || deletingSauna[date]) return;
+    var u = ui();
+    if(!window.confirm(u.saunaDelConfirm.replace('{date}', date))) return;
+    if(!LIVE){ toast(u.saunaDelFail, 'err'); return; }
+    deletingSauna[date] = true;
+    if(btn){ btn.disabled = true; }
+    apiPost({ action:'deleteSaunaBoiler', token: token, date: date })
+      .then(function(){
+        delete deletingSauna[date];
+        saunaDates = saunaDates.filter(function(x){ return x.date !== date; });
+        if(modalPart === '보일러') renderModal('보일러');
+        toast(u.saunaDelOk, 'ok');
+      })
+      .catch(function(err){
+        delete deletingSauna[date];
+        if(err && err.code === 'UNAUTHORIZED'){
+          admin = false; token = '';
+          try { sessionStorage.removeItem(SS_TOK); } catch(e){}
+          if(modalPart || modalZone) closeModal();
+          renderAll(); toast(ui().unauthorized, 'err'); openLogin();
+          return;
+        }
+        if(btn){ btn.disabled = false; }
+        toast(u.saunaDelFail, 'err');
+      });
+  }
   /* 파트·주기(+구역 필터)별 TCN 집계: NG 있음 → issue / 모두 완료 → done / 그 외 → doing */
   function tcnFor(part, cycle, zone){
     var recs = [];
@@ -2024,6 +2105,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         closeLogin(); renderAll();
         toast(u.loginOk, 'ok');
         loadLiveStatuses(); loadLiveSubmissions();
+        loadSaunaDates();
         loadReports();
         if(!$('#repBackdrop').hidden){ refreshReportsFromServer(); }
       })
@@ -2038,6 +2120,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     try { sessionStorage.removeItem(SS_TOK); } catch(e){}
     repServer = { list: [], loading: false, error: '', ready: false };
     repSyncPromise = null;
+    saunaDates = []; saunaLoaded = false;
     loadReports();
     if(!$('#repBackdrop').hidden) closeReport(true);
     if(!$('#gateBackdrop').hidden) closeGate();
@@ -2111,6 +2194,8 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     $('#zoneLabel').innerHTML = '<svg class="ic"><use href="#ic-pin"/></svg>' + esc(u.zone);
     var rob = $('#reportOpenBtn');
     if(rob){ $('#reportOpenTx').textContent = u.reportOpenTx; rob.setAttribute('aria-label', u.reportOpenTx); }
+    var sob = $('#saunaOpenBtn');
+    if(sob){ $('#saunaOpenTx').textContent = u.saunaOpen; sob.setAttribute('aria-label', u.saunaOpen); }
     $('#partLabel').innerHTML = '<svg class="ic"><use href="#ic-filter"/></svg>' + esc(u.part);
     $('#filterNote').innerHTML = '<b>' + esc(filterNoteText()) + '</b>';
     $('#resetBtn').innerHTML = '<svg class="ic"><use href="#ic-refresh"/></svg>' + esc(u.reset);
@@ -2403,12 +2488,14 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       + '</div>';
 
     var addHref = 'tcn-pm-input.html?part=' + encodeURIComponent(p.key) + '&cycle=' + encodeURIComponent(cy.key) + (state.zone !== 'ALL' ? '&zone=' + encodeURIComponent(state.zone) : '');
+    var saunaHeadBtn = (p.key === '보일러') ? '<a class="m-tcn-add sauna-btn" id="saunaHeadLink" href="tcn-sauna-boiler.html" target="_blank" rel="noopener">🔥 Sauna boiler</a>' : '';
     var head = '<div class="m-head"><span class="picon"><svg class="ic"><use href="#' + p.icon + '"/></svg></span>'
       + '<div class="m-head-tt"><div class="m-title" id="modalTitle">' + esc(partName(p)) + '</div>'
       + '<div class="m-sub">' + esc((state.lang === 'en' ? p.key : p.en) + ' · ' + T(p.owner)) + ' · <b class="m-cycle-name">' + esc(T(cy.label)) + '</b></div></div>'
       + '<div class="m-head-act">'
       + '<button type="button" class="m-rep-btn" data-rep-open="' + esc(p.key) + '">📝 ' + esc(u.mRepBtn) + '</button>'
       + '<a class="m-tcn-add" id="tcnAddLink" href="' + esc(addHref) + '" target="_blank" rel="noopener">' + esc(u.mTcnAdd) + '</a>'
+      + saunaHeadBtn
       + '</div></div>'
       + badges + '<div class="m-cyc-tabs" role="tablist">' + tabs + '</div>';
 
@@ -2484,6 +2571,25 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     var subSection = '<div class="m-sec-t"><svg class="ic"><use href="#ic-doc"/></svg>' + esc(u.mSubmissions) + ' (' + subs.length + ')</div>'
       + '<div class="sub-list" id="subList">' + subHtml + '</div>' + oldHtml;
 
+    /* ----- v10: Sauna boiler 일일 기록 (보일러 파트 · 관리자) ----- */
+    var saunaSection = '';
+    if(p.key === '보일러'){
+      var sHtml = saunaDates.length ? saunaDates.slice(0, 30).map(function(sr){
+        var href = 'tcn-sauna-boiler.html?date=' + encodeURIComponent(sr.date);
+        return '<div class="sauna-rec' + (sr.faultCount > 0 ? ' has-fault' : '') + '">'
+          + '<b>' + esc(sr.date) + '</b>'
+          + '<span class="sr-by">' + esc(sr.actionBy || '—') + '</span>'
+          + '<span class="sr-fc">' + (sr.faultCount > 0 ? '⚠ ' + esc(u.saunaFaultN.replace('{n}', sr.faultCount)) : esc(u.saunaNoFault)) + '</span>'
+          + '<span class="sr-act">'
+          + '<a class="sr-btn" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(u.saunaOpenRec) + '</a>'
+          + '<a class="sr-btn primary" href="' + esc(href + '&print=1') + '" target="_blank" rel="noopener">🖨 A3</a>'
+          + '<button type="button" class="sr-del" data-sauna-del="' + esc(sr.date) + '">' + esc(u.saunaDel) + '</button>'
+          + '</span></div>';
+      }).join('') : '<p class="m-empty">' + esc(u.saunaNoRec) + '</p>';
+      saunaSection = '<div class="m-sec-t"><span aria-hidden="true">🔥</span> ' + esc(u.saunaSecTitle) + ' (' + saunaDates.length + ')</div>'
+        + '<div class="sauna-list" id="saunaList">' + sHtml + '</div>';
+    }
+
     /* ----- 기존 파트 개요·통계·전체 항목·근거 자료 (기본 접힘) ----- */
     var partTasks = D.tasks.filter(function(t){ return t.part === p.key && zoneVisibleForTask(t); });
     var cyclesHtml = D.cycles.map(function(ccy){
@@ -2521,7 +2627,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       + '<ul class="m-src">' + srcHtml + '</ul>'
       + '</div></details>';
 
-    $('#modalContent').innerHTML = head + taskSection + chkSection + subSection + infoFold;
+    $('#modalContent').innerHTML = head + taskSection + chkSection + subSection + saunaSection + infoFold;
     setupFold($('#modalInfoFold'));
   }
 
@@ -2586,6 +2692,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     $('#modalBackdrop').hidden = false;
     syncBodyLock();
     var m = $('#modalClose'); if(m) m.focus();
+    if(key === '보일러' && LIVE && !saunaLoaded) loadSaunaDates();
   }
   function openZoneModal(z){
     if(isHiddenZone(z) || allZones().indexOf(z) < 0) return;
@@ -4223,6 +4330,8 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     openModal(b.getAttribute('data-part'), 'daily');
   });
   $('#modalContent').addEventListener('click', function(e){
+    var sdl = e.target.closest('[data-sauna-del]');
+    if(sdl){ e.preventDefault(); deleteSaunaRec(sdl.getAttribute('data-sauna-del'), sdl); return; }
     var sdb = e.target.closest('[data-sub-del]');
     if(sdb){ e.preventDefault(); deleteSubmissionFlow(sdb.getAttribute('data-sub-del'), sdb); return; }
     var ro = e.target.closest('[data-rep-open]');
@@ -4512,9 +4621,10 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   if(LIVE){
     loadLiveStatuses();
     loadLiveSubmissions();
-    setInterval(function(){ if(!document.hidden){ loadLiveStatuses(); loadLiveSubmissions(); } }, 30000);
-    window.addEventListener('focus', function(){ loadLiveStatuses(); loadLiveSubmissions(); });
-    document.addEventListener('visibilitychange', function(){ if(!document.hidden){ loadLiveStatuses(); loadLiveSubmissions(); } });
+    loadSaunaDates();
+    setInterval(function(){ if(!document.hidden){ loadLiveStatuses(); loadLiveSubmissions(); loadSaunaDates(); } }, 30000);
+    window.addEventListener('focus', function(){ loadLiveStatuses(); loadLiveSubmissions(); loadSaunaDates(); });
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden){ loadLiveStatuses(); loadLiveSubmissions(); loadSaunaDates(); } });
   }
   if(window.visualViewport){
     window.visualViewport.addEventListener('resize', syncRepViewport);

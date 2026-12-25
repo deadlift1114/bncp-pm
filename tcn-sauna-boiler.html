@@ -1,0 +1,1445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f37321">
+<title>Sauna boiler 기록 작성 · Sauna Steam boiler daily report · সনা বয়লার দৈনিক রিপোর্ট</title>
+<style>
+:root{
+  --accent:#f37321; --accent-d:#cf5c10; --accent-soft:#fff3e8;
+  --navy:#1c2f4a; --ink:#1b2432; --muted:#68758a; --line:#e3e7ee; --bg:#f3f0ea; --card:#fff;
+  --ok:#1c7449; --fault:#b3261e; --repair:#c77a12; --na:#5d6b80;
+  --r:16px; --shadow:0 1px 2px rgba(40,30,10,.06),0 6px 18px rgba(40,30,10,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Noto Sans Bengali','Hind Siliguri','Pretendard','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif;
+  background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;
+  padding-bottom:calc(108px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+
+/* ---------- header ---------- */
+.top{background:linear-gradient(140deg,#f37321 0%,#c95a12 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;box-shadow:0 6px 20px rgba(120,50,0,.28)}
+.top-row{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.3px;flex:none;color:#fff}
+.tt{flex:1;min-width:0;line-height:1.25}
+.tt h1{font-size:17.5px;font-weight:900;letter-spacing:-.2px}
+.tt .sub{font-size:11.5px;color:#ffe4d2;font-weight:600;margin-top:1px}
+.lang-btn{flex:none;min-width:46px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff0e5;font-size:12px;font-weight:900;letter-spacing:.4px;padding:0 10px}
+.lang-btn.on{background:#fff;color:var(--accent-d);border-color:#fff}
+.state{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.17);border-radius:999px;padding:5px 11px;width:fit-content;max-width:100%}
+.state i{width:8px;height:8px;border-radius:50%;background:#ffe0a8;flex:none}
+.state.ok i{background:#8ef0b8}.state.bad i{background:#ffb3b3}
+
+/* ---------- mode switcher (점검 기록 작성 | Sauna boiler 기록 작성) ---------- */
+.mode-bar{background:#fff;border-bottom:2px solid #f37321;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(16,36,70,.08)}
+.mode-in{max-width:560px;margin:0 auto;padding:0 14px;display:flex;gap:8px}
+.mode-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:1.5px solid #e6e2dc;border-bottom:0;border-radius:12px 12px 0 0;background:#f7f6f3;color:#5b6472;padding:7px 8px;text-decoration:none;line-height:1.2;min-width:0;text-align:center}
+.mode-tab b{font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mode-tab span{font-size:10.5px;font-weight:700;color:#8a93a3}
+.mode-tab.on{background:#f37321;border-color:#f37321;color:#fff;box-shadow:0 -2px 10px rgba(243,115,33,.25)}
+.mode-tab.on span{color:#ffe3d1}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 15px;box-shadow:var(--shadow);margin-top:12px}
+.lab{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lab .n{width:22px;height:22px;border-radius:7px;background:var(--accent);color:#fff;font-size:12px;display:grid;place-items:center;flex:none;font-weight:900}
+.lab .bn{font-size:12.5px;font-weight:600;color:var(--muted);display:block}
+.lab .hd{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.lab .cnt{margin-left:auto;font-size:11.5px;font-weight:800;color:#8a4a12;background:#fff1e2;border:1px solid #f3d3b3;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.lab .ko{font-size:12.5px;color:var(--muted);font-weight:700}
+.hint{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+.hint b{color:var(--ink)}
+
+.field{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:#fff;margin-top:6px;min-width:0}
+.field:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(243,115,33,.16)}
+textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;line-height:1.45}
+.flab{display:block;font-size:12.5px;font-weight:800;color:#3e4b5d;margin-top:4px}
+.flab .bn{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.row2{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
+@media(max-width:380px){.row2{grid-template-columns:1fr}}
+
+/* ---------- fault summary box (entry view) ---------- */
+.faultbox{margin-top:12px;border:1.5px solid #e7b4ad;border-radius:16px;background:#fff7f5;padding:12px 13px;box-shadow:var(--shadow)}
+.faultbox.clear{border-color:#cfe3d6;background:#f6fbf8}
+.fb-head{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:900;color:#8f1d16;flex-wrap:wrap}
+.faultbox.clear .fb-head{color:#1c7449}
+.fb-cnt{background:#b3261e;color:#fff;border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:12px;padding:0 7px}
+.faultbox.clear .fb-cnt{background:#1c7449}
+.fb-sub{font-size:11px;font-weight:700;color:#8a5a52}
+.faultbox.clear .fb-sub{color:#4b6a58}
+.fb-item{display:flex;gap:8px;align-items:flex-start;border:1px solid #f0c8c2;background:#fff;border-radius:11px;padding:8px 9px;margin-top:7px;cursor:pointer;text-align:left;width:100%}
+.fb-item b{flex:none;min-width:26px;height:22px;border-radius:6px;background:#fde8e5;color:#8f1d16;font-size:11.5px;display:grid;place-items:center}
+.fb-item .fbn{flex:1;min-width:0;line-height:1.3;font-size:12.5px;font-weight:800;overflow-wrap:anywhere}
+.fb-item .fbn small{display:block;font-size:11px;color:#7a4b08;font-weight:700;margin-top:1px;overflow-wrap:anywhere}
+.fb-item em{flex:none;font-style:normal;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px}
+.fb-item.fault em{background:#fde8e5;color:#8f1d16}
+.fb-item.repair em{background:#fff1d6;color:#8a4d05}
+.fb-empty{font-size:12.5px;color:#4b6a58;font-weight:700;margin-top:6px}
+
+/* ---------- quick tools ---------- */
+.quick-tools{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.qt-btn{flex:1;min-height:46px;border-radius:12px;border:1.5px solid #f0c9a8;background:#fff;color:#8a3c06;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.qt-btn:active{background:#fff3e8}
+.qt-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ---------- slot picker ---------- */
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px;margin-top:10px}
+.slot-chip{position:relative;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:900;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1;min-width:0;color:#3c4758}
+.slot-chip .dot{width:7px;height:7px;border-radius:50%;border:1.5px solid #cbd5e2;background:transparent;display:block}
+.slot-chip.done .dot{background:var(--ok);border-color:var(--ok)}
+.slot-chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-d);box-shadow:0 0 0 2px rgba(243,115,33,.16)}
+.slot-tools{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.slot-tool{height:38px;border-radius:999px;border:1px solid #eadcc7;background:#fffaf4;color:#7a4b08;font-size:12px;font-weight:800;padding:0 12px}
+.slot-tool:active{background:#fff1e2}
+
+/* ---------- item cards ---------- */
+.prog-wrap{margin-top:10px}
+.prog-tx{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#4b586b;gap:8px}
+.prog-bar{height:7px;border-radius:999px;background:#efe9df;overflow:hidden;margin-top:5px}
+.prog-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f37321,#1c7449);width:0;transition:width .2s}
+.item-sec{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:900;color:#8a3c06;background:#fff3e8;border:1px solid #f3d3b3;border-radius:10px;padding:7px 10px}
+.item-sec b{min-width:24px;height:22px;border-radius:6px;background:var(--accent);color:#fff;font-size:11.5px;display:grid;place-items:center}
+.it-card{border:1.5px solid var(--line);border-radius:13px;padding:10px 11px 11px;background:#fff;margin-top:8px;scroll-margin-top:80px}
+.it-card.fault{border-color:#e08a82;background:#fff7f6}
+.it-card.repair{border-color:#e6b26a;background:#fffaf0}
+.it-card.na{border-color:#c8d3e2;background:#f7f9fc}
+.it-card.ok{border-color:#a9d9bd;background:#f6fbf8}
+.it-card.flash{box-shadow:0 0 0 3px rgba(243,115,33,.35)}
+.it-head{display:flex;gap:8px;align-items:flex-start}
+.it-no{min-width:26px;height:24px;border-radius:7px;background:#fff1e4;color:#b04a0b;font-weight:900;font-size:12px;display:grid;place-items:center;flex:none}
+.it-nm{flex:1;min-width:0;line-height:1.3}
+.it-nm b{display:block;font-size:14px;font-weight:800;overflow-wrap:anywhere}
+.it-nm span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px;overflow-wrap:anywhere}
+.it-meas{flex:none;max-width:108px;font-size:10.5px;font-weight:800;color:#7a4b08;background:#fff3e0;border:1px solid #f0d4ac;border-radius:999px;padding:2px 7px;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+.it-val{width:100%;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-size:15.5px;font-weight:800;background:#fff;margin-top:8px;min-width:0}
+.it-val:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(243,115,33,.15)}
+.it-opts{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.opt{height:38px;min-width:58px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:800;color:#4b586b}
+.opt.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.it-status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+.stb{height:40px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:900;color:#5d6b80;padding:0 2px;white-space:nowrap;min-width:0;overflow:hidden}
+.stb.ok.on{background:#e2f4ea;border-color:#1c7449;color:#145c39;box-shadow:0 0 0 2px rgba(28,116,73,.14)}
+.stb.fault.on{background:#fde8e5;border-color:#b3261e;color:#8f1d16;box-shadow:0 0 0 2px rgba(179,38,30,.14)}
+.stb.repair.on{background:#fff1d6;border-color:#c77a12;color:#8a4d05;box-shadow:0 0 0 2px rgba(199,122,18,.16)}
+.stb.na.on{background:#eef2f8;border-color:#5d6b80;color:#3f4c60;box-shadow:0 0 0 2px rgba(93,107,128,.14)}
+.it-memo{width:100%;height:42px;margin-top:7px;border:1.5px solid #e7c9c4;border-radius:10px;padding:0 10px;font-size:13.5px;background:#fff;font-weight:700;min-width:0}
+.it-memo:focus{outline:0;border-color:var(--accent)}
+.it-memo[hidden]{display:none}
+.empty-slot{font-size:13px;color:var(--muted);font-weight:700;text-align:center;padding:14px 6px}
+
+/* ---------- recent records ---------- */
+.recent-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.rec-chip{display:inline-flex;align-items:center;gap:5px;height:36px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 11px;font-size:12.5px;font-weight:800;color:#3c4758;white-space:nowrap}
+.rec-chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-d)}
+.rec-chip i{font-style:normal;font-size:10.5px;font-weight:900;color:#1c7449}
+.rec-chip.has-fault i{color:#b3261e}
+.rec-none{font-size:12px;color:var(--muted);font-weight:700;margin-top:6px}
+
+/* ---------- error / queue / toast ---------- */
+.err{display:none;margin-top:11px;border-radius:12px;padding:11px 13px;background:#fdecec;color:#8f2020;font-size:13px;line-height:1.45;border:1px solid #f6c9c9}
+.err.on{display:block}
+.err b{display:block;font-size:13.5px}
+.queue{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;background:#fff7e8;border:1px solid #f0d4ac;border-radius:13px;padding:10px 12px;font-size:12.5px;font-weight:700;color:#7a4b08}
+.queue[hidden]{display:none}
+.queue .qt{flex:1;min-width:150px;line-height:1.4}
+.queue button{height:36px;border-radius:999px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;padding:0 13px;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:60;max-width:calc(100vw - 32px);background:#1f2c3f;color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:10px 16px;opacity:0;pointer-events:none;transition:all .2s;box-shadow:0 8px 22px rgba(0,0,0,.25);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok{background:#145c39}
+.toast.warn{background:#8a4d05}
+.toast.err{background:#8f1d16}
+
+/* ---------- bottom bar ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar[hidden]{display:none}
+.bar .wrap{padding:0}
+.send{width:100%;min-height:56px;border-radius:14px;background:var(--accent);color:#fff;font-size:16.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px rgba(243,115,33,.3)}
+.send:active{background:var(--accent-d)}
+.send[disabled]{opacity:.65;box-shadow:none}
+.send .sp{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;display:none}
+.send.busy .sp{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sum{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px;min-height:15px;font-weight:700}
+.foot{text-align:center;font-size:11px;color:#98a1ae;margin:16px 0 8px}
+
+/* ---------- Full sheet view (editor) ---------- */
+.sheet-view{max-width:100%;padding:0 0 90px}
+.sheet-toolbar{position:sticky;top:0;z-index:35;background:#fff;border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 14px;box-shadow:0 3px 12px rgba(40,20,0,.1)}
+.sheet-toolbar .stb2{height:40px;border-radius:999px;padding:0 13px;font-size:12.5px;font-weight:900;border:1.5px solid #e6d9c8;background:#fff;color:#5b4a36;white-space:nowrap}
+.sheet-toolbar .stb2.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.sheet-toolbar .stb2.ok{background:#1c7449;border-color:#1c7449;color:#fff}
+.sheet-toolbar .stb2.grow{flex:1;min-width:120px}
+.sheet-toolbar input{height:40px;border:1.5px solid #e6d9c8;border-radius:10px;padding:0 10px;font-size:13px;font-weight:800;background:#fff;min-width:0}
+.sheet-toolbar input[type="date"]{width:142px}
+.sheet-toolbar input.by{width:150px}
+.sh-fault-edit{margin:10px 14px 0;border:1.5px solid #e7b4ad;border-radius:12px;background:#fff8f6;padding:9px 12px}
+.sh-fault-edit summary{cursor:pointer;font-size:13px;font-weight:900;color:#8f1d16;display:flex;align-items:center;gap:7px;list-style:none}
+.sh-fault-edit summary::-webkit-details-marker{display:none}
+.sh-fault-edit summary b{background:#b3261e;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px}
+.fe-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:1px solid #f1ded9;padding:6px 0;font-size:12px;font-weight:700}
+.fe-no{min-width:24px;height:20px;border-radius:5px;background:#fff0e2;color:#b04a0b;font-size:10.5px;font-weight:900;display:grid;place-items:center;flex:none}
+.fe-nm{flex:1;min-width:130px;overflow-wrap:anywhere}
+.fe-btns{display:flex;gap:3px;flex:none}
+.fe-btns .stb{height:30px;font-size:11px;padding:0 7px;border-radius:8px;min-width:44px}
+.fe-memo{flex:1 1 100%;height:34px;border:1px solid #e7c9c4;border-radius:8px;padding:0 8px;font-size:12px;font-weight:700;min-width:0}
+.fe-memo[hidden]{display:none}
+.sheet-scroll{width:100%;overflow:auto;padding:12px 14px 0;-webkit-overflow-scrolling:touch}
+.sheet-scroll .a3-sheet{zoom:.86;box-shadow:0 6px 26px rgba(40,25,0,.16)}
+@media(max-width:760px){.sheet-scroll .a3-sheet{zoom:.55}}
+@media(min-width:1500px){.sheet-scroll .a3-sheet{zoom:1}}
+
+/* ================= A3 landscape sheet (screen editor + print) ================= */
+.a3-sheet{width:400mm;height:277mm;border:0.45mm solid #1a1a1a;background:#fff;color:#111;font-family:Arial,'Segoe UI','Malgun Gothic',sans-serif;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.a3-table{width:100%;border-collapse:collapse;table-layout:fixed;flex:none}
+.a3-table td,.a3-table th{border:0.25mm solid #444;padding:0 0.6mm;vertical-align:middle;text-align:center;overflow:hidden;white-space:nowrap}
+.a3-title-row td{height:9.5mm;font-size:14.5pt;font-weight:900;letter-spacing:.2px;background:#fde9dc;border-left:0;border-right:0;border-top:0}
+.a3-meta-row td{height:9.5mm;font-size:6.8pt;font-weight:700;background:#fff8f2;text-align:left;padding:0 1.2mm;line-height:1.15;white-space:normal}
+.a3-meta-row td b{font-weight:900}
+.a3-meta-row td:nth-child(1){border-left:0}
+.a3-meta-row td:last-child{border-right:0}
+.a3-colhead th{height:6.2mm;font-size:6.6pt;font-weight:900;background:#f3f5f8}
+.a3-colhead th:first-child{border-left:0}
+.a3-colhead th:last-child{border-right:0}
+.a3-sec td{height:6mm;font-size:7.6pt;font-weight:900;background:#fde9dc;text-align:left;padding-left:1.4mm}
+.a3-sec td:first-child{border-left:0}
+.a3-sec td:last-child{border-right:0}
+.a3-sec td.sec-no{text-align:center;padding-left:0;background:#f9dcc8}
+.a3-item td{height:4.9mm;font-size:6.6pt;line-height:1;color:#111}
+.a3-item td:first-child{border-left:0}
+.a3-item td:last-child{border-right:0}
+.a3-item td.eq{text-align:left;padding-left:1.2mm}
+.a3-item td.ms{font-size:5.9pt;white-space:normal;line-height:1.02;padding:0 0.4mm}
+.a3-item td.rmk{text-align:left;padding:0 0.8mm;font-size:5.6pt;white-space:normal;line-height:1.02;word-break:break-word}
+.a3-item td.no{font-weight:700}
+.a3-item.is-fault td{background:#fde4e1}
+.a3-item.is-repair td{background:#fff1d6}
+.a3-item.is-na td{background:#f1f3f6;color:#555}
+.a3-item.is-fault td.no{color:#8f1d16}
+.a3-item.is-repair td.no{color:#7a4300}
+.a3-no-flag{color:#b3261e;font-weight:900;font-size:6.8pt;margin-right:0.3mm}
+.a3-table .cell-inp{width:100%;height:4.4mm;border:0;background:transparent;font:inherit;font-size:6.6pt;font-weight:600;text-align:center;color:inherit;padding:0;outline:none;min-width:0;display:block}
+.a3-table .cell-inp:focus{background:#fff3e2;box-shadow:inset 0 0 0 1.2px #f37321}
+.a3-table .rmk-inp{text-align:left;font-size:5.8pt;font-weight:600}
+/* fault / issue summary box (printed + editor) */
+.a3-faultbox{flex:1 1 auto;min-height:0;border-top:0.4mm solid #1a1a1a;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.a3-fb-head{flex:none;height:5.6mm;font-size:7.4pt;font-weight:900;background:#fff1d6;display:flex;align-items:center;gap:2mm;padding:0 1.5mm;border-bottom:0.25mm solid #444}
+.a3-fb-head .fb-ko{font-weight:700;font-size:6.4pt;color:#6b4a00;margin-left:1mm}
+.a3-fb-counts{margin-left:auto;font-weight:800;font-size:6.6pt}
+.a3-fb-counts b{font-weight:900;margin:0 .4mm}
+.a3-fb-counts .c-fault{color:#b3261e}
+.a3-fb-counts .c-repair{color:#8a4d05}
+.a3-fb-counts .c-na{color:#5d6b80}
+.a3-fb-list{flex:1 1 auto;min-height:0;overflow:hidden;padding:0.8mm 1.5mm;display:grid;column-gap:3mm;align-content:start}
+.a3-fb-item{display:flex;align-items:center;gap:1.2mm;white-space:nowrap;overflow:hidden;line-height:1.15;border-bottom:0.2mm dashed #ccc;min-width:0}
+.a3-fb-item b{flex:none;font-weight:900;color:#8f1d16}
+.a3-fb-item .fn{font-weight:800;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.a3-fb-item .fs{flex:none;font-style:normal;font-weight:900;border-radius:0.8mm;padding:0 1mm;font-size:inherit}
+.a3-fb-item.fault .fs{background:#fde4e1;color:#8f1d16}
+.a3-fb-item.repair .fs{background:#fff1d6;color:#8a4d05}
+.a3-fb-item .fm{overflow:hidden;text-overflow:ellipsis;min-width:0;color:#333;font-weight:600}
+.a3-fb-item .ft{flex:none;color:#666;font-size:90%}
+.a3-fb-empty{flex:1 1 auto;display:flex;align-items:center;justify-content:center;font-size:7.4pt;font-weight:700;color:#1c7449}
+/* footer */
+.a3-foot{flex:none;border-top:0.4mm solid #1a1a1a;box-sizing:border-box}
+.a3-remarks{min-height:7mm;padding:0.7mm 1.5mm;font-size:6.6pt;border-bottom:0.25mm solid #444;display:flex;gap:1.5mm;line-height:1.25;white-space:normal}
+.a3-remarks b{flex:none;font-weight:900}
+.a3-sign{height:6mm;display:flex;justify-content:space-between;align-items:center;gap:3mm;padding:0 1.5mm;font-size:6.2pt;color:#222;white-space:nowrap;overflow:hidden}
+.a3-sign b{font-weight:900}
+
+/* ---------- print (A3 landscape · symmetric 10mm margins · exactly 1 page) ---------- */
+.print-only{display:none}
+@media print{
+  @page{size:A3 landscape;margin:10mm}
+  html,body{margin:0 !important;padding:0 !important;width:400mm;height:277mm;background:#fff !important;overflow:hidden;font-size:0;line-height:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body > *:not(.print-only){display:none !important}
+  .print-only{display:block !important;width:400mm;height:277mm;margin:0;padding:0}
+  .print-only .a3-sheet{width:400mm;height:277mm;margin:0;padding:0;border:0.45mm solid #1a1a1a;page-break-inside:avoid;break-inside:avoid;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div class="logo">BNCP</div>
+    <div class="tt">
+      <h1 id="hTitle">Sauna boiler 기록 작성</h1>
+      <div class="sub" id="hSub">Sauna Steam boiler daily report · সনা স্টিম বয়লার দৈনিক রিপোর্ট</div>
+    </div>
+    <button type="button" class="lang-btn" id="langBtn" aria-pressed="false" aria-label="Language toggle">KR</button>
+  </div>
+  <div class="wrap">
+    <div class="state" id="netState"><i></i><span id="netTxt">Ready · প্রস্তুত</span></div>
+  </div>
+</header>
+
+<nav class="mode-bar" aria-label="기록 작성 모드 / Record mode">
+  <div class="mode-in">
+    <a class="mode-tab" id="tabPm" href="tcn-pm-input.html"><b>점검 기록 작성</b><span>PM Field Checklist</span></a>
+    <a class="mode-tab on" id="tabSauna" href="tcn-sauna-boiler.html" aria-current="page"><b>Sauna boiler 기록 작성</b><span>Sauna boiler daily report</span></a>
+  </div>
+</nav>
+
+<!-- ============ ENTRY VIEW (mobile hourly entry) ============ -->
+<div class="wrap" id="entryView">
+  <div class="queue" id="queueBox" hidden>
+    <div class="qt" id="queueTxt"></div>
+    <button type="button" id="retryQueue"></button>
+  </div>
+
+  <!-- ⚠ Fault / Issue Summary Box -->
+  <section class="faultbox" id="faultBox" aria-live="polite">
+    <div class="fb-head">
+      <span id="fbTitle"></span>
+      <span class="fb-cnt" id="fbCount">0</span>
+      <span class="fb-sub" id="fbSub"></span>
+    </div>
+    <div id="fbList"></div>
+  </section>
+
+  <section class="card">
+    <div class="row2">
+      <div>
+        <label class="flab" for="date" id="labDate"></label>
+        <input class="field" id="date" type="date">
+      </div>
+      <div>
+        <label class="flab" for="actionBy" id="labBy"></label>
+        <input class="field" id="actionBy" type="text" maxlength="60" autocomplete="name">
+      </div>
+    </div>
+    <div class="quick-tools">
+      <button type="button" class="qt-btn" id="sheetBtn"></button>
+      <button type="button" class="qt-btn primary" id="printBtn"></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="lab"><span class="n">2</span><span class="hd" id="labSlot"></span><span class="cnt" id="slotCnt"></span></div>
+    <div class="slot-grid" id="slotGrid" role="tablist" aria-label="Time slot"></div>
+    <div class="slot-tools">
+      <button type="button" class="slot-tool" id="copyPrevBtn"></button>
+      <button type="button" class="slot-tool" id="nextSlotBtn"></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="lab"><span class="n">3</span><span class="hd" id="labItems"></span><span class="cnt" id="itemCnt"></span></div>
+    <div class="prog-wrap">
+      <div class="prog-tx"><span id="progTx"></span></div>
+      <div class="prog-bar"><i id="progBar"></i></div>
+    </div>
+    <div id="itemList" class="item-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="lab"><span class="n">4</span><span class="hd" id="labRemarks"></span></div>
+    <textarea class="field" id="remarks" maxlength="500"></textarea>
+  </section>
+
+  <section class="card">
+    <div class="lab"><span class="n">5</span><span class="hd" id="labRecent"></span><span class="cnt" id="recentCnt"></span></div>
+    <div class="recent-list" id="recentList"></div>
+  </section>
+
+  <div class="err" id="err"><b id="errT"></b><span id="errB"></span></div>
+  <p class="foot" id="footTxt">BNCP Camp Maintenance · Sauna Steam Boiler Daily Report (A3 Landscape)</p>
+</div>
+
+<!-- ============ FULL SHEET VIEW (exact 21-column Excel table, editable) ============ -->
+<div class="sheet-view" id="sheetView" hidden>
+  <div class="sheet-toolbar no-print">
+    <button type="button" class="stb2" id="backEntryBtn"></button>
+    <input type="date" id="shDateInp" aria-label="Date">
+    <input type="text" class="by" id="shByInp" maxlength="60" autocomplete="name">
+    <button type="button" class="stb2 ok" id="shSaveBtn"></button>
+    <button type="button" class="stb2 primary" id="shPrintBtn"></button>
+    <span class="stb2 grow" id="shStateTxt" style="text-align:center;display:inline-flex;align-items:center;justify-content:center"></span>
+  </div>
+  <details class="sh-fault-edit no-print" id="shFaultEdit">
+    <summary><span id="shFaultTitle"></span> <b id="shFaultCnt">0</b></summary>
+    <div id="shFaultList"></div>
+  </details>
+  <div class="sheet-scroll">
+    <div class="a3-sheet" id="editorSheet"></div>
+  </div>
+</div>
+
+<!-- bottom bar (entry view) -->
+<div class="bar" id="bar">
+  <div class="wrap">
+    <button type="button" class="send" id="saveBtn"><span class="sp"></span><span class="tx" id="saveTx"></span></button>
+    <div class="sum" id="sumLine"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- print-only static A3 sheet -->
+<section class="print-only" id="printRoot" aria-hidden="true">
+  <div class="a3-sheet" id="printSheet"></div>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Excel Sheet1 (2) 블루프린트: 36행(섹션 2 + 항목 34) × 21열 ---------- */
+  var D = {
+    SLOTS: ['06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','21:50'],
+    SECTIONS: [
+      { no: 1,  en: 'Main steam boiler',   ko: '메인 증기보일러' },
+      { no: 14, en: 'Auxiliary equipment', ko: '부속 설비' }
+    ],
+    ITEMS: [
+      /* no, id, en, ko, measure(ms), refHint, opts, multi, ph */
+      { no:2,  id:'sb-02', sec:1, en:'Feed pump mode', ko:'급수펌프 모드', ms:'Manual / Auto', opts:['Manual','Auto'] },
+      { no:3,  id:'sb-03', sec:1, en:'Feed pump position', ko:'급수펌프 위치', ms:'No1, No2', opts:['No1','No2'] },
+      { no:4,  id:'sb-04', sec:1, en:'Burner operation & level', ko:'버너 운전 · 단계', ms:'Local, Remote & High, Low', opts:['Local','Remote','High','Low'], multi:true },
+      { no:5,  id:'sb-05', sec:1, en:'Blower unit position', ko:'블로어 위치', ms:'Manual / Auto', opts:['Manual','Auto'] },
+      { no:6,  id:'sb-06', sec:1, en:'Voltage & Ampere', ko:'전압 · 전류', ms:'', ph:'V / A (ex: 220V / 5.2A)' },
+      { no:7,  id:'sb-07', sec:1, en:'Flash water flow meter', ko:'Flash water 유량계', ms:'m³ (ex: 002105)', ph:'m³ (ex: 002105)' },
+      { no:8,  id:'sb-08', sec:1, en:'Water level', ko:'수위', ms:'High, Low', opts:['High','Low'] },
+      { no:9,  id:'sb-09', sec:1, en:'Exhaust Gas', ko:'배기가스', ms:'Digital / Manual, °C', opts:['Digital','Manual'], ph:'°C (ex: Digital 65)' },
+      { no:10, id:'sb-10', sec:1, en:'Fuel oil pressure', ko:'연료유 압력', ms:'Kgf / ㎠', ph:'Kgf / ㎠' },
+      { no:11, id:'sb-11', sec:1, en:'Fuel oil flow meter', ko:'연료유 유량계', ms:'(ex: 180089)', ph:'ex: 180089' },
+      { no:12, id:'sb-12', sec:1, en:'Differential pressure', ko:'차압', ms:'Kgf / ㎠', ph:'Kgf / ㎠' },
+      { no:13, id:'sb-13', sec:1, en:'Steam pressure', ko:'증기압', ms:'Bar', ph:'Bar' },
+      { no:15, id:'sb-15', sec:14, en:'Filter motor (Warm, hot, cold)', ko:'필터 모터 (Warm, hot, cold)', ms:'Off / On', opts:['Off','On'] },
+      { no:16, id:'sb-16', sec:14, en:'Control valve 1 (Warm, hot, cold)', ko:'제어밸브 1 (Warm, hot, cold)', ms:'Off / On', opts:['Off','On'] },
+      { no:17, id:'sb-17', sec:14, en:'Control valve 2 (Loess, wet-1, 2)', ko:'제어밸브 2 (Loess, wet-1, 2)', ms:'Off / On', opts:['Off','On'] },
+      { no:18, id:'sb-18', sec:14, en:'Warm filter unit pressure', ko:'Warm 필터 유닛 압력', ms:'Off / On', opts:['Off','On'] },
+      { no:19, id:'sb-19', sec:14, en:'Warm temperature', ko:'Warm 온도 (온수)', ms:'°C', ph:'°C' },
+      { no:20, id:'sb-20', sec:14, en:'Hot temperature', ko:'Hot 온도 (온돌)', ms:'°C', ph:'°C' },
+      { no:21, id:'sb-21', sec:14, en:'Cold temperature', ko:'Cold 온도 (냉수)', ms:'°C', ph:'°C' },
+      { no:22, id:'sb-22', sec:14, en:'Stove temperature', ko:'스토브 온도', ms:'°C', ph:'°C' },
+      { no:23, id:'sb-23', sec:14, en:'Loess temperature', ko:'황토(Loess) 온도', ms:'°C', ph:'°C' },
+      { no:24, id:'sb-24', sec:14, en:'Wet temperature', ko:'습식(Wet) 온도', ms:'°C', ph:'°C' },
+      { no:25, id:'sb-25', sec:14, en:'Ozonizer', ko:'오존 발생기', ms:'Off / On', opts:['Off','On'] },
+      { no:26, id:'sb-26', sec:14, en:'Hot filter unit pressure', ko:'Hot 필터 유닛 압력', ms:'Bar', ph:'Bar' },
+      { no:27, id:'sb-27', sec:14, en:'Hot filter discharge temperature', ko:'Hot 필터 토출 온도', ms:'°C', ph:'°C' },
+      { no:28, id:'sb-28', sec:14, en:'Warm filter unit pressure', ko:'Warm 필터 유닛 압력', ms:'Bar', ph:'Bar' },
+      { no:29, id:'sb-29', sec:14, en:'Warm filter discharge temperature', ko:'Warm 필터 토출 온도', ms:'°C', ph:'°C' },
+      { no:30, id:'sb-30', sec:14, en:'Cold filter unit pressure', ko:'Cold 필터 유닛 압력', ms:'Bar', ph:'Bar' },
+      { no:31, id:'sb-31', sec:14, en:'Cold filter discharge temperature', ko:'Cold 필터 토출 온도', ms:'°C', ph:'°C' },
+      { no:32, id:'sb-32', sec:14, en:'Waterfall pump', ko:'워터폴 펌프', ms:'Bar', ph:'Bar' },
+      { no:33, id:'sb-33', sec:14, en:'Circulation pump', ko:'순환펌프', ms:'Bar', ph:'Bar' },
+      { no:34, id:'sb-34', sec:14, en:'Electric Heater temperature', ko:'전기히터 온도', ms:'°C', ph:'°C' },
+      { no:35, id:'sb-35', sec:14, en:'Chilling unit temperature', ko:'냉각 유닛 온도', ms:'°C', ph:'°C' },
+      { no:36, id:'sb-36', sec:14, en:'Voltage & Ampere', ko:'전압 · 전류', ms:'', ph:'V / A (ex: 220V / 5.2A)' }
+    ]
+  };
+  D.ITEM_BY_ID = {};
+  D.ITEMS.forEach(function(it){ D.ITEM_BY_ID[it.id] = it; });
+
+  var CONFIG = { sheetUrl: 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec' };
+  var SHEET_URL = String(CONFIG.sheetUrl || '').trim();
+  var LS_NAME = 'bncp-pm-sauna-name-v1';
+  var LS_LANG = 'bncp-pm-sauna-lang-v1';
+  var LS_QUEUE = 'bncp-pm-sauna-queue-v1';
+  var LS_DAY = 'bncp-pm-sauna-day-v1:';
+
+  function $(s){ return document.querySelector(s); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function baghdadToday(){
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Baghdad', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+    } catch(e){
+      var d = new Date(Date.now() + 3 * 3600 * 1000);
+      return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+    }
+  }
+  function baghdadNowHM(){
+    try {
+      var p = {};
+      new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Baghdad', hour:'2-digit', minute:'2-digit', hour12:false }).formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+      return (p.hour === '24' ? '00' : p.hour) + ':' + p.minute;
+    } catch(e){
+      var d = new Date(Date.now() + 3 * 3600 * 1000);
+      return ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2);
+    }
+  }
+  function fmtDT(iso){
+    if(!iso) return '—';
+    try {
+      var d = new Date(iso); if(isNaN(d.getTime())) return String(iso);
+      var p = {};
+      new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Baghdad', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }).formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
+      return p.year + '-' + p.month + '-' + p.day + ' ' + (p.hour === '24' ? '00' : p.hour) + ':' + p.minute;
+    } catch(e){ return String(iso).slice(0, 16).replace('T', ' '); }
+  }
+  function defaultSlot(){
+    var hm = baghdadNowHM(), pick = D.SLOTS[0];
+    for(var i=0;i<D.SLOTS.length;i++){ if(D.SLOTS[i] <= hm) pick = D.SLOTS[i]; }
+    return pick;
+  }
+
+  /* ---------- 문구 (EN · BN 병기 기본, KR 토글) ---------- */
+  var TXT = {
+    hSub:{ en:'Sauna Steam boiler daily report', bn:'সনা স্টিম বয়লার দৈনিক রিপোর্ট', ko:'사우나 증기보일러 일일 점검 기록 (Sauna Steam boiler daily report)' },
+    langName:{ en:'English + বাংলা', bn:'English + বাংলা', ko:'한국어' },
+    date:{ en:'Date', bn:'তারিখ', ko:'날짜' },
+    actionBy:{ en:'Action by (Inspector)', bn:'সম্পাদনকারী (পরিদর্শক)', ko:'점검자 (Action by)' },
+    actionByPh:{ en:'e.g. Rahim Uddin', bn:'যেমন: রহিম উদ্দিন', ko:'예: Rahim Uddin' },
+    fbTitle:{ en:'⚠ Fault / Issue Summary', bn:'⚠ ত্রুটি ও সমস্যার সারসংক্ষেপ', ko:'⚠ 고장 · 이상 항목 요약' },
+    fbNone:{ en:'No fault / issue reported', bn:'কোনো ত্রুটি নেই', ko:'고장·이상 항목 없음' },
+    fbTapHint:{ en:'Tap an item to jump to its row', bn:'আইটেমে চাপলে সারিতে যাবে', ko:'항목을 누르면 해당 행으로 이동합니다' },
+    slot:{ en:'Time slot (hourly entry)', bn:'সময় (ঘণ্টাভিত্তিক এন্ট্রি)', ko:'시간대 선택 (시간별 입력)' },
+    slotHint:{ en:'Tap a time, fill the 34 readings, then Save. Filled hours show a green dot.', bn:'সময় বেছে ৩৪টি মান পূরণ করে সংরক্ষণ করুন। পূরণ হওয়া ঘণ্টায় সবুজ বিন্দু দেখায়।', ko:'시간을 골라 34개 항목을 입력하고 저장하세요. 입력이 끝난 시간은 초록 점으로 표시됩니다.' },
+    copyPrev:{ en:'Copy previous hour', bn:'আগের ঘণ্টা কপি', ko:'이전 시간값 복사' },
+    nextSlot:{ en:'Next hour →', bn:'পরের ঘণ্টা →', ko:'다음 시간 →' },
+    items:{ en:'Boiler readings', bn:'বয়লারের পাঠ', ko:'보일러 점검 항목' },
+    prog:{ en:'{a} / {t} entered', bn:'{a} / {t} পূরণ হয়েছে', ko:'{a} / {t}항목 입력' },
+    itemCnt:{ en:'{n} items', bn:'{n} টি আইটেম', ko:'{n}항목' },
+    valPh:{ en:'Value', bn:'মান', ko:'값' },
+    faultMemo:{ en:'Fault / issue memo', bn:'ত্রুটির বিবরণ', ko:'고장 · 이상 메모' },
+    stOk:{ en:'OK', bn:'OK', ko:'정상' },
+    stFault:{ en:'Fault', bn:'ত্রুটি', ko:'고장' },
+    stRepair:{ en:'Repair', bn:'মেরামত', ko:'점검중' },
+    stNa:{ en:'N/A', bn:'N/A', ko:'미사용' },
+    remarks:{ en:'Remarks (whole day)', bn:'মন্তব্য (পুরো দিন)', ko:'전체 비고' },
+    remarksPh:{ en:'Optional — overall notes for the day', bn:'ঐচ্ছিক — দিনের সামগ্রিক মন্তব্য', ko:'선택 — 그날 전체 비고' },
+    recent:{ en:'Recent saved records', bn:'সাম্প্রতিক সংরক্ষিত রেকর্ড', ko:'최근 저장된 기록' },
+    recentNone:{ en:'No saved record yet', bn:'এখনো কোনো রেকর্ড নেই', ko:'아직 저장된 기록이 없습니다' },
+    sheetBtn:{ en:'📋 Full Sheet View', bn:'📋 সম্পূর্ণ শীট দেখুন', ko:'📋 전체 시트 보기' },
+    printBtn:{ en:'🖨 A3 Print', bn:'🖨 A3 প্রিন্ট', ko:'🖨 A3 인쇄' },
+    save:{ en:'Save {slot}', bn:'{slot} সংরক্ষণ করুন', ko:'{slot} 저장' },
+    saving:{ en:'Saving…', bn:'সংরক্ষণ হচ্ছে…', ko:'저장 중…' },
+    savedToast:{ en:'Saved ✓', bn:'সংরক্ষিত হয়েছে ✓', ko:'저장 완료 ✓' },
+    savedLocal:{ en:'Offline — saved on this phone (will send automatically)', bn:'অফলাইন — এই ফোনে সংরক্ষিত (স্বয়ংক্রিয়ভাবে পাঠানো হবে)', ko:'오프라인 — 이 기기에 저장됨 (연결되면 자동 전송)' },
+    savedLocalOld:{ en:'Server is an older Code.gs — saved in queue. Deploy the new version then retry.', bn:'সার্ভার পুরনো Code.gs — সারিতে সংরক্ষিত। নতুন সংস্করণ ডিপ্লয় করে আবার চেষ্টা করুন।', ko:'서버(Code.gs)가 아직 구버전입니다. 새 버전 배포 후 “지금 재전송”을 눌러 주세요.' },
+    errName:{ en:'Enter the inspector name (Action by).', bn:'পরিদর্শকের নাম লিখুন (Action by)।', ko:'점검자(Action by) 이름을 입력하세요.' },
+    errDate:{ en:'Choose a date.', bn:'তারিখ নির্বাচন করুন।', ko:'날짜를 선택하세요.' },
+    errSave:{ en:'Could not save the record.', bn:'রেকর্ড সংরক্ষণ করা যায়নি।', ko:'저장하지 못했습니다.' },
+    queueBanner:{ en:'{n} pending save(s) on this phone — will be sent automatically.', bn:'{n} টি সংরক্ষণ অপেক্ষমাণ — স্বয়ংক্রিয়ভাবে পাঠানো হবে।', ko:'이 폰의 전송 대기열에 {n}건이 있습니다. 연결되면 자동으로 전송됩니다.' },
+    queueRetry:{ en:'Send now', bn:'এখনই পাঠান', ko:'지금 재전송' },
+    queueFlushed:{ en:'Pending saves sent ({n}).', bn:'অপেক্ষমাণ সংরক্ষণ পাঠানো হয়েছে ({n})।', ko:'대기열 {n}건을 전송했습니다.' },
+    netReady:{ en:'Ready · {n} records', bn:'প্রস্তুত · {n} রেকর্ড', ko:'준비됨 · {n}건' },
+    netLoading:{ en:'Loading…', bn:'লোড হচ্ছে…', ko:'불러오는 중…' },
+    netSaving:{ en:'Saving…', bn:'সংরক্ষণ হচ্ছে…', ko:'저장 중…' },
+    netOffline:{ en:'Offline · showing this phone copy', bn:'অফলাইন · ফোনের অনুলিপি', ko:'오프라인 · 이 기기 저장본' },
+    netQueued:{ en:'Offline · queued ({n})', bn:'অফলাইন · সারি ({n})', ko:'오프라인 · 대기열 ({n})' },
+    backEntry:{ en:'← Hourly entry', bn:'← ঘণ্টাভিত্তিক এন্ট্রি', ko:'← 시간대별 입력' },
+    shFaultTitle:{ en:'⚠ Fault / Issue marking', bn:'⚠ ত্রুটি চিহ্নিতকরণ', ko:'⚠ 고장·이상 항목 표시' },
+    shSaved:{ en:'Saved {dt}', bn:'সংরক্ষিত {dt}', ko:'저장됨 {dt}' },
+    shUnsaved:{ en:'Not saved yet', bn:'এখনো সংরক্ষিত নয়', ko:'아직 저장 전' },
+    copyDone:{ en:'Copied the previous hour values.', bn:'আগের ঘণ্টার মান কপি হয়েছে।', ko:'이전 시간값을 복사했습니다.' },
+    copyNone:{ en:'No earlier filled hour to copy.', bn:'কপি করার মতো আগের ঘণ্টা নেই।', ko:'복사할 이전 시간값이 없습니다.' },
+    unsavedConfirm:{ en:'You have unsaved changes. Switch date anyway?', bn:'অসংরক্ষিত পরিবর্তন আছে। তবুও তারিখ বদলাবেন?', ko:'저장하지 않은 변경이 있습니다. 날짜를 바꿀까요?' }
+  };
+  function tPlain(key, vars){
+    var o = TXT[key] || { en:key, bn:'', ko:key };
+    var out = st.lang === 'kr' ? o.ko : (o.en + (o.bn ? ' · ' + o.bn : ''));
+    if(vars) Object.keys(vars).forEach(function(k){ out = out.split('{' + k + '}').join(vars[k]); });
+    return out;
+  }
+  function tShort(key){
+    var o = TXT[key] || { en:key, bn:'', ko:key };
+    return st.lang === 'kr' ? o.ko : o.en;
+  }
+  function labHtml(key){
+    var o = TXT[key] || {};
+    if(st.lang === 'kr') return '<b>' + esc(o.ko || key) + '</b><span class="ko">' + esc(o.en || '') + '</span>';
+    return '<b>' + esc(o.en || key) + '</b><span class="bn">' + esc(o.bn || '') + '</span>';
+  }
+  function itemMain(it){ return st.lang === 'kr' ? it.ko : it.en; }
+  function itemSub(it){ return st.lang === 'kr' ? it.en : it.ko; }
+  function statusLabel(s){
+    if(s === 'fault') return tShort('stFault');
+    if(s === 'repair') return tShort('stRepair');
+    if(s === 'na') return tShort('stNa');
+    if(s === 'ok') return tShort('stOk');
+    return '';
+  }
+
+  /* ---------- 상태 ---------- */
+  var st = {
+    lang: 'bi', date: baghdadToday(), slot: defaultSlot(), actionBy: '',
+    data: emptyDay(baghdadToday()), exists: false,
+    dirtySlots: {}, clearedFaults: {}, dirtyRowRemarks: {},
+    dirty: false, busy: false, loading: false, view: 'entry',
+    savedAt: '', recentDates: [], recentLoaded: false, netKind: '', netKey: 'netReady', netVars: { n: 0 }
+  };
+  try {
+    var sl = localStorage.getItem(LS_LANG); if(sl === 'bi' || sl === 'kr') st.lang = sl;
+    var sn = localStorage.getItem(LS_NAME); if(sn) st.actionBy = sn;
+  } catch(e){}
+
+  function emptyDay(date){
+    return { date: date || '', actionBy: '', actionByList: [], slots: {}, slotMeta: {}, status: {}, faultMemo: {}, faultLog: [], rowRemarks: {}, remarks: '', updatedAt: '' };
+  }
+  function idValid(id){ return !!D.ITEM_BY_ID[id]; }
+  function slotValid(s){ return D.SLOTS.indexOf(s) >= 0; }
+  function normDay(raw, date){
+    var d = emptyDay(date);
+    if(!raw || typeof raw !== 'object') return d;
+    var slotsIn = (raw.slots && typeof raw.slots === 'object') ? raw.slots : {};
+    D.SLOTS.forEach(function(s){
+      var m = slotsIn[s]; if(!m || typeof m !== 'object') return;
+      var clean = {};
+      D.ITEMS.forEach(function(it){ if(Object.prototype.hasOwnProperty.call(m, it.id)){ var v = String(m[it.id] == null ? '' : m[it.id]).trim(); if(v) clean[it.id] = v; } });
+      if(Object.keys(clean).length) d.slots[s] = clean;
+    });
+    var stt = (raw.status && typeof raw.status === 'object') ? raw.status : {};
+    Object.keys(stt).forEach(function(id){ if(idValid(id) && ['ok','fault','repair','na'].indexOf(stt[id]) >= 0) d.status[id] = stt[id]; });
+    var fm = (raw.faultMemo && typeof raw.faultMemo === 'object') ? raw.faultMemo : {};
+    Object.keys(fm).forEach(function(id){ if(d.status[id] && d.status[id] !== 'ok') d.faultMemo[id] = String(fm[id] == null ? '' : fm[id]).slice(0, 200); });
+    if(raw.slotMeta && typeof raw.slotMeta === 'object') d.slotMeta = raw.slotMeta;
+    if(Object.prototype.toString.call(raw.faultLog) === '[object Array]') d.faultLog = raw.faultLog.slice(-400);
+    var rr = (raw.rowRemarks && typeof raw.rowRemarks === 'object') ? raw.rowRemarks : {};
+    Object.keys(rr).forEach(function(id){ if(idValid(id)){ var v = String(rr[id] == null ? '' : rr[id]).slice(0, 44); if(v) d.rowRemarks[id] = v; } });
+    var names = Object.prototype.toString.call(raw.actionByList) === '[object Array]' ? raw.actionByList.filter(Boolean) : [];
+    if(!names.length && raw.actionBy) names = String(raw.actionBy).split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+    d.actionByList = names.slice(0, 12);
+    d.actionBy = d.actionByList.join(', ');
+    d.remarks = String(raw.remarks == null ? '' : raw.remarks).slice(0, 500);
+    d.updatedAt = String(raw.updatedAt || '');
+    d.date = date;
+    return d;
+  }
+  function resetDirty(){ st.dirtySlots = {}; st.clearedFaults = {}; st.dirtyRowRemarks = {}; st.dirty = false; }
+  function slotMap(slot){ return st.data.slots[slot] || {}; }
+  function getVal(slot, id){ var m = st.data.slots[slot]; return (m && m[id]) ? m[id] : ''; }
+  function setVal(slot, id, v){
+    if(!st.data.slots[slot]) st.data.slots[slot] = {};
+    var vv = String(v == null ? '' : v).trim();
+    if(vv) st.data.slots[slot][id] = vv; else delete st.data.slots[slot][id];
+    if(Object.keys(st.data.slots[slot]).length === 0) delete st.data.slots[slot];
+    st.dirtySlots[slot] = true; st.dirty = true;
+  }
+  function setStatus(id, next){
+    var prev = st.data.status[id] || '';
+    if(prev === next){ next = ''; }   // 같은 버튼 다시 누르면 해제
+    if(next === '' ) { delete st.data.status[id]; delete st.data.faultMemo[id]; }
+    else {
+      st.data.status[id] = next;
+      if(next === 'ok') delete st.data.faultMemo[id];
+      else if(!st.data.faultMemo[id]) st.data.faultMemo[id] = '';
+    }
+    if(prev === 'fault' || prev === 'repair' || prev === 'na' || prev === 'ok') st.clearedFaults[id] = true;
+    if(next === 'ok') st.clearedFaults[id] = true;
+    if(next === 'fault' || next === 'repair' || next === 'na') delete st.clearedFaults[id];
+    st.dirty = true;
+  }
+  function slotHasData(slot){ var m = st.data.slots[slot]; return !!(m && Object.keys(m).length); }
+  function slotFilledCount(slot){ var m = st.data.slots[slot]; if(!m) return 0; var n = 0; D.ITEMS.forEach(function(it){ if(m[it.id]) n++; }); return n; }
+  function faultEntries(){
+    var out = [];
+    D.ITEMS.forEach(function(it){
+      var s = (st.data.status || {})[it.id] || '';
+      if(s === 'fault' || s === 'repair') out.push({ it: it, status: s, memo: (st.data.faultMemo || {})[it.id] || '' });
+    });
+    return out;
+  }
+  function naCount(){ var n = 0; D.ITEMS.forEach(function(it){ if((st.data.status || {})[it.id] === 'na') n++; }); return n; }
+  function faultInfo(id){
+    var log = st.data.faultLog || [];
+    for(var i = log.length - 1; i >= 0; i--){ if(log[i] && log[i].id === id && ['fault','repair','na'].indexOf(log[i].status) >= 0) return log[i]; }
+    return null;
+  }
+  function effectiveActionBy(){
+    var list = (st.data.actionByList || []).slice();
+    var cur = String(st.actionBy || '').trim();
+    if(cur && list.indexOf(cur) < 0) list.push(cur);
+    if(!list.length && st.data.actionBy) list = String(st.data.actionBy).split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+    return list.join(', ') || '—';
+  }
+
+  /* ---------- 네트워크 상태 / 대기열 / 로컬 캐시 ---------- */
+  function setNet(kind, key, vars){
+    st.netKind = kind || ''; st.netKey = key || 'netReady'; st.netVars = vars || { n: 0 };
+    var el = $('#netState'); el.className = 'state' + (kind ? ' ' + kind : '');
+    $('#netTxt').textContent = tPlain(st.netKey, st.netVars);
+  }
+  function readQueue(){ try { var q = JSON.parse(localStorage.getItem(LS_QUEUE) || '[]'); return Array.isArray(q) ? q : []; } catch(e){ return []; } }
+  function saveQueue(q){ try { localStorage.setItem(LS_QUEUE, JSON.stringify(q)); } catch(e){} }
+  function readLocal(date){ try { var s = localStorage.getItem(LS_DAY + date); return s ? JSON.parse(s) : null; } catch(e){ return null; } }
+  function persistLocal(){ try { localStorage.setItem(LS_DAY + st.date, JSON.stringify(st.data)); } catch(e){} }
+  function updateQueueBox(){
+    var q = readQueue();
+    var box = $('#queueBox');
+    if(!q.length){ box.hidden = true; return; }
+    box.hidden = false;
+    $('#queueTxt').textContent = tPlain('queueBanner', { n: q.length });
+    $('#retryQueue').textContent = tShort('queueRetry');
+  }
+  function toast(msg, kind){
+    var el = $('#toast'); if(!el) return;
+    el.textContent = msg;
+    el.className = 'toast show' + (kind ? ' ' + kind : '');
+    if(toast._t) clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.className = 'toast'; }, 3200);
+  }
+  function showErr(titleKey, bodyText){
+    var el = $('#err');
+    if(!titleKey){ el.className = 'err'; return; }
+    $('#errT').textContent = tShort(titleKey);
+    $('#errB').textContent = bodyText || '';
+    el.className = 'err on';
+  }
+  function getJson(params){
+    var q = [];
+    Object.keys(params).forEach(function(k){ if(params[k] !== undefined && params[k] !== null) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k])); });
+    return fetch(SHEET_URL + (SHEET_URL.indexOf('?') >= 0 ? '&' : '?') + q.join('&'), { method:'GET', redirect:'follow', cache:'no-store' })
+      .then(function(r){ return r.json(); })
+      .catch(function(){ var e = new Error('network'); e.code = 'NET'; throw e; });
+  }
+  function postJson(payload){
+    return fetch(SHEET_URL, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) })
+      .then(function(res){ return res.json().catch(function(){ var e = new Error('network'); e.code = 'NET'; throw e; }); })
+      .catch(function(err){
+        if(err && err.code === 'NET') throw err;
+        var ne = new Error('network'); ne.code = 'NET'; throw ne;
+      });
+  }
+  function mergeValuesInto(d, slot, values){
+    if(!slotValid(slot) || !values || typeof values !== 'object') return;
+    var map = d.slots[slot] || {};
+    D.ITEMS.forEach(function(it){
+      if(!Object.prototype.hasOwnProperty.call(values, it.id)) return;
+      var v = String(values[it.id] == null ? '' : values[it.id]).trim();
+      if(v) map[it.id] = v; else delete map[it.id];
+    });
+    if(Object.keys(map).length) d.slots[slot] = map; else delete d.slots[slot];
+  }
+  function applyPayload(d, p){
+    if(!p) return d;
+    if(p.actionBy && (!d.actionByList || d.actionByList.indexOf(p.actionBy) < 0)){ d.actionByList = (d.actionByList || []).concat([p.actionBy]); d.actionBy = d.actionByList.join(', '); }
+    if(p.slot && p.values) mergeValuesInto(d, p.slot, p.values);
+    if(p.slots) Object.keys(p.slots).forEach(function(s){ mergeValuesInto(d, s, p.slots[s]); });
+    if(Object.prototype.toString.call(p.faults) === '[object Array]'){
+      p.faults.forEach(function(f){
+        if(!f || !idValid(f.id)) return;
+        if(f.status === 'ok' || !f.status){ delete d.status[f.id]; delete d.faultMemo[f.id]; }
+        else if(['fault','repair','na'].indexOf(f.status) >= 0){ d.status[f.id] = f.status; d.faultMemo[f.id] = String(f.memo || '').slice(0, 200); }
+      });
+    }
+    if(p.rowRemarks && typeof p.rowRemarks === 'object'){
+      Object.keys(p.rowRemarks).forEach(function(id){ if(idValid(id)){ var v = String(p.rowRemarks[id] || '').slice(0, 44); if(v) d.rowRemarks[id] = v; else delete d.rowRemarks[id]; } });
+    }
+    if(typeof p.remarks === 'string') d.remarks = p.remarks.slice(0, 500);
+    return d;
+  }
+
+  var flushing = false;
+  function flushQueue(){
+    if(flushing) return Promise.resolve();
+    var q = readQueue();
+    if(!q.length) return Promise.resolve();
+    flushing = true;
+    var sent = 0;
+    function done(){
+      flushing = false;
+      updateQueueBox();
+      if(sent > 0){
+        toast(tPlain('queueFlushed', { n: sent }), 'ok');
+        loadRecentDates();
+      }
+    }
+    function next(i){
+      if(i >= q.length){ done(); return; }
+      var payload = q[i];
+      return postJson(payload).then(function(data){
+        if(data && data.ok){
+          q.splice(i, 1); saveQueue(q); sent++;
+          if(data.data && payload.date === st.date && !st.dirty){
+            st.data = normDay(data.data, st.date); st.exists = true; st.savedAt = data.updatedAt || st.savedAt;
+            persistLocal();
+            st.netKind = '';
+            renderAll();
+          }
+          return next(i);
+        }
+        flushing = false; updateQueueBox();
+      }).catch(function(){
+        flushing = false; updateQueueBox();
+      });
+    }
+    return next(0);
+  }
+
+  /* ---------- 저장 / 불러오기 ---------- */
+  function snapshotSlot(slot){
+    var out = {}, m = slotMap(slot);
+    D.ITEMS.forEach(function(it){ out[it.id] = m[it.id] || ''; });
+    return out;
+  }
+  function buildPayload(){
+    var slots = {};
+    Object.keys(st.dirtySlots).forEach(function(s){ if(slotValid(s)) slots[s] = snapshotSlot(s); });
+    var curSlot = st.slot;
+    var faults = [];
+    D.ITEMS.forEach(function(it){
+      var s = st.data.status[it.id] || '';
+      if(s === 'fault' || s === 'repair' || s === 'na') faults.push({ id: it.id, status: s, memo: st.data.faultMemo[it.id] || '' });
+      else if(st.clearedFaults[it.id]) faults.push({ id: it.id, status: 'ok' });
+    });
+    var rowRemarks = {};
+    Object.keys(st.dirtyRowRemarks).forEach(function(id){ if(idValid(id)) rowRemarks[id] = (st.data.rowRemarks && st.data.rowRemarks[id]) || ''; });
+    return {
+      action: 'saveSaunaBoiler',
+      date: st.date,
+      actionBy: String(st.actionBy || '').trim(),
+      slot: curSlot,
+      values: snapshotSlot(curSlot),
+      slots: slots,
+      faults: faults,
+      rowRemarks: rowRemarks,
+      remarks: String(st.data.remarks || '')
+    };
+  }
+  function setBusy(b){
+    st.busy = b;
+    var btn = $('#saveBtn'); if(btn){ btn.disabled = b; btn.className = 'send' + (b ? ' busy' : ''); }
+    var sh = $('#shSaveBtn'); if(sh) sh.disabled = b;
+    updateBar();
+    if(b) setNet('', 'netSaving');
+  }
+  function applyServerResponse(res){
+    st.data = normDay(res.data, st.date);
+    st.exists = true;
+    st.savedAt = res.updatedAt || new Date().toISOString();
+    resetDirty();
+    persistLocal();
+    st.netKind = '';
+    setNet('', 'netReady', { n: st.recentDates.length });
+    renderAll();
+  }
+  function queuePayload(payload){
+    var q = readQueue(); q.push(payload); saveQueue(q);
+    resetDirty();
+    persistLocal();
+    updateQueueBox();
+    setNet('bad', 'netQueued', { n: q.length });
+    renderAll();
+  }
+  function save(){
+    if(st.busy) return;
+    showErr('');
+    var name = String(st.actionBy || '').trim();
+    if(!name){ showErr('errName'); try { $('#actionBy').focus(); } catch(e){} return; }
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(st.date)){ showErr('errDate'); return; }
+    try { localStorage.setItem(LS_NAME, name); } catch(e){}
+    var payload = buildPayload();
+    setBusy(true);
+    postJson(payload).then(function(res){
+      setBusy(false);
+      if(res && res.ok){
+        applyServerResponse(res);
+        toast(tPlain('savedToast'), 'ok');
+        loadRecentDates();
+        return;
+      }
+      if(res && res.error && /unknown action/i.test(String(res.error))){
+        queuePayload(payload);
+        toast(tPlain('savedLocalOld'), 'warn');
+        return;
+      }
+      showErr('errSave', (res && (res.error || res.message)) || '');
+      try { setNet('bad', 'netReady', { n: st.recentDates.length }); } catch(e){}
+    }).catch(function(err){
+      setBusy(false);
+      if(err && err.code === 'NET'){
+        queuePayload(payload);
+        toast(tPlain('savedLocal'), 'warn');
+      } else {
+        showErr('errSave', err && err.message ? err.message : '');
+      }
+    });
+  }
+  function loadDay(date){
+    st.loading = true;
+    setNet('', 'netLoading');
+    return getJson({ action: 'saunaBoiler', date: date, t: String(Date.now()) }).then(function(res){
+      st.loading = false;
+      if(!res || !res.ok) throw new Error('bad');
+      st.data = normDay(res.data, date);
+      st.exists = !!res.exists;
+      st.savedAt = res.updatedAt || '';
+      if(!String(st.actionBy || '').trim() && st.data.actionByList && st.data.actionByList.length) st.actionBy = st.data.actionByList[0];
+      resetDirty();
+      persistLocal();
+      setNet('', 'netReady', { n: st.recentDates.length });
+      renderAll();
+    }).catch(function(){
+      st.loading = false;
+      var cached = readLocal(date);
+      var d = cached ? normDay(cached, date) : emptyDay(date);
+      var q = readQueue().filter(function(p){ return p && p.date === date; });
+      q.forEach(function(p){ applyPayload(d, p); });
+      if(!String(st.actionBy || '').trim() && d.actionByList && d.actionByList.length) st.actionBy = d.actionByList[0];
+      st.data = d; st.exists = !!cached;
+      resetDirty();
+      setNet('bad', q.length ? 'netQueued' : 'netOffline', { n: q.length });
+      renderAll();
+      if(q.length === 0) updateQueueBox();
+    });
+  }
+  function loadRecentDates(){
+    return getJson({ action: 'saunaBoilerDates', t: String(Date.now()) }).then(function(res){
+      if(res && res.ok){
+        st.recentDates = (res.items || []).map(function(x){ return { date: String(x.date || ''), faultCount: Number(x.faultCount || 0), actionBy: String(x.actionBy || ''), updatedAt: String(x.updatedAt || '') }; }).filter(function(x){ return x.date; });
+        st.recentLoaded = true;
+        renderRecentList();
+        if(!st.busy && st.netKind !== 'bad') setNet('', 'netReady', { n: st.recentDates.length });
+      }
+    }).catch(function(){});
+  }
+
+  /* ---------- 렌더: 정적 문구 ---------- */
+  function applyStatic(){
+    document.documentElement.lang = st.lang === 'kr' ? 'ko' : 'en';
+    document.title = 'Sauna boiler 기록 작성 · Sauna Steam boiler daily report';
+    $('#hTitle').textContent = 'Sauna boiler 기록 작성';
+    var hs = TXT.hSub;
+    $('#hSub').textContent = st.lang === 'kr' ? hs.ko : (hs.en + ' · ' + hs.bn);
+    var lb = $('#langBtn');
+    lb.className = 'lang-btn' + (st.lang === 'kr' ? ' on' : '');
+    lb.setAttribute('aria-pressed', st.lang === 'kr' ? 'true' : 'false');
+    lb.title = st.lang === 'kr' ? 'Switch to English + বাংলা' : '한국어로 보기';
+    $('#labDate').innerHTML = labHtml('date');
+    $('#labBy').innerHTML = labHtml('actionBy');
+    $('#actionBy').placeholder = tPlain('actionByPh');
+    $('#labSlot').innerHTML = labHtml('slot');
+    $('#labItems').innerHTML = labHtml('items');
+    $('#labRemarks').innerHTML = labHtml('remarks');
+    $('#labRecent').innerHTML = labHtml('recent');
+    $('#remarks').placeholder = tPlain('remarksPh');
+    $('#sheetBtn').textContent = tShort('sheetBtn');
+    $('#printBtn').textContent = tShort('printBtn');
+    $('#copyPrevBtn').textContent = tShort('copyPrev');
+    $('#nextSlotBtn').textContent = tShort('nextSlot');
+    $('#retryQueue').textContent = tShort('queueRetry');
+    $('#fbTitle').textContent = tShort('fbTitle');
+    $('#backEntryBtn').textContent = tShort('backEntry');
+    $('#shPrintBtn').textContent = tShort('printBtn');
+    $('#shSaveBtn').textContent = '💾 ' + tShort('save').split('{slot}')[0].trim();
+    $('#shFaultTitle').textContent = tShort('shFaultTitle');
+    $('#shByInp').placeholder = tPlain('actionByPh');
+    $('#shByInp').setAttribute('aria-label', tPlain('actionBy'));
+    $('#shDateInp').setAttribute('aria-label', tPlain('date'));
+    $('#footTxt').textContent = 'BNCP Camp Maintenance · Sauna Steam Boiler Daily Report (A3 Landscape)';
+    var ta = $('#tabPm'), ts = $('#tabSauna');
+    ta.className = 'mode-tab'; ts.className = 'mode-tab on';
+  }
+
+  function renderFaultBox(){
+    var list = faultEntries();
+    var na = naCount();
+    var fN = list.filter(function(x){ return x.status === 'fault'; }).length;
+    var rN = list.filter(function(x){ return x.status === 'repair'; }).length;
+    var box = $('#faultBox');
+    var cnt = fN + rN;
+    box.className = 'faultbox' + (cnt ? '' : ' clear');
+    $('#fbCount').textContent = String(cnt);
+    $('#fbSub').textContent = cnt
+      ? (st.lang === 'kr' ? ('고장 ' + fN + ' · 점검중 ' + rN + (na ? ' · 미사용 ' + na : '')) : ('Fault ' + fN + ' · Repair ' + rN + (na ? ' · N/A ' + na : '')))
+      : (tPlain('fbNone') + (na ? (st.lang === 'kr' ? ' · 미사용 ' + na : ' · N/A ' + na) : ''));
+    if(!list.length){ $('#fbList').innerHTML = ''; return; }
+    $('#fbList').innerHTML = list.map(function(x){
+      var info = faultInfo(x.it.id);
+      var extra = [info && info.slot ? info.slot : '', info && info.by ? info.by : ''].filter(Boolean).join(' ');
+      return '<button type="button" class="fb-item ' + x.status + '" data-jump="' + x.it.id + '">'
+        + '<b>' + x.it.no + '</b>'
+        + '<span class="fbn">' + esc(itemMain(x.it)) + (extra ? ' <small>(' + esc(extra) + ')</small>' : '') + (x.memo ? '<small>' + esc(x.memo) + '</small>' : '') + '</span>'
+        + '<em>' + esc(statusLabel(x.status)) + '</em></button>';
+    }).join('');
+  }
+
+  function slotChipHtml(s){
+    var on = s === st.slot, done = slotHasData(s);
+    var n = slotFilledCount(s);
+    return '<button type="button" class="slot-chip' + (on ? ' on' : '') + (done ? ' done' : '') + '" role="tab" aria-selected="' + on + '" data-slot="' + s + '" title="' + s + (done ? ' · ' + n + '/34' : '') + '">'
+      + '<b>' + s + '</b><i class="dot"></i></button>';
+  }
+  function renderSlotGrid(){
+    $('#slotGrid').innerHTML = D.SLOTS.map(slotChipHtml).join('');
+    $('#slotCnt').textContent = slotFilledCount(st.slot) + ' / 34';
+  }
+
+  function itemCardHtml(it){
+    var v = getVal(st.slot, it.id);
+    var s = (st.data.status || {})[it.id] || '';
+    var memo = (st.data.faultMemo || {})[it.id] || '';
+    var showMemo = s === 'fault' || s === 'repair' || s === 'na' || !!memo;
+    var optsHtml = '';
+    if(it.opts && it.opts.length){
+      var parts = it.multi ? String(v).split(' / ').map(function(x){ return x.trim(); }).filter(Boolean) : [String(v).trim()];
+      optsHtml = '<div class="it-opts" role="group">' + it.opts.map(function(o){
+        var on = it.multi ? parts.indexOf(o) >= 0 : String(v).trim().toLowerCase() === o.toLowerCase();
+        return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-opt="' + esc(o) + '" aria-pressed="' + on + '">' + esc(o) + '</button>';
+      }).join('') + '</div>';
+    }
+    return '<div class="it-card' + (s ? ' ' + s : '') + '" data-id="' + it.id + '">'
+      + '<div class="it-head"><span class="it-no">' + it.no + '</span>'
+      + '<div class="it-nm"><b>' + esc(itemMain(it)) + '</b><span>' + esc(itemSub(it)) + '</span></div>'
+      + (it.ms ? '<span class="it-meas">' + esc(it.ms) + '</span>' : '') + '</div>'
+      + '<input class="it-val" data-k="val" type="text" maxlength="60" autocomplete="off" placeholder="' + esc(it.ph || tPlain('valPh')) + '" value="' + esc(v) + '">'
+      + optsHtml
+      + '<div class="it-status" role="group" aria-label="Status">'
+      +   '<button type="button" class="stb ok' + (s === 'ok' ? ' on' : '') + '" data-st="ok" aria-pressed="' + (s === 'ok') + '">' + esc(tShort('stOk')) + '</button>'
+      +   '<button type="button" class="stb fault' + (s === 'fault' ? ' on' : '') + '" data-st="fault" aria-pressed="' + (s === 'fault') + '">' + esc(tShort('stFault')) + '</button>'
+      +   '<button type="button" class="stb repair' + (s === 'repair' ? ' on' : '') + '" data-st="repair" aria-pressed="' + (s === 'repair') + '">' + esc(tShort('stRepair')) + '</button>'
+      +   '<button type="button" class="stb na' + (s === 'na' ? ' on' : '') + '" data-st="na" aria-pressed="' + (s === 'na') + '">' + esc(tShort('stNa')) + '</button>'
+      + '</div>'
+      + '<input class="it-memo" data-k="memo" type="text" maxlength="200" autocomplete="off" placeholder="' + esc(tPlain('faultMemo')) + '" value="' + esc(memo) + '"' + (showMemo ? '' : ' hidden') + '>'
+      + '</div>';
+  }
+  function renderItemList(){
+    var h = '';
+    D.SECTIONS.forEach(function(sec){
+      var rows = D.ITEMS.filter(function(it){ return it.sec === sec.no; });
+      h += '<div class="item-sec"><b>' + sec.no + '</b><span>' + esc(st.lang === 'kr' ? sec.ko : sec.en) + '</span></div>';
+      h += rows.map(itemCardHtml).join('');
+    });
+    $('#itemList').innerHTML = h;
+    $('#itemCnt').textContent = tPlain('itemCnt', { n: D.ITEMS.length });
+    updateProgress();
+  }
+  function updateProgress(){
+    var total = D.ITEMS.length, filled = slotFilledCount(st.slot);
+    var answered = filled;
+    $('#progTx').textContent = tPlain('prog', { a: answered, t: total }) + ' · ' + st.slot;
+    $('#progBar').style.width = total ? Math.round(answered / total * 100) + '%' : '0%';
+    $('#slotCnt').textContent = answered + ' / 34';
+  }
+  function updateBar(){
+    var btn = $('#saveBtn');
+    if(btn){
+      btn.disabled = !!st.busy;
+      btn.className = 'send' + (st.busy ? ' busy' : '');
+    }
+    $('#saveTx').textContent = st.busy ? tPlain('saving') : (tShort('save').replace('{slot}', st.slot) + (st.dirty ? ' ●' : ''));
+    var parts = [st.date, st.slot, slotFilledCount(st.slot) + '/34'];
+    if(st.savedAt) parts.push(st.lang === 'kr' ? '저장 ' + fmtDT(st.savedAt).slice(11) : 'Saved ' + fmtDT(st.savedAt).slice(11));
+    else parts.push(tShort('shUnsaved'));
+    $('#sumLine').textContent = parts.join(' · ');
+    var shS = $('#shStateTxt');
+    if(shS) shS.textContent = st.savedAt ? tShort('shSaved').replace('{dt}', fmtDT(st.savedAt)) : tShort('shUnsaved');
+  }
+  function renderRecentList(){
+    var box = $('#recentList');
+    var items = st.recentDates || [];
+    $('#recentCnt').textContent = String(items.length);
+    if(!items.length){ box.innerHTML = '<span class="rec-none">' + esc(tShort('recentNone')) + '</span>'; return; }
+    box.innerHTML = items.slice(0, 18).map(function(x){
+      return '<button type="button" class="rec-chip' + (x.date === st.date ? ' on' : '') + (x.faultCount ? ' has-fault' : '') + '" data-rec="' + esc(x.date) + '">'
+        + '<b>' + esc(x.date) + '</b>' + (x.faultCount ? '<i>⚠ ' + x.faultCount + '</i>' : '<i>✓</i>') + '</button>';
+    }).join('');
+  }
+
+  /* ---------- A3 sheet HTML (editable editor + static print share the same builder) ---------- */
+  function buildTableHtml(editable){
+    var h = '<colgroup><col style="width:9mm"><col style="width:63mm"><col style="width:30mm">';
+    for(var i=0;i<D.SLOTS.length;i++) h += '<col style="width:16mm">';
+    h += '<col style="width:26mm"></colgroup><tbody>';
+    // Row 1-2: title
+    h += '<tr class="a3-title-row"><td colspan="21">Sauna Steam boiler daily report</td></tr>';
+    // Row 3-4: Description | Time | Action by | Date  (1 + 2 + 13 + 3 + 2 = 21)
+    h += '<tr class="a3-meta-row"><td></td>'
+      + '<td colspan="2"><b>Description :</b> Sauna Steam boiler · 36-item daily sheet</td>'
+      + '<td colspan="13"><b>Time :</b> 06:00 – 21:50 (17 rounds/day)</td>'
+      + '<td colspan="3"><b>Action by :</b> <span class="a3-strong">' + esc(effectiveActionBy()) + '</span></td>'
+      + '<td colspan="2"><b>Date :</b> <span class="a3-strong">' + esc(st.date || '—') + '</span></td></tr>';
+    // Row 5: 21 column headers
+    h += '<tr class="a3-colhead"><th>No</th><th>Equipment description</th><th>Measure</th>';
+    for(i=0;i<D.SLOTS.length;i++) h += '<th>' + esc(D.SLOTS[i]) + '</th>';
+    h += '<th>Remarks</th></tr>';
+    // 36 rows (2 section rows + 34 item rows)
+    D.SECTIONS.forEach(function(sec){
+      var rows = D.ITEMS.filter(function(it){ return it.sec === sec.no; });
+      h += '<tr class="a3-sec"><td class="sec-no">' + sec.no + '</td><td colspan="20">' + esc(sec.en) + '</td></tr>';
+      rows.forEach(function(it){
+        var s = (st.data.status || {})[it.id] || '';
+        var cls = 'a3-item' + (s === 'fault' ? ' is-fault' : s === 'repair' ? ' is-repair' : s === 'na' ? ' is-na' : '');
+        h += '<tr class="' + cls + '" data-row="' + it.id + '">'
+          + '<td class="no">' + ((s === 'fault' || s === 'repair') ? '<span class="a3-no-flag">⚠</span>' : '') + it.no + '</td>'
+          + '<td class="eq">' + esc(it.en) + '</td>'
+          + '<td class="ms">' + esc(it.ms || '') + '</td>';
+        for(var k=0;k<D.SLOTS.length;k++){
+          var sl = D.SLOTS[k], v = getVal(sl, it.id);
+          if(editable){
+            h += '<td class="tc"><input class="cell-inp" data-slot="' + sl + '" data-id="' + it.id + '" value="' + esc(v) + '" maxlength="60" autocomplete="off" aria-label="' + esc(it.no + ' ' + it.en + ' ' + sl) + '"></td>';
+          } else {
+            h += '<td class="tc">' + esc(v) + '</td>';
+          }
+        }
+        var rm = (st.data.rowRemarks || {})[it.id] || '';
+        if(editable) h += '<td class="rmk"><input class="cell-inp rmk-inp" data-rm="' + it.id + '" value="' + esc(rm) + '" maxlength="44" autocomplete="off" aria-label="' + esc(it.no + ' remark') + '"></td>';
+        else h += '<td class="rmk">' + esc(rm) + '</td>';
+        h += '</tr>';
+      });
+    });
+    h += '</tbody>';
+    return '<table class="a3-table">' + h + '</table>';
+  }
+  function buildFaultBoxInner(){
+    var list = faultEntries();
+    var na = naCount();
+    var fN = list.filter(function(x){ return x.status === 'fault'; }).length;
+    var rN = list.filter(function(x){ return x.status === 'repair'; }).length;
+    var h = '<div class="a3-fb-head"><span>⚠ Fault · Issue Summary <span class="fb-ko">고장·이상 항목 요약</span></span>'
+      + '<span class="a3-fb-counts"><b class="c-fault">Fault ' + fN + '</b>·<b class="c-repair">Repair ' + rN + '</b>' + (na ? '·<b class="c-na">N/A ' + na + '</b>' : '') + '</span></div>';
+    if(!list.length){
+      h += '<div class="a3-fb-empty">No fault / issue reported · 고장·이상 항목 없음</div>';
+    } else {
+      var cols = list.length <= 6 ? 2 : 3;
+      var rows = Math.ceil(list.length / cols);
+      var rowMm = Math.min(7, 46 / Math.max(1, rows));
+      var fs = Math.max(4.6, Math.min(7.4, rowMm * 1.35));
+      h += '<div class="a3-fb-list" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr));font-size:' + fs.toFixed(1) + 'pt;grid-auto-rows:' + rowMm.toFixed(2) + 'mm">'
+        + list.map(function(x){
+            var info = faultInfo(x.it.id);
+            var extra = [info && info.slot ? info.slot : '', info && info.by ? info.by : ''].filter(Boolean).join(' ');
+            return '<div class="a3-fb-item ' + x.status + '"><b>No.' + x.it.no + '</b><span class="fn">' + esc(x.it.en) + '</span>'
+              + '<em class="fs">' + (x.status === 'fault' ? 'Fault · 고장' : 'Repair · 점검중') + '</em>'
+              + (x.memo ? '<span class="fm">' + esc(x.memo) + '</span>' : '')
+              + (extra ? '<small class="ft">(' + esc(extra) + ')</small>' : '')
+              + '</div>';
+          }).join('') + '</div>';
+    }
+    return h;
+  }
+  function buildFooterInner(){
+    var rem = String(st.data.remarks || '').trim();
+    return '<div class="a3-foot">'
+      + '<div class="a3-remarks"><b>Remarks :</b> <span>' + esc(rem || '—') + '</span></div>'
+      + '<div class="a3-sign"><span>Action by : <b>' + esc(effectiveActionBy()) + '</b></span>'
+      + '<span>Date : <b>' + esc(st.date || '—') + '</b></span>'
+      + '<span>BNCP Camp Maintenance · Sauna Steam Boiler Daily Report · A3 Landscape (420 × 297 mm)</span></div>'
+      + '</div>';
+  }
+  function buildSheetInner(editable){
+    return buildTableHtml(editable) + '<section class="a3-faultbox">' + buildFaultBoxInner() + '</section>' + buildFooterInner();
+  }
+  function faultEditorHtml(){
+    return D.ITEMS.map(function(it){
+      var s = (st.data.status || {})[it.id] || '';
+      var memo = (st.data.faultMemo || {})[it.id] || '';
+      var showMemo = s === 'fault' || s === 'repair' || s === 'na' || !!memo;
+      return '<div class="fe-row" data-id="' + it.id + '">'
+        + '<span class="fe-no">' + it.no + '</span><span class="fe-nm">' + esc(st.lang === 'kr' ? it.ko : it.en) + '</span>'
+        + '<span class="fe-btns">'
+        + '<button type="button" class="stb ok' + (s === 'ok' ? ' on' : '') + '" data-st="ok">' + esc(tShort('stOk')) + '</button>'
+        + '<button type="button" class="stb fault' + (s === 'fault' ? ' on' : '') + '" data-st="fault">' + esc(tShort('stFault')) + '</button>'
+        + '<button type="button" class="stb repair' + (s === 'repair' ? ' on' : '') + '" data-st="repair">' + esc(tShort('stRepair')) + '</button>'
+        + '<button type="button" class="stb na' + (s === 'na' ? ' on' : '') + '" data-st="na">' + esc(tShort('stNa')) + '</button>'
+        + '</span>'
+        + '<input class="fe-memo" data-k="memo" type="text" maxlength="200" autocomplete="off" placeholder="' + esc(tPlain('faultMemo')) + '" value="' + esc(memo) + '"' + (showMemo ? '' : ' hidden') + '>'
+        + '</div>';
+    }).join('');
+  }
+
+  var printTimer = null;
+  function schedulePrintRender(){
+    if(printTimer) clearTimeout(printTimer);
+    printTimer = setTimeout(function(){ printTimer = null; renderPrintSheet(); }, 160);
+  }
+  function renderPrintSheet(){
+    var el = $('#printSheet');
+    if(el) el.innerHTML = buildSheetInner(false);
+  }
+  function renderSheetView(){
+    var shv = $('#sheetView');
+    shv.hidden = st.view !== 'sheet';
+    if(st.view !== 'sheet') return;
+    $('#shDateInp').value = st.date;
+    if(document.activeElement !== $('#shByInp')) $('#shByInp').value = st.actionBy || '';
+    $('#shFaultCnt').textContent = String(faultEntries().length);
+    $('#shFaultList').innerHTML = faultEditorHtml();
+    $('#editorSheet').innerHTML = buildSheetInner(true);
+  }
+
+  function renderAll(){
+    applyStatic();
+    $('#date').value = st.date;
+    if(document.activeElement !== $('#actionBy')) $('#actionBy').value = st.actionBy || '';
+    if(document.activeElement !== $('#remarks')) $('#remarks').value = st.data.remarks || '';
+    renderFaultBox();
+    renderSlotGrid();
+    renderItemList();
+    renderRecentList();
+    updateQueueBox();
+    updateBar();
+    renderSheetView();
+    renderPrintSheet();
+    if(!st.busy && st.netKind !== 'bad') setNet('', 'netReady', { n: st.recentDates.length });
+  }
+
+  /* ---------- 이벤트: 상단 ---------- */
+  $('#langBtn').addEventListener('click', function(){
+    st.lang = st.lang === 'kr' ? 'bi' : 'kr';
+    try { localStorage.setItem(LS_LANG, st.lang); } catch(e){}
+    renderAll();
+    if(st.view === 'sheet') renderSheetView();
+  });
+  $('#actionBy').addEventListener('input', function(){
+    st.actionBy = this.value;
+    try { localStorage.setItem(LS_NAME, st.actionBy.trim()); } catch(e){}
+    updateBar();
+    if(st.view === 'sheet'){ $('#shByInp').value = st.actionBy; schedulePrintRender(); }
+    schedulePrintRender();
+  });
+  $('#date').addEventListener('change', function(){
+    var nd = this.value || baghdadToday();
+    if(nd === st.date) return;
+    if(st.dirty && !window.confirm(tPlain('unsavedConfirm'))){ this.value = st.date; return; }
+    st.date = nd; st.savedAt = '';
+    loadDay(nd);
+  });
+  $('#remarks').addEventListener('input', function(){
+    st.data.remarks = this.value; st.dirty = true; updateBar(); schedulePrintRender();
+  });
+
+  /* ---------- 이벤트: 보기 전환 / 인쇄 ---------- */
+  function setView(v){
+    st.view = v;
+    $('#entryView').hidden = v !== 'entry';
+    $('#bar').hidden = v !== 'entry';
+    $('#sheetView').hidden = v !== 'sheet';
+    if(v === 'sheet') renderSheetView();
+    window.scrollTo(0, 0);
+  }
+  $('#sheetBtn').addEventListener('click', function(){ setView('sheet'); });
+  $('#backEntryBtn').addEventListener('click', function(){ setView('entry'); renderAll(); });
+  function doPrint(){ renderPrintSheet(); setTimeout(function(){ window.print(); }, 30); }
+  $('#printBtn').addEventListener('click', doPrint);
+  $('#shPrintBtn').addEventListener('click', doPrint);
+  window.addEventListener('beforeprint', renderPrintSheet);
+
+  /* ---------- 이벤트: 시간대 ---------- */
+  function setSlot(s){
+    if(!slotValid(s) || s === st.slot) return;
+    st.slot = s;
+    renderSlotGrid();
+    renderItemList();
+    updateBar();
+  }
+  $('#slotGrid').addEventListener('click', function(e){
+    var b = e.target.closest('[data-slot]'); if(!b) return;
+    setSlot(b.getAttribute('data-slot'));
+  });
+  $('#copyPrevBtn').addEventListener('click', function(){
+    var idx = D.SLOTS.indexOf(st.slot), src = null;
+    for(var i = idx - 1; i >= 0; i--){ if(slotHasData(D.SLOTS[i])){ src = D.SLOTS[i]; break; } }
+    if(!src){ toast(tPlain('copyNone'), 'warn'); return; }
+    var m = slotMap(src), cur = {};
+    D.ITEMS.forEach(function(it){ if(m[it.id]) cur[it.id] = m[it.id]; });
+    if(!Object.keys(cur).length){ toast(tPlain('copyNone'), 'warn'); return; }
+    st.data.slots[st.slot] = cur; st.dirtySlots[st.slot] = true; st.dirty = true;
+    renderSlotGrid(); renderItemList(); updateBar(); schedulePrintRender();
+    toast(src + ' → ' + st.slot + ' · ' + tPlain('copyDone'), 'ok');
+  });
+  $('#nextSlotBtn').addEventListener('click', function(){
+    var idx = D.SLOTS.indexOf(st.slot);
+    if(idx >= 0 && idx < D.SLOTS.length - 1) setSlot(D.SLOTS[idx + 1]);
+  });
+
+  /* ---------- 이벤트: 항목 카드 ---------- */
+  $('#itemList').addEventListener('input', function(e){
+    var t = e.target; if(!t || !t.getAttribute) return;
+    var card = t.closest('.it-card'); if(!card) return;
+    var id = card.getAttribute('data-id'); var k = t.getAttribute('data-k');
+    if(k === 'val'){
+      setVal(st.slot, id, t.value);
+      var it = D.ITEM_BY_ID[id];
+      if(it && it.opts && it.opts.length){
+        var parts = it.multi ? String(t.value).split(' / ').map(function(x){ return x.trim(); }).filter(Boolean) : [String(t.value).trim()];
+        Array.prototype.forEach.call(card.querySelectorAll('[data-opt]'), function(b){
+          var o = b.getAttribute('data-opt');
+          var on = it.multi ? parts.indexOf(o) >= 0 : String(t.value).trim().toLowerCase() === o.toLowerCase();
+          b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      renderSlotGrid();
+      updateProgress();
+      updateBar();
+      schedulePrintRender();
+    } else if(k === 'memo'){
+      if(!st.data.faultMemo) st.data.faultMemo = {};
+      st.data.faultMemo[id] = t.value;
+      st.dirty = true; updateBar(); renderFaultBox(); schedulePrintRender();
+    }
+  });
+  $('#itemList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-st]');
+    if(b){
+      var card = b.closest('.it-card'); var id = card.getAttribute('data-id');
+      setStatus(id, b.getAttribute('data-st'));
+      var s = (st.data.status || {})[id] || '';
+      card.className = 'it-card' + (s ? ' ' + s : '');
+      Array.prototype.forEach.call(card.querySelectorAll('[data-st]'), function(x){
+        var on = x.getAttribute('data-st') === s;
+        x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var memoInp = card.querySelector('[data-k="memo"]');
+      if(memoInp){
+        var show = s === 'fault' || s === 'repair' || s === 'na' || !!memoInp.value;
+        memoInp.hidden = !show;
+        if(s === 'fault' || s === 'repair'){ try { memoInp.focus(); } catch(x){} }
+        if(!show) memoInp.value = '';
+      }
+      renderFaultBox();
+      updateBar();
+      schedulePrintRender();
+      return;
+    }
+    var o = e.target.closest('[data-opt]');
+    if(o){
+      var card2 = o.closest('.it-card'); var id2 = card2.getAttribute('data-id');
+      var it = D.ITEM_BY_ID[id2]; var tok = o.getAttribute('data-opt');
+      var valInp = card2.querySelector('[data-k="val"]');
+      var cur = String(valInp.value || '').trim();
+      var next;
+      if(it.multi){
+        var parts = cur ? cur.split(' / ').map(function(x){ return x.trim(); }).filter(Boolean) : [];
+        var idx = parts.indexOf(tok);
+        if(idx >= 0) parts.splice(idx, 1); else parts.push(tok);
+        next = parts.join(' / ');
+      } else {
+        next = (cur.toLowerCase() === tok.toLowerCase()) ? '' : tok;
+      }
+      valInp.value = next;
+      setVal(st.slot, id2, next);
+      var curParts = it.multi ? (next ? next.split(' / ') : []) : [next];
+      Array.prototype.forEach.call(card2.querySelectorAll('[data-opt]'), function(x){
+        var on = it.multi ? curParts.indexOf(x.getAttribute('data-opt')) >= 0 : x.getAttribute('data-opt').toLowerCase() === next.toLowerCase();
+        x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderSlotGrid(); updateProgress(); updateBar(); schedulePrintRender();
+    }
+  });
+
+  /* ---------- 이벤트: 고장 요약창 점프 ---------- */
+  $('#fbList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-jump]'); if(!b) return;
+    var id = b.getAttribute('data-jump');
+    if(st.view !== 'entry') setView('entry');
+    var card = document.querySelector('#itemList .it-card[data-id="' + id + '"]');
+    if(card){
+      card.scrollIntoView({ behavior:'smooth', block:'center' });
+      card.classList.add('flash');
+      setTimeout(function(){ card.classList.remove('flash'); }, 1400);
+    }
+  });
+
+  /* ---------- 이벤트: 최근 기록 날짜 ---------- */
+  $('#recentList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-rec]'); if(!b) return;
+    var d = b.getAttribute('data-rec');
+    if(d === st.date) return;
+    if(st.dirty && !window.confirm(tPlain('unsavedConfirm'))) return;
+    st.date = d; st.savedAt = '';
+    loadDay(d);
+  });
+
+  /* ---------- 이벤트: 저장 버튼 ---------- */
+  $('#saveBtn').addEventListener('click', save);
+  $('#retryQueue').addEventListener('click', function(){ flushQueue(); });
+  window.addEventListener('online', function(){ flushQueue(); });
+  window.addEventListener('offline', updateQueueBox);
+
+  /* ---------- 이벤트: Full Sheet View 편집 ---------- */
+  $('#shDateInp').addEventListener('change', function(){
+    var nd = this.value || baghdadToday();
+    if(nd === st.date) return;
+    if(st.dirty && !window.confirm(tPlain('unsavedConfirm'))){ this.value = st.date; return; }
+    st.date = nd; st.savedAt = '';
+    loadDay(nd);
+  });
+  $('#shByInp').addEventListener('input', function(){
+    st.actionBy = this.value; $('#actionBy').value = this.value;
+    try { localStorage.setItem(LS_NAME, st.actionBy.trim()); } catch(e){}
+    updateBar(); schedulePrintRender();
+  });
+  $('#shSaveBtn').addEventListener('click', save);
+  $('#editorSheet').addEventListener('input', function(e){
+    var t = e.target; if(!t || !t.getAttribute) return;
+    if(t.hasAttribute('data-slot')){
+      var sl = t.getAttribute('data-slot'), id = t.getAttribute('data-id');
+      if(!slotValid(sl) || !idValid(id)) return;
+      setVal(sl, id, t.value);
+      renderSlotGrid(); updateProgress(); updateBar(); schedulePrintRender();
+    } else if(t.hasAttribute('data-rm')){
+      var rid = t.getAttribute('data-rm'); if(!idValid(rid)) return;
+      if(!st.data.rowRemarks) st.data.rowRemarks = {};
+      var v = String(t.value || '').slice(0, 44);
+      if(v) st.data.rowRemarks[rid] = v; else delete st.data.rowRemarks[rid];
+      st.dirtyRowRemarks[rid] = true; st.dirty = true; updateBar(); schedulePrintRender();
+    }
+  });
+  $('#shFaultList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-st]'); if(!b) return;
+    var row = b.closest('.fe-row'); var id = row.getAttribute('data-id');
+    setStatus(id, b.getAttribute('data-st'));
+    var s = (st.data.status || {})[id] || '';
+    row.className = 'fe-row' + (s ? ' ' + s : '');
+    Array.prototype.forEach.call(row.querySelectorAll('[data-st]'), function(x){
+      var on = x.getAttribute('data-st') === s;
+      x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var memoInp = row.querySelector('.fe-memo');
+    if(memoInp){
+      var show = s === 'fault' || s === 'repair' || s === 'na' || !!memoInp.value;
+      memoInp.hidden = !show;
+      if(!show) memoInp.value = '';
+    }
+    $('#shFaultCnt').textContent = String(faultEntries().length);
+    renderFaultBox(); updateBar(); schedulePrintRender();
+    // sync editor sheet row highlight/emoji (re-render editor table only)
+    renderSheetViewKeepDetails();
+  });
+  $('#shFaultList').addEventListener('input', function(e){
+    var t = e.target; if(!t || !t.classList || !t.classList.contains('fe-memo')) return;
+    var row = t.closest('.fe-row'); var id = row.getAttribute('data-id');
+    if(!st.data.faultMemo) st.data.faultMemo = {};
+    st.data.faultMemo[id] = t.value; st.dirty = true; updateBar(); renderFaultBox(); schedulePrintRender();
+    // keep editor sheet fault box in sync without rebuilding inputs
+    var es = $('#editorSheet .a3-faultbox');
+    if(es){ var tmp = document.createElement('div'); tmp.innerHTML = buildFaultBoxInner(); es.innerHTML = tmp.innerHTML; }
+    var ef = $('#editorSheet .a3-foot');
+    if(ef){ var tmp2 = document.createElement('div'); tmp2.innerHTML = buildFooterInner(); ef.innerHTML = tmp2.innerHTML; }
+  });
+  function renderSheetViewKeepDetails(){
+    if(st.view !== 'sheet') return;
+    var scrollEl = document.querySelector('.sheet-scroll');
+    var sl = scrollEl ? scrollEl.scrollTop : 0, stt = scrollEl ? scrollEl.scrollLeft : 0;
+    $('#shFaultList').innerHTML = faultEditorHtml();
+    $('#editorSheet').innerHTML = buildSheetInner(true);
+    if(scrollEl){ scrollEl.scrollTop = sl; scrollEl.scrollLeft = stt; }
+  }
+
+  /* ---------- 초기화 ---------- */
+  try {
+    var q = new URLSearchParams(location.search);
+    var qd = q.get('date'); if(qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) st.date = qd;
+    if(q.get('view') === 'sheet') st.view = 'sheet';
+    var qs = q.get('slot'); if(qs && slotValid(qs)) st.slot = qs;
+  } catch(e){}
+  $('#date').value = st.date;
+  $('#entryView').hidden = st.view !== 'entry';
+  $('#bar').hidden = st.view !== 'entry';
+  $('#sheetView').hidden = st.view !== 'sheet';
+  applyStatic();
+  renderAll();
+  loadDay(st.date).then(function(){
+    if(st.view === 'sheet') renderSheetView();
+    loadRecentDates();
+    if(readQueue().length) flushQueue();
+    try {
+      var q2 = new URLSearchParams(location.search);
+      if(q2.get('print') === '1'){ renderPrintSheet(); setTimeout(function(){ window.print(); }, 450); }
+    } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

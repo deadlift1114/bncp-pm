@@ -1,0 +1,5009 @@
+[
+ {
+  "id": "DB-BASE-L-H-14",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": true,
+  "sourceFormat": "19-item",
+  "sourceFile": "1_HM_ 배전반 L-H-14-4b19239d947e45c2bf1e8d401ca7c2fa.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "배전함",
+  "zone": "HM-Main",
+  "panelNo": "L-H-14",
+  "inspector": "김 수 환",
+  "date": "2026-10-04",
+  "dateRaw": null,
+  "time": "14:30",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "함제 외관 부식, 도장 필요",
+    "action": "추후 보수 예정",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨 / 주 전선 접지 단락",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "28"
+    },
+    "memo": "최고 온도 28℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "주의",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "407",
+     "st": "411",
+     "tr": "405"
+    },
+    "memo": "",
+    "action": "1.5% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "235.4",
+     "sn": "237.4",
+     "tn": "231"
+    },
+    "memo": "",
+    "action": "1.5% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "양호",
+    "fields": {
+     "ir": "14.53",
+     "is": "5.97",
+     "it": "13.56"
+    },
+    "memo": "",
+    "action": "부적합 (S상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "양호"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "75.4% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "10.79"
+    },
+    "memo": "주의(불평형)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "N",
+    "fields": {
+     "re": "0",
+     "se": "0",
+     "te": "0",
+     "ne": "0"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "N"
+    }
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "0"
+    },
+    "memo": "[HM-28] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "HM-28"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "0"
+    },
+    "memo": "[HB-30] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "HB-30"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "0"
+    },
+    "memo": "[가로등] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ",
+    "action": "",
+    "manual": true,
+    "srcCat": "가로등"
+   },
+   {
+    "no": 19,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [
+   {
+    "srcNo": 18,
+    "srcCat": "Main Gate",
+    "judge": "N",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "0"
+    },
+    "memo": "[Main Gate] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ",
+    "action": ""
+   }
+  ],
+  "counts": {
+   "total": 21,
+   "good": 11,
+   "caution": 3,
+   "action": 2,
+   "defect": 0,
+   "unchecked": 3,
+   "na": 2
+  },
+  "overall": "조치 필요",
+  "compliance": 0.6111
+ },
+ {
+  "id": "DB-BASE-L-H-15",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": true,
+  "sourceFormat": "19-item",
+  "sourceFile": "1_HM_ 배전반 L-H-15-58741354e3a542b6a3a779b949aa1265.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "배전함",
+  "zone": "HM-Main",
+  "panelNo": "L-H-15",
+  "inspector": "김 수 환",
+  "date": "2026-09-30",
+  "dateRaw": null,
+  "time": "14:00",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "함제 외관 부식, 도장 필요",
+    "action": "추후 보수 예정",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨 / 주 전선 접지 단락",
+    "action": "재 점검",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "49"
+    },
+    "memo": "최고 온도 49℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "양호",
+    "fields": {},
+    "memo": "상간 격리판 정상 설치됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "402",
+     "st": "403",
+     "tr": "402"
+    },
+    "memo": "",
+    "action": "0.2% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "234.5",
+     "sn": "236.7",
+     "tn": "235.3"
+    },
+    "memo": "",
+    "action": "0.5% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "양호",
+    "fields": {
+     "ir": "43.7",
+     "is": "42.1",
+     "it": "39.56"
+    },
+    "memo": "",
+    "action": "정상",
+    "manual": true
+   },
+   {
+    "no": 12,
+    "judge": "양호",
+    "fields": {},
+    "memo": "9.9% (정상)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "13.38"
+    },
+    "memo": "주의(불평형)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "N",
+    "fields": {
+     "re": "0",
+     "se": "0",
+     "te": "0",
+     "ne": "0"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "N"
+    }
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "0"
+    },
+    "memo": "[HM-29] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "HM-29"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "0"
+    },
+    "memo": "[HB-31] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "HB-31"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {
+     "re": "0",
+     "se": "0",
+     "te": "0",
+     "ne": "0"
+    },
+    "memo": "[00-00] R-E 0 · S-E 0 · T-E 0 · N-E 0 MΩ",
+    "action": "",
+    "manual": true,
+    "srcCat": "00-00"
+   },
+   {
+    "no": 19,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [
+   {
+    "srcNo": 18,
+    "srcCat": "00-00",
+    "judge": "N",
+    "fields": {
+     "re": "0",
+     "se": "0",
+     "te": "0",
+     "ne": "0"
+    },
+    "memo": "[00-00] R-E 0 · S-E 0 · T-E 0 · N-E 0 MΩ",
+    "action": ""
+   }
+  ],
+  "counts": {
+   "total": 21,
+   "good": 13,
+   "caution": 1,
+   "action": 2,
+   "defect": 0,
+   "unchecked": 3,
+   "na": 2
+  },
+  "overall": "조치 필요",
+  "compliance": 0.7222
+ },
+ {
+  "id": "DB-BASE-L-H-03",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": true,
+  "sourceFormat": "19-item",
+  "sourceFile": "1_L-H-03 배전함-3b1cce16dfe943949f53a264bb5b39b9.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "배전함",
+  "zone": "HM-Main",
+  "panelNo": "L-H-03",
+  "inspector": "김 수 환",
+  "date": "2026-10-05",
+  "dateRaw": null,
+  "time": "14:30",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "함제 외관 부식, 도장 필요",
+    "action": "추후 보수 예정",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨 / 주 전선 접지 단락",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "34"
+    },
+    "memo": "최고 온도 34℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "주의",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "404",
+     "st": "405",
+     "tr": "401"
+    },
+    "memo": "",
+    "action": "1.0% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "235.3",
+     "sn": "236.7",
+     "tn": "234.2"
+    },
+    "memo": "",
+    "action": "0.6% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "양호",
+    "fields": {
+     "ir": "12.72",
+     "is": "18.57",
+     "it": "15.75"
+    },
+    "memo": "",
+    "action": "부적합 (R상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "양호"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "37.3% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "9.79"
+    },
+    "memo": "주의(불평형)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "N",
+    "fields": {
+     "re": "0",
+     "se": "0",
+     "te": "0",
+     "ne": "0"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "N"
+    }
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "0"
+    },
+    "memo": "[보일러실] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "보일러실"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "0"
+    },
+    "memo": "[스크린골프#1] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "스크린골프#1"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "0"
+    },
+    "memo": "[체육관#1] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "체육관#1"
+   },
+   {
+    "no": 19,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [
+   {
+    "srcNo": 17,
+    "srcCat": "사우나 홀",
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "0"
+    },
+    "memo": "[사우나 홀] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ",
+    "action": "없음"
+   },
+   {
+    "srcNo": 18,
+    "srcCat": "클럽하우스 #1",
+    "judge": "양호",
+    "fields": {
+     "re": "1001",
+     "se": "1001",
+     "te": "1001",
+     "ne": "1"
+    },
+    "memo": "[클럽하우스 #1] R-E 1001 · S-E 1001 · T-E 1001 · N-E 1 MΩ",
+    "action": "없음"
+   },
+   {
+    "srcNo": 18,
+    "srcCat": "Spare",
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "0"
+    },
+    "memo": "[Spare] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ",
+    "action": "없음"
+   }
+  ],
+  "counts": {
+   "total": 21,
+   "good": 11,
+   "caution": 3,
+   "action": 2,
+   "defect": 0,
+   "unchecked": 3,
+   "na": 2
+  },
+  "overall": "조치 필요",
+  "compliance": 0.6111
+ },
+ {
+  "id": "DB-BASE-SCREEN-GOLF-1",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "19-item",
+  "sourceFile": "2_Screen Golf #1-a86abe6f27cb41719735320322123072.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "Screen Golf #1",
+  "inspector": "김 수 환",
+  "date": "2026-10-05",
+  "dateRaw": null,
+  "time": "15:00",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "양호",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "28"
+    },
+    "memo": "28℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "404",
+     "st": "405",
+     "tr": "402"
+    },
+    "memo": "",
+    "action": "0.7% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "235.2",
+     "sn": "235.7",
+     "tn": "233.1"
+    },
+    "memo": "",
+    "action": "1.1% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "주의",
+    "fields": {
+     "ir": "63.3",
+     "is": "56.3",
+     "it": "59.2"
+    },
+    "memo": "",
+    "action": "주의 (S상 부하 추가 권장)",
+    "manual": true
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "11.7% (정상)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "13.52"
+    },
+    "memo": "주의(불평형)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 20 ~ 30 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 10 ~ 15 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {},
+    "memo": "공조 분기 회로 정상 30 ~ 500 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "주의",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 13,
+   "caution": 4,
+   "action": 0,
+   "defect": 0,
+   "unchecked": 2,
+   "na": 2
+  },
+  "overall": "주의",
+  "compliance": 0.6842
+ },
+ {
+  "id": "DB-BASE-HM-28",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "19-item",
+  "sourceFile": "3_HM-28-dc9532b57ee54c719908319f7caf49cb.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "HM-28",
+  "inspector": "김 수 환",
+  "date": "2026-10-05",
+  "dateRaw": null,
+  "time": "09:00",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "양호",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "26"
+    },
+    "memo": "26℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "406",
+     "st": "408",
+     "tr": "406"
+    },
+    "memo": "",
+    "action": "0.5% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "235.5",
+     "sn": "236",
+     "tn": "235.2"
+    },
+    "memo": "",
+    "action": "0.3% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "주의",
+    "fields": {
+     "ir": "3.78",
+     "is": "3.2",
+     "it": "6.65"
+    },
+    "memo": "",
+    "action": "부적합 (S상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "주의"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "75.9% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "3.63"
+    },
+    "memo": "주의(불평형)",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 10 ~ 15 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 6 ~ 8 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {},
+    "memo": "공조 분기 회로 정상 2 ~ 50 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "주의",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 13,
+   "caution": 4,
+   "action": 0,
+   "defect": 0,
+   "unchecked": 2,
+   "na": 2
+  },
+  "overall": "주의",
+  "compliance": 0.6842
+ },
+ {
+  "id": "DB-BASE-HM-29",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "19-item",
+  "sourceFile": "3_HM-29-d161c9bdd0d64da2a39be46a52cd2921.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "9월",
+  "zone": "HENC Zone",
+  "panelNo": "HM-29",
+  "inspector": "김 수 환",
+  "date": "2026-09-30",
+  "dateRaw": null,
+  "time": "14:30",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "양호",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "36"
+    },
+    "memo": "36℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "397",
+     "st": "398.5",
+     "tr": "396.7"
+    },
+    "memo": "",
+    "action": "0.5% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "230.3",
+     "sn": "233.4",
+     "tn": "231.3"
+    },
+    "memo": "",
+    "action": "1.3% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "주의",
+    "fields": {
+     "ir": "24.07",
+     "is": "14.78",
+     "it": "21.47"
+    },
+    "memo": "",
+    "action": "부적합 (S상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "주의"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "46.2% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "13.25"
+    },
+    "memo": "주의(불평형)",
+    "action": "지속적 모니터링",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 10 ~ 20 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 5 ~ 10 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {},
+    "memo": "공조 분기 회로 정상 2 ~ 100 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "주의",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 13,
+   "caution": 4,
+   "action": 0,
+   "defect": 0,
+   "unchecked": 2,
+   "na": 2
+  },
+  "overall": "주의",
+  "compliance": 0.6842
+ },
+ {
+  "id": "DB-BASE-HM-30",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "19-item",
+  "sourceFile": "3_HM-30-0c4139f2ac2741da989b2a263454dd15.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "HM-30",
+  "inspector": "김 수 환",
+  "date": "2026-10-04",
+  "dateRaw": null,
+  "time": "10:20",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "양호",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "28"
+    },
+    "memo": "28℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "406",
+     "st": "405",
+     "tr": "406"
+    },
+    "memo": "",
+    "action": "0.2% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "234.9",
+     "sn": "235.1",
+     "tn": "236.3"
+    },
+    "memo": "",
+    "action": "0.6% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "주의",
+    "fields": {
+     "ir": "2.14",
+     "is": "4.76",
+     "it": "4.64"
+    },
+    "memo": "",
+    "action": "부적합 (R상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "주의"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "68.1% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "3.29"
+    },
+    "memo": "주의(불평형)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 15 ~ 200 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 10 ~ 10 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {},
+    "memo": "공조 분기 회로 정상 2 ~ 200 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "주의",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 13,
+   "caution": 4,
+   "action": 0,
+   "defect": 0,
+   "unchecked": 2,
+   "na": 2
+  },
+  "overall": "주의",
+  "compliance": 0.6842
+ },
+ {
+  "id": "DB-BASE-HM-31",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "19-item",
+  "sourceFile": "3_HM-31-d5cb9f2fb2794a1b8672a46f754bd96a.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "9월",
+  "zone": "HENC Zone",
+  "panelNo": "HM-31",
+  "inspector": "김 수 환",
+  "date": "2026-10-01",
+  "dateRaw": null,
+  "time": "14:30",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "양호",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "대지 접지선 확인 필요",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "35"
+    },
+    "memo": "35℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "403",
+     "st": "406",
+     "tr": "404"
+    },
+    "memo": "",
+    "action": "0.7% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "235.1",
+     "sn": "235.3",
+     "tn": "237.3"
+    },
+    "memo": "",
+    "action": "0.9% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "주의",
+    "fields": {
+     "ir": "14.2",
+     "is": "15.3",
+     "it": "9.19"
+    },
+    "memo": "",
+    "action": "부적합 (T상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "주의"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "47.4% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "6.88"
+    },
+    "memo": "주의(불평형)",
+    "action": "N상 단자대 발열 확인 \n지속적 모니터링",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 20 ~ 40 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 5 ~ 20 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {},
+    "memo": "공조 분기 회로 정상 20 ~ 500 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "주의",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 13,
+   "caution": 4,
+   "action": 0,
+   "defect": 0,
+   "unchecked": 2,
+   "na": 2
+  },
+  "overall": "주의",
+  "compliance": 0.6842
+ },
+ {
+  "id": "DB-BASE-INDOOR-SPORTS-1",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "19-item",
+  "sourceFile": "3_Indoor Sports #1-54ba55abdeb345dd8aeaeb5720125bac.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "Indoor Sports #1",
+  "inspector": "김 수 환",
+  "date": "2026-10-07",
+  "dateRaw": null,
+  "time": "09:00",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "양호",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "26"
+    },
+    "memo": "26℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "399.4",
+     "st": "399.2",
+     "tr": "398.2"
+    },
+    "memo": "",
+    "action": "0.3% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "229.6",
+     "sn": "227.6",
+     "tn": "232.3"
+    },
+    "memo": "",
+    "action": "2.0% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "주의",
+    "fields": {
+     "ir": "56.9",
+     "is": "69",
+     "it": "53.9"
+    },
+    "memo": "",
+    "action": "주의 (T상 부하 추가 권장)",
+    "manual": true
+   },
+   {
+    "no": 12,
+    "judge": "양호",
+    "fields": {},
+    "memo": "25.2% (정상)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "17.41"
+    },
+    "memo": "주의(불평형)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 50 ~ 300 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 60 ~ 180 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {},
+    "memo": "공조 분기 회로 정상 1.5 ~ 2 MΩ 범위 형성 (3상)",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "불량",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "에어컨 차단기 100A\n불량 교체 완료",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 14,
+   "caution": 2,
+   "action": 0,
+   "defect": 1,
+   "unchecked": 2,
+   "na": 2
+  },
+  "overall": "조치 필요",
+  "compliance": 0.7368
+ },
+ {
+  "id": "DB-BASE-CLUBHOUSE-1",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "19-item",
+  "sourceFile": "4_ClubHouse #1-ab73b12fd47743af8dbb08eb1c916fab.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "ClubHouse #1",
+  "inspector": "김 수 환",
+  "date": "2026-10-07",
+  "dateRaw": null,
+  "time": "13:30",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "양호",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "28"
+    },
+    "memo": "28℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "399",
+     "st": "399",
+     "tr": "397.2"
+    },
+    "memo": "",
+    "action": "0.5% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "조치필요",
+    "fields": {
+     "rn": "222.2",
+     "sn": "233.1",
+     "tn": "231.4"
+    },
+    "memo": "",
+    "action": "4.8% (점검 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "주의",
+     "kept": "조치필요"
+    }
+   },
+   {
+    "no": 11,
+    "judge": "주의",
+    "fields": {
+     "ir": "46.8",
+     "is": "79.1",
+     "it": "59.4"
+    },
+    "memo": "",
+    "action": "부적합 (R상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "주의"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "52.3% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "양호",
+    "fields": {
+     "in": "13.81"
+    },
+    "memo": "정상",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 30 ~ 200 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 30 ~ 500 MΩ 범위 형성",
+    "action": "3개 차단기 누전 \n점검 완료",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {},
+    "memo": "공조 분기 회로 정상 100 ~ 200 MΩ 범위 형성 (3상)",
+    "action": "1개 차단기 누전 \n점검 완료",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "불량",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "콘센트 차단기 25A\n불량 교체 완료",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 13,
+   "caution": 2,
+   "action": 1,
+   "defect": 1,
+   "unchecked": 2,
+   "na": 2
+  },
+  "overall": "조치 필요",
+  "compliance": 0.6842
+ },
+ {
+  "id": "DB-BASE-SAUNA",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "19-item",
+  "sourceFile": "5_Sauna-896013642f3d4d9fbcdbc5b1f1052741.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "Sauna",
+  "inspector": "김 수 환",
+  "date": "2026-10-13",
+  "dateRaw": null,
+  "time": "09:00",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "양호",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "28"
+    },
+    "memo": "28℃ (기준 50℃이내) / 동력 회로 부스바 과열 확인",
+    "action": "부스바 교체",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "405",
+     "st": "404",
+     "tr": "402"
+    },
+    "memo": "",
+    "action": "0.7% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "조치필요",
+    "fields": {
+     "rn": "233.8",
+     "sn": "233.7",
+     "tn": "233.4"
+    },
+    "memo": "",
+    "action": "0.2% (정상)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "양호",
+     "kept": "조치필요"
+    }
+   },
+   {
+    "no": 11,
+    "judge": "주의",
+    "fields": {
+     "ir": "39.58",
+     "is": "43.3",
+     "it": "41.14"
+    },
+    "memo": "",
+    "action": "정상",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "양호",
+     "kept": "주의"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "9.0% (정상)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "양호",
+    "fields": {
+     "in": "4.86"
+    },
+    "memo": "정상",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 10 ~ 30 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 50 ~ 300 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {},
+    "memo": "공조 분기 회로 정상 2 ~ 200 MΩ 범위 형성 (3상)",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "불량",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 13,
+   "caution": 2,
+   "action": 1,
+   "defect": 1,
+   "unchecked": 2,
+   "na": 2
+  },
+  "overall": "조치 필요",
+  "compliance": 0.6842
+ },
+ {
+  "id": "DB-BASE-SAUNA-BOILER-ROOM",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "19-item",
+  "sourceFile": "5_Sauna (보일러실)-ae5606e4ca9640bb8b0587b1750f71d9.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "Sauna - Boiler room",
+  "inspector": "김 수 환",
+  "date": "",
+  "dateRaw": "2026-10-011",
+  "time": "13:30",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "양호",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "일부 접지 누락",
+    "action": "접지 제작 부착 및 \n접지 결속",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "28"
+    },
+    "memo": "28℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "0",
+     "st": "0",
+     "tr": "0"
+    },
+    "memo": "",
+    "action": "#DIV/0!",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "조치필요",
+    "fields": {
+     "rn": "0",
+     "sn": "0",
+     "tn": "0"
+    },
+    "memo": "",
+    "action": "#DIV/0!",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "주의",
+    "fields": {
+     "ir": "0",
+     "is": "0",
+     "it": "0"
+    },
+    "memo": "",
+    "action": "#DIV/0!",
+    "manual": true
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "#DIV/0!",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "양호",
+    "fields": {
+     "in": "0"
+    },
+    "memo": "정상",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {},
+    "memo": "[보일러] 분기 회로 측정값 정상 정상 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "보일러"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {},
+    "memo": "[냉동 칠러] 분기 회로 측정값 정상 정상 MΩ 범위 형성",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "냉동 칠러"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {},
+    "memo": "[00] 공조 분기 회로 정상 ~ MΩ 범위 형성 (3상)",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "00"
+   },
+   {
+    "no": 19,
+    "judge": "불량",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "콘센트 차단기 20A\n불량 교체 완료",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 13,
+   "caution": 2,
+   "action": 1,
+   "defect": 1,
+   "unchecked": 2,
+   "na": 2
+  },
+  "overall": "조치 필요",
+  "compliance": 0.6842
+ },
+ {
+  "id": "DB-BASE-SCREEN-GOLF-2",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "21-item",
+  "sourceFile": "6_Screen Golf #2-d3ab816a90f7495fa26e503f37d99911.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "Screen Golf #2",
+  "inspector": "김 수 환",
+  "date": "2026-10-13",
+  "dateRaw": null,
+  "time": "09:00",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "80",
+  "earthing": "TN-S",
+  "opState": "Normal",
+  "cycle": "월 1회",
+  "cycleKey": "monthly",
+  "cycleSpecified": true,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "양호",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {
+     "loose": "50",
+     "tight": "50"
+    },
+    "memo": "전체 열 단자대",
+    "action": "회로 수정 작업",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "31"
+    },
+    "memo": "31℃ (기준 50℃이내) / 동력 회로 부스바 과열 확인",
+    "action": "부스바 교체",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "399",
+     "st": "395",
+     "tr": "397.3"
+    },
+    "memo": "",
+    "action": "1.0% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "228.2",
+     "sn": "231.3",
+     "tn": "232.3"
+    },
+    "memo": "",
+    "action": "1.8% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "양호",
+    "fields": {
+     "ir": "43.1",
+     "is": "35.82",
+     "it": "41.1"
+    },
+    "memo": "",
+    "action": "주의 (S상 부하 추가 권장)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "주의",
+     "kept": "양호"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "양호",
+    "fields": {},
+    "memo": "18.2% (정상)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "양호",
+    "fields": {
+     "in": "8.28"
+    },
+    "memo": "정상",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "양호",
+    "fields": {
+     "seq": "정방향"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 5 ~ 10 MΩ 범위 형성",
+    "action": "전원선 미탈거 상태 측정",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {},
+    "memo": "분기 회로 측정값 정상 50 ~ 100 MΩ 범위 형성",
+    "action": "전원선 미탈거 상태 측정",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {},
+    "memo": "공조 분기 회로 정상 5 ~ 10 MΩ 범위 형성 (3상)",
+    "action": "전원선 미탈거 상태 측정",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "양호",
+    "fields": {
+     "nev": "1.6",
+     "nev2": "0.7"
+    },
+    "memo": "별도 측정 0.7 V",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 21,
+    "judge": "양호",
+    "fields": {
+     "gnd": "3.6"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 20,
+   "caution": 0,
+   "action": 0,
+   "defect": 0,
+   "unchecked": 0,
+   "na": 1
+  },
+  "overall": "양호",
+  "compliance": 0.9524
+ },
+ {
+  "id": "DB-BASE-INDOOR-SPORTS-2",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "21-item",
+  "sourceFile": "7_Indoor sports #2-9f733768dab74173bc930e9c383a539d.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "Indoor sports #2",
+  "inspector": "김 수 환",
+  "date": "2026-10-14",
+  "dateRaw": null,
+  "time": "14:30",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "125",
+  "earthing": "TN-S",
+  "opState": "Normal",
+  "cycle": "분기 1회",
+  "cycleKey": "quarterly",
+  "cycleSpecified": true,
+  "remarks": "1. 17번 항 분기 회로 차단기 정격용량 재분배 필요 (부하용량 확인 조치 필요)",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 , 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {
+     "loose": "0",
+     "tight": "0"
+    },
+    "memo": "전체 열 단자대",
+    "action": "회로 수정 작업",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "32"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "398",
+     "st": "399",
+     "tr": "395"
+    },
+    "memo": "",
+    "action": "1.0% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "229.1",
+     "sn": "231.7",
+     "tn": "231.9"
+    },
+    "memo": "",
+    "action": "1.2% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "양호",
+    "fields": {
+     "ir": "49.3",
+     "is": "41.2",
+     "it": "41.01"
+    },
+    "memo": "",
+    "action": "주의 (T상 부하 추가 권장)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "주의",
+     "kept": "양호"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "양호",
+    "fields": {},
+    "memo": "18.9% (정상)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "13.53"
+    },
+    "memo": "주의 (불평형)",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "양호",
+    "fields": {
+     "seq": "정방향"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 15,
+    "judge": "N",
+    "fields": {
+     "re": "0",
+     "se": "0",
+     "te": "0",
+     "ne": "0"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "N"
+    }
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {
+     "mcb": "25",
+     "elb": "25",
+     "mn": "20",
+     "mx": "200"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {
+     "mcb": "40",
+     "elb": "25",
+     "mn": "20",
+     "mx": "200"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {
+     "mcb": "100",
+     "elb": "100",
+     "mn": "5",
+     "mx": "10"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "양호",
+    "fields": {
+     "nev": "1.3",
+     "nev2": "0.7"
+    },
+    "memo": "별도 측정 0.7 V",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 21,
+    "judge": "양호",
+    "fields": {
+     "gnd": "3.7"
+    },
+    "memo": "",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 17,
+   "caution": 1,
+   "action": 1,
+   "defect": 0,
+   "unchecked": 0,
+   "na": 2
+  },
+  "overall": "조치 필요",
+  "compliance": 0.8095
+ },
+ {
+  "id": "DB-BASE-CAMP-STORE",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "21-item",
+  "sourceFile": "8_HENC Camp Store-8d6f8315a8f847b98ca82820cd019d07.xlsx",
+  "sourceFileCount": 3,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "Camp store",
+  "inspector": "김 수 환",
+  "date": "2026-10-21",
+  "dateRaw": null,
+  "time": "13:30",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "125",
+  "earthing": "TN-S",
+  "opState": "Normal",
+  "cycle": "분기 1회",
+  "cycleKey": "quarterly",
+  "cycleSpecified": true,
+  "remarks": "1.15번 기준은 600V 이하 / 0.2~0.4MΩ 기준 경계선, 장기적으로 지락이나 단락 사고로 발전 가능 특히 삼상 에어컨 같은 경우 결상운전 으로 인한 상간 단락이 진행 될 경우 특정 권선에 과도한 과전류 집중 압축기 소손 예상",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 , 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "외함 접지 누락",
+    "action": "접지 완료",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {
+     "loose": "0",
+     "tight": "0"
+    },
+    "memo": "전체 열 단자대",
+    "action": "회로 수정 작업",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "27"
+    },
+    "memo": "",
+    "action": "인입선로 S상 국부 과열 현상",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "401",
+     "st": "400",
+     "tr": "398.4"
+    },
+    "memo": "",
+    "action": "0.7% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "229.8",
+     "sn": "230.3",
+     "tn": "231.8"
+    },
+    "memo": "",
+    "action": "0.9% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "양호",
+    "fields": {
+     "ir": "43.1",
+     "is": "42",
+     "it": "29.34"
+    },
+    "memo": "",
+    "action": "부적합 (T상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "양호"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "36.1% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "8.68"
+    },
+    "memo": "주의 (불평형)",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "양호",
+    "fields": {
+     "seq": "정방향"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 15,
+    "judge": "조치필요",
+    "fields": {
+     "re": "0.769",
+     "se": "200",
+     "te": "200",
+     "ne": "200"
+    },
+    "memo": "",
+    "action": "R상 절연저하",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {
+     "mcb": "25",
+     "elb": "25",
+     "mn": "1000",
+     "mx": "1000"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {
+     "mcb": "25",
+     "elb": "25",
+     "mn": "1000",
+     "mx": "1000"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {
+     "mcb": "100",
+     "elb": "100",
+     "mn": "5",
+     "mx": "200"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "양호",
+    "fields": {
+     "nev": "1.5",
+     "nev2": "0"
+    },
+    "memo": "별도 측정 0 V",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 21,
+    "judge": "양호",
+    "fields": {
+     "gnd": "0"
+    },
+    "memo": "",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 16,
+   "caution": 1,
+   "action": 3,
+   "defect": 0,
+   "unchecked": 0,
+   "na": 1
+  },
+  "overall": "조치 필요",
+  "compliance": 0.7619
+ },
+ {
+  "id": "DB-BASE-L-H-10",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": true,
+  "sourceFormat": "21-item",
+  "sourceFile": "8_L-H-10 배전함-a238c30ddb6542aa984fe62c352cc2ae.xlsx",
+  "sourceFileCount": 2,
+  "sourceSheet": "10월",
+  "zone": "HENC",
+  "panelNo": "L-H-10",
+  "inspector": "김수환",
+  "date": "2026-10-15",
+  "dateRaw": null,
+  "time": "10:00",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "250",
+  "earthing": "TN-S",
+  "opState": "Normal",
+  "cycle": "분기 1회",
+  "cycleKey": "quarterly",
+  "cycleSpecified": true,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "주의",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 심하",
+    "action": "추후 조치 필요",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 , 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {
+     "loose": "0",
+     "tight": "0"
+    },
+    "memo": "전체 열 단자대",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "주의",
+    "fields": {
+     "temp": "51"
+    },
+    "memo": "",
+    "action": "옥외 배전함",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "양호",
+    "fields": {},
+    "memo": "상간 격리판 누락 , 부스바 고정 확인",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "403",
+     "st": "404",
+     "tr": "403"
+    },
+    "memo": "",
+    "action": "0.2% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "233.2",
+     "sn": "234.5",
+     "tn": "234.9"
+    },
+    "memo": "",
+    "action": "0.7% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "N",
+    "fields": {
+     "ir": "52.4",
+     "is": "41.68",
+     "it": "36.27"
+    },
+    "memo": "",
+    "action": "부적합 (T상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "N"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "37.1% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "18.83"
+    },
+    "memo": "주의 (불평형)",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "양호",
+    "fields": {
+     "seq": "정방향"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 15,
+    "judge": "N",
+    "fields": {
+     "re": "0",
+     "se": "0",
+     "te": "0",
+     "ne": "0"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "N"
+    }
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {
+     "mn": "200",
+     "mx": "1000"
+    },
+    "memo": "[영화관 / 클럽하우스 #2]",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "영화관 / 클럽하우스 #2"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {
+     "mn": "50",
+     "mx": "1000"
+    },
+    "memo": "[스크린골프 #2]",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "스크린골프 #2"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {
+     "mn": "5",
+     "mx": "150"
+    },
+    "memo": "[창고]",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "창고"
+   },
+   {
+    "no": 19,
+    "judge": "N",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "양호",
+    "fields": {
+     "nev": "0.55",
+     "nev2": "0.3"
+    },
+    "memo": "별도 측정 0.3 V",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 21,
+    "judge": "양호",
+    "fields": {
+     "gnd": "2"
+    },
+    "memo": "",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 13,
+   "caution": 3,
+   "action": 2,
+   "defect": 0,
+   "unchecked": 0,
+   "na": 3
+  },
+  "overall": "조치 필요",
+  "compliance": 0.619
+ },
+ {
+  "id": "DB-BASE-L-H-11",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": true,
+  "sourceFormat": "21-item",
+  "sourceFile": "9_L-H-11 배전함-82e377138c974501a74f9022619a35a3.xlsx",
+  "sourceFileCount": 2,
+  "sourceSheet": "10월",
+  "zone": "HENC",
+  "panelNo": "L-H-11",
+  "inspector": "김수환",
+  "date": "2026-10-15",
+  "dateRaw": null,
+  "time": "10:00",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "250",
+  "earthing": "TN-S",
+  "opState": "Normal",
+  "cycle": "분기 1회",
+  "cycleKey": "quarterly",
+  "cycleSpecified": true,
+  "remarks": "1. 체육관#2 인입선 (0.6/1kV SWA/XLPE Cable 16mm²/4C X 1L) 교체 진행",
+  "items": [
+   {
+    "no": 1,
+    "judge": "주의",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 심하",
+    "action": "추후 조치 필요",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 , 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {
+     "loose": "0",
+     "tight": "0"
+    },
+    "memo": "전체 열 단자대",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "48"
+    },
+    "memo": "",
+    "action": "옥외 배전함",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "양호",
+    "fields": {},
+    "memo": "상간 격리판 누락 , 부스바 고정 확인",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "395",
+     "st": "397",
+     "tr": "399.4"
+    },
+    "memo": "",
+    "action": "1.1% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "232.7",
+     "sn": "232.9",
+     "tn": "232.6"
+    },
+    "memo": "",
+    "action": "0.1% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "N",
+    "fields": {
+     "ir": "36.45",
+     "is": "34.44",
+     "it": "30.67"
+    },
+    "memo": "",
+    "action": "주의 (T상 부하 추가 권장)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "주의",
+     "kept": "N"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "양호",
+    "fields": {},
+    "memo": "17.1% (정상)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "7.51"
+    },
+    "memo": "주의 (불평형)",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "양호",
+    "fields": {
+     "seq": "정방향"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 15,
+    "judge": "N",
+    "fields": {
+     "re": "0",
+     "se": "0",
+     "te": "0",
+     "ne": "0"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "N"
+    }
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {
+     "mn": "1000",
+     "mx": "1000"
+    },
+    "memo": "[테니스코트 / 클럽하우스]",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "테니스코트 / 클럽하우스"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {
+     "mn": "1000",
+     "mx": "1000"
+    },
+    "memo": "[스크린골프 #3]",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "스크린골프 #3"
+   },
+   {
+    "no": 18,
+    "judge": "조치필요",
+    "fields": {
+     "mn": "0.406",
+     "mx": "50"
+    },
+    "memo": "[체육관 #2]",
+    "action": "체육관 인입선 교체",
+    "manual": true,
+    "srcCat": "체육관 #2"
+   },
+   {
+    "no": 19,
+    "judge": "N",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "양호",
+    "fields": {
+     "nev": "0.2",
+     "nev2": "0.02"
+    },
+    "memo": "별도 측정 0.02 V",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 21,
+    "judge": "양호",
+    "fields": {
+     "gnd": "1.9"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 14,
+   "caution": 2,
+   "action": 2,
+   "defect": 0,
+   "unchecked": 0,
+   "na": 3
+  },
+  "overall": "조치 필요",
+  "compliance": 0.6667
+ },
+ {
+  "id": "DB-BASE-CAMP-OFFICE",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "21-item",
+  "sourceFile": "10_HENC Camp Office-41c3be458bac45bd922e0ef333c16375.xlsx",
+  "sourceFileCount": 2,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "Camp office",
+  "inspector": "김 수 환",
+  "date": "2026-10-26",
+  "dateRaw": null,
+  "time": "13:30",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "63",
+  "earthing": "TN-S",
+  "opState": "Normal",
+  "cycle": "분기 1회",
+  "cycleKey": "quarterly",
+  "cycleSpecified": true,
+  "remarks": "1. 누전 차단기 교체\n2. 메인 차단기 다선 접속 건 개선 - 중계 단자대 및 터미널 러그 정비",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 , 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "외함 접지 누락",
+    "action": "접지 완료",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {
+     "loose": "25",
+     "tight": "25"
+    },
+    "memo": "전체 열 단자대",
+    "action": "회로 수정 작업",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "31"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "407",
+     "st": "406",
+     "tr": "404"
+    },
+    "memo": "",
+    "action": "0.7% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "236.4",
+     "sn": "236",
+     "tn": "234.4"
+    },
+    "memo": "",
+    "action": "0.8% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "양호",
+    "fields": {
+     "ir": "17.24",
+     "is": "16.11",
+     "it": "18.59"
+    },
+    "memo": "",
+    "action": "주의 (S상 부하 추가 권장)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "주의",
+     "kept": "양호"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "양호",
+    "fields": {},
+    "memo": "14.3% (정상)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "6.39"
+    },
+    "memo": "주의 (불평형)",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "양호",
+    "fields": {
+     "seq": "정방향"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {
+     "mcb": "32",
+     "elb": "32",
+     "mn": "60",
+     "mx": "60"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {
+     "mcb": "32",
+     "elb": "63",
+     "mn": "20",
+     "mx": "60"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {
+     "mcb": "63",
+     "elb": "63",
+     "mn": "10",
+     "mx": "200"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "양호",
+    "fields": {},
+    "memo": "에어컨 열 누전 차단기 불량 확인",
+    "action": "교체 63A / ELB",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "양호",
+    "fields": {
+     "nev": "0.55",
+     "nev2": "0.3"
+    },
+    "memo": "별도 측정 0.3 V",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 21,
+    "judge": "양호",
+    "fields": {
+     "gnd": "3.5"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 18,
+   "caution": 1,
+   "action": 1,
+   "defect": 0,
+   "unchecked": 0,
+   "na": 1
+  },
+  "overall": "조치 필요",
+  "compliance": 0.8571
+ },
+ {
+  "id": "DB-BASE-L-H-04",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "21-item",
+  "sourceFile": "11_L-H-04-debc6837db3049fc8cd6e70721ff21f5.xlsx",
+  "sourceFileCount": 2,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "L-H-04",
+  "inspector": "김 수 환",
+  "date": "2026-10-26",
+  "dateRaw": null,
+  "time": "09:30",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "63",
+  "earthing": "TN-S",
+  "opState": "Normal",
+  "cycle": "분기 1회",
+  "cycleKey": "quarterly",
+  "cycleSpecified": true,
+  "remarks": "1. 배선 회로 정렬 필요",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 , 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "외함 접지 누락",
+    "action": "접지 완료",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {
+     "loose": "25",
+     "tight": "25"
+    },
+    "memo": "전체 열 단자대",
+    "action": "회로 수정 작업",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "25"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "410",
+     "st": "406",
+     "tr": "408"
+    },
+    "memo": "",
+    "action": "1.0% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "237",
+     "sn": "235.7",
+     "tn": "236.6"
+    },
+    "memo": "",
+    "action": "0.5% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "양호",
+    "fields": {
+     "ir": "0.86",
+     "is": "8.77",
+     "it": "4.14"
+    },
+    "memo": "",
+    "action": "부적합 (R상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "양호"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "172.3% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "6.36"
+    },
+    "memo": "주의 (불평형)",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "양호",
+    "fields": {
+     "seq": "역방향"
+    },
+    "memo": "",
+    "action": "상순 방향 조정",
+    "manual": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "0",
+     "se": "0",
+     "te": "0",
+     "ne": "0"
+    },
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "양호"
+    }
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {
+     "mcb": "100",
+     "mn": "1000",
+     "mx": "1000"
+    },
+    "memo": "[Camp office]",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "Camp office"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {
+     "mn": "150",
+     "mx": "500"
+    },
+    "memo": "[Muilt Room]",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "Muilt Room"
+   },
+   {
+    "no": 18,
+    "judge": "양호",
+    "fields": {
+     "mn": "150",
+     "mx": "500"
+    },
+    "memo": "[Library]",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "Library"
+   },
+   {
+    "no": 19,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전 분기 배선 차단기 즉시 트립 확인",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "양호",
+    "fields": {
+     "nev": "0.8",
+     "nev2": "0.6"
+    },
+    "memo": "별도 측정 0.6 V",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 21,
+    "judge": "양호",
+    "fields": {
+     "gnd": "2.5"
+    },
+    "memo": "",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 17,
+   "caution": 1,
+   "action": 2,
+   "defect": 0,
+   "unchecked": 0,
+   "na": 1
+  },
+  "overall": "조치 필요",
+  "compliance": 0.8095
+ },
+ {
+  "id": "DB-BASE-L-H-16",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": false,
+  "sourceFormat": "21-item",
+  "sourceFile": "11_L-H-16-444a559b1a524ce9b0903623671767de.xlsx",
+  "sourceFileCount": 2,
+  "sourceSheet": "10월",
+  "zone": "HENC Zone",
+  "panelNo": "L-H-16",
+  "inspector": "김 수 환",
+  "date": "2026-10-27",
+  "dateRaw": null,
+  "time": "13:30",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "400",
+  "earthing": "TT",
+  "opState": "Normal",
+  "cycle": "분기 1회",
+  "cycleKey": "quarterly",
+  "cycleSpecified": true,
+  "remarks": "1. 에어컨 및 조명 분기회로 누락 메인 차단기 직결 접속 ( 배선 회로 수정 필요 )\n2. Sub 배선 차단기 R상 국부 과열 현상 ( 루즈넥 현상 예상 재 점검 필요 )",
+  "items": [
+   {
+    "no": 1,
+    "judge": "양호",
+    "fields": {},
+    "memo": "부식 및 구조적 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 , 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "주 접지선 단락",
+    "action": "접지 접속 완료",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {
+     "loose": "50",
+     "tight": "50"
+    },
+    "memo": "전체 열 단자대",
+    "action": "회로 수정 작업",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "35"
+    },
+    "memo": "",
+    "action": "R Busbar 국부과열",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "404",
+     "st": "406",
+     "tr": "403"
+    },
+    "memo": "",
+    "action": "0.7% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "233.4",
+     "sn": "233.9",
+     "tn": "228.4"
+    },
+    "memo": "",
+    "action": "2.4% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "양호",
+    "fields": {
+     "ir": "62",
+     "is": "58",
+     "it": "56.3"
+    },
+    "memo": "",
+    "action": "정상",
+    "manual": true
+   },
+   {
+    "no": 12,
+    "judge": "양호",
+    "fields": {},
+    "memo": "9.7% (정상)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "양호",
+    "fields": {
+     "in": "8.69"
+    },
+    "memo": "정상",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "양호",
+    "fields": {
+     "seq": "정방향"
+    },
+    "memo": "",
+    "action": "상순 정방향으로 배선 수정 완료",
+    "manual": true
+   },
+   {
+    "no": 15,
+    "judge": "양호",
+    "fields": {
+     "re": "1000",
+     "se": "1000",
+     "te": "1000",
+     "ne": "1000"
+    },
+    "memo": "",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 16,
+    "judge": "조치필요",
+    "fields": {
+     "mcb": "0",
+     "elb": "0",
+     "mn": "0",
+     "mx": "0"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "조명"
+   },
+   {
+    "no": 17,
+    "judge": "조치필요",
+    "fields": {
+     "mcb": "25",
+     "elb": "63",
+     "mn": "0",
+     "mx": "0"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "콘센트/전열"
+   },
+   {
+    "no": 18,
+    "judge": "조치필요",
+    "fields": {
+     "mcb": "400",
+     "mn": "0",
+     "mx": "0"
+    },
+    "memo": "",
+    "action": "측정선 미탈거 상태",
+    "manual": true,
+    "srcCat": "공조"
+   },
+   {
+    "no": 19,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전 분기 누전차단기 즉시 트립 확인",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 20,
+    "judge": "양호",
+    "fields": {
+     "nev": "0.5",
+     "nev2": "0.4"
+    },
+    "memo": "별도 측정 0.4 V",
+    "action": "없음",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "N",
+     "kept": "양호"
+    }
+   },
+   {
+    "no": 21,
+    "judge": "양호",
+    "fields": {
+     "gnd": "2.2"
+    },
+    "memo": "",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [],
+  "counts": {
+   "total": 21,
+   "good": 16,
+   "caution": 0,
+   "action": 4,
+   "defect": 0,
+   "unchecked": 0,
+   "na": 1
+  },
+  "overall": "조치 필요",
+  "compliance": 0.7619
+ }
+]

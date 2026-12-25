@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f37321">
+<title>점검 집계 · 검색 · BNCP PM Inspection Analytics</title>
+<style>
+:root{
+  --accent:#f37321; --accent-d:#cf5c10; --accent-soft:#fff3e8;
+  --navy:#1b2a4a; --ink:#1b2432; --muted:#68758a; --line:#e3e7ee; --bg:#f3f0ea; --card:#fff;
+  --ok:#1c7449; --warn:#c77a12; --bad:#b3261e; --na:#5d6b80;
+  --r:16px; --shadow:0 1px 2px rgba(40,30,10,.06), 0 6px 18px rgba(40,30,10,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Pretendard','Noto Sans KR','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif;
+  background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+
+/* ---------- header ---------- */
+.top{background:linear-gradient(140deg,#f37321 0%,#c95a12 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;box-shadow:0 6px 20px rgba(120,50,0,.28)}
+.top-in{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.3px;flex:none}
+.tt{flex:1;min-width:180px;line-height:1.25}
+.tt h1{font-size:19px;font-weight:900;letter-spacing:-.2px}
+.tt .sub{font-size:11px;color:#ffe4d2;font-weight:800;margin-top:2px;letter-spacing:.1px;overflow-wrap:anywhere}
+.top-nav{display:flex;gap:6px;flex-wrap:wrap}
+.top-nav a{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:6px 12px;white-space:nowrap;transition:background .15s}
+.top-nav a:hover{background:rgba(255,255,255,.28)}
+
+/* ---------- type tabs ---------- */
+.type-bar{background:#fff;border-bottom:2px solid var(--accent);position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(16,36,70,.08)}
+.type-in{max-width:1240px;margin:0 auto;padding:8px 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.type-tab{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #d9dee8;background:#f8fafc;color:#3a475c;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.type-tab b{font-size:11px;font-weight:900;opacity:.75}
+.type-tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(243,115,33,.25)}
+.type-tab.slot{border-style:dashed;color:#8a94a5;background:#fbfcfd;cursor:default}
+.type-note{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+@media(max-width:700px){.type-note{margin-left:0;flex-basis:100%}}
+
+main{padding:14px 0 40px}
+.sec{margin-top:14px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid #ece6da;padding:16px 18px}
+.card h2{font-size:15px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.card h2 .cnt{font-size:11px;font-weight:900;color:#a1501a;background:var(--accent-soft);border:1px solid #f4cda9;border-radius:999px;padding:1px 9px}
+.card h2 .hint{font-size:11px;font-weight:700;color:var(--muted);margin-left:auto}
+@media(max-width:640px){.card{padding:13px 12px}.card h2{font-size:14px}.card h2 .hint{margin-left:0;flex-basis:100%}}
+
+/* ---------- data note ---------- */
+.data-note{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:#4b586b;background:#fbf8f2;border:1px solid #ecdfca;border-radius:12px;padding:8px 12px}
+.data-note b{color:var(--navy)}
+.data-note .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:4px}
+.data-note.off .dot{background:var(--warn)}
+.data-note .sp{margin-left:auto}
+@media(max-width:640px){.data-note .sp{margin-left:0;flex-basis:100%}}
+
+/* ---------- KPI ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid #ece6da;border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;min-width:0;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#c9d2e0}
+.kpi.k-ok::before{background:var(--ok)}.kpi.k-warn::before{background:var(--warn)}.kpi.k-bad::before{background:var(--bad)}
+.kpi.k-act::before{background:#8f1d16}.kpi.k-rate::before{background:var(--accent)}.kpi.k-cnt::before{background:var(--navy)}
+.kpi .lab{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .val{font-size:24px;font-weight:900;color:var(--ink);letter-spacing:-.5px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .val small{font-size:12px;font-weight:800;color:var(--muted);margin-left:2px}
+.kpi .sub{font-size:10.5px;font-weight:700;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+@media(max-width:1000px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.kpi-grid{grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:10px 11px}.kpi .val{font-size:21px}}
+.ov-strip{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px;font-weight:800;color:#4b586b}
+.ov-strip .ovp{font-size:11px;padding:2px 10px}
+
+.ovp{font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1px solid transparent;display:inline-block}
+.ovp.ov-ok{background:#e8f5ec;border-color:#a9d9bd;color:#145c39}
+.ovp.ov-warn{background:#fff3dc;border-color:#e6b26a;color:#8a4d05}
+.ovp.ov-bad{background:#fde8e5;border-color:#e08a82;color:#8f1d16}
+.ovp.ov-none{background:#f2f5f9;border-color:#cfd8e4;color:#4b586b}
+
+/* ---------- filter bar ---------- */
+.filter-card{padding:12px 14px}
+.fgrid{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fld>span{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.1px}
+.fld input,.fld select{height:36px;border:1.5px solid #d9dee8;border-radius:10px;padding:0 10px;background:#fff;font-size:13px;font-weight:700;min-width:0}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(243,115,33,.14)}
+.f-q{flex:1 1 240px;min-width:180px}
+.f-q input{width:100%}
+.f-sec{flex:0 1 150px}
+.f-date{flex:0 1 138px}
+.f-date input{width:100%}
+.f-acts{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;align-items:center}
+@media(max-width:760px){.fgrid .f-sec,.fgrid .f-date{flex:1 1 calc(50% - 8px)}.f-acts{margin-left:0;flex-basis:100%}}
+.btn{display:inline-flex;align-items:center;gap:5px;height:36px;border-radius:999px;padding:0 13px;font-size:12px;font-weight:900;border:1.5px solid #cfd8e4;background:#fff;color:#27436f;white-space:nowrap;cursor:pointer;transition:all .15s}
+.btn:hover{background:#f2f6fc}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:#2b4370}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.accent:hover{background:var(--accent-d)}
+.btn.ghost{background:#fbf8f2}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{height:30px;padding:0 10px;font-size:11px}
+.active-filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:9px;font-size:11px;font-weight:800;color:#6a4a22}
+.active-filters:empty{display:none}
+.af-chip{display:inline-flex;align-items:center;gap:5px;background:#fff1e2;border:1px solid #f3c9a2;border-radius:999px;padding:2px 9px;color:#8f4210}
+.af-chip button{font-weight:900;color:#b45711;font-size:12px;line-height:1}
+
+/* ---------- 2-col analytics ---------- */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:980px){.two-col{grid-template-columns:1fr}}
+.zone-row{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed #ece3d2;cursor:pointer;width:100%;text-align:left}
+.zone-row:last-child{border-bottom:0}
+.zone-row:hover .zn{color:var(--accent-d)}
+.zone-row.on{background:#fff8ef;border-radius:8px}
+.zn{font-size:12.5px;font-weight:900;color:var(--navy);overflow-wrap:anywhere;line-height:1.25}
+.zn small{display:block;font-size:10px;font-weight:700;color:var(--muted)}
+.zbar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:#eef1f6;min-width:60px}
+.zbar i{display:block;height:100%}
+.zbar .s-ok{background:#2f9350}.zbar .s-warn{background:#e2a93b}.zbar .s-bad{background:#d9534a}.zbar .s-none{background:#c3ccd9}.zbar .s-na{background:#8794a8}
+.zmeta{font-size:10.5px;font-weight:800;color:#4b586b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zmeta b{color:var(--ink);font-size:11.5px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;font-weight:800;color:#55617a;margin-bottom:8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+
+.top-item{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 4px;border-radius:9px;width:100%;text-align:left;border:1.5px solid transparent}
+.top-item:hover{background:#fbf7ef}
+.top-item.on{border-color:var(--accent);background:#fff6ec}
+.ti-rank{font-size:12px;font-weight:900;color:#b45711;font-variant-numeric:tabular-nums;text-align:center}
+.ti-name{font-size:12px;font-weight:800;color:var(--ink);overflow-wrap:anywhere;line-height:1.25}
+.ti-name small{display:block;font-weight:700;color:var(--muted);font-size:10.5px}
+.ti-bar{height:8px;border-radius:999px;background:#eef1f6;overflow:hidden;display:flex;margin-top:4px}
+.ti-bar i{display:block;height:100%}
+.ti-bar .b-bad{background:#d9534a}.ti-bar .b-warn{background:#e2a93b}
+.ti-cnt{font-size:10.5px;font-weight:900;color:#4b586b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ti-cnt b[data-k="a"]{color:#a12a21}.ti-cnt b[data-k="w"]{color:#8a5a0a}
+.empty{font-size:12px;font-weight:700;color:var(--muted);padding:10px 2px}
+
+/* ---------- focus ---------- */
+.focus-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:860px){.focus-grid{grid-template-columns:1fr}}
+.fc{border:1px solid #ead9c9;background:#fffaf4;border-radius:12px;padding:10px 12px;min-width:0}
+.fc.risk-bad{border-color:#efbbb3;background:#fff6f4}
+.fc-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.fc-head>b{font-size:13.5px;font-weight:900;color:var(--navy);overflow-wrap:anywhere}
+.fc-head .meta{font-size:11px;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+.fc-issues{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.fc-issue{font-size:11.5px;font-weight:800;color:#4a3440;display:flex;gap:6px;align-items:baseline;overflow-wrap:anywhere}
+.fc-issue .tag{font-size:9.5px;font-weight:900;border-radius:999px;padding:1px 6px;flex:none}
+.fc-issue .tag.bad{background:#fde8e5;color:#8f1d16;border:1px solid #e08a82}
+.fc-issue .tag.warn{background:#fff3dc;color:#8a4d05;border:1px solid #e6b26a}
+.fc-more{font-size:10.5px;font-weight:800;color:var(--muted);margin-top:3px}
+.fc-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+
+/* ---------- record list ---------- */
+.rec-list{display:flex;flex-direction:column;gap:9px}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;border:1px solid #e3e2dc;border-radius:13px;padding:11px 13px;background:#fff;align-items:start}
+.rec.risk-bad{border-left:5px solid #d9534a}
+.rec.risk-warn{border-left:5px solid #e2a93b}
+.rec.risk-ok{border-left:5px solid #2f9350}
+.rec.risk-none{border-left:5px solid #c3ccd9}
+.rc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rc-panel{font-size:15px;font-weight:900;color:var(--navy);overflow-wrap:anywhere}
+.rc-meta{font-size:11.5px;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+.badge{font-size:10px;font-weight:900;border-radius:999px;padding:1px 8px;border:1px solid #cfd8e4;background:#f2f6fc;color:#27436f;white-space:nowrap}
+.badge.circuit{background:#eef2fb;border-color:#b9c8e6;color:#1e3f7a}
+.badge.old{background:#fdf1e4;border-color:#f0c79d;color:#8a4a12}
+.badge.warn{background:#fff3dc;border-color:#e6b26a;color:#8a4d05}
+.badge.src{background:#f4f1ea;border-color:#ddd3c1;color:#6b5a3c}
+.rc-chips{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.chip{font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 8px;border:1px solid transparent;white-space:nowrap}
+.chip.act{background:#fde8e5;border-color:#e08a82;color:#8f1d16}
+.chip.warn{background:#fff3dc;border-color:#e6b26a;color:#8a4d05}
+.chip.ok{background:#e8f5ec;border-color:#a9d9bd;color:#145c39}
+.chip.none{background:#f2f5f9;border-color:#cfd8e4;color:#4b586b}
+.chip.na{background:#f4f5f8;border-color:#dde2ea;color:#6c7a90}
+.rc-rate{font-size:10.5px;font-weight:900;color:#8f4210}
+.rc-sum{font-size:11.5px;font-weight:700;color:#4a3440;margin-top:4px;overflow-wrap:anywhere}
+.rc-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+@media(max-width:680px){.rec{grid-template-columns:1fr}.rc-acts{justify-content:flex-start}}
+
+.foot{text-align:center;font-size:11px;color:#8a94a2;font-weight:700;padding:18px 10px 26px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1b2432;color:#fff;font-size:12.5px;font-weight:800;border-radius:999px;padding:10px 18px;opacity:0;pointer-events:none;transition:all .2s;z-index:99;max-width:calc(100vw - 30px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:#145c39}.toast.warn{background:#8a4d05}.toast.err{background:#8f1d16}
+hr.sep{border:0;border-top:1px dashed #e6dcc9;margin:10px 0}
+.muted{color:var(--muted);font-weight:700;font-size:11.5px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="logo">BNCP</div>
+    <div class="tt">
+      <h1>📊 점검 집계 · 검색</h1>
+      <div class="sub">BNCP PM · Inspection Analytics · 분전함 정기점검표(21항목) 표준 통합</div>
+    </div>
+    <nav class="top-nav" aria-label="이동">
+      <a href="index.html">🏠 현황판으로</a>
+      <a href="tcn-db-inspection.html">📋 분전함 입력</a>
+      <a href="tcn-sauna-boiler.html">🔥 Sauna boiler</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="type-bar" aria-label="점검표 종류">
+  <div class="type-in" id="typeTabs"></div>
+</nav>
+
+<main class="wrap">
+  <div class="data-note" id="dataNote"><span class="dot"></span><span id="dataNoteTx">불러오는 중…</span><span class="sp"></span></div>
+
+  <section class="sec">
+    <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi k-cnt"><div class="lab">전체 점검 건수</div><div class="val" id="kpiCount">–</div><div class="sub" id="kpiCountSub"></div></div>
+      <div class="kpi k-ok"><div class="lab">양호 (항목)</div><div class="val" id="kpiGood">–</div><div class="sub" id="kpiGoodSub"></div></div>
+      <div class="kpi k-warn"><div class="lab">주의 (항목)</div><div class="val" id="kpiWarn">–</div><div class="sub" id="kpiWarnSub"></div></div>
+      <div class="kpi k-act"><div class="lab">조치 필요 (항목)</div><div class="val" id="kpiAction">–</div><div class="sub" id="kpiActionSub"></div></div>
+      <div class="kpi k-bad"><div class="lab">불량 (항목)</div><div class="val" id="kpiDefect">–</div><div class="sub" id="kpiDefectSub"></div></div>
+      <div class="kpi k-rate"><div class="lab">평균 준수율</div><div class="val" id="kpiRate">–</div><div class="sub" id="kpiRateSub"></div></div>
+    </div>
+    <div class="ov-strip" id="ovStrip"></div>
+  </section>
+
+  <section class="sec card filter-card" aria-label="검색과 필터">
+    <div class="fgrid">
+      <label class="fld f-q"><span>키워드 검색 (분전함 번호 · 장소 · 점검자 · 측정 비고 · 조치사항 · 특이사항)</span>
+        <input id="fq" type="search" placeholder="예: Camp store / 0.769 / 단선도 / 절연저하 / 김 수 환" autocomplete="off"></label>
+      <label class="fld f-sec"><span>점검표 종류</span><select id="fType"></select></label>
+      <label class="fld f-sec"><span>구역</span><select id="fZone"></select></label>
+      <label class="fld f-sec"><span>점검 주기</span><select id="fCycle"></select></label>
+      <label class="fld f-sec"><span>종합 판정</span><select id="fOverall"></select></label>
+      <label class="fld f-date"><span>시작일</span><input id="fFrom" type="date"></label>
+      <label class="fld f-date"><span>종료일</span><input id="fTo" type="date"></label>
+      <label class="fld f-sec"><span>정렬</span><select id="fSort">
+        <option value="risk">위험도 높은 순</option>
+        <option value="date">최신 날짜 순</option>
+        <option value="panel">분전함 번호 순</option></select></label>
+      <div class="f-acts">
+        <button type="button" class="btn ghost" id="resetBtn">↺ 필터 초기화</button>
+        <button type="button" class="btn accent" id="csvBtn">⬇ Excel/CSV 내보내기</button>
+        <button type="button" class="btn" id="importBtn" title="관리자 로그인 후, 기준 데이터를 구글 시트 PM_DbInspections 로 가져옵니다">☁ 시트로 일괄 가져오기</button>
+      </div>
+    </div>
+    <div class="active-filters" id="activeFilters"></div>
+  </section>
+
+  <section class="sec two-col">
+    <div class="card">
+      <h2>구역별 건전성 <span class="hint">항목 판정 비율 · 막대 클릭 = 구역 필터</span></h2>
+      <div class="legend">
+        <span><i style="background:#2f9350"></i>양호</span><span><i style="background:#e2a93b"></i>주의</span>
+        <span><i style="background:#d9534a"></i>조치필요·불량</span><span><i style="background:#c3ccd9"></i>미점검</span><span><i style="background:#8794a8"></i>N(해당없음)</span>
+      </div>
+      <div id="zoneBars"></div>
+    </div>
+    <div class="card">
+      <h2>주의·조치필요 다발 항목 TOP 10 <span class="hint">항목 클릭 = 해당 항목 문제 분전함만</span></h2>
+      <div id="topItems"></div>
+    </div>
+  </section>
+
+  <section class="sec card">
+    <h2>문제 분전함 집중 보기 <span class="cnt" id="focusCnt">0</span><span class="hint">조치필요·주의 항목이 있는 분전함 · 위험도 순</span></h2>
+    <div class="focus-grid" id="focusList"></div>
+  </section>
+
+  <section class="sec card">
+    <h2>전체 기록 <span class="cnt" id="listCnt">0</span><span class="hint" id="listHint"></span></h2>
+    <div class="rec-list" id="recordList"></div>
+  </section>
+</main>
+
+<p class="foot">BNCP Camp Maintenance · PM Inspection Analytics · 기준 데이터 20개 분전함 (2026-12-25 정규화)</p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":true,"sourceFormat":"19-item","sourceFile":"1_HM_ 배전반 L-H-14-4b19239d947e45c2bf1e8d401ca7c2fa.xlsx","sourceFileCount":1,"sourceSheet":"배전함","zone":"HM-Main","panelNo":"L-H-14","inspector":"김 수 환","date":"2026-10-04","dateRaw":null,"time":"14:30","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"조치필요","fields":{},"memo":"함제 외관 부식, 도장 필요","action":"추후 보수 예정","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"조치필요","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨 / 주 전선 접지 단락","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"28"},"memo":"최고 온도 28℃ (기준 50℃이내).","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"주의","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"407","st":"411","tr":"405"},"memo":"","action":"1.5% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"235.4","sn":"237.4","tn":"231"},"memo":"","action":"1.5% (정상)","manual":true},{"no":11,"judge":"양호","fields":{"ir":"14.53","is":"5.97","it":"13.56"},"memo":"","action":"부적합 (S상으로 부하 재배치 필요)","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"양호"}},{"no":12,"judge":"주의","fields":{},"memo":"75.4% (부적합: 30% 초과)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"10.79"},"memo":"주의(불평형)","action":"","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"N","fields":{"re":"0","se":"0","te":"0","ne":"0"},"memo":"","action":"없음","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"N"}},{"no":16,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"0"},"memo":"[HM-28] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ","action":"없음","manual":true,"srcCat":"HM-28"},{"no":17,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"0"},"memo":"[HB-30] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ","action":"없음","manual":true,"srcCat":"HB-30"},{"no":18,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"0"},"memo":"[가로등] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ","action":"","manual":true,"srcCat":"가로등"},{"no":19,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[{"srcNo":18,"srcCat":"Main Gate","judge":"N","fields":{"re":"1000","se":"1000","te":"1000","ne":"0"},"memo":"[Main Gate] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ","action":""}],"counts":{"total":21,"good":11,"caution":3,"action":2,"defect":0,"unchecked":3,"na":2},"overall":"조치 필요","compliance":0.6111},{"id":"DB-BASE-L-H-15","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":true,"sourceFormat":"19-item","sourceFile":"1_HM_ 배전반 L-H-15-58741354e3a542b6a3a779b949aa1265.xlsx","sourceFileCount":1,"sourceSheet":"배전함","zone":"HM-Main","panelNo":"L-H-15","inspector":"김 수 환","date":"2026-09-30","dateRaw":null,"time":"14:00","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"조치필요","fields":{},"memo":"함제 외관 부식, 도장 필요","action":"추후 보수 예정","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"조치필요","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨 / 주 전선 접지 단락","action":"재 점검","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"49"},"memo":"최고 온도 49℃ (기준 50℃이내).","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"양호","fields":{},"memo":"상간 격리판 정상 설치됨.","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"402","st":"403","tr":"402"},"memo":"","action":"0.2% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"234.5","sn":"236.7","tn":"235.3"},"memo":"","action":"0.5% (정상)","manual":true},{"no":11,"judge":"양호","fields":{"ir":"43.7","is":"42.1","it":"39.56"},"memo":"","action":"정상","manual":true},{"no":12,"judge":"양호","fields":{},"memo":"9.9% (정상)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"13.38"},"memo":"주의(불평형)","action":"","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"N","fields":{"re":"0","se":"0","te":"0","ne":"0"},"memo":"","action":"없음","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"N"}},{"no":16,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"0"},"memo":"[HM-29] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ","action":"없음","manual":true,"srcCat":"HM-29"},{"no":17,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"0"},"memo":"[HB-31] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ","action":"없음","manual":true,"srcCat":"HB-31"},{"no":18,"judge":"양호","fields":{"re":"0","se":"0","te":"0","ne":"0"},"memo":"[00-00] R-E 0 · S-E 0 · T-E 0 · N-E 0 MΩ","action":"","manual":true,"srcCat":"00-00"},{"no":19,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[{"srcNo":18,"srcCat":"00-00","judge":"N","fields":{"re":"0","se":"0","te":"0","ne":"0"},"memo":"[00-00] R-E 0 · S-E 0 · T-E 0 · N-E 0 MΩ","action":""}],"counts":{"total":21,"good":13,"caution":1,"action":2,"defect":0,"unchecked":3,"na":2},"overall":"조치 필요","compliance":0.7222},{"id":"DB-BASE-L-H-03","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":true,"sourceFormat":"19-item","sourceFile":"1_L-H-03 배전함-3b1cce16dfe943949f53a264bb5b39b9.xlsx","sourceFileCount":1,"sourceSheet":"배전함","zone":"HM-Main","panelNo":"L-H-03","inspector":"김 수 환","date":"2026-10-05","dateRaw":null,"time":"14:30","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"조치필요","fields":{},"memo":"함제 외관 부식, 도장 필요","action":"추후 보수 예정","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"조치필요","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨 / 주 전선 접지 단락","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"34"},"memo":"최고 온도 34℃ (기준 50℃이내).","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"주의","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"404","st":"405","tr":"401"},"memo":"","action":"1.0% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"235.3","sn":"236.7","tn":"234.2"},"memo":"","action":"0.6% (정상)","manual":true},{"no":11,"judge":"양호","fields":{"ir":"12.72","is":"18.57","it":"15.75"},"memo":"","action":"부적합 (R상으로 부하 재배치 필요)","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"양호"}},{"no":12,"judge":"주의","fields":{},"memo":"37.3% (부적합: 30% 초과)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"9.79"},"memo":"주의(불평형)","action":"","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"N","fields":{"re":"0","se":"0","te":"0","ne":"0"},"memo":"","action":"없음","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"N"}},{"no":16,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"0"},"memo":"[보일러실] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ","action":"없음","manual":true,"srcCat":"보일러실"},{"no":17,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"0"},"memo":"[스크린골프#1] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ","action":"없음","manual":true,"srcCat":"스크린골프#1"},{"no":18,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"0"},"memo":"[체육관#1] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ","action":"없음","manual":true,"srcCat":"체육관#1"},{"no":19,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[{"srcNo":17,"srcCat":"사우나 홀","judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"0"},"memo":"[사우나 홀] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ","action":"없음"},{"srcNo":18,"srcCat":"클럽하우스 #1","judge":"양호","fields":{"re":"1001","se":"1001","te":"1001","ne":"1"},"memo":"[클럽하우스 #1] R-E 1001 · S-E 1001 · T-E 1001 · N-E 1 MΩ","action":"없음"},{"srcNo":18,"srcCat":"Spare","judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"0"},"memo":"[Spare] R-E 1000 · S-E 1000 · T-E 1000 · N-E 0 MΩ","action":"없음"}],"counts":{"total":21,"good":11,"caution":3,"action":2,"defect":0,"unchecked":3,"na":2},"overall":"조치 필요","compliance":0.6111},{"id":"DB-BASE-SCREEN-GOLF-1","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"19-item","sourceFile":"2_Screen Golf #1-a86abe6f27cb41719735320322123072.xlsx","sourceFileCount":1,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"Screen Golf #1","inspector":"김 수 환","date":"2026-10-05","dateRaw":null,"time":"15:00","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"양호","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"28"},"memo":"28℃ (기준 50℃이내).","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"404","st":"405","tr":"402"},"memo":"","action":"0.7% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"235.2","sn":"235.7","tn":"233.1"},"memo":"","action":"1.1% (정상)","manual":true},{"no":11,"judge":"주의","fields":{"ir":"63.3","is":"56.3","it":"59.2"},"memo":"","action":"주의 (S상 부하 추가 권장)","manual":true},{"no":12,"judge":"주의","fields":{},"memo":"11.7% (정상)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"13.52"},"memo":"주의(불평형)","action":"","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"없음","manual":true},{"no":16,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 20 ~ 30 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 10 ~ 15 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{},"memo":"공조 분기 회로 정상 30 ~ 500 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"공조"},{"no":19,"judge":"주의","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"없음","manual":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":13,"caution":4,"action":0,"defect":0,"unchecked":2,"na":2},"overall":"주의","compliance":0.6842},{"id":"DB-BASE-HM-28","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"19-item","sourceFile":"3_HM-28-dc9532b57ee54c719908319f7caf49cb.xlsx","sourceFileCount":1,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"HM-28","inspector":"김 수 환","date":"2026-10-05","dateRaw":null,"time":"09:00","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"양호","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"26"},"memo":"26℃ (기준 50℃이내).","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"406","st":"408","tr":"406"},"memo":"","action":"0.5% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"235.5","sn":"236","tn":"235.2"},"memo":"","action":"0.3% (정상)","manual":true},{"no":11,"judge":"주의","fields":{"ir":"3.78","is":"3.2","it":"6.65"},"memo":"","action":"부적합 (S상으로 부하 재배치 필요)","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"주의"}},{"no":12,"judge":"주의","fields":{},"memo":"75.9% (부적합: 30% 초과)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"3.63"},"memo":"주의(불평형)","action":"없음","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"없음","manual":true},{"no":16,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 10 ~ 15 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 6 ~ 8 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{},"memo":"공조 분기 회로 정상 2 ~ 50 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"공조"},{"no":19,"judge":"주의","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"없음","manual":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":13,"caution":4,"action":0,"defect":0,"unchecked":2,"na":2},"overall":"주의","compliance":0.6842},{"id":"DB-BASE-HM-29","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"19-item","sourceFile":"3_HM-29-d161c9bdd0d64da2a39be46a52cd2921.xlsx","sourceFileCount":1,"sourceSheet":"9월","zone":"HENC Zone","panelNo":"HM-29","inspector":"김 수 환","date":"2026-09-30","dateRaw":null,"time":"14:30","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"양호","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"36"},"memo":"36℃ (기준 50℃이내).","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"397","st":"398.5","tr":"396.7"},"memo":"","action":"0.5% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"230.3","sn":"233.4","tn":"231.3"},"memo":"","action":"1.3% (정상)","manual":true},{"no":11,"judge":"주의","fields":{"ir":"24.07","is":"14.78","it":"21.47"},"memo":"","action":"부적합 (S상으로 부하 재배치 필요)","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"주의"}},{"no":12,"judge":"주의","fields":{},"memo":"46.2% (부적합: 30% 초과)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"13.25"},"memo":"주의(불평형)","action":"지속적 모니터링","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"없음","manual":true},{"no":16,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 10 ~ 20 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 5 ~ 10 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{},"memo":"공조 분기 회로 정상 2 ~ 100 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"공조"},{"no":19,"judge":"주의","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"없음","manual":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":13,"caution":4,"action":0,"defect":0,"unchecked":2,"na":2},"overall":"주의","compliance":0.6842},{"id":"DB-BASE-HM-30","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"19-item","sourceFile":"3_HM-30-0c4139f2ac2741da989b2a263454dd15.xlsx","sourceFileCount":1,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"HM-30","inspector":"김 수 환","date":"2026-10-04","dateRaw":null,"time":"10:20","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"양호","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"28"},"memo":"28℃ (기준 50℃이내).","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"406","st":"405","tr":"406"},"memo":"","action":"0.2% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"234.9","sn":"235.1","tn":"236.3"},"memo":"","action":"0.6% (정상)","manual":true},{"no":11,"judge":"주의","fields":{"ir":"2.14","is":"4.76","it":"4.64"},"memo":"","action":"부적합 (R상으로 부하 재배치 필요)","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"주의"}},{"no":12,"judge":"주의","fields":{},"memo":"68.1% (부적합: 30% 초과)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"3.29"},"memo":"주의(불평형)","action":"","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"없음","manual":true},{"no":16,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 15 ~ 200 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 10 ~ 10 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{},"memo":"공조 분기 회로 정상 2 ~ 200 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"공조"},{"no":19,"judge":"주의","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"없음","manual":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":13,"caution":4,"action":0,"defect":0,"unchecked":2,"na":2},"overall":"주의","compliance":0.6842},{"id":"DB-BASE-HM-31","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"19-item","sourceFile":"3_HM-31-d5cb9f2fb2794a1b8672a46f754bd96a.xlsx","sourceFileCount":1,"sourceSheet":"9월","zone":"HENC Zone","panelNo":"HM-31","inspector":"김 수 환","date":"2026-10-01","dateRaw":null,"time":"14:30","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"양호","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"대지 접지선 확인 필요","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"35"},"memo":"35℃ (기준 50℃이내).","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"403","st":"406","tr":"404"},"memo":"","action":"0.7% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"235.1","sn":"235.3","tn":"237.3"},"memo":"","action":"0.9% (정상)","manual":true},{"no":11,"judge":"주의","fields":{"ir":"14.2","is":"15.3","it":"9.19"},"memo":"","action":"부적합 (T상으로 부하 재배치 필요)","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"주의"}},{"no":12,"judge":"주의","fields":{},"memo":"47.4% (부적합: 30% 초과)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"6.88"},"memo":"주의(불평형)","action":"N상 단자대 발열 확인 \n지속적 모니터링","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"없음","manual":true},{"no":16,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 20 ~ 40 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 5 ~ 20 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{},"memo":"공조 분기 회로 정상 20 ~ 500 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"공조"},{"no":19,"judge":"주의","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"없음","manual":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":13,"caution":4,"action":0,"defect":0,"unchecked":2,"na":2},"overall":"주의","compliance":0.6842},{"id":"DB-BASE-INDOOR-SPORTS-1","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"19-item","sourceFile":"3_Indoor Sports #1-54ba55abdeb345dd8aeaeb5720125bac.xlsx","sourceFileCount":1,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"Indoor Sports #1","inspector":"김 수 환","date":"2026-10-07","dateRaw":null,"time":"09:00","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"양호","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"26"},"memo":"26℃ (기준 50℃이내).","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"399.4","st":"399.2","tr":"398.2"},"memo":"","action":"0.3% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"229.6","sn":"227.6","tn":"232.3"},"memo":"","action":"2.0% (정상)","manual":true},{"no":11,"judge":"주의","fields":{"ir":"56.9","is":"69","it":"53.9"},"memo":"","action":"주의 (T상 부하 추가 권장)","manual":true},{"no":12,"judge":"양호","fields":{},"memo":"25.2% (정상)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"17.41"},"memo":"주의(불평형)","action":"","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"없음","manual":true},{"no":16,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 50 ~ 300 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 60 ~ 180 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{},"memo":"공조 분기 회로 정상 1.5 ~ 2 MΩ 범위 형성 (3상)","action":"없음","manual":true,"srcCat":"공조"},{"no":19,"judge":"불량","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"에어컨 차단기 100A\n불량 교체 완료","manual":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":14,"caution":2,"action":0,"defect":1,"unchecked":2,"na":2},"overall":"조치 필요","compliance":0.7368},{"id":"DB-BASE-CLUBHOUSE-1","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"19-item","sourceFile":"4_ClubHouse #1-ab73b12fd47743af8dbb08eb1c916fab.xlsx","sourceFileCount":1,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"ClubHouse #1","inspector":"김 수 환","date":"2026-10-07","dateRaw":null,"time":"13:30","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"양호","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"28"},"memo":"28℃ (기준 50℃이내).","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"399","st":"399","tr":"397.2"},"memo":"","action":"0.5% (정상)","manual":true},{"no":10,"judge":"조치필요","fields":{"rn":"222.2","sn":"233.1","tn":"231.4"},"memo":"","action":"4.8% (점검 필요)","manual":true,"judgeAutoDiff":{"rule":"주의","kept":"조치필요"}},{"no":11,"judge":"주의","fields":{"ir":"46.8","is":"79.1","it":"59.4"},"memo":"","action":"부적합 (R상으로 부하 재배치 필요)","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"주의"}},{"no":12,"judge":"주의","fields":{},"memo":"52.3% (부적합: 30% 초과)","action":"","manual":true},{"no":13,"judge":"양호","fields":{"in":"13.81"},"memo":"정상","action":"","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"없음","manual":true},{"no":16,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 30 ~ 200 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 30 ~ 500 MΩ 범위 형성","action":"3개 차단기 누전 \n점검 완료","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{},"memo":"공조 분기 회로 정상 100 ~ 200 MΩ 범위 형성 (3상)","action":"1개 차단기 누전 \n점검 완료","manual":true,"srcCat":"공조"},{"no":19,"judge":"불량","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"콘센트 차단기 25A\n불량 교체 완료","manual":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":13,"caution":2,"action":1,"defect":1,"unchecked":2,"na":2},"overall":"조치 필요","compliance":0.6842},{"id":"DB-BASE-SAUNA","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"19-item","sourceFile":"5_Sauna-896013642f3d4d9fbcdbc5b1f1052741.xlsx","sourceFileCount":1,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"Sauna","inspector":"김 수 환","date":"2026-10-13","dateRaw":null,"time":"09:00","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"양호","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"28"},"memo":"28℃ (기준 50℃이내) / 동력 회로 부스바 과열 확인","action":"부스바 교체","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"405","st":"404","tr":"402"},"memo":"","action":"0.7% (정상)","manual":true},{"no":10,"judge":"조치필요","fields":{"rn":"233.8","sn":"233.7","tn":"233.4"},"memo":"","action":"0.2% (정상)","manual":true,"judgeAutoDiff":{"rule":"양호","kept":"조치필요"}},{"no":11,"judge":"주의","fields":{"ir":"39.58","is":"43.3","it":"41.14"},"memo":"","action":"정상","manual":true,"judgeAutoDiff":{"rule":"양호","kept":"주의"}},{"no":12,"judge":"주의","fields":{},"memo":"9.0% (정상)","action":"","manual":true},{"no":13,"judge":"양호","fields":{"in":"4.86"},"memo":"정상","action":"없음","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"없음","manual":true},{"no":16,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 10 ~ 30 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 50 ~ 300 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{},"memo":"공조 분기 회로 정상 2 ~ 200 MΩ 범위 형성 (3상)","action":"없음","manual":true,"srcCat":"공조"},{"no":19,"judge":"불량","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"없음","manual":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":13,"caution":2,"action":1,"defect":1,"unchecked":2,"na":2},"overall":"조치 필요","compliance":0.6842},{"id":"DB-BASE-SAUNA-BOILER-ROOM","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"19-item","sourceFile":"5_Sauna (보일러실)-ae5606e4ca9640bb8b0587b1750f71d9.xlsx","sourceFileCount":1,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"Sauna - Boiler room","inspector":"김 수 환","date":"","dateRaw":"2026-10-011","time":"13:30","voltage":"3상 4선식 380V/220V","mainBreakerA":"","earthing":"","opState":"Normal","cycle":"미지정","cycleKey":"adhoc","cycleSpecified":false,"remarks":"","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"양호","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"일부 접지 누락","action":"접지 제작 부착 및 \n접지 결속","manual":true},{"no":5,"judge":"양호","fields":{},"memo":"전체 열 단자대 볼트 증임.","action":"재조임","manual":true},{"no":6,"judge":"양호","fields":{"temp":"28"},"memo":"28℃ (기준 50℃이내).","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"0","st":"0","tr":"0"},"memo":"","action":"#DIV/0!","manual":true},{"no":10,"judge":"조치필요","fields":{"rn":"0","sn":"0","tn":"0"},"memo":"","action":"#DIV/0!","manual":true},{"no":11,"judge":"주의","fields":{"ir":"0","is":"0","it":"0"},"memo":"","action":"#DIV/0!","manual":true},{"no":12,"judge":"주의","fields":{},"memo":"#DIV/0!","action":"","manual":true},{"no":13,"judge":"양호","fields":{"in":"0"},"memo":"정상","action":"","manual":true},{"no":14,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"없음","manual":true},{"no":16,"judge":"양호","fields":{},"memo":"[보일러] 분기 회로 측정값 정상 정상 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"보일러"},{"no":17,"judge":"양호","fields":{},"memo":"[냉동 칠러] 분기 회로 측정값 정상 정상 MΩ 범위 형성","action":"없음","manual":true,"srcCat":"냉동 칠러"},{"no":18,"judge":"양호","fields":{},"memo":"[00] 공조 분기 회로 정상 ~ MΩ 범위 형성 (3상)","action":"없음","manual":true,"srcCat":"00"},{"no":19,"judge":"불량","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"콘센트 차단기 20A\n불량 교체 완료","manual":true},{"no":20,"judge":"미점검","fields":{},"memo":"","action":"","manual":true,"missing":true},{"no":21,"judge":"N","fields":{},"memo":"N","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":13,"caution":2,"action":1,"defect":1,"unchecked":2,"na":2},"overall":"조치 필요","compliance":0.6842},{"id":"DB-BASE-SCREEN-GOLF-2","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"21-item","sourceFile":"6_Screen Golf #2-d3ab816a90f7495fa26e503f37d99911.xlsx","sourceFileCount":1,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"Screen Golf #2","inspector":"김 수 환","date":"2026-10-13","dateRaw":null,"time":"09:00","voltage":"3상 4선식 380V/220V","mainBreakerA":"80","earthing":"TN-S","opState":"Normal","cycle":"월 1회","cycleKey":"monthly","cycleSpecified":true,"remarks":"","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"양호","fields":{},"memo":"명판 상태 양호, 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{"loose":"50","tight":"50"},"memo":"전체 열 단자대","action":"회로 수정 작업","manual":true},{"no":6,"judge":"양호","fields":{"temp":"31"},"memo":"31℃ (기준 50℃이내) / 동력 회로 부스바 과열 확인","action":"부스바 교체","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"399","st":"395","tr":"397.3"},"memo":"","action":"1.0% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"228.2","sn":"231.3","tn":"232.3"},"memo":"","action":"1.8% (정상)","manual":true},{"no":11,"judge":"양호","fields":{"ir":"43.1","is":"35.82","it":"41.1"},"memo":"","action":"주의 (S상 부하 추가 권장)","manual":true,"judgeAutoDiff":{"rule":"주의","kept":"양호"}},{"no":12,"judge":"양호","fields":{},"memo":"18.2% (정상)","action":"","manual":true},{"no":13,"judge":"양호","fields":{"in":"8.28"},"memo":"정상","action":"없음","manual":true},{"no":14,"judge":"양호","fields":{"seq":"정방향"},"memo":"","action":"없음","manual":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"없음","manual":true},{"no":16,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 5 ~ 10 MΩ 범위 형성","action":"전원선 미탈거 상태 측정","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{},"memo":"분기 회로 측정값 정상 50 ~ 100 MΩ 범위 형성","action":"전원선 미탈거 상태 측정","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{},"memo":"공조 분기 회로 정상 5 ~ 10 MΩ 범위 형성 (3상)","action":"전원선 미탈거 상태 측정","manual":true,"srcCat":"공조"},{"no":19,"judge":"양호","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"없음","manual":true},{"no":20,"judge":"양호","fields":{"nev":"1.6","nev2":"0.7"},"memo":"별도 측정 0.7 V","action":"없음","manual":true},{"no":21,"judge":"양호","fields":{"gnd":"3.6"},"memo":"","action":"없음","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":20,"caution":0,"action":0,"defect":0,"unchecked":0,"na":1},"overall":"양호","compliance":0.9524},{"id":"DB-BASE-INDOOR-SPORTS-2","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"21-item","sourceFile":"7_Indoor sports #2-9f733768dab74173bc930e9c383a539d.xlsx","sourceFileCount":1,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"Indoor sports #2","inspector":"김 수 환","date":"2026-10-14","dateRaw":null,"time":"14:30","voltage":"3상 4선식 380V/220V","mainBreakerA":"125","earthing":"TN-S","opState":"Normal","cycle":"분기 1회","cycleKey":"quarterly","cycleSpecified":true,"remarks":"1. 17번 항 분기 회로 차단기 정격용량 재분배 필요 (부하용량 확인 조치 필요)","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"조치필요","fields":{},"memo":"명판 상태 , 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{"loose":"0","tight":"0"},"memo":"전체 열 단자대","action":"회로 수정 작업","manual":true},{"no":6,"judge":"양호","fields":{"temp":"32"},"memo":"","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"398","st":"399","tr":"395"},"memo":"","action":"1.0% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"229.1","sn":"231.7","tn":"231.9"},"memo":"","action":"1.2% (정상)","manual":true},{"no":11,"judge":"양호","fields":{"ir":"49.3","is":"41.2","it":"41.01"},"memo":"","action":"주의 (T상 부하 추가 권장)","manual":true,"judgeAutoDiff":{"rule":"주의","kept":"양호"}},{"no":12,"judge":"양호","fields":{},"memo":"18.9% (정상)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"13.53"},"memo":"주의 (불평형)","action":"없음","manual":true},{"no":14,"judge":"양호","fields":{"seq":"정방향"},"memo":"","action":"없음","manual":true},{"no":15,"judge":"N","fields":{"re":"0","se":"0","te":"0","ne":"0"},"memo":"","action":"없음","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"N"}},{"no":16,"judge":"양호","fields":{"mcb":"25","elb":"25","mn":"20","mx":"200"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{"mcb":"40","elb":"25","mn":"20","mx":"200"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{"mcb":"100","elb":"100","mn":"5","mx":"10"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"공조"},{"no":19,"judge":"양호","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"없음","manual":true},{"no":20,"judge":"양호","fields":{"nev":"1.3","nev2":"0.7"},"memo":"별도 측정 0.7 V","action":"없음","manual":true},{"no":21,"judge":"양호","fields":{"gnd":"3.7"},"memo":"","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":17,"caution":1,"action":1,"defect":0,"unchecked":0,"na":2},"overall":"조치 필요","compliance":0.8095},{"id":"DB-BASE-CAMP-STORE","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"21-item","sourceFile":"8_HENC Camp Store-8d6f8315a8f847b98ca82820cd019d07.xlsx","sourceFileCount":3,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"Camp store","inspector":"김 수 환","date":"2026-10-21","dateRaw":null,"time":"13:30","voltage":"3상 4선식 380V/220V","mainBreakerA":"125","earthing":"TN-S","opState":"Normal","cycle":"분기 1회","cycleKey":"quarterly","cycleSpecified":true,"remarks":"1.15번 기준은 600V 이하 / 0.2~0.4MΩ 기준 경계선, 장기적으로 지락이나 단락 사고로 발전 가능 특히 삼상 에어컨 같은 경우 결상운전 으로 인한 상간 단락이 진행 될 경우 특정 권선에 과도한 과전류 집중 압축기 소손 예상","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"조치필요","fields":{},"memo":"명판 상태 , 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"외함 접지 누락","action":"접지 완료","manual":true},{"no":5,"judge":"양호","fields":{"loose":"0","tight":"0"},"memo":"전체 열 단자대","action":"회로 수정 작업","manual":true},{"no":6,"judge":"양호","fields":{"temp":"27"},"memo":"","action":"인입선로 S상 국부 과열 현상","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"401","st":"400","tr":"398.4"},"memo":"","action":"0.7% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"229.8","sn":"230.3","tn":"231.8"},"memo":"","action":"0.9% (정상)","manual":true},{"no":11,"judge":"양호","fields":{"ir":"43.1","is":"42","it":"29.34"},"memo":"","action":"부적합 (T상으로 부하 재배치 필요)","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"양호"}},{"no":12,"judge":"조치필요","fields":{},"memo":"36.1% (부적합: 30% 초과)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"8.68"},"memo":"주의 (불평형)","action":"없음","manual":true},{"no":14,"judge":"양호","fields":{"seq":"정방향"},"memo":"","action":"없음","manual":true},{"no":15,"judge":"조치필요","fields":{"re":"0.769","se":"200","te":"200","ne":"200"},"memo":"","action":"R상 절연저하","manual":true},{"no":16,"judge":"양호","fields":{"mcb":"25","elb":"25","mn":"1000","mx":"1000"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{"mcb":"25","elb":"25","mn":"1000","mx":"1000"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{"mcb":"100","elb":"100","mn":"5","mx":"200"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"공조"},{"no":19,"judge":"양호","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"없음","manual":true},{"no":20,"judge":"양호","fields":{"nev":"1.5","nev2":"0"},"memo":"별도 측정 0 V","action":"없음","manual":true},{"no":21,"judge":"양호","fields":{"gnd":"0"},"memo":"","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":16,"caution":1,"action":3,"defect":0,"unchecked":0,"na":1},"overall":"조치 필요","compliance":0.7619},{"id":"DB-BASE-L-H-10","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":true,"sourceFormat":"21-item","sourceFile":"8_L-H-10 배전함-a238c30ddb6542aa984fe62c352cc2ae.xlsx","sourceFileCount":2,"sourceSheet":"10월","zone":"HENC","panelNo":"L-H-10","inspector":"김수환","date":"2026-10-15","dateRaw":null,"time":"10:00","voltage":"3상 4선식 380V/220V","mainBreakerA":"250","earthing":"TN-S","opState":"Normal","cycle":"분기 1회","cycleKey":"quarterly","cycleSpecified":true,"remarks":"","items":[{"no":1,"judge":"주의","fields":{},"memo":"부식 및 구조적 손상 심하","action":"추후 조치 필요","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"조치필요","fields":{},"memo":"명판 상태 , 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{"loose":"0","tight":"0"},"memo":"전체 열 단자대","action":"없음","manual":true},{"no":6,"judge":"주의","fields":{"temp":"51"},"memo":"","action":"옥외 배전함","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"양호","fields":{},"memo":"상간 격리판 누락 , 부스바 고정 확인","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"403","st":"404","tr":"403"},"memo":"","action":"0.2% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"233.2","sn":"234.5","tn":"234.9"},"memo":"","action":"0.7% (정상)","manual":true},{"no":11,"judge":"N","fields":{"ir":"52.4","is":"41.68","it":"36.27"},"memo":"","action":"부적합 (T상으로 부하 재배치 필요)","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"N"}},{"no":12,"judge":"조치필요","fields":{},"memo":"37.1% (부적합: 30% 초과)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"18.83"},"memo":"주의 (불평형)","action":"없음","manual":true},{"no":14,"judge":"양호","fields":{"seq":"정방향"},"memo":"","action":"없음","manual":true},{"no":15,"judge":"N","fields":{"re":"0","se":"0","te":"0","ne":"0"},"memo":"","action":"없음","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"N"}},{"no":16,"judge":"양호","fields":{"mn":"200","mx":"1000"},"memo":"[영화관 / 클럽하우스 #2]","action":"측정선 미탈거 상태","manual":true,"srcCat":"영화관 / 클럽하우스 #2"},{"no":17,"judge":"양호","fields":{"mn":"50","mx":"1000"},"memo":"[스크린골프 #2]","action":"측정선 미탈거 상태","manual":true,"srcCat":"스크린골프 #2"},{"no":18,"judge":"양호","fields":{"mn":"5","mx":"150"},"memo":"[창고]","action":"측정선 미탈거 상태","manual":true,"srcCat":"창고"},{"no":19,"judge":"N","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"없음","manual":true},{"no":20,"judge":"양호","fields":{"nev":"0.55","nev2":"0.3"},"memo":"별도 측정 0.3 V","action":"없음","manual":true},{"no":21,"judge":"양호","fields":{"gnd":"2"},"memo":"","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":13,"caution":3,"action":2,"defect":0,"unchecked":0,"na":3},"overall":"조치 필요","compliance":0.619},{"id":"DB-BASE-L-H-11","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":true,"sourceFormat":"21-item","sourceFile":"9_L-H-11 배전함-82e377138c974501a74f9022619a35a3.xlsx","sourceFileCount":2,"sourceSheet":"10월","zone":"HENC","panelNo":"L-H-11","inspector":"김수환","date":"2026-10-15","dateRaw":null,"time":"10:00","voltage":"3상 4선식 380V/220V","mainBreakerA":"250","earthing":"TN-S","opState":"Normal","cycle":"분기 1회","cycleKey":"quarterly","cycleSpecified":true,"remarks":"1. 체육관#2 인입선 (0.6/1kV SWA/XLPE Cable 16mm²/4C X 1L) 교체 진행","items":[{"no":1,"judge":"주의","fields":{},"memo":"부식 및 구조적 손상 심하","action":"추후 조치 필요","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"조치필요","fields":{},"memo":"명판 상태 , 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"접지선 단단히 체결됨.","action":"없음","manual":true},{"no":5,"judge":"양호","fields":{"loose":"0","tight":"0"},"memo":"전체 열 단자대","action":"없음","manual":true},{"no":6,"judge":"양호","fields":{"temp":"48"},"memo":"","action":"옥외 배전함","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"양호","fields":{},"memo":"상간 격리판 누락 , 부스바 고정 확인","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"395","st":"397","tr":"399.4"},"memo":"","action":"1.1% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"232.7","sn":"232.9","tn":"232.6"},"memo":"","action":"0.1% (정상)","manual":true},{"no":11,"judge":"N","fields":{"ir":"36.45","is":"34.44","it":"30.67"},"memo":"","action":"주의 (T상 부하 추가 권장)","manual":true,"judgeAutoDiff":{"rule":"주의","kept":"N"}},{"no":12,"judge":"양호","fields":{},"memo":"17.1% (정상)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"7.51"},"memo":"주의 (불평형)","action":"없음","manual":true},{"no":14,"judge":"양호","fields":{"seq":"정방향"},"memo":"","action":"없음","manual":true},{"no":15,"judge":"N","fields":{"re":"0","se":"0","te":"0","ne":"0"},"memo":"","action":"없음","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"N"}},{"no":16,"judge":"양호","fields":{"mn":"1000","mx":"1000"},"memo":"[테니스코트 / 클럽하우스]","action":"측정선 미탈거 상태","manual":true,"srcCat":"테니스코트 / 클럽하우스"},{"no":17,"judge":"양호","fields":{"mn":"1000","mx":"1000"},"memo":"[스크린골프 #3]","action":"측정선 미탈거 상태","manual":true,"srcCat":"스크린골프 #3"},{"no":18,"judge":"조치필요","fields":{"mn":"0.406","mx":"50"},"memo":"[체육관 #2]","action":"체육관 인입선 교체","manual":true,"srcCat":"체육관 #2"},{"no":19,"judge":"N","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인.","action":"없음","manual":true},{"no":20,"judge":"양호","fields":{"nev":"0.2","nev2":"0.02"},"memo":"별도 측정 0.02 V","action":"없음","manual":true},{"no":21,"judge":"양호","fields":{"gnd":"1.9"},"memo":"","action":"없음","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":14,"caution":2,"action":2,"defect":0,"unchecked":0,"na":3},"overall":"조치 필요","compliance":0.6667},{"id":"DB-BASE-CAMP-OFFICE","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"21-item","sourceFile":"10_HENC Camp Office-41c3be458bac45bd922e0ef333c16375.xlsx","sourceFileCount":2,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"Camp office","inspector":"김 수 환","date":"2026-10-26","dateRaw":null,"time":"13:30","voltage":"3상 4선식 380V/220V","mainBreakerA":"63","earthing":"TN-S","opState":"Normal","cycle":"분기 1회","cycleKey":"quarterly","cycleSpecified":true,"remarks":"1. 누전 차단기 교체\n2. 메인 차단기 다선 접속 건 개선 - 중계 단자대 및 터미널 러그 정비","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"조치필요","fields":{},"memo":"명판 상태 , 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"외함 접지 누락","action":"접지 완료","manual":true},{"no":5,"judge":"양호","fields":{"loose":"25","tight":"25"},"memo":"전체 열 단자대","action":"회로 수정 작업","manual":true},{"no":6,"judge":"양호","fields":{"temp":"31"},"memo":"","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"407","st":"406","tr":"404"},"memo":"","action":"0.7% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"236.4","sn":"236","tn":"234.4"},"memo":"","action":"0.8% (정상)","manual":true},{"no":11,"judge":"양호","fields":{"ir":"17.24","is":"16.11","it":"18.59"},"memo":"","action":"주의 (S상 부하 추가 권장)","manual":true,"judgeAutoDiff":{"rule":"주의","kept":"양호"}},{"no":12,"judge":"양호","fields":{},"memo":"14.3% (정상)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"6.39"},"memo":"주의 (불평형)","action":"없음","manual":true},{"no":14,"judge":"양호","fields":{"seq":"정방향"},"memo":"","action":"없음","manual":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"","manual":true},{"no":16,"judge":"양호","fields":{"mcb":"32","elb":"32","mn":"60","mx":"60"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"조명"},{"no":17,"judge":"양호","fields":{"mcb":"32","elb":"63","mn":"20","mx":"60"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"양호","fields":{"mcb":"63","elb":"63","mn":"10","mx":"200"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"공조"},{"no":19,"judge":"양호","fields":{},"memo":"에어컨 열 누전 차단기 불량 확인","action":"교체 63A / ELB","manual":true},{"no":20,"judge":"양호","fields":{"nev":"0.55","nev2":"0.3"},"memo":"별도 측정 0.3 V","action":"없음","manual":true},{"no":21,"judge":"양호","fields":{"gnd":"3.5"},"memo":"","action":"없음","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":18,"caution":1,"action":1,"defect":0,"unchecked":0,"na":1},"overall":"조치 필요","compliance":0.8571},{"id":"DB-BASE-L-H-04","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"21-item","sourceFile":"11_L-H-04-debc6837db3049fc8cd6e70721ff21f5.xlsx","sourceFileCount":2,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"L-H-04","inspector":"김 수 환","date":"2026-10-26","dateRaw":null,"time":"09:30","voltage":"3상 4선식 380V/220V","mainBreakerA":"63","earthing":"TN-S","opState":"Normal","cycle":"분기 1회","cycleKey":"quarterly","cycleSpecified":true,"remarks":"1. 배선 회로 정렬 필요","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"조치필요","fields":{},"memo":"명판 상태 , 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"외함 접지 누락","action":"접지 완료","manual":true},{"no":5,"judge":"양호","fields":{"loose":"25","tight":"25"},"memo":"전체 열 단자대","action":"회로 수정 작업","manual":true},{"no":6,"judge":"양호","fields":{"temp":"25"},"memo":"","action":"없음","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"410","st":"406","tr":"408"},"memo":"","action":"1.0% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"237","sn":"235.7","tn":"236.6"},"memo":"","action":"0.5% (정상)","manual":true},{"no":11,"judge":"양호","fields":{"ir":"0.86","is":"8.77","it":"4.14"},"memo":"","action":"부적합 (R상으로 부하 재배치 필요)","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"양호"}},{"no":12,"judge":"조치필요","fields":{},"memo":"172.3% (부적합: 30% 초과)","action":"","manual":true},{"no":13,"judge":"주의","fields":{"in":"6.36"},"memo":"주의 (불평형)","action":"없음","manual":true},{"no":14,"judge":"양호","fields":{"seq":"역방향"},"memo":"","action":"상순 방향 조정","manual":true},{"no":15,"judge":"양호","fields":{"re":"0","se":"0","te":"0","ne":"0"},"memo":"","action":"","manual":true,"judgeAutoDiff":{"rule":"조치필요","kept":"양호"}},{"no":16,"judge":"양호","fields":{"mcb":"100","mn":"1000","mx":"1000"},"memo":"[Camp office]","action":"측정선 미탈거 상태","manual":true,"srcCat":"Camp office"},{"no":17,"judge":"양호","fields":{"mn":"150","mx":"500"},"memo":"[Muilt Room]","action":"측정선 미탈거 상태","manual":true,"srcCat":"Muilt Room"},{"no":18,"judge":"양호","fields":{"mn":"150","mx":"500"},"memo":"[Library]","action":"측정선 미탈거 상태","manual":true,"srcCat":"Library"},{"no":19,"judge":"양호","fields":{},"memo":"전 분기 배선 차단기 즉시 트립 확인","action":"없음","manual":true},{"no":20,"judge":"양호","fields":{"nev":"0.8","nev2":"0.6"},"memo":"별도 측정 0.6 V","action":"없음","manual":true},{"no":21,"judge":"양호","fields":{"gnd":"2.5"},"memo":"","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":17,"caution":1,"action":2,"defect":0,"unchecked":0,"na":1},"overall":"조치 필요","compliance":0.8095},{"id":"DB-BASE-L-H-16","typeKey":"db","typeLabel":"분전함 정기점검표","hasCircuitDiagram":false,"sourceFormat":"21-item","sourceFile":"11_L-H-16-444a559b1a524ce9b0903623671767de.xlsx","sourceFileCount":2,"sourceSheet":"10월","zone":"HENC Zone","panelNo":"L-H-16","inspector":"김 수 환","date":"2026-10-27","dateRaw":null,"time":"13:30","voltage":"3상 4선식 380V/220V","mainBreakerA":"400","earthing":"TT","opState":"Normal","cycle":"분기 1회","cycleKey":"quarterly","cycleSpecified":true,"remarks":"1. 에어컨 및 조명 분기회로 누락 메인 차단기 직결 접속 ( 배선 회로 수정 필요 )\n2. Sub 배선 차단기 R상 국부 과열 현상 ( 루즈넥 현상 예상 재 점검 필요 )","items":[{"no":1,"judge":"양호","fields":{},"memo":"부식 및 구조적 손상 없음.","action":"없음","manual":true},{"no":2,"judge":"양호","fields":{},"memo":"정전(무전원) 시 내부 먼지 청소 완료.","action":"없음","manual":true},{"no":3,"judge":"조치필요","fields":{},"memo":"명판 상태 , 단선도 최신화 진행중 .","action":"없음","manual":true},{"no":4,"judge":"양호","fields":{},"memo":"주 접지선 단락","action":"접지 접속 완료","manual":true},{"no":5,"judge":"양호","fields":{"loose":"50","tight":"50"},"memo":"전체 열 단자대","action":"회로 수정 작업","manual":true},{"no":6,"judge":"양호","fields":{"temp":"35"},"memo":"","action":"R Busbar 국부과열","manual":true},{"no":7,"judge":"양호","fields":{},"memo":"열 변색 및 피복 손상 없음.","action":"없음","manual":true},{"no":8,"judge":"N","fields":{},"memo":"N","action":"없음","manual":true},{"no":9,"judge":"양호","fields":{"rs":"404","st":"406","tr":"403"},"memo":"","action":"0.7% (정상)","manual":true},{"no":10,"judge":"양호","fields":{"rn":"233.4","sn":"233.9","tn":"228.4"},"memo":"","action":"2.4% (정상)","manual":true},{"no":11,"judge":"양호","fields":{"ir":"62","is":"58","it":"56.3"},"memo":"","action":"정상","manual":true},{"no":12,"judge":"양호","fields":{},"memo":"9.7% (정상)","action":"","manual":true},{"no":13,"judge":"양호","fields":{"in":"8.69"},"memo":"정상","action":"없음","manual":true},{"no":14,"judge":"양호","fields":{"seq":"정방향"},"memo":"","action":"상순 정방향으로 배선 수정 완료","manual":true},{"no":15,"judge":"양호","fields":{"re":"1000","se":"1000","te":"1000","ne":"1000"},"memo":"","action":"","manual":true},{"no":16,"judge":"조치필요","fields":{"mcb":"0","elb":"0","mn":"0","mx":"0"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"조명"},{"no":17,"judge":"조치필요","fields":{"mcb":"25","elb":"63","mn":"0","mx":"0"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"콘센트/전열"},{"no":18,"judge":"조치필요","fields":{"mcb":"400","mn":"0","mx":"0"},"memo":"","action":"측정선 미탈거 상태","manual":true,"srcCat":"공조"},{"no":19,"judge":"양호","fields":{},"memo":"전 분기 누전차단기 즉시 트립 확인","action":"없음","manual":true},{"no":20,"judge":"양호","fields":{"nev":"0.5","nev2":"0.4"},"memo":"별도 측정 0.4 V","action":"없음","manual":true,"judgeAutoDiff":{"rule":"N","kept":"양호"}},{"no":21,"judge":"양호","fields":{"gnd":"2.2"},"memo":"","action":"N","manual":true}],"legacyExtras":[],"counts":{"total":21,"good":16,"caution":0,"action":4,"defect":0,"unchecked":0,"na":1},"overall":"조치 필요","compliance":0.7619}];
+</script>
+<script>
+(function(){
+'use strict';
+
+var CONFIG = { sheetUrl:'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec' };
+var SHEET_URL = String(CONFIG.sheetUrl || '').trim();
+var LS_LOCAL = 'bncp-pm-db-local-v1';
+var LS_NAME = 'bncp-pm-db-inspector-v1';
+
+var ITEM_CATS = [
+  '외형 및 함체 상태','내부 청결 상태','경고 표지 및 단선도','접지 및 접지판 상태','단자대 볼트/나사 증임',
+  '열화상 핫스팟 점검','케이블 절연피복 상태','부스바 및 격리판 상태','선간 전압 (3상)','상 전압 (상-중성선)',
+  '상별 부하 전류 측정','전류 부하 불평형률','중성선(N상) 전류','부하율 / 상순측정','메인 전원선 절연저항',
+  '분기 회로 절연저항 (조명)','분기 회로 절연저항 (콘센트/전열)','동력 회로 절연저항 (공조)','누전차단기(ELCB) 시험',
+  '중성선. 대지전압 (N-E)','접지저항 측정'
+];
+/* 확장 슬롯: 앞으로 다른 점검표(변압기·에어컨·보일러·배관 등)를 붙이면 이 목록에 {key,label} 만 추가하면 된다. */
+var TYPES = [ { key:'db', label:'분전함 정기점검표' } ];
+
+var st = {
+  records: [],
+  f: { q:'', type:'all', zone:'', cycle:'', overall:'', from:'', to:'', problemNo:null },
+  sort: 'risk',
+  src: { baseline:0, sheet:0, local:0, sheetFailed:false, sheetLoading:true }
+};
+
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function toast(msg, kind){
+  var el = $('#toast'); if(!el) return;
+  el.textContent = msg; el.className = 'toast show' + (kind ? ' ' + kind : '');
+  if(toast._t) clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ el.className = 'toast'; }, 3600);
+}
+function num(x){ var n = Number(x); return isFinite(n) ? n : 0; }
+function pctTxt(x){ return (isFinite(x) ? (Math.round(x * 10) / 10) : 0) + '%'; }
+function fmtRate(r){ return (r == null || !isFinite(r)) ? '—' : (Math.round(r * 1000) / 10).toFixed(1) + '%'; }
+
+/* ---------- 정규화 ---------- */
+function emptyCounts(){ return { total:0, good:0, caution:0, action:0, defect:0, unchecked:0, na:0 }; }
+function computeCounts(items){
+  var c = emptyCounts();
+  (items || []).forEach(function(it){
+    c.total++;
+    var j = String(it && it.judge || it && it.j || '');
+    if(j === '양호') c.good++; else if(j === '주의') c.caution++;
+    else if(j === '조치필요') c.action++; else if(j === '불량') c.defect++;
+    else if(j === 'N') c.na++; else c.unchecked++;
+  });
+  return c;
+}
+function overallOf(c){
+  if(!c || !c.total) return '미점검';
+  if((c.action + c.defect) > 0) return '조치 필요';
+  if(c.caution > 0) return '주의';
+  if(c.unchecked === c.total) return '미점검';
+  return '양호';
+}
+function normCounts(raw, items){
+  if(items && items.length){ var c = computeCounts(items); return c; }
+  var c = emptyCounts(); raw = raw || {};
+  ['total','good','caution','action','defect','unchecked','na'].forEach(function(k){ c[k] = num(raw[k]); });
+  if(!c.total) c.total = c.good + c.caution + c.action + c.defect + c.unchecked + c.na;
+  return c;
+}
+function normItems(items){
+  if(Object.prototype.toString.call(items) !== '[object Array]') return null;
+  return items.map(function(it){
+    var no = parseInt(it.no, 10);
+    return {
+      no: no, judge: String(it.judge || it.j || '미점검'),
+      fields: (it.fields && typeof it.fields === 'object') ? it.fields : {},
+      memo: String(it.memo == null ? '' : it.memo), action: String(it.action == null ? '' : it.action),
+      srcCat: it.srcCat ? String(it.srcCat) : '', missing: !!it.missing
+    };
+  }).filter(function(it){ return it.no >= 1 && it.no <= 21; });
+}
+function normRecord(raw, source){
+  if(!raw) return null;
+  var items = normItems(raw.items);
+  var counts = normCounts(raw.counts, items);
+  var overall = String(raw.overall || '') || overallOf(counts);
+  var done = counts.total - counts.unchecked;
+  var comp = (typeof raw.compliance === 'number' && isFinite(raw.compliance)) ? raw.compliance : (done > 0 ? counts.good / done : null);
+  return {
+    id: String(raw.id || ''), typeKey: String(raw.typeKey || 'db'), typeLabel: String(raw.typeLabel || '분전함 정기점검표'),
+    zone: String(raw.zone || ''), panelNo: String(raw.panelNo || ''), inspector: String(raw.inspector || ''),
+    date: String(raw.date || ''), dateRaw: raw.dateRaw ? String(raw.dateRaw) : '', time: String(raw.time || ''),
+    voltage: String(raw.voltage || ''), mainBreakerA: raw.mainBreakerA == null ? '' : String(raw.mainBreakerA),
+    earthing: String(raw.earthing || ''), opState: String(raw.opState || ''),
+    cycle: String(raw.cycle || ''), cycleKey: String(raw.cycleKey || ''), cycleSpecified: raw.cycleSpecified !== false,
+    overall: overall, counts: counts, compliance: comp, remarks: String(raw.remarks || ''),
+    hasCircuitDiagram: !!raw.hasCircuitDiagram, sourceFormat: String(raw.sourceFormat || '21-item'),
+    sourceFile: String(raw.sourceFile || ''), sourceFileCount: num(raw.sourceFileCount) || 0,
+    legacyExtras: (raw.legacyExtras && raw.legacyExtras.length) ? raw.legacyExtras : [],
+    items: items, source: source || 'baseline'
+  };
+}
+
+/* ---------- 분석 파생값 ---------- */
+function riskScore(rec){ var c = rec.counts; return (c.action + c.defect) * 10 + c.caution; }
+function isProblemJudge(j){ return j === '조치필요' || j === '불량' || j === '주의'; }
+function problemItems(rec){
+  return (rec.items || []).filter(function(it){ return isProblemJudge(it.judge); })
+    .sort(function(a, b){ return sev(b.judge) - sev(a.judge) || a.no - b.no; });
+}
+function sev(j){ return j === '불량' ? 3 : j === '조치필요' ? 2 : j === '주의' ? 1 : 0; }
+function hayOf(rec){
+  var p = [rec.panelNo, rec.zone, rec.inspector, rec.date, rec.cycle, rec.overall, rec.remarks, rec.voltage, rec.earthing, rec.id, rec.typeLabel];
+  (rec.items || []).forEach(function(it){
+    p.push(it.memo, it.action, it.srcCat);
+    if(it.fields) Object.keys(it.fields).forEach(function(k){ p.push(it.fields[k]); });
+  });
+  (rec.legacyExtras || []).forEach(function(e){ p.push(e.srcCat, e.memo, e.action); });
+  return p.join(' ').toLowerCase();
+}
+function buildHay(){ st.records.forEach(function(r){ r._hay = hayOf(r); }); }
+
+function zoneOptions(){ var s = {}, out = []; st.records.forEach(function(r){ if(r.zone && !s[r.zone]){ s[r.zone] = 1; out.push(r.zone); } }); return out.sort(function(a, b){ return a.localeCompare(b); }); }
+
+function matchText(rec){
+  var q = st.f.q.trim().toLowerCase();
+  if(!q) return true;
+  var terms = q.split(/\s+/);
+  return terms.every(function(t){ return rec._hay.indexOf(t) >= 0; });
+}
+function passes(rec, skip){
+  skip = skip || {};
+  if(!skip.type && st.f.type !== 'all' && rec.typeKey !== st.f.type) return false;
+  if(!skip.zone && st.f.zone && rec.zone !== st.f.zone) return false;
+  if(st.f.cycle && rec.cycle !== st.f.cycle) return false;
+  if(st.f.overall && rec.overall !== st.f.overall) return false;
+  if(st.f.from || st.f.to){
+    if(!rec.date) return false;
+    if(st.f.from && rec.date < st.f.from) return false;
+    if(st.f.to && rec.date > st.f.to) return false;
+  }
+  if(!skip.text && !matchText(rec)) return false;
+  if(!skip.problemNo && st.f.problemNo){
+    var ok = (rec.items || []).some(function(it){ return it.no === st.f.problemNo && isProblemJudge(it.judge); });
+    if(!ok) return false;
+  }
+  return true;
+}
+function filtered(skip){ return st.records.filter(function(r){ return passes(r, skip); }); }
+
+function sortRecords(list){
+  var arr = list.slice();
+  if(st.sort === 'date'){
+    arr.sort(function(a, b){
+      var d = String(b.date || '').localeCompare(String(a.date || ''));
+      if(d) return d;
+      return naturalPanel(a.panelNo, b.panelNo);
+    });
+  } else if(st.sort === 'panel'){
+    arr.sort(function(a, b){ return naturalPanel(a.panelNo, b.panelNo); });
+  } else {
+    arr.sort(function(a, b){
+      var d = riskScore(b) - riskScore(a); if(d) return d;
+      var dd = String(b.date || '').localeCompare(String(a.date || '')); if(dd) return dd;
+      return naturalPanel(a.panelNo, b.panelNo);
+    });
+  }
+  return arr;
+}
+function naturalPanel(a, b){ return String(a || '').localeCompare(String(b || ''), 'ko', { numeric:true, sensitivity:'base' }); }
+
+/* ---------- 문제 한 줄 텍스트 ---------- */
+function oneLine(rec, maxN){
+  var list = problemItems(rec).slice(0, maxN || 3).map(function(it){ return it.no + '번 ' + shortProblem(it); });
+  return list.join(' · ');
+}
+function shortProblem(it){
+  var f = it.fields || {}; var no = it.no;
+  var cat = ITEM_CATS[no - 1] || '';
+  if(no === 15 && (f.re !== undefined || f.se !== undefined || f.te !== undefined || f.ne !== undefined)){
+    var vals = [['re','R-E'],['se','S-E'],['te','T-E'],['ne','N-E']].filter(function(p){ return f[p[0]] !== undefined && f[p[0]] !== ''; })
+      .map(function(p){ return { k:p[1], v:Number(f[p[0]]) }; });
+    if(vals.length){
+      var mn = vals.reduce(function(a, b){ return b.v < a.v ? b : a; });
+      return '절연저하 ' + mn.v + ' MΩ (' + mn.k + ')';
+    }
+  }
+  if((no === 16 || no === 17 || no === 18) && f.mn !== undefined){ return '절연 ' + f.mn + '~' + (f.mx === undefined ? f.mn : f.mx) + ' MΩ' + (it.srcCat ? ' (' + it.srcCat + ')' : ''); }
+  if(no === 12){ var m = String(it.memo || '').match(/(\d+(?:\.\d+)?\s*%)/); if(m) return '전류 불평형 ' + m[1].replace(/\s+/g, ''); }
+  if(no === 11 && f.ir !== undefined){ return '상전류 R' + f.ir + ' / S' + f.is + ' / T' + f.it + ' A'; }
+  if(no === 13 && f['in'] !== undefined){ return 'N상 전류 ' + f['in'] + ' A'; }
+  if(no === 6 && f.temp !== undefined){ return '핫스팟 ' + f.temp + ' ℃'; }
+  if(no === 10 && f.rn !== undefined){ return '상전압 ' + f.rn + '/' + f.sn + '/' + f.tn + ' V'; }
+  if(no === 9 && f.rs !== undefined){ return '선간전압 ' + f.rs + '/' + f.st + '/' + f.tr + ' V'; }
+  if(no === 14 && f.seq){ return '상순 ' + f.seq; }
+  if(no === 20 && f.nev !== undefined){ return 'N-E ' + f.nev + ' V'; }
+  if(no === 21 && f.gnd !== undefined){ return '접지저항 ' + f.gnd + ' Ω'; }
+  if(no === 5 && (f.loose !== undefined || f.tight !== undefined)){ return '볼트 풀림 ' + (f.loose || '—') + ' / 증임 ' + (f.tight || '—'); }
+  if(no === 3){ return '명판·단선도 최신화 필요'; }
+  if(no === 1){ return '외관 부식·도장'; }
+  if(no === 4){ return '접지 보완'; }
+  if(no === 19){ return 'ELCB 시험 ' + it.judge; }
+  var t = String(it.memo || it.action || '').replace(/\s+/g, ' ').trim();
+  return t ? (t.length > 40 ? t.slice(0, 40) + '…' : t) : cat;
+}
+
+/* ---------- 렌더: 타입 탭 ---------- */
+function renderTypeTabs(){
+  var box = $('#typeTabs'); if(!box) return;
+  var cntAll = st.records.length;
+  var h = '';
+  h += '<button type="button" class="type-tab' + (st.f.type === 'all' ? ' on' : '') + '" data-type="all">전체 <b>' + cntAll + '</b></button>';
+  TYPES.forEach(function(t){
+    var n = st.records.filter(function(r){ return r.typeKey === t.key; }).length;
+    h += '<button type="button" class="type-tab' + (st.f.type === t.key ? ' on' : '') + '" data-type="' + esc(t.key) + '">📋 ' + esc(t.label) + ' <b>' + n + '</b></button>';
+  });
+  h += '<span class="type-tab slot" aria-disabled="true" title="변압기·에어컨·보일러·배관 등 다른 점검표를 같은 구조로 추가할 수 있는 자리">＋ 향후 점검표 슬롯</span>';
+  h += '<span class="type-note">점검표 종류를 늘려도 같은 집계·검색 창에서 함께 봅니다</span>';
+  box.innerHTML = h;
+}
+
+/* ---------- 렌더: 데이터 상태 ---------- */
+function renderDataNote(){
+  var el = $('#dataNote'), tx = $('#dataNoteTx'); if(!el) return;
+  var s = st.src;
+  el.classList.toggle('off', !!s.sheetFailed || s.sheetLoading);
+  var parts = [];
+  parts.push('기준 데이터 <b>' + s.baseline + '건</b>');
+  if(s.sheetLoading) parts.push('시트 확인 중…');
+  else if(s.sheetFailed) parts.push('시트 연결 안 됨 (기준 데이터로 동작)');
+  else parts.push('시트 <b>' + s.sheet + '건</b>');
+  parts.push('이 기기 <b>' + s.local + '건</b>');
+  parts.push('동일 id는 시트가 기준 데이터를 덮어씀');
+  tx.innerHTML = parts.join(' · ');
+}
+
+/* ---------- 렌더: KPI ---------- */
+function sumCounts(list){
+  var c = emptyCounts();
+  list.forEach(function(r){ ['total','good','caution','action','defect','unchecked','na'].forEach(function(k){ c[k] += num(r.counts[k]); }); });
+  return c;
+}
+function renderKPIs(list){
+  var c = sumCounts(list);
+  var checked = c.total - c.unchecked;
+  $('#kpiCount').innerHTML = list.length + '<small>건</small>';
+  $('#kpiCountSub').textContent = '분전함 ' + list.length + '대 · 항목 ' + c.total + '건';
+  $('#kpiGood').innerHTML = c.good + '<small>건</small>';
+  $('#kpiGoodSub').textContent = checked > 0 ? ('점검완료의 ' + pctTxt(c.good / checked * 100) + ' · 항목 판정 기준') : '—';
+  $('#kpiWarn').innerHTML = c.caution + '<small>건</small>';
+  $('#kpiWarnSub').textContent = c.total > 0 ? ('전체 항목의 ' + pctTxt(c.caution / c.total * 100)) : '—';
+  $('#kpiAction').innerHTML = (c.action + c.defect) + '<small>건</small>';
+  $('#kpiActionSub').textContent = '조치필요 ' + c.action + (c.defect ? ' + 불량 ' + c.defect : '');
+  $('#kpiDefect').innerHTML = c.defect + '<small>건</small>';
+  $('#kpiDefectSub').textContent = '판정 불량 항목';
+  var rates = list.map(function(r){ return r.compliance; }).filter(function(v){ return typeof v === 'number' && isFinite(v); });
+  var mean = rates.length ? rates.reduce(function(a, b){ return a + b; }, 0) / rates.length : null;
+  $('#kpiRate').textContent = fmtRate(mean);
+  $('#kpiRateSub').textContent = '기록별 평균 · 합계 기준 ' + (checked > 0 ? pctTxt(c.good / checked * 100) : '—') + ' (양호÷점검완료)';
+  var ov = { '조치 필요':0, '주의':0, '양호':0, '미점검':0 };
+  list.forEach(function(r){ if(ov[r.overall] !== undefined) ov[r.overall]++; else ov['미점검']++; });
+  var strip = '<span>종합판정</span>';
+  strip += '<span class="ovp ov-bad">조치 필요 ' + ov['조치 필요'] + '</span>';
+  strip += '<span class="ovp ov-warn">주의 ' + ov['주의'] + '</span>';
+  strip += '<span class="ovp ov-ok">양호 ' + ov['양호'] + '</span>';
+  strip += '<span class="ovp ov-none">미점검 ' + ov['미점검'] + '</span>';
+  strip += '<span class="ovp ov-none" title="원본 파일에 해당 점검 행이 없어 미점검으로 둔 항목">미점검 항목 ' + c.unchecked + '</span>';
+  strip += '<span class="ovp ov-none">해당없음(N) ' + c.na + '</span>';
+  $('#ovStrip').innerHTML = strip;
+}
+
+/* ---------- 렌더: 구역별 건전성 ---------- */
+function renderZoneBars(list){
+  var box = $('#zoneBars'); if(!box) return;
+  var zones = {};
+  list.forEach(function(r){
+    var z = r.zone || '(미표기)';
+    if(!zones[z]) zones[z] = { zone: z, n: 0, c: emptyCounts(), panels: [] };
+    zones[z].n++; zones[z].panels.push(r.panelNo);
+    ['total','good','caution','action','defect','unchecked','na'].forEach(function(k){ zones[z].c[k] += num(r.counts[k]); });
+  });
+  var zs = Object.keys(zones).map(function(k){ return zones[k]; }).sort(function(a, b){ return b.n - a.n || a.zone.localeCompare(b.zone); });
+  if(!zs.length){ box.innerHTML = '<p class="empty">조건에 맞는 기록이 없습니다.</p>'; return; }
+  box.innerHTML = zs.map(function(z){
+    var c = z.c; var t = c.total || 1;
+    var bad = c.action + c.defect;
+    var segs = [['s-ok', c.good], ['s-warn', c.caution], ['s-bad', bad], ['s-none', c.unchecked], ['s-na', c.na]];
+    var bar = segs.filter(function(s){ return s[1] > 0; }).map(function(s){ return '<i class="' + s[0] + '" style="width:' + (s[1] / t * 100).toFixed(2) + '%"></i>'; }).join('');
+    var checked = c.total - c.unchecked;
+    var rate = checked > 0 ? (c.good / checked * 100) : null;
+    return '<button type="button" class="zone-row' + (st.f.zone === z.zone ? ' on' : '') + '" data-zone="' + esc(z.zone) + '" title="' + esc(z.zone) + ' 구역만 보기">' +
+      '<span class="zn">' + esc(z.zone) + '<small>' + z.n + '대 · 양호 ' + c.good + ' · 주의 ' + c.caution + ' · 조치 ' + bad + '</small></span>' +
+      '<span class="zbar">' + bar + '</span>' +
+      '<span class="zmeta"><b>' + (rate === null ? '—' : pctTxt(rate)) + '</b><br>준수율</span></button>';
+  }).join('');
+}
+
+/* ---------- 렌더: TOP 10 문제 항목 ---------- */
+function itemTally(list){
+  var arr = [];
+  for(var i = 1; i <= 21; i++) arr.push({ no: i, action: 0, defect: 0, caution: 0, total: 0 });
+  list.forEach(function(r){
+    if(!r.items) return;
+    r.items.forEach(function(it){
+      if(!(it.no >= 1 && it.no <= 21)) return;
+      var a = arr[it.no - 1]; a.total++;
+      if(it.judge === '조치필요') a.action++;
+      else if(it.judge === '불량') a.defect++;
+      else if(it.judge === '주의') a.caution++;
+    });
+  });
+  return arr;
+}
+function renderTopItems(list){
+  var box = $('#topItems'); if(!box) return;
+  var withItems = list.filter(function(r){ return !!r.items; }).length;
+  var tally = itemTally(list).filter(function(t){ return (t.action + t.defect + t.caution) > 0; });
+  tally.sort(function(a, b){
+    var sa = (a.action + a.defect) * 2 + a.caution, sb = (b.action + b.defect) * 2 + b.caution;
+    if(sb !== sa) return sb - sa;
+    var ta = a.action + a.defect + a.caution, tb = b.action + b.defect + b.caution;
+    if(tb !== ta) return tb - ta;
+    return a.no - b.no;
+  });
+  var top = tally.slice(0, 10);
+  if(!top.length){ box.innerHTML = '<p class="empty">조건에 맞는 주의·조치필요 항목이 없습니다.</p>'; return; }
+  var max = Math.max.apply(null, top.map(function(t){ return (t.action + t.defect) * 2 + t.caution; })) || 1;
+  var h = top.map(function(t, i){
+    var bad = t.action + t.defect;
+    var score = bad * 2 + t.caution;
+    var wBad = bad / max * 100, wWarn = t.caution / max * 100;
+    return '<button type="button" class="top-item' + (st.f.problemNo === t.no ? ' on' : '') + '" data-problem="' + t.no + '" title="' + t.no + '번 항목이 주의/조치필요인 분전함만 보기">' +
+      '<span class="ti-rank">' + (i + 1) + '</span>' +
+      '<span><span class="ti-name">' + t.no + '. ' + esc(ITEM_CATS[t.no - 1]) + '<small>' + bad + '대 조치필요·불량 · ' + t.caution + '대 주의 (점검 ' + t.total + '대 중)</small></span>' +
+      '<span class="ti-bar"><i class="b-bad" style="width:' + wBad.toFixed(1) + '%"></i><i class="b-warn" style="width:' + wWarn.toFixed(1) + '%"></i></span></span>' +
+      '<span class="ti-cnt"><b data-k="a">조치 ' + bad + '</b> · <b data-k="w">주의 ' + t.caution + '</b></span></button>';
+  }).join('');
+  if(withItems < list.length) h += '<p class="muted" style="margin-top:6px">※ 항목 상세가 없는 기록 ' + (list.length - withItems) + '건은 항목 순위에서 제외했습니다.</p>';
+  box.innerHTML = h;
+}
+
+/* ---------- 렌더: 문제 분전함 집중 보기 ---------- */
+function renderFocus(list){
+  var box = $('#focusList'); if(!box) return;
+  var probs = list.filter(function(r){ return riskScore(r) > 0; }).sort(function(a, b){
+    var d = riskScore(b) - riskScore(a); if(d) return d;
+    return String(b.date || '').localeCompare(String(a.date || ''));
+  });
+  $('#focusCnt').textContent = probs.length;
+  if(!probs.length){ box.innerHTML = '<p class="empty">조건에 맞는 문제 분전함이 없습니다.</p>'; return; }
+  var show = probs.slice(0, 8);
+  box.innerHTML = show.map(function(r){
+    var pis = problemItems(r).slice(0, 4);
+    var more = problemItems(r).length - pis.length;
+    var issueHtml = pis.map(function(it){
+      var cls = (it.judge === '조치필요' || it.judge === '불량') ? 'bad' : 'warn';
+      var jl = it.judge === '조치필요' ? '조치' : it.judge;
+      return '<div class="fc-issue"><span class="tag ' + cls + '">' + esc(jl) + '</span><span>' + esc(shortProblem(it)) + '</span></div>';
+    }).join('');
+    var c = r.counts; var bad = c.action + c.defect;
+    return '<div class="fc ' + riskCls(r.overall) + '">' +
+      '<div class="fc-head"><b>' + esc(r.panelNo || '—') + '</b><span class="ovp ' + ovCls(r.overall) + '">' + esc(r.overall) + '</span>' +
+      '<span class="meta">' + esc(r.zone || '구역 —') + ' · ' + esc(r.date || '날짜 미상') + ' · 조치 ' + bad + ' · 주의 ' + c.caution + '</span></div>' +
+      '<div class="fc-issues">' + issueHtml + '</div>' + (more > 0 ? '<div class="fc-more">외 ' + more + '항목</div>' : '') +
+      '<div class="fc-acts"><a class="btn sm primary" href="tcn-db-inspection.html?id=' + encodeURIComponent(r.id) + '" target="_blank" rel="noopener">열기</a>' +
+      '<a class="btn sm" href="tcn-db-inspection.html?id=' + encodeURIComponent(r.id) + '&print=1" target="_blank" rel="noopener">A4 인쇄</a></div></div>';
+  }).join('');
+}
+
+function ovCls(ov){ return ov === '양호' ? 'ov-ok' : ov === '주의' ? 'ov-warn' : ov === '조치 필요' ? 'ov-bad' : 'ov-none'; }
+function riskCls(ov){ return ov === '양호' ? 'risk-ok' : ov === '주의' ? 'risk-warn' : ov === '조치 필요' ? 'risk-bad' : 'risk-none'; }
+
+/* ---------- 렌더: 전체 기록 목록 ---------- */
+function renderList(list){
+  var box = $('#recordList'); if(!box) return;
+  $('#listCnt').textContent = list.length;
+  $('#listHint').textContent = list.length ? ('정렬: ' + ({ risk:'위험도 높은 순', date:'최신 날짜 순', panel:'분전함 번호 순' })[st.sort]) : '';
+  if(!list.length){ box.innerHTML = '<p class="empty">조건에 맞는 점검 기록이 없습니다. 필터를 초기화해 보세요.</p>'; return; }
+  box.innerHTML = list.map(function(r){
+    var c = r.counts; var bad = c.action + c.defect; var done = c.total - c.unchecked;
+    var badges = '';
+    if(r.hasCircuitDiagram) badges += '<span class="badge circuit">회로도</span>';
+    if(r.sourceFormat !== '21-item') badges += '<span class="badge old" title="구형 19항목 양식 원본을 최신 21항목 표준으로 변환">구형→21항목</span>';
+    if(r.cycle === '미지정') badges += '<span class="badge warn" title="원본 파일에 점검 주기가 비어 있어 미지정(추정 안 함)">주기 미지정</span>';
+    if(!r.date) badges += '<span class="badge warn" title="원본 점검일자: ' + esc(r.dateRaw || '') + '">날짜 확인 필요</span>';
+    if(r.source === 'baseline') badges += '<span class="badge src" title="브라우저 내장 기준 데이터 (원본 ' + esc(r.sourceFile) + ')">기준</span>';
+    else if(r.source === 'sheet') badges += '<span class="badge src">시트</span>';
+    else badges += '<span class="badge src">이 기기</span>';
+    if(r.sourceFileCount > 1) badges += '<span class="badge src" title="첨부 파일 중 동일 내용 중복 ' + r.sourceFileCount + '부 — 1건만 사용">중복 ' + r.sourceFileCount + '부 중 1</span>';
+    if(r.legacyExtras && r.legacyExtras.length) badges += '<span class="badge" title="구형 양식 추가 분기 회로 ' + r.legacyExtras.length + '행 (원본 보존)">원본 추가행 ' + r.legacyExtras.length + '</span>';
+    var sum = oneLine(r, 3);
+    return '<div class="rec ' + riskCls(r.overall) + '" data-id="' + esc(r.id) + '">' +
+      '<div><div class="rc-top"><span class="ovp ' + ovCls(r.overall) + '">' + esc(r.overall) + '</span>' +
+      '<b class="rc-panel">' + esc(r.panelNo || '분전함 —') + '</b>' + badges + '</div>' +
+      '<div class="rc-meta">' + esc(r.zone || '구역 —') + ' · ' + esc(r.date || '날짜 미상') + (r.time ? ' ' + esc(r.time) : '') + ' · 점검자 ' + esc(r.inspector || '—') + ' · ' + esc(r.cycle || '—') + (r.mainBreakerA ? ' · 메인 ' + esc(r.mainBreakerA) + 'A' : '') + '</div>' +
+      '<div class="rc-chips"><span class="chip act">조치필요 ' + bad + '</span><span class="chip warn">주의 ' + c.caution + '</span><span class="chip ok">양호 ' + c.good + '</span><span class="chip none">미점검 ' + c.unchecked + '</span><span class="chip na">N ' + c.na + '</span>' +
+      '<span class="rc-rate">준수율 ' + fmtRate(done > 0 ? c.good / done : null) + '</span></div>' +
+      (sum ? '<div class="rc-sum">💡 ' + esc(sum) + '</div>' : '') + '</div>' +
+      '<div class="rc-acts"><a class="btn sm primary" href="tcn-db-inspection.html?id=' + encodeURIComponent(r.id) + '" target="_blank" rel="noopener">열기</a>' +
+      '<a class="btn sm" href="tcn-db-inspection.html?id=' + encodeURIComponent(r.id) + '&print=1" target="_blank" rel="noopener">A4 인쇄</a></div></div>';
+  }).join('');
+}
+
+/* ---------- 활성 필터 칩 ---------- */
+function renderActiveFilters(){
+  var box = $('#activeFilters'); if(!box) return;
+  var chips = [];
+  if(st.f.q.trim()) chips.push(['q', '검색: ' + st.f.q.trim()]);
+  if(st.f.type !== 'all') chips.push(['type', '종류: ' + ((TYPES.filter(function(t){ return t.key === st.f.type; })[0] || {}).label || st.f.type)]);
+  if(st.f.zone) chips.push(['zone', '구역: ' + st.f.zone]);
+  if(st.f.cycle) chips.push(['cycle', '주기: ' + st.f.cycle]);
+  if(st.f.overall) chips.push(['overall', '판정: ' + st.f.overall]);
+  if(st.f.from) chips.push(['from', '시작일: ' + st.f.from]);
+  if(st.f.to) chips.push(['to', '종료일: ' + st.f.to]);
+  if(st.f.problemNo) chips.push(['problemNo', st.f.problemNo + '번 항목 문제만']);
+  box.innerHTML = chips.length ? chips.map(function(c){ return '<span class="af-chip">' + esc(c[1]) + ' <button type="button" data-clear="' + c[0] + '" aria-label="해제">✕</button></span>'; }).join('') : '';
+}
+
+/* ---------- 전체 렌더 ---------- */
+function renderAll(){
+  buildHay();
+  renderTypeTabs();
+  renderDataNote();
+  var listAll = filtered();
+  var listNoProblem = filtered({ problemNo:true });
+  renderKPIs(listAll);
+  renderZoneBars(listNoProblem);
+  renderTopItems(listNoProblem);
+  renderFocus(sortRecords(listAll));
+  renderList(sortRecords(listAll));
+  renderActiveFilters();
+}
+
+/* ---------- CSV 내보내기 ---------- */
+function csvCell(v){ var s = String(v == null ? '' : v).replace(/"/g, '""'); return '"' + s + '"'; }
+function exportCsv(){
+  var list = sortRecords(filtered());
+  if(!list.length){ toast('내보낼 기록이 없습니다.', 'warn'); return; }
+  var head = ['ID','점검표 종류','구역','분전함 번호','점검일','시간','점검자','점검 주기','종합판정','양호','주의','조치필요','불량','미점검','해당없음(N)','준수율(%)','회로도','원본 형식','데이터 출처','메인 차단기(A)','접지 방식','운전 상태','특이사항'];
+  var rows = [head.map(csvCell).join(',')];
+  list.forEach(function(r){
+    var c = r.counts; var done = c.total - c.unchecked;
+    var src = r.source === 'baseline' ? '기준 데이터' : r.source === 'sheet' ? '시트' : '이 기기';
+    rows.push([
+      r.id, r.typeLabel, r.zone, r.panelNo, r.date, r.time, r.inspector, r.cycle, r.overall,
+      c.good, c.caution, c.action, c.defect, c.unchecked, c.na,
+      done > 0 ? (Math.round(c.good / done * 1000) / 10) : '',
+      r.hasCircuitDiagram ? 'Y' : '', r.sourceFormat === '21-item' ? '21항목' : '구형19→21항목',
+      src, r.mainBreakerA, r.earthing, r.opState, String(r.remarks || '').replace(/\r?\n/g, ' / ')
+    ].map(csvCell).join(','));
+  });
+  var blob = new Blob(['\ufeff' + rows.join('\r\n')], { type:'text/csv;charset=utf-8' });
+  var now = new Date();
+  var pad = function(n){ return ('0' + n).slice(-2); };
+  var fn = 'bncp-pm-inspection_' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '_' + pad(now.getHours()) + pad(now.getMinutes()) + '.csv';
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = fn; a.style.display = 'none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ try { URL.revokeObjectURL(a.href); a.remove(); } catch(e){} }, 1200);
+  toast('CSV 내보내기 완료 · ' + list.length + '건', 'ok');
+}
+
+/* ---------- 시트로 일괄 가져오기 (관리자, 선택) ---------- */
+function getToken(){ try { return sessionStorage.getItem('bncp-pm-token') || ''; } catch(e){ return ''; } }
+function importToSheet(){
+  var tok = getToken();
+  if(!tok){ toast('관리자 로그인 후 사용할 수 있습니다. (bncp-pm 현황판에서 로그인)', 'warn'); return; }
+  var base = st.records.filter(function(r){ return r.source === 'baseline' && r.items && r.items.length; });
+  var sheetIds = {};
+  st.records.forEach(function(r){ if(r.source === 'sheet') sheetIds[r.id] = 1; });
+  var target = base.filter(function(r){ return !sheetIds[r.id] && r.date; });
+  var skipDate = base.filter(function(r){ return !sheetIds[r.id] && !r.date; }).length;
+  if(!target.length){ toast('시트에 없는 기준 데이터가 없습니다.' + (skipDate ? ' (날짜 없음 ' + skipDate + '건 제외)' : ''), 'ok'); return; }
+  if(!window.confirm('기준 데이터 중 시트에 없는 ' + target.length + '건을 PM_DbInspections 시트로 가져올까요?' + (skipDate ? '\n(날짜 없는 기록 ' + skipDate + '건은 건너뜁니다)' : '') + '\n이미 같은 id가 있으면 건너뜁니다.')) return;
+  var btn = $('#importBtn'); if(btn) btn.disabled = true;
+  var okN = 0, failN = 0, idx = 0;
+  function next(){
+    if(idx >= target.length){
+      if(btn) btn.disabled = false;
+      toast('시트 가져오기 완료 · 성공 ' + okN + ' · 실패 ' + failN + (skipDate ? ' · 날짜 없음 ' + skipDate + '건 제외' : ''), failN ? 'warn' : 'ok');
+      loadSheet(true);
+      return;
+    }
+    var r = target[idx++];
+    var payload = {
+      id: r.id, date: r.date, time: r.time, zone: r.zone, panelNo: r.panelNo, inspector: r.inspector, cycle: r.cycle,
+      voltage: r.voltage, mainBreakerA: r.mainBreakerA, earthing: r.earthing, opState: r.opState, remarks: r.remarks,
+      items: (r.items || []).map(function(it){ return { no: it.no, judge: it.judge, fields: it.fields, memo: it.memo, action: it.action, manual: true, srcCat: it.srcCat || '' }; })
+    };
+    fetch(SHEET_URL, { method:'POST', redirect:'follow', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ action:'saveDbInspection', token: tok, payload: payload }) })
+      .then(function(res){ return res.json(); })
+      .then(function(data){ if(data && data.ok) okN++; else failN++; })
+      .catch(function(){ failN++; })
+      .then(function(){ setTimeout(next, 60); });
+  }
+  toast('시트로 가져오는 중… 0/' + target.length);
+  next();
+}
+
+/* ---------- 시트/로컬 불러오기 ---------- */
+function getJson(params){
+  var q = [];
+  Object.keys(params).forEach(function(k){ if(params[k] !== undefined && params[k] !== null) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k])); });
+  return fetch(SHEET_URL + (SHEET_URL.indexOf('?') >= 0 ? '&' : '?') + q.join('&'), { method:'GET', redirect:'follow', cache:'no-store' }).then(function(r){ return r.json(); });
+}
+function readLocalAll(){ try { var o = JSON.parse(localStorage.getItem(LS_LOCAL) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch(e){ return {}; } }
+
+function loadSheet(afterImport){
+  if(!SHEET_URL){ st.src.sheetFailed = true; st.src.sheetLoading = false; renderAll(); return Promise.resolve(); }
+  st.src.sheetLoading = true; if(!afterImport) renderDataNote();
+  return getJson({ action:'dbInspections', t: String(Date.now()) })
+    .then(function(data){
+      if(!data || !data.ok) throw new Error('load failed');
+      var list = (data.items || []).filter(function(x){ return x && x.id; });
+      if(!list.length){ st.src.sheet = 0; st.src.sheetFailed = false; st.src.sheetLoading = false; rebuildRecords({}, {}); return; }
+      var detailMap = {};
+      var chain = Promise.resolve();
+      list.slice(0, 60).forEach(function(sum){
+        chain = chain.then(function(){
+          return getJson({ action:'dbInspection', id: sum.id, t: String(Date.now()) })
+            .then(function(d){ if(d && d.ok && d.record) detailMap[sum.id] = d.record; })
+            .catch(function(){});
+        });
+      });
+      return chain.then(function(){
+        st.src.sheet = list.length; st.src.sheetFailed = false; st.src.sheetLoading = false;
+        rebuildRecords(list, detailMap);
+      });
+    })
+    .catch(function(){
+      st.src.sheetFailed = true; st.src.sheetLoading = false; st.src.sheet = 0;
+      rebuildRecords({}, {});
+    });
+}
+
+var SHEET_SUMMARIES = {};
+var SHEET_DETAILS = {};
+function rebuildRecords(sheetList, detailMap){
+  SHEET_SUMMARIES = sheetList || {}; SHEET_DETAILS = detailMap || {};
+  var byId = {}, order = [];
+  function put(rec){ if(!rec || !rec.id) return; if(!byId[rec.id]) order.push(rec.id); byId[rec.id] = rec; }
+
+  var baseline = (Object.prototype.toString.call(window.DB_BASELINE_RECORDS) === '[object Array]') ? window.DB_BASELINE_RECORDS : [];
+  st.src.baseline = 0;
+  baseline.forEach(function(b){ var r = normRecord(b, 'baseline'); if(r){ st.src.baseline++; put(r); } });
+
+  // 시트(동일 id 우선): 상세 → 없으면 요약 + 기준 items 유지
+  if(SHEET_SUMMARIES && Object.prototype.toString.call(SHEET_SUMMARIES) === '[object Array]') SHEET_SUMMARIES.forEach(function(sum){ putSheetRec(sum, byId, order, put); });
+  else Object.keys(SHEET_SUMMARIES || {}).forEach(function(k){ putSheetRec(SHEET_SUMMARIES[k] || {}, byId, order, put); });
+
+  // 이 기기 저장분 (로컬): 시트 id와 겹치면 무시, 그 외에는 덮어씀
+  var local = readLocalAll(); var ln = 0;
+  Object.keys(local).forEach(function(id){
+    var raw = local[id]; if(!raw) return;
+    ln++;
+    if(byId[id] && byId[id].source === 'sheet') return;
+    put(normRecord(raw, 'local'));
+  });
+  st.src.local = ln;
+
+  st.records = order.map(function(id){ return byId[id]; });
+  if(st.f.zone && zoneOptions().indexOf(st.f.zone) < 0) st.f.zone = '';
+  renderFilterSelects();
+  renderAll();
+}
+function putSheetRec(sum, byId, order, put){
+  var det = (SHEET_DETAILS || {})[sum.id || (det && det.id)] || (SHEET_DETAILS && SHEET_DETAILS[sum.id]) || null;
+  if(!det && sum.items) det = sum;
+  var base = det || (byId[sum.id] && byId[sum.id].source === 'baseline' ? byId[sum.id] : null);
+  var merged = Object.assign({}, base || {}, det || {}, sum, { items: (det && det.items) || (base ? base.items : null) });
+  put(normRecord(merged, 'sheet'));
+}
+
+/* ---------- 필터 셀렉트 ---------- */
+function renderFilterSelects(){
+  var tSel = $('#fType');
+  if(tSel){
+    tSel.innerHTML = '<option value="all">전체 점검표</option>' + TYPES.map(function(t){ return '<option value="' + esc(t.key) + '">' + esc(t.label) + '</option>'; }).join('');
+    tSel.value = st.f.type;
+  }
+  var zSel = $('#fZone');
+  if(zSel){
+    zSel.innerHTML = '<option value="">전체 구역</option>' + zoneOptions().map(function(z){ return '<option value="' + esc(z) + '">' + esc(z) + '</option>'; }).join('');
+    zSel.value = st.f.zone;
+  }
+  var cSel = $('#fCycle');
+  if(cSel){
+    var cyc = ['월 1회','분기 1회','반기 1회','연 1회','수시','미지정'];
+    cSel.innerHTML = '<option value="">전체 주기</option>' + cyc.map(function(c){ return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+    cSel.value = st.f.cycle;
+  }
+  var oSel = $('#fOverall');
+  if(oSel){
+    var ovs = ['양호','주의','조치 필요','미점검'];
+    oSel.innerHTML = '<option value="">전체 판정</option>' + ovs.map(function(o){ return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('');
+    oSel.value = st.f.overall;
+  }
+  var sSel = $('#fSort'); if(sSel) sSel.value = st.sort;
+  var fq = $('#fq'); if(fq && fq.value !== st.f.q) fq.value = st.f.q;
+  var fr = $('#fFrom'); if(fr) fr.value = st.f.from;
+  var to = $('#fTo'); if(to) to.value = st.f.to;
+}
+
+/* ---------- 이벤트 ---------- */
+$('#typeTabs').addEventListener('click', function(e){
+  var b = e.target.closest('[data-type]'); if(!b) return;
+  st.f.type = b.getAttribute('data-type'); renderFilterSelects(); renderAll();
+});
+$('#fq').addEventListener('input', function(e){ st.f.q = e.target.value; renderAll(); });
+$('#fType').addEventListener('change', function(e){ st.f.type = e.target.value; renderAll(); });
+$('#fZone').addEventListener('change', function(e){ st.f.zone = e.target.value; renderAll(); });
+$('#fCycle').addEventListener('change', function(e){ st.f.cycle = e.target.value; renderAll(); });
+$('#fOverall').addEventListener('change', function(e){ st.f.overall = e.target.value; renderAll(); });
+$('#fFrom').addEventListener('change', function(e){ st.f.from = e.target.value; renderAll(); });
+$('#fTo').addEventListener('change', function(e){ st.f.to = e.target.value; renderAll(); });
+$('#fSort').addEventListener('change', function(e){ st.sort = e.target.value; renderAll(); });
+$('#resetBtn').addEventListener('click', function(){
+  st.f = { q:'', type:'all', zone:'', cycle:'', overall:'', from:'', to:'', problemNo:null };
+  st.sort = 'risk'; renderFilterSelects(); renderAll(); toast('필터를 초기화했습니다.', 'ok');
+});
+$('#csvBtn').addEventListener('click', exportCsv);
+$('#importBtn').addEventListener('click', importToSheet);
+$('#zoneBars').addEventListener('click', function(e){
+  var b = e.target.closest('[data-zone]'); if(!b) return;
+  var z = b.getAttribute('data-zone'); if(z === '(미표기)') z = '';
+  st.f.zone = (st.f.zone === z) ? '' : z;
+  renderFilterSelects(); renderAll();
+});
+$('#topItems').addEventListener('click', function(e){
+  var b = e.target.closest('[data-problem]'); if(!b) return;
+  var no = parseInt(b.getAttribute('data-problem'), 10);
+  st.f.problemNo = (st.f.problemNo === no) ? null : no;
+  renderAll();
+  if(st.f.problemNo) toast(no + '번 항목이 주의·조치필요인 분전함만 표시합니다.', 'ok');
+});
+$('#activeFilters').addEventListener('click', function(e){
+  var b = e.target.closest('[data-clear]'); if(!b) return;
+  var k = b.getAttribute('data-clear');
+  if(k === 'q') st.f.q = ''; else if(k === 'type') st.f.type = 'all'; else if(k === 'problemNo') st.f.problemNo = null;
+  else st.f[k] = '';
+  renderFilterSelects(); renderAll();
+});
+
+/* ---------- 부팅 ---------- */
+st.f.q = ''; st.f.type = 'all'; st.f.zone = ''; st.f.cycle = ''; st.f.overall = ''; st.f.from = ''; st.f.to = '';
+rebuildRecords({}, {});
+loadSheet(false);
+})();
+</script>
+</body>
+</html>

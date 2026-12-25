@@ -796,6 +796,49 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .sauna-rec .sr-fc{color:#1c7449;font-weight:800}
 .sauna-rec.has-fault .sr-fc{color:#b3261e}
 .sauna-rec .sr-act{margin-left:auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+/* ===== v11: 분전함 정기점검표 (PM_DbInspections) ===== */
+.db-open-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #1b2a4a;background:#1b2a4a;color:#fff;border-radius:999px;padding:5px 13px;font-size:11.5px;font-weight:800;white-space:nowrap;line-height:1.3;transition:all .15s;flex:none;box-shadow:0 3px 10px rgba(27,42,74,.2);text-decoration:none}
+.db-open-btn:hover{background:#2b4370}
+.analytics-open-btn{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #f37321;background:#fff4ea;color:#a8450a;border-radius:999px;padding:4px 12px;font-size:11.5px;font-weight:800;white-space:nowrap;line-height:1.3;transition:all .15s;flex:none;text-decoration:none}
+.analytics-open-btn:hover{background:#ffe7d2}
+.m-tcn-add.db-btn{background:#1b2a4a;border-color:#1b2a4a}
+.m-tcn-add.db-btn:hover{background:#2b4370;border-color:#2b4370}
+.mb.db{border-color:#c9d4e6;background:#f2f6fc;color:#27436f}
+.mb.db b{color:#1b2a4a}
+.db-cycle-sum{margin-top:9px;border:1.5px solid #e2ddcf;background:#fbf9f4;border-radius:12px;padding:8px 11px;font-size:11.6px;font-weight:800;color:#4b5566;line-height:1.45}
+.db-cycle-sum.has{border-color:#c9d4e6;background:#f4f8fd;color:#27436f}
+.db-cycle-sum.has.issue{border-color:#f2b7b0;background:#fdf2f0;color:#8f1d16}
+.db-cycle-sum a{margin-left:6px;color:#b45711;font-weight:900;text-decoration:underline;white-space:nowrap}
+.db-sum-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.db-sum-chip{font-size:10px;font-weight:900;border-radius:999px;padding:1px 8px;border:1px solid #cfd8e4;background:#fff;color:#44506a;white-space:nowrap}
+.db-filters{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.db-fchip{height:30px;border-radius:999px;border:1px solid #d8ccb4;background:#fffdf8;color:#5c574a;font-size:11px;font-weight:800;padding:0 10px;white-space:nowrap}
+.db-fchip.on{background:#1b2a4a;border-color:#1b2a4a;color:#fff}
+.db-filters .m-tcn-add.db-new{margin-left:auto;padding:5px 11px;font-size:11px}
+.db-list{display:flex;flex-direction:column;gap:6px;margin-top:7px}
+.db-rec{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;border:1px solid #d9e0ec;background:#f8fafd;border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:700}
+.db-rec.has-issue{border-color:#e7a59c;background:#fff6f4}
+.db-rec>b{font-size:12px;font-weight:900;color:var(--navy);font-family:ui-monospace,Menlo,monospace}
+.db-rec .dbr-panel{font-weight:900;color:#1b2432;font-size:12px;overflow-wrap:anywhere}
+.db-rec .dbr-zone,.db-rec .dbr-by{color:#5d6b80;font-weight:700;overflow-wrap:anywhere}
+.db-rec .dbr-cy{font-size:10px;font-weight:900;color:#8a4a12;background:#fff1e2;border:1px solid #f3d3b3;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.ovp{font-size:10px;font-weight:900;border-radius:999px;padding:1px 8px;white-space:nowrap;border:1px solid transparent}
+.ovp.ov-ok{background:#e8f5ec;border-color:#a9d9bd;color:#145c39}
+.ovp.ov-warn{background:#fff3dc;border-color:#e6b26a;color:#8a4d05}
+.ovp.ov-bad{background:#fde8e5;border-color:#e08a82;color:#8f1d16}
+.ovp.ov-none{background:#f2f5f9;border-color:#cfd8e4;color:#4b586b}
+.db-rec .dbr-act{margin-left:auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.db-rec .dbr-sub{flex-basis:100%;font-size:10.5px;font-weight:700;color:#68758a}
+.cal-db-chip{font-size:8.6px;font-weight:900;color:#8a4a12;background:#fff1e2;border:1px solid #f3d3b3;border-radius:999px;padding:0 5px;line-height:1.55;white-space:nowrap}
+.cal-sum-db{margin-top:4px;font-size:10px;font-weight:800;color:#8a4a12;background:#fff5ea;border:1px dashed #f0c9a8;border-radius:8px;padding:3px 6px;line-height:1.4;overflow-wrap:anywhere}
+.cal-ym-db{font-size:9px;font-weight:800;color:#8a4a12;background:#fff1e2;border:1px solid #f3d3b3;border-radius:999px;padding:0 5px;line-height:1.55;white-space:nowrap}
+.cal-detail-db{margin-top:9px;padding-top:8px;border-top:1px dashed #d9cfbb}
+.cal-detail-db-h{font-size:11px;font-weight:900;color:#8a4a12}
+.cal-detail-db-list{display:flex;flex-direction:column;gap:5px;margin-top:5px}
+.cal-ddb{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;padding:6px 8px;border:1px solid #eadfce;border-radius:9px;background:#fffaf4;font-size:10.6px;font-weight:700;color:#4b4a42;line-height:1.4}
+.cal-ddb.issue{border-color:#e7a59c;background:#fff8f7}
+.cal-ddb b{font-size:11.2px;font-weight:900;color:var(--navy)}
+.cal-ddb .sr-btn{margin-left:auto;padding:3px 9px;font-size:10px}
 .sr-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid #d5dbe6;background:#fff;color:var(--navy);border-radius:999px;padding:4px 9px;font-size:10.8px;font-weight:800;text-decoration:none;white-space:nowrap;line-height:1.3}
 .sr-btn:hover{border-color:var(--accent);color:var(--accent-d)}
 .sr-btn.primary{background:#f37321;border-color:#f37321;color:#fff}
@@ -1130,6 +1173,8 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       <span class="fnote" id="filterNote"></span>
       <div class="tool-actions">
         <a class="sauna-open-btn" id="saunaOpenBtn" href="tcn-sauna-boiler.html" target="_blank" rel="noopener"><span aria-hidden="true">🔥</span> <span id="saunaOpenTx">Sauna boiler 기록</span></a>
+        <a class="db-open-btn" id="dbOpenBtn" href="tcn-db-inspection.html" target="_blank" rel="noopener"><span aria-hidden="true">📋</span> <span id="dbOpenTx">분전함 정기점검표</span></a>
+        <a class="analytics-open-btn" id="analyticsOpenBtn" href="pm-analytics.html" target="_blank" rel="noopener"><span aria-hidden="true">📊</span> <span id="analyticsOpenTx">점검 집계·검색</span></a>
         <button type="button" class="report-open-btn" id="reportOpenBtn"><span aria-hidden="true">📝</span> <span id="reportOpenTx">공용부 하자보수 리포트</span></button>
         <button type="button" class="reset-btn" id="resetBtn"></button>
       </div>
@@ -1459,7 +1504,22 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       saunaDel:'삭제',
       saunaDelConfirm:'{date} Sauna boiler 일일 점검 기록을 삭제할까요?\n\n삭제하면 되돌릴 수 없습니다.',
       saunaDelOk:'Sauna boiler 기록을 삭제했습니다.',
-      saunaDelFail:'Sauna boiler 기록을 삭제하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.'
+      saunaDelFail:'Sauna boiler 기록을 삭제하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.',
+      dbOpen:'분전함 정기점검표',
+      analyticsOpen:'점검 집계·검색',
+      dbSecTitle:'분전함 정기점검표 기록',
+      dbNoRec:'아직 저장된 분전함 정기점검표 기록이 없습니다.',
+      dbFilterAll:'전체', dbFilterMonthly:'월간', dbFilterQuarterly:'분기', dbFilterYearly:'연간', dbFilterAdhoc:'수시',
+      dbNew:'새 점검표 작성', dbOpenRec:'열기', dbDel:'삭제', mDbCount:'분전함',
+      dbDelConfirm:'{name} · {date} 분전함 정기점검표 기록을 삭제할까요?\n\n삭제하면 되돌릴 수 없습니다.',
+      dbDelOk:'분전함 정기점검표 기록을 삭제했습니다.',
+      dbDelFail:'분전함 정기점검표 기록을 삭제하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.',
+      dbNoRecordPeriod:'이번 주기({cycle}) 분전함 정기점검 기록이 없습니다.',
+      dbPeriodN:'이번 주기({cycle}) 분전함 정기점검 {n}건',
+      dbPeriodDaily:'분전함 정기점검은 월간·분기·연간 주기에 자동 포함됩니다.',
+      dbStatGood:'양호', dbStatCaution:'주의', dbStatAction:'조치 필요', dbStatUnchecked:'미점검',
+      calDbN:'분전함 {n}', calDbGood:'양호', calDbCaution:'주의', calDbAction:'조치 필요', calDbUnchecked:'미점검',
+      calDetailDb:'분전함 정기점검표'
     },
     en: {
       brandSub:'Bismayah Camp Integrated Maintenance Portal',
@@ -1593,7 +1653,22 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       saunaDel:'Delete',
       saunaDelConfirm:'Delete the Sauna boiler daily record for {date}?\n\nThis cannot be undone.',
       saunaDelOk:'Sauna boiler record deleted.',
-      saunaDelFail:'Could not delete the Sauna boiler record. Check the connection and try again.'
+      saunaDelFail:'Could not delete the Sauna boiler record. Check the connection and try again.',
+      dbOpen:'Distribution board checklist',
+      analyticsOpen:'Inspection analytics',
+      dbSecTitle:'Distribution board inspection records',
+      dbNoRec:'No distribution board inspection record saved yet.',
+      dbFilterAll:'All', dbFilterMonthly:'Monthly', dbFilterQuarterly:'Quarterly', dbFilterYearly:'Yearly', dbFilterAdhoc:'Ad-hoc',
+      dbNew:'New checklist', dbOpenRec:'Open', dbDel:'Delete', mDbCount:'DB',
+      dbDelConfirm:'Delete the distribution board inspection record {name} · {date}?\n\nThis cannot be undone.',
+      dbDelOk:'Distribution board inspection record deleted.',
+      dbDelFail:'Could not delete the distribution board inspection record. Check the connection and try again.',
+      dbNoRecordPeriod:'No distribution board inspection in this period ({cycle}).',
+      dbPeriodN:'Distribution board inspection in this period ({cycle}): {n}',
+      dbPeriodDaily:'Distribution board inspections are included automatically in the monthly / quarterly / yearly cycles.',
+      dbStatGood:'Good', dbStatCaution:'Caution', dbStatAction:'Action', dbStatUnchecked:'Unchecked',
+      calDbN:'DB {n}', calDbGood:'Good', calDbCaution:'Caution', calDbAction:'Action', calDbUnchecked:'Unchecked',
+      calDetailDb:'Distribution board inspections'
     }
   };
 
@@ -1638,6 +1713,8 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   var liveLoaded = false, liveError = '';
   var submissions = [], subLoaded = false, subError = false;
   var saunaDates = [], saunaLoaded = false;
+  var dbInspections = [], dbLoaded = false, dbFilter = 'all';
+  var DB_CYCLE_KEY = { '월 1회':'monthly', '분기 1회':'quarterly', '반기 1회':'yearly', '연 1회':'yearly', '수시':'adhoc' };
   var confirmed = {}, chain = {}, toastTimer = null, prevMeta = {};
   var LS_STATE_AT = 'bncp-pm-state-at-v1';
   var saved = {}, savedAt = {};
@@ -1961,6 +2038,104 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         toast(u.saunaDelFail, 'err');
       });
   }
+  /* ===== v11: 분전함 정기점검표 (PM_DbInspections) — 전기 파트 주기 자동 포함 ===== */
+  function dbCycleKey(cycle){ cycle = String(cycle || '').trim(); return DB_CYCLE_KEY[cycle] || (/^(monthly|quarterly|yearly|adhoc)$/.test(cycle) ? cycle : ''); }
+  function normDbRec(raw){
+    raw = raw || {};
+    var c = raw.counts || {};
+    return {
+      id: String(raw.id || ''), date: String(raw.date || ''), time: String(raw.time || ''),
+      zone: String(raw.zone || ''), panelNo: String(raw.panelNo || ''), inspector: String(raw.inspector || ''),
+      cycle: String(raw.cycle || ''), cycleKey: String(raw.cycleKey || dbCycleKey(raw.cycle || '')),
+      overall: String(raw.overall || ''), counts: (c && typeof c === 'object') ? c : {}, updatedAt: String(raw.updatedAt || '')
+    };
+  }
+  function loadDbInspections(){
+    if(!LIVE) return Promise.resolve();
+    return fetch(apiUrl({ action:'dbInspections', t: String(Date.now()) }), { method:'GET', redirect:'follow', cache:'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(!data || !data.ok) throw new Error('load failed');
+        dbInspections = (data.items || []).map(normDbRec).filter(function(x){ return x.id; });
+        dbLoaded = true;
+        if(repWorkspaceOpen()) return;
+        renderAll();
+      })
+      .catch(function(){});
+  }
+  function dbStatusOf(rec){
+    var ov = rec && rec.overall || '';
+    if(ov === '양호') return 'done';
+    if(ov === '조치 필요' || ov === '주의') return 'issue';
+    return 'doing';
+  }
+  function dbZoneMatch(recZone, zone){
+    if(!zone || zone === 'ALL') return true;
+    var rz = String(recZone || '').trim().toLowerCase(), z = String(zone || '').trim().toLowerCase();
+    if(!rz || !z) return false;
+    return rz === z || rz.indexOf(z) >= 0 || z.indexOf(rz) >= 0;
+  }
+  function dbInPeriod(cycleKey, rec){
+    if(cycleKey !== 'monthly' && cycleKey !== 'quarterly' && cycleKey !== 'yearly') return false;
+    var pk = periodDateKeyOf(cycleKey, rec && rec.date);
+    return !!pk && pk === periodKeyOf(cycleKey, new Date());
+  }
+  /* 전기 파트·주기별 현재 주기 분전함 점검 집계 (TCN 제출과 병행) */
+  function dbFor(cycleKey, zone){
+    if(cycleKey !== 'monthly' && cycleKey !== 'quarterly' && cycleKey !== 'yearly') return null;
+    var recs = dbInspections.filter(function(r){
+      if(r.cycleKey !== cycleKey) return false;
+      if(!dbZoneMatch(r.zone, zone || 'ALL')) return false;
+      return dbInPeriod(cycleKey, r);
+    });
+    if(!recs.length) return null;
+    var hasIssue = recs.some(function(r){ return r.overall === '조치 필요' || r.overall === '주의'; });
+    var latest = recs.reduce(function(a, b){ return String(b.date + b.updatedAt) >= String(a.date + a.updatedAt) ? b : a; }, recs[0]);
+    return { count: recs.length, records: recs, latest: latest, status: hasIssue ? 'issue' : 'done' };
+  }
+  function dbOvClass(ov){ return ov === '양호' ? 'ov-ok' : ov === '주의' ? 'ov-warn' : ov === '조치 필요' ? 'ov-bad' : 'ov-none'; }
+  function dbOvText(ov, u){ return ov === '양호' ? u.dbStatGood : ov === '주의' ? u.dbStatCaution : ov === '조치 필요' ? u.dbStatAction : u.dbStatUnchecked; }
+  function dbOverallChips(recs, u){
+    var n = { good: 0, caution: 0, action: 0, etc: 0 };
+    recs.forEach(function(r){ if(r.overall === '양호') n.good++; else if(r.overall === '주의') n.caution++; else if(r.overall === '조치 필요') n.action++; else n.etc++; });
+    var out = [];
+    if(n.good) out.push('<span class="db-sum-chip">' + esc(u.dbStatGood) + ' ' + n.good + '</span>');
+    if(n.caution) out.push('<span class="db-sum-chip">' + esc(u.dbStatCaution) + ' ' + n.caution + '</span>');
+    if(n.action) out.push('<span class="db-sum-chip">' + esc(u.dbStatAction) + ' ' + n.action + '</span>');
+    if(n.etc) out.push('<span class="db-sum-chip">' + esc(u.dbStatUnchecked) + ' ' + n.etc + '</span>');
+    return out.join('');
+  }
+  var deletingDb = {};
+  function deleteDbRec(id, btn){
+    if(!admin){ openGate(ui().lockPart); return; }
+    if(!id || deletingDb[id]) return;
+    var u = ui();
+    var r = dbInspections.filter(function(x){ return x.id === id; })[0] || null;
+    var msg = u.dbDelConfirm.replace('{name}', r ? (r.panelNo || '분전함') : '분전함').replace('{date}', r ? (r.date || '') : '');
+    if(!window.confirm(msg)) return;
+    if(!LIVE){ toast(u.dbDelFail, 'err'); return; }
+    deletingDb[id] = true;
+    if(btn){ btn.disabled = true; }
+    apiPost({ action:'deleteDbInspection', token: token, id: id })
+      .then(function(){
+        delete deletingDb[id];
+        dbInspections = dbInspections.filter(function(x){ return x.id !== id; });
+        renderAll();
+        toast(u.dbDelOk, 'ok');
+      })
+      .catch(function(err){
+        delete deletingDb[id];
+        if(err && err.code === 'UNAUTHORIZED'){
+          admin = false; token = '';
+          try { sessionStorage.removeItem(SS_TOK); } catch(e){}
+          if(modalPart || modalZone) closeModal();
+          renderAll(); toast(ui().unauthorized, 'err'); openLogin();
+          return;
+        }
+        if(btn){ btn.disabled = false; }
+        toast((err && err.code === 'NOT_FOUND') ? u.dbNoRec : u.dbDelFail, 'err');
+      });
+  }
   /* 파트·주기(+구역 필터)별 TCN 집계: NG 있음 → issue / 모두 완료 → done / 그 외 → doing */
   function tcnFor(part, cycle, zone){
     var recs = [];
@@ -1984,14 +2159,17 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     var latest = recs.reduce(function(a, b){ return String(b.at) >= String(a.at) ? b : a; }, recs[0]);
     return { count: recs.length, records: recs, latest: latest, status: hasIssue ? 'issue' : (allDone ? 'done' : 'doing') };
   }
-  /* 수동 관리자 상태 + TCN 제출 상태 병행 집계 (이상 우선, 진척도는 더 높은 쪽) */
+  /* 수동 관리자 상태 + TCN 제출 상태 + 전기 파트 분전함 정기점검 상태 병행 집계 (이상 우선, 진척도는 더 높은 쪽) */
   function effState(t){
     var base = baseState(t);
     var tc = tcnFor(t.part, t.cycle, state.zone);
-    if(!tc) return base;
-    if(base === 'issue' || tc.status === 'issue') return 'issue';
+    var dbr = (t.part === '전기') ? dbFor(t.cycle, state.zone) : null;
+    if(!tc && !dbr) return base;
+    var hasIssue = (tc && tc.status === 'issue') || (dbr && dbr.status === 'issue');
+    if(base === 'issue' || hasIssue) return 'issue';
     var rank = { todo:0, doing:1, done:2 };
-    var tb = tc.status === 'done' ? 'done' : 'doing';
+    var anyDoing = (tc && tc.status !== 'done') || (dbr && dbr.status !== 'done');
+    var tb = anyDoing ? 'doing' : 'done';
     return rank[tb] > rank[base] ? tb : base;
   }
 
@@ -2105,7 +2283,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         closeLogin(); renderAll();
         toast(u.loginOk, 'ok');
         loadLiveStatuses(); loadLiveSubmissions();
-        loadSaunaDates();
+        loadSaunaDates(); loadDbInspections();
         loadReports();
         if(!$('#repBackdrop').hidden){ refreshReportsFromServer(); }
       })
@@ -2196,6 +2374,10 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     if(rob){ $('#reportOpenTx').textContent = u.reportOpenTx; rob.setAttribute('aria-label', u.reportOpenTx); }
     var sob = $('#saunaOpenBtn');
     if(sob){ $('#saunaOpenTx').textContent = u.saunaOpen; sob.setAttribute('aria-label', u.saunaOpen); }
+    var dob = $('#dbOpenBtn');
+    if(dob){ $('#dbOpenTx').textContent = u.dbOpen; dob.setAttribute('aria-label', u.dbOpen); }
+    var anb = $('#analyticsOpenBtn');
+    if(anb){ $('#analyticsOpenTx').textContent = u.analyticsOpen; anb.setAttribute('aria-label', u.analyticsOpen); }
     $('#partLabel').innerHTML = '<svg class="ic"><use href="#ic-filter"/></svg>' + esc(u.part);
     $('#filterNote').innerHTML = '<b>' + esc(filterNoteText()) + '</b>';
     $('#resetBtn').innerHTML = '<svg class="ic"><use href="#ic-refresh"/></svg>' + esc(u.reset);
@@ -2479,16 +2661,37 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       return '<button type="button" class="m-ctab' + (ccy.key === cy.key ? ' on' : '') + '" data-mcy="' + ccy.key + '">' + esc(T(ccy.label)) + '</button>';
     }).join('');
 
+    var dbAll = [], dbCur = [];
+    if(p.key === '전기'){
+      dbAll = dbInspections.filter(function(r){ return dbZoneMatch(r.zone, state.zone); });
+      dbCur = dbAll.filter(function(r){ return r.cycleKey === cy.key && dbInPeriod(cy.key, r); });
+    }
+    var dbCyParam = cy.key === 'monthly' ? 'monthly' : cy.key === 'yearly' ? 'yearly' : 'quarterly';
     var badges = '<div class="m-badges">'
       + '<span class="mb todo">' + esc(u.todo) + ' <b>' + a.todo + '</b></span>'
       + '<span class="mb doing">' + esc(u.doing) + ' <b>' + a.doing + '</b></span>'
       + '<span class="mb done">' + esc(u.done) + ' <b>' + a.done + '</b></span>'
       + '<span class="mb issue">' + esc(u.issue) + ' <b>' + a.issue + '</b></span>'
       + '<span class="mb tcn">' + esc(u.kpiSubm) + ' <b>' + subs.length + '</b></span>'
+      + (p.key === '전기' ? '<span class="mb db">' + esc(u.mDbCount) + ' <b>' + dbAll.length + '</b></span>' : '')
       + '</div>';
 
     var addHref = 'tcn-pm-input.html?part=' + encodeURIComponent(p.key) + '&cycle=' + encodeURIComponent(cy.key) + (state.zone !== 'ALL' ? '&zone=' + encodeURIComponent(state.zone) : '');
     var saunaHeadBtn = (p.key === '보일러') ? '<a class="m-tcn-add sauna-btn" id="saunaHeadLink" href="tcn-sauna-boiler.html" target="_blank" rel="noopener">🔥 Sauna boiler</a>' : '';
+    var dbHeadBtn = (p.key === '전기') ? '<a class="m-tcn-add db-btn" id="dbHeadLink" href="tcn-db-inspection.html?cycle=' + encodeURIComponent(dbCyParam) + '" target="_blank" rel="noopener">📋 ' + esc(u.dbOpen) + '</a>' : '';
+    var dbCycleSum = '';
+    if(p.key === '전기'){
+      var dbLink = '<a href="tcn-db-inspection.html?cycle=' + encodeURIComponent(dbCyParam) + '" target="_blank" rel="noopener">' + esc(u.dbNew) + '</a>';
+      if(cy.key === 'daily'){
+        dbCycleSum = '<div class="db-cycle-sum" id="dbCycleSum">📋 ' + esc(u.dbPeriodDaily) + dbLink + '</div>';
+      } else if(dbCur.length){
+        var dbIssue = dbCur.some(function(r){ return r.overall === '조치 필요' || r.overall === '주의'; });
+        dbCycleSum = '<div class="db-cycle-sum ' + (dbIssue ? 'has issue' : 'has') + '" id="dbCycleSum">📋 ' + esc(u.dbPeriodN.replace('{cycle}', T(cy.label)).replace('{n}', dbCur.length))
+          + '<div class="db-sum-chips">' + dbOverallChips(dbCur, u) + '</div>' + dbLink + '</div>';
+      } else {
+        dbCycleSum = '<div class="db-cycle-sum" id="dbCycleSum">📋 ' + esc(u.dbNoRecordPeriod.replace('{cycle}', T(cy.label))) + dbLink + '</div>';
+      }
+    }
     var head = '<div class="m-head"><span class="picon"><svg class="ic"><use href="#' + p.icon + '"/></svg></span>'
       + '<div class="m-head-tt"><div class="m-title" id="modalTitle">' + esc(partName(p)) + '</div>'
       + '<div class="m-sub">' + esc((state.lang === 'en' ? p.key : p.en) + ' · ' + T(p.owner)) + ' · <b class="m-cycle-name">' + esc(T(cy.label)) + '</b></div></div>'
@@ -2496,8 +2699,9 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       + '<button type="button" class="m-rep-btn" data-rep-open="' + esc(p.key) + '">📝 ' + esc(u.mRepBtn) + '</button>'
       + '<a class="m-tcn-add" id="tcnAddLink" href="' + esc(addHref) + '" target="_blank" rel="noopener">' + esc(u.mTcnAdd) + '</a>'
       + saunaHeadBtn
+      + dbHeadBtn
       + '</div></div>'
-      + badges + '<div class="m-cyc-tabs" role="tablist">' + tabs + '</div>';
+      + badges + '<div class="m-cyc-tabs" role="tablist">' + tabs + '</div>' + dbCycleSum;
 
     /* ----- 이번 주기 점검 항목 상태 (관리자 클릭으로 상태 변경) ----- */
     var taskHtml = cyList.length ? cyList.map(function(t){
@@ -2590,6 +2794,40 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         + '<div class="sauna-list" id="saunaList">' + sHtml + '</div>';
     }
 
+    /* ----- v11: 분전함 정기점검표 기록 (전기 파트) — 주기 필터 · 열기 · 삭제 · 새 점검표 ----- */
+    var dbSection = '';
+    if(p.key === '전기'){
+      var dbFilters = [['all', u.dbFilterAll], ['monthly', u.dbFilterMonthly], ['quarterly', u.dbFilterQuarterly], ['yearly', u.dbFilterYearly], ['adhoc', u.dbFilterAdhoc]];
+      var dbList = dbAll.filter(function(r){ return dbFilter === 'all' || r.cycleKey === dbFilter; }).slice().sort(function(x, y){
+        var cmp = String(y.date || '').localeCompare(String(x.date || ''));
+        return cmp || String(y.updatedAt || '').localeCompare(String(x.updatedAt || ''));
+      });
+      var dbHtm = dbList.length ? dbList.map(function(r){
+        var c = r.counts || {};
+        var action = Number(c.action || 0) + Number(c.defect || 0);
+        var issue = (r.overall === '조치 필요' || r.overall === '주의');
+        var href = 'tcn-db-inspection.html?id=' + encodeURIComponent(r.id);
+        return '<div class="db-rec' + (issue ? ' has-issue' : '') + '">'
+          + '<b>' + esc(r.date || '—') + '</b>'
+          + '<span class="dbr-panel">' + esc(r.panelNo || '분전함 —') + '</span>'
+          + (r.zone ? '<span class="dbr-zone">' + esc(r.zone) + '</span>' : '')
+          + '<span class="dbr-cy">' + esc(r.cycle || '—') + '</span>'
+          + '<span class="ovp ' + dbOvClass(r.overall) + '">' + esc(r.overall || '미점검') + '</span>'
+          + '<span class="dbr-act">'
+          + '<a class="sr-btn" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(u.dbOpenRec) + '</a>'
+          + '<button type="button" class="sr-del" data-db-del="' + esc(r.id) + '">' + esc(u.dbDel) + '</button>'
+          + '</span>'
+          + '<span class="dbr-sub">' + esc((r.inspector || '—') + ' · ' + u.dbStatGood + ' ' + Number(c.good || 0) + ' · ' + u.dbStatCaution + ' ' + Number(c.caution || 0) + ' · ' + u.dbStatAction + ' ' + action + ' · ' + u.dbStatUnchecked + ' ' + Number(c.unchecked || 0)) + '</span>'
+          + '</div>';
+      }).join('') : '<p class="m-empty">' + esc(u.dbNoRec) + '</p>';
+      dbSection = '<div class="m-sec-t"><span aria-hidden="true">📋</span> ' + esc(u.dbSecTitle) + ' (' + dbAll.length + ')</div>'
+        + '<div class="db-filters" id="dbFilters">'
+        + dbFilters.map(function(f){ return '<button type="button" class="db-fchip' + (dbFilter === f[0] ? ' on' : '') + '" data-dbf="' + f[0] + '">' + esc(f[1]) + '</button>'; }).join('')
+        + '<a class="m-tcn-add db-new" id="dbNewLink" href="tcn-db-inspection.html?cycle=' + encodeURIComponent(dbCyParam) + '" target="_blank" rel="noopener">+ ' + esc(u.dbNew) + '</a>'
+        + '</div>'
+        + '<div class="db-list" id="dbList">' + dbHtm + '</div>';
+    }
+
     /* ----- 기존 파트 개요·통계·전체 항목·근거 자료 (기본 접힘) ----- */
     var partTasks = D.tasks.filter(function(t){ return t.part === p.key && zoneVisibleForTask(t); });
     var cyclesHtml = D.cycles.map(function(ccy){
@@ -2627,7 +2865,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       + '<ul class="m-src">' + srcHtml + '</ul>'
       + '</div></details>';
 
-    $('#modalContent').innerHTML = head + taskSection + chkSection + subSection + saunaSection + infoFold;
+    $('#modalContent').innerHTML = head + taskSection + chkSection + subSection + saunaSection + dbSection + infoFold;
     setupFold($('#modalInfoFold'));
   }
 
@@ -2693,6 +2931,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     syncBodyLock();
     var m = $('#modalClose'); if(m) m.focus();
     if(key === '보일러' && LIVE && !saunaLoaded) loadSaunaDates();
+    if(key === '전기' && LIVE && !dbLoaded) loadDbInspections();
   }
   function openZoneModal(z){
     if(isHiddenZone(z) || allZones().indexOf(z) < 0) return;
@@ -4084,31 +4323,69 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     var t = calToday().split('-'); var ty = parseInt(t[0], 10), tm = parseInt(t[1], 10);
     var cur = (y === ty && m === tm);
     var subs = monthSubs(y, m, cyKey);
+    var dbrs = dbRecordsInMonth(y, m, cyKey);
+    var dbIssue = dbrs.some(function(r){ return r.overall === '조치 필요' || r.overall === '주의'; });
     if(cur){
       var a = agg(cycleScopeTasks(cyKey));
-      return { status: a.status, pct: a.pct, done: a.done, total: a.total, subs: subs.length, src: 'current' };
+      return { status: dbIssue ? 'issue' : a.status, pct: a.pct, done: a.done, total: a.total, subs: subs.length, db: dbrs.length, src: 'current' };
     }
-    if(subs.length){
-      var st = subsStatus(subs);
-      var dn = subs.filter(function(s){ return s.status === 'done'; }).length;
-      return { status: st, pct: Math.round(dn / subs.length * 100), done: dn, total: subs.length, subs: subs.length, src: 'tcn' };
+    if(subs.length || dbrs.length){
+      var sto = subs.map(function(s){ return statusOfSub(s); }).concat(dbrs.map(function(r){ return dbStatusOf(r); }));
+      var hasIssue = sto.some(function(x){ return x === 'issue'; });
+      var dn = sto.filter(function(x){ return x === 'done'; }).length;
+      var st = hasIssue ? 'issue' : (dn === sto.length ? 'done' : 'doing');
+      return { status: st, pct: Math.round(dn / sto.length * 100), done: dn, total: sto.length, subs: subs.length, db: dbrs.length, src: 'tcn' };
     }
     var future = (y > ty) || (y === ty && m > tm);
-    return { status: future ? 'todo' : 'none', pct: 0, done: 0, total: agg(cycleScopeTasks(cyKey)).total, subs: 0, src: 'none' };
+    return { status: future ? 'todo' : 'none', pct: 0, done: 0, total: agg(cycleScopeTasks(cyKey)).total, subs: 0, db: 0, src: 'none' };
   }
   function yearSummary(y){
     var t = calToday().split('-'); var ty = parseInt(t[0], 10);
     var subs = scopedSubmissions().filter(function(s){ return s.cycle === 'yearly' && String(s.date || '').slice(0, 4) === String(y); });
+    var dbrs = dbRecordsInMonth(y, 1, 'yearly');
+    var dbIssue = dbrs.some(function(r){ return r.overall === '조치 필요' || r.overall === '주의'; });
     if(y === ty){
       var a = agg(cycleScopeTasks('yearly'));
-      return { status: a.status, pct: a.pct, done: a.done, total: a.total, subs: subs.length };
+      return { status: dbIssue ? 'issue' : a.status, pct: a.pct, done: a.done, total: a.total, subs: subs.length, db: dbrs.length };
     }
-    if(subs.length){
-      var st = subsStatus(subs);
-      var dn = subs.filter(function(s){ return s.status === 'done'; }).length;
-      return { status: st, pct: Math.round(dn / subs.length * 100), done: dn, total: subs.length, subs: subs.length };
+    if(subs.length || dbrs.length){
+      var sto = subs.map(function(s){ return statusOfSub(s); }).concat(dbrs.map(function(r){ return dbStatusOf(r); }));
+      var hasIssue = sto.some(function(x){ return x === 'issue'; });
+      var dn = sto.filter(function(x){ return x === 'done'; }).length;
+      var st = hasIssue ? 'issue' : (dn === sto.length ? 'done' : 'doing');
+      return { status: st, pct: Math.round(dn / sto.length * 100), done: dn, total: sto.length, subs: subs.length, db: dbrs.length };
     }
-    return { status: y > ty ? 'todo' : 'none', pct: 0, done: 0, total: agg(cycleScopeTasks('yearly')).total, subs: 0 };
+    return { status: y > ty ? 'todo' : 'none', pct: 0, done: 0, total: agg(cycleScopeTasks('yearly')).total, subs: 0, db: 0 };
+  }
+  /* ===== v11: PM_DbInspections — 달력 반영 (월간/분기/연간 + 날짜별 마커) ===== */
+  function dbRecordsInMonth(y, m, cyKey){
+    if(!dbInspections.length) return [];
+    var k = ymKey(y, m);
+    if(cyKey === 'monthly') return dbInspections.filter(function(r){ return r.cycleKey === 'monthly' && String(r.date || '').slice(0, 7) === k; });
+    if(cyKey === 'quarterly'){
+      var qk = y + '-Q' + (Math.floor((m - 1) / 3) + 1);
+      return dbInspections.filter(function(r){ return r.cycleKey === 'quarterly' && periodDateKeyOf('quarterly', r.date) === qk; });
+    }
+    if(cyKey === 'yearly') return dbInspections.filter(function(r){ return r.cycleKey === 'yearly' && String(r.date || '').slice(0, 4) === String(y); });
+    return [];
+  }
+  function dbRecordsOnDate(dstr){ return dbInspections.filter(function(r){ return r.date === dstr; }); }
+  function dbMonthCardCount(y, m){
+    if(!dbInspections.length) return 0;
+    var k = ymKey(y, m);
+    var n = dbInspections.filter(function(r){ return r.cycleKey === 'monthly' && String(r.date || '').slice(0, 7) === k; }).length;
+    if([3, 6, 9, 12].indexOf(m) >= 0){
+      var qk = y + '-Q' + Math.floor(m / 3);
+      n += dbInspections.filter(function(r){ return r.cycleKey === 'quarterly' && periodDateKeyOf('quarterly', r.date) === qk; }).length;
+    }
+    return n;
+  }
+  function dbSumExtra(recs, u){
+    if(!recs || !recs.length) return '';
+    var n = { good: 0, caution: 0, action: 0, etc: 0 };
+    recs.forEach(function(r){ if(r.overall === '양호') n.good++; else if(r.overall === '주의') n.caution++; else if(r.overall === '조치 필요') n.action++; else n.etc++; });
+    var t = '📋 ' + u.calDbN.replace('{n}', recs.length) + ' · ' + u.calDbGood + ' ' + n.good + ' · ' + u.calDbCaution + ' ' + n.caution + ' · ' + u.calDbAction + ' ' + n.action + (n.etc ? ' · ' + u.calDbUnchecked + ' ' + n.etc : '');
+    return '<div class="cal-sum-db">' + esc(t) + '</div>';
   }
   function nextQuarterMonth(m){
     var qm = [3, 6, 9, 12];
@@ -4140,13 +4417,16 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     var pp = d.split('-');
     var dow = new Date(Date.UTC(parseInt(pp[0], 10), parseInt(pp[1], 10) - 1, parseInt(pp[2], 10))).getUTCDay();
     var subs = scopedSubmissions().filter(function(s){ return s.date === d; }).slice().sort(function(x, y){ return String(y.at).localeCompare(String(x.at)); });
+    var dbs = dbRecordsOnDate(d).slice().sort(function(x, y){ return String(y.updatedAt || '').localeCompare(String(x.updatedAt || '')); });
     var dailySubs = subs.filter(function(s){ return s.cycle === 'daily'; });
     var st = dailyCellStatus(d, dailySubs);
     var today = calToday();
-    var html = '<div class="cal-detail' + (subs.length ? '' : ' empty') + '" id="calDetail">';
+    var html = '<div class="cal-detail' + ((subs.length || dbs.length) ? '' : ' empty') + '" id="calDetail">';
     html += '<div class="cal-detail-h"><b>' + esc(u.calDetailTitle.replace('{d}', d).replace('{w}', u.calWeek[dow])) + '</b>'
       + '<span class="cal-st-badge ' + st + '">' + calGlyph(st) + ' ' + esc(calStatusLabel(st, false)) + '</span>'
-      + '<span class="cal-detail-tcn">' + esc(u.calDetailTcn.replace('{n}', subs.length)) + '</span></div>';
+      + '<span class="cal-detail-tcn">' + esc(u.calDetailTcn.replace('{n}', subs.length)) + '</span>'
+      + (dbs.length ? '<span class="cal-detail-tcn" style="color:#8a4a12">📋 ' + esc(u.calDbN.replace('{n}', dbs.length)) + '</span>' : '')
+      + '</div>';
     if(d === today){
       var da = todayDailyAgg();
       html += '<p class="cal-detail-now">' + esc(u.calDetailNow.replace('{d}', da.done).replace('{u}', da.doing).replace('{t}', da.todo).replace('{i}', da.issue)) + '</p>';
@@ -4166,8 +4446,19 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
           + (s.remarks ? '<span class="cal-dsub-rem">' + esc(s.remarks) + '</span>' : '')
           + '</div>';
       }).join('') + '</div>';
-    } else {
+    } else if(!dbs.length) {
       html += '<p class="cal-detail-empty">' + esc(u.calDetailNoSub) + '</p>';
+    }
+    if(dbs.length){
+      html += '<div class="cal-detail-db"><div class="cal-detail-db-h">📋 ' + esc(u.calDetailDb) + ' (' + dbs.length + ')</div><div class="cal-detail-db-list">' + dbs.map(function(r){
+        var issue = (r.overall === '조치 필요' || r.overall === '주의');
+        return '<div class="cal-ddb' + (issue ? ' issue' : '') + '">'
+          + '<span class="ovp ' + dbOvClass(r.overall) + '">' + esc(r.overall || '미점검') + '</span>'
+          + '<b>' + esc(r.panelNo || '분전함 —') + '</b>'
+          + '<span>' + esc((r.cycle || '') + (r.zone ? ' · ' + r.zone : '') + (r.inspector ? ' · ' + r.inspector : '')) + '</span>'
+          + '<a class="sr-btn" href="tcn-db-inspection.html?id=' + encodeURIComponent(r.id) + '" target="_blank" rel="noopener">' + esc(u.dbOpenRec) + '</a>'
+          + '</div>';
+      }).join('') + '</div></div>';
     }
     html += '</div>';
     return html;
@@ -4204,20 +4495,20 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     else if(y > ty || (y === ty && m > tm)) deadline = u.calPeriodUpcoming;
     else deadline = u.calPeriodEnded;
     var monSub = u.calPeriod.replace('{from}', from).replace('{to}', to) + ' · ' + deadline;
-    var monCard = calSumCard('monthly', u.calMonthly, monSub, mon);
+    var monCard = calSumCard('monthly', u.calMonthly, monSub, mon, dbSumExtra(dbRecordsInMonth(y, m, 'monthly'), u));
 
     var isQM = [3, 6, 9, 12].indexOf(m) >= 0;
     var qCard;
     if(isQM){
       var qn = Math.floor(m / 3);
-      qCard = calSumCard('quarterly', u.calQuarterly, u.calQuarterMonth.replace('{q}', qn), monthCycleSummary(y, m, 'quarterly'), '');
+      qCard = calSumCard('quarterly', u.calQuarterly, u.calQuarterMonth.replace('{q}', qn), monthCycleSummary(y, m, 'quarterly'), dbSumExtra(dbRecordsInMonth(y, m, 'quarterly'), u));
     } else {
       var nq = nextQuarterMonth(m);
       qCard = calSumCard('quarterly locked', u.calQuarterly, u.calQuarterNot + ' · ' + u.calQuarterNext.replace('{m}', nq).replace('{q}', Math.floor(nq / 3)), null, '');
     }
     var yr = yearSummary(y);
     var yrSub = u.calYearLabel.replace('{y}', y) + ' · ' + (m === 12 ? u.calYearNote : u.calYearNote2);
-    var yrCard = calSumCard('yearly', u.calYearly, yrSub, yr);
+    var yrCard = calSumCard('yearly', u.calYearly, yrSub, yr, dbSumExtra(dbRecordsInMonth(y, 1, 'yearly'), u));
 
     var wk = u.calWeek;
     var gh = '<div class="cal-grid" role="grid">';
@@ -4226,6 +4517,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     for(var day = 1; day <= dim; day++){
       var dstr = y + '-' + pad2(m) + '-' + pad2(day);
       var dsubs = dailySubs.filter(function(s){ return s.date === dstr; });
+      var dbDay = dbRecordsOnDate(dstr);
       var cst = dailyCellStatus(dstr, dsubs);
       var dow = (firstDow + day - 1) % 7;
       var cls = 'cal-cell st-' + cst + (dstr === today ? ' today' : '') + (calSelDate === dstr ? ' sel' : '') + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '');
@@ -4233,6 +4525,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         + '<span class="cal-cell-top"><span class="cal-dnum">' + day + '</span>' + (dstr === today ? '<span class="cal-today-tag">' + esc(u.calTodayTag) + '</span>' : '') + '</span>'
         + '<span class="cal-st"><i class="cal-glyph">' + calGlyph(cst) + '</i><span class="cal-st-tx">' + esc(calStatusLabel(cst, false)) + '</span></span>'
         + (dsubs.length ? '<span class="cal-tcn">' + esc(u.calTcnN.replace('{n}', dsubs.length)) + '</span>' : '')
+        + (dbDay.length ? '<span class="cal-db-chip">' + esc('📋 ' + u.calDbN.replace('{n}', dbDay.length)) + '</span>' : '')
         + '</button>';
     }
     gh += '</div>';
@@ -4245,6 +4538,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     var yr = yearSummary(y);
     var cards = '';
     var monDone = 0, qDone = 0;
+    var yearlyDbN = dbRecordsInMonth(y, 1, 'yearly').length;
     var monNamesEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     for(var m = 1; m <= 12; m++){
       var mon = monthCycleSummary(y, m, 'monthly');
@@ -4254,27 +4548,31 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       var qs = isQM ? monthCycleSummary(y, m, 'quarterly') : null;
       if(qs && qs.status === 'done') qDone++;
       var tcnN = monthSubs(y, m, null).length;
+      var dbMonthN = dbMonthCardCount(y, m);
       var isCur = (y === ty && m === tm);
       var mLabel = state.lang === 'en' ? monNamesEn[m - 1] : (m + '월');
       var monPctW = (mon.status === 'none' || mon.status === 'todo') ? 0 : mon.pct;
       var yrPctW = (yr.status === 'none' || yr.status === 'todo') ? 0 : yr.pct;
       var qRow;
       if(isQM){
+        var qDbN = dbRecordsInMonth(y, m, 'quarterly').length;
         qRow = '<div class="cal-ym-row qrt"><span class="cal-ym-lb">' + esc(u.calYearCardQuarter) + '</span>'
           + '<span class="cal-ym-q">Q' + qn + ' · ' + esc(mLabel) + '</span>'
-          + '<span class="cal-st-badge ' + qs.status + '">' + calGlyph(qs.status) + ' ' + esc(calStatusLabel(qs.status, true)) + (qs.status !== 'none' && qs.status !== 'todo' ? ' ' + qs.pct + '%' : '') + '</span></div>';
+          + '<span class="cal-st-badge ' + qs.status + '">' + calGlyph(qs.status) + ' ' + esc(calStatusLabel(qs.status, true)) + (qs.status !== 'none' && qs.status !== 'todo' ? ' ' + qs.pct + '%' : '') + '</span>'
+          + (qDbN ? '<span class="cal-ym-db">' + esc('📋 ' + u.calDbN.replace('{n}', qDbN)) + '</span>' : '') + '</div>';
       } else {
         qRow = '<div class="cal-ym-row qrt none"><span class="cal-ym-lb">' + esc(u.calYearCardQuarter) + '</span><span class="cal-ym-na">—</span></div>';
       }
       cards += '<button type="button" class="cal-ym' + (isCur ? ' cur' : '') + '" data-cal-month="' + m + '">'
-        + '<div class="cal-ym-h"><b>' + esc(mLabel) + '</b>' + (isCur ? '<span class="cal-ym-now">' + esc(u.calTodayTag) + '</span>' : '') + (tcnN ? '<span class="cal-ym-tcn">' + esc(u.calTcnN.replace('{n}', tcnN)) + '</span>' : '') + '</div>'
+        + '<div class="cal-ym-h"><b>' + esc(mLabel) + '</b>' + (isCur ? '<span class="cal-ym-now">' + esc(u.calTodayTag) + '</span>' : '') + (tcnN ? '<span class="cal-ym-tcn">' + esc(u.calTcnN.replace('{n}', tcnN)) + '</span>' : '') + (dbMonthN ? '<span class="cal-ym-db">' + esc('📋 ' + u.calDbN.replace('{n}', dbMonthN)) + '</span>' : '') + '</div>'
         + '<div class="cal-ym-row mon"><span class="cal-ym-lb">' + esc(u.calYearCardMonth) + '</span>'
         +   '<span class="cal-st-badge ' + mon.status + '">' + calGlyph(mon.status) + ' ' + esc(calStatusLabel(mon.status, true)) + (mon.status !== 'none' && mon.status !== 'todo' ? ' ' + mon.pct + '%' : '') + '</span>'
         +   '<span class="cal-ym-bar"><i style="width:' + monPctW + '%"></i></span></div>'
         + qRow
         + '<div class="cal-ym-row yr"><span class="cal-ym-lb">' + esc(u.calYearCardYear) + '</span>'
         +   '<span class="cal-st-badge ' + yr.status + '">' + calGlyph(yr.status) + ' ' + esc(calStatusLabel(yr.status, true)) + (yr.status !== 'none' && yr.status !== 'todo' ? ' ' + yr.pct + '%' : '') + '</span>'
-        +   '<span class="cal-ym-bar"><i style="width:' + yrPctW + '%"></i></span></div>'
+        +   '<span class="cal-ym-bar"><i style="width:' + yrPctW + '%"></i></span>'
+        +   (yearlyDbN ? '<span class="cal-ym-db">' + esc('📋 ' + u.calDbN.replace('{n}', yearlyDbN)) + '</span>' : '') + '</div>'
         + '<div class="cal-ym-foot">' + esc(m === 12 ? u.calYearNote : '') + '</div>'
         + '</button>';
     }
@@ -4330,6 +4628,10 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     openModal(b.getAttribute('data-part'), 'daily');
   });
   $('#modalContent').addEventListener('click', function(e){
+    var dbf = e.target.closest('[data-dbf]');
+    if(dbf){ e.preventDefault(); dbFilter = dbf.getAttribute('data-dbf'); if(modalPart === '전기') renderModal('전기'); return; }
+    var dbdel = e.target.closest('[data-db-del]');
+    if(dbdel){ e.preventDefault(); deleteDbRec(dbdel.getAttribute('data-db-del'), dbdel); return; }
     var sdl = e.target.closest('[data-sauna-del]');
     if(sdl){ e.preventDefault(); deleteSaunaRec(sdl.getAttribute('data-sauna-del'), sdl); return; }
     var sdb = e.target.closest('[data-sub-del]');
@@ -4622,9 +4924,10 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     loadLiveStatuses();
     loadLiveSubmissions();
     loadSaunaDates();
-    setInterval(function(){ if(!document.hidden){ loadLiveStatuses(); loadLiveSubmissions(); loadSaunaDates(); } }, 30000);
-    window.addEventListener('focus', function(){ loadLiveStatuses(); loadLiveSubmissions(); loadSaunaDates(); });
-    document.addEventListener('visibilitychange', function(){ if(!document.hidden){ loadLiveStatuses(); loadLiveSubmissions(); loadSaunaDates(); } });
+    loadDbInspections();
+    setInterval(function(){ if(!document.hidden){ loadLiveStatuses(); loadLiveSubmissions(); loadSaunaDates(); loadDbInspections(); } }, 30000);
+    window.addEventListener('focus', function(){ loadLiveStatuses(); loadLiveSubmissions(); loadSaunaDates(); loadDbInspections(); });
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden){ loadLiveStatuses(); loadLiveSubmissions(); loadSaunaDates(); loadDbInspections(); } });
   }
   if(window.visualViewport){
     window.visualViewport.addEventListener('resize', syncRepViewport);

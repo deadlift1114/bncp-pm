@@ -1083,6 +1083,55 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   .today-chip{width:100%}
   .today-chip .tc-tx{flex:1}
 }
+
+/* ===== v12: 정밀 점검 · 리포트 센터 (관리자 전용 통합 진입) ===== */
+.tool-actions [hidden]{display:none !important}
+.tool-actions .sauna-open-btn,.tool-actions .db-open-btn,.tool-actions .analytics-open-btn,.tool-actions .report-open-btn{display:none !important}
+.special-center-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #0d2545;background:linear-gradient(120deg,#173a66 0%,#0f2a4d 100%);color:#fff;border-radius:999px;padding:5px 14px;font-size:11.5px;font-weight:800;white-space:nowrap;line-height:1.3;transition:background .15s;flex:none;box-shadow:0 3px 10px rgba(18,49,90,.24)}
+.special-center-btn:hover{background:linear-gradient(120deg,#1f4d85 0%,#15396a 100%)}
+.special-center-btn[hidden]{display:none !important}
+.special-center-modal{max-width:920px;padding:24px 26px 22px}
+.sc-picon{background:#eef3fb;border-color:#d8e2f0;font-size:20px}
+.sc-tabs{display:flex;gap:6px;margin-top:13px;padding:2px 1px 5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scroll-snap-type:x proximity}
+.sc-tab{flex:none;border:1px solid #d8ccb4;background:#fffdf8;color:#5c574a;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:800;white-space:nowrap;line-height:1.3;scroll-snap-align:start;transition:all .15s}
+.sc-tab:hover{border-color:var(--accent);color:var(--accent-d)}
+.sc-tab.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 3px 8px rgba(18,49,90,.2)}
+.sc-panel{margin-top:11px;min-height:80px}
+.sc-summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid #ead9bd;background:#fffaf0;border-radius:12px;padding:8px 11px;margin-bottom:10px}
+.sc-sum-b{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:900;color:#8a5a16;letter-spacing:.1px;margin-right:2px}
+.sc-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#4b5566;background:#fff;border:1px solid #e0d5bf;border-radius:999px;padding:3px 10px;white-space:nowrap;line-height:1.35}
+.sc-chip b{color:var(--navy);font-weight:900}
+.sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.sc-card{display:flex;flex-direction:column;gap:8px;border:1px solid #e2d6bd;background:#fffdf7;border-radius:14px;padding:13px 14px;min-width:0;box-shadow:0 3px 10px rgba(60,45,15,.05)}
+.sc-card.sc-card-report{border-color:#e7c9a6;background:#fffaf3}
+.sc-card.sc-slot{border-style:dashed;border-color:#d5c8ae;background:#fbf8f1;justify-content:center}
+.sc-card-h{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.sc-ic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:#f1f5fb;border:1px solid #dbe4f1}
+.sc-ic.o{background:#fff3e6;border-color:#f3d2b1}
+.sc-ic.p{background:#f3eefb;border-color:#dfd2f2}
+.sc-card-tt{min-width:0;flex:1}
+.sc-card-tt b{display:block;font-size:13.5px;font-weight:900;color:var(--navy);letter-spacing:-.2px;line-height:1.3;overflow-wrap:anywhere}
+.sc-card-tt small{display:block;font-size:11px;font-weight:600;color:#7b7566;margin-top:2px;line-height:1.4;overflow-wrap:anywhere}
+.sc-chips{display:flex;flex-wrap:wrap;gap:5px}
+.sc-card-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:2px}
+.sc-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #d8ccb4;background:#fffdf8;color:#4a4940;border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:800;white-space:nowrap;line-height:1.3;text-decoration:none;transition:all .15s}
+.sc-btn:hover{border-color:var(--accent);color:var(--accent-d)}
+.sc-btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.sc-btn.primary:hover{background:#1b477c;color:#fff}
+.sc-btn.orange{background:#f37321;border-color:#f37321;color:#fff}
+.sc-btn.orange:hover{background:#cf5c10;color:#fff}
+.sc-slot-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sc-slot-badge{font-size:10px;font-weight:900;color:#8a7f68;background:#f3ede0;border:1px solid #e0d5bf;border-radius:999px;padding:1px 8px;white-space:nowrap}
+@media (max-width:760px){
+  .special-center-modal{padding:18px 13px 16px;border-radius:16px}
+  .sc-tabs{margin-left:-3px;margin-right:-3px;padding:2px 3px 5px}
+  .sc-tab{padding:5px 11px;font-size:11.5px}
+  .sc-grid{grid-template-columns:1fr;gap:8px}
+  .sc-card{padding:11px 11px;gap:7px}
+  .sc-summary{padding:7px 8px;gap:5px;margin-bottom:8px}
+  .sc-chip{font-size:10.5px;padding:2px 8px}
+  .sc-btn{padding:5px 11px;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -1172,10 +1221,11 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     <div class="frow frow-tools">
       <span class="fnote" id="filterNote"></span>
       <div class="tool-actions">
-        <a class="sauna-open-btn" id="saunaOpenBtn" href="tcn-sauna-boiler.html" target="_blank" rel="noopener"><span aria-hidden="true">🔥</span> <span id="saunaOpenTx">Sauna boiler 기록</span></a>
-        <a class="db-open-btn" id="dbOpenBtn" href="tcn-db-inspection.html" target="_blank" rel="noopener"><span aria-hidden="true">📋</span> <span id="dbOpenTx">분전함 정기점검표</span></a>
-        <a class="analytics-open-btn" id="analyticsOpenBtn" href="pm-analytics.html" target="_blank" rel="noopener"><span aria-hidden="true">📊</span> <span id="analyticsOpenTx">점검 집계·검색</span></a>
-        <button type="button" class="report-open-btn" id="reportOpenBtn"><span aria-hidden="true">📝</span> <span id="reportOpenTx">공용부 하자보수 리포트</span></button>
+        <button type="button" class="special-center-btn" id="specialCenterBtn" hidden><span aria-hidden="true">🗂️</span> <span id="specialCenterBtnTx">정밀 점검 · 리포트 센터</span></button>
+        <a class="sauna-open-btn" id="saunaOpenBtn" hidden href="tcn-sauna-boiler.html" target="_blank" rel="noopener"><span aria-hidden="true">🔥</span> <span id="saunaOpenTx">Sauna boiler 기록</span></a>
+        <a class="db-open-btn" id="dbOpenBtn" hidden href="tcn-db-inspection.html" target="_blank" rel="noopener"><span aria-hidden="true">📋</span> <span id="dbOpenTx">분전함 정기점검표</span></a>
+        <a class="analytics-open-btn" id="analyticsOpenBtn" hidden href="pm-analytics.html" target="_blank" rel="noopener"><span aria-hidden="true">📊</span> <span id="analyticsOpenTx">점검 집계·검색</span></a>
+        <button type="button" class="report-open-btn" id="reportOpenBtn" hidden><span aria-hidden="true">📝</span> <span id="reportOpenTx">공용부 하자보수 리포트</span></button>
         <button type="button" class="reset-btn" id="resetBtn"></button>
       </div>
     </div>
@@ -1310,6 +1360,21 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       <span class="zm-count" id="zmCount"></span>
       <button type="button" class="zm-allbtn" id="zmShowAll"></button>
     </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="specialCenterBackdrop" hidden>
+  <div class="modal special-center-modal" id="specialCenterModal" role="dialog" aria-modal="true" aria-labelledby="specialCenterTitle">
+    <button type="button" class="modal-close" id="specialCenterClose" aria-label="Close"><svg class="ic"><use href="#ic-close"/></svg></button>
+    <div class="m-head">
+      <span class="picon sc-picon" aria-hidden="true">🗂️</span>
+      <div class="m-head-tt">
+        <div class="m-title" id="specialCenterTitle">정밀 점검 · 리포트 센터</div>
+        <div class="m-sub" id="specialCenterSub"></div>
+      </div>
+    </div>
+    <div class="sc-tabs" id="specialCenterTabs" role="tablist" aria-label="공종별 탭"></div>
+    <div class="sc-panel" id="specialCenterPanel" role="tabpanel"></div>
   </div>
 </div>
 
@@ -1519,7 +1584,40 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       dbPeriodDaily:'분전함 정기점검은 월간·분기·연간 주기에 자동 포함됩니다.',
       dbStatGood:'양호', dbStatCaution:'주의', dbStatAction:'조치 필요', dbStatUnchecked:'미점검',
       calDbN:'분전함 {n}', calDbGood:'양호', calDbCaution:'주의', calDbAction:'조치 필요', calDbUnchecked:'미점검',
-      calDetailDb:'분전함 정기점검표'
+      calDetailDb:'분전함 정기점검표',
+      specialCenter:'정밀 점검 · 리포트 센터',
+      specialCenterSub:'공종별 정밀 점검표와 공용부 하자보수 리포트를 한곳에서 열고 작성합니다',
+      scTabAll:'전체',
+      scSumTitle:'시트 · 기준 데이터 요약',
+      scBaselineChip:'기준 데이터 분전함 20대',
+      scDbSaved:'분전함 저장 {n}건',
+      scDbIssue:'주의·조치 {n}건',
+      scSaunaSaved:'Sauna 기록 {n}건',
+      scSaunaFault:'고장 {n}건',
+      scSaunaLatest:'최근 {d}',
+      scReportSaved:'하자보수 리포트 {n}건',
+      scReportPartSaved:'{part} 리포트 {n}건',
+      scPartDone:'{part} PM 달성 {pct}% ({done}/{total})',
+      scSheetStatus:'시트 상태',
+      scAnalyticsTitle:'통합 점검 집계·검색',
+      scAnalyticsDesc:'분전함 20대 · Sauna boiler · PM 점검 기록 통합 집계와 검색 (pm-analytics.html)',
+      scAnalyticsOpenBtn:'집계·검색 열기 ↗',
+      scDbTitle:'분전함 정기점검표',
+      scDbDesc:'전기 · 분전함 20대 정기점검표 작성·기록 (tcn-db-inspection.html)',
+      scDbOpenBtn:'정기점검표 열기 ↗',
+      scDbAnalyticsTitle:'분전함 20대 집계·검색',
+      scDbAnalyticsDesc:'분전함 정기점검 20대 통합 집계와 검색 (pm-analytics.html)',
+      scSaunaTitle:'Sauna boiler 기록',
+      scSaunaDesc:'보일러 · 사우나 증기보일러 일일 기록 · A3 가로 대칭 인쇄 (tcn-sauna-boiler.html)',
+      scSaunaOpenBtn:'기록 작성 · 열기 ↗',
+      scReportTitle:'공용부 하자보수 리포트',
+      scReportDesc:'7개 공종 하자보수 리포트 작성 · 목록 · A4 인쇄',
+      scReportPartDesc:'{part} 공종 하자보수 리포트 작성 · 목록 · A4 인쇄',
+      scReportNew:'새 리포트 작성',
+      scReportList:'저장 목록 열기',
+      scSlotTitle:'+ 전용 점검표 추가 예정',
+      scSlotBadge:'확장 슬롯',
+      scSlotDesc:'{part} 공종 전용 점검표(엑셀·양식)가 준비되면 이 자리에 바로 추가됩니다.'
     },
     en: {
       brandSub:'Bismayah Camp Integrated Maintenance Portal',
@@ -1668,7 +1766,40 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       dbPeriodDaily:'Distribution board inspections are included automatically in the monthly / quarterly / yearly cycles.',
       dbStatGood:'Good', dbStatCaution:'Caution', dbStatAction:'Action', dbStatUnchecked:'Unchecked',
       calDbN:'DB {n}', calDbGood:'Good', calDbCaution:'Caution', calDbAction:'Action', calDbUnchecked:'Unchecked',
-      calDetailDb:'Distribution board inspections'
+      calDetailDb:'Distribution board inspections',
+      specialCenter:'Special Inspection & Reports',
+      specialCenterSub:'Open special inspection checklists and public-area defect repair reports by trade in one place',
+      scTabAll:'All',
+      scSumTitle:'Sheet · baseline data summary',
+      scBaselineChip:'Baseline 20 distribution boards',
+      scDbSaved:'DB records {n}',
+      scDbIssue:'Caution/action {n}',
+      scSaunaSaved:'Sauna records {n}',
+      scSaunaFault:'Faults {n}',
+      scSaunaLatest:'Latest {d}',
+      scReportSaved:'Repair reports {n}',
+      scReportPartSaved:'{part} reports {n}',
+      scPartDone:'{part} PM {pct}% ({done}/{total})',
+      scSheetStatus:'Sheet',
+      scAnalyticsTitle:'Integrated inspection analytics & search',
+      scAnalyticsDesc:'Distribution boards (20) · Sauna boiler · PM inspection integrated analytics & search (pm-analytics.html)',
+      scAnalyticsOpenBtn:'Open analytics ↗',
+      scDbTitle:'Distribution board checklist',
+      scDbDesc:'Electrical · 20 distribution board periodic checklists (tcn-db-inspection.html)',
+      scDbOpenBtn:'Open checklist ↗',
+      scDbAnalyticsTitle:'Distribution boards (20) analytics & search',
+      scDbAnalyticsDesc:'Integrated analytics and search for the 20 distribution board inspections (pm-analytics.html)',
+      scSaunaTitle:'Sauna boiler record',
+      scSaunaDesc:'Boiler · sauna steam boiler daily record · A3 landscape symmetric print (tcn-sauna-boiler.html)',
+      scSaunaOpenBtn:'New / open record ↗',
+      scReportTitle:'Public-area defect repair report',
+      scReportDesc:'Defect repair reports for 7 trades · list · A4 print',
+      scReportPartDesc:'{part} defect repair report · list · A4 print',
+      scReportNew:'New report',
+      scReportList:'Open saved list',
+      scSlotTitle:'+ Dedicated checklist coming soon',
+      scSlotBadge:'Extensible slot',
+      scSlotDesc:'A dedicated checklist (Excel/form) for {part} will be added right here when ready.'
     }
   };
 
@@ -2006,6 +2137,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         saunaDates = (data.items || []).map(normSaunaDate).filter(function(x){ return x.date; });
         saunaLoaded = true;
         if(admin && modalPart === '보일러') renderModal('보일러');
+        if(scOpen()) renderSpecialCenter();
       })
       .catch(function(){});
   }
@@ -2058,6 +2190,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
         if(!data || !data.ok) throw new Error('load failed');
         dbInspections = (data.items || []).map(normDbRec).filter(function(x){ return x.id; });
         dbLoaded = true;
+        if(scOpen()) renderSpecialCenter();
         if(repWorkspaceOpen()) return;
         renderAll();
       })
@@ -2300,6 +2433,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     repSyncPromise = null;
     saunaDates = []; saunaLoaded = false;
     loadReports();
+    if(scOpen()) closeSpecialCenter();
     if(!$('#repBackdrop').hidden) closeReport(true);
     if(!$('#gateBackdrop').hidden) closeGate();
     if(!$('#zmBackdrop').hidden) closeZoneManager();
@@ -2378,6 +2512,8 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     if(dob){ $('#dbOpenTx').textContent = u.dbOpen; dob.setAttribute('aria-label', u.dbOpen); }
     var anb = $('#analyticsOpenBtn');
     if(anb){ $('#analyticsOpenTx').textContent = u.analyticsOpen; anb.setAttribute('aria-label', u.analyticsOpen); }
+    var scb = $('#specialCenterBtn');
+    if(scb){ $('#specialCenterBtnTx').textContent = u.specialCenter; scb.setAttribute('aria-label', u.specialCenter); scb.hidden = !admin; }
     $('#partLabel').innerHTML = '<svg class="ic"><use href="#ic-filter"/></svg>' + esc(u.part);
     $('#filterNote').innerHTML = '<b>' + esc(filterNoteText()) + '</b>';
     $('#resetBtn').innerHTML = '<svg class="ic"><use href="#ic-refresh"/></svg>' + esc(u.reset);
@@ -2662,7 +2798,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     }).join('');
 
     var dbAll = [], dbCur = [];
-    if(p.key === '전기'){
+    if(p.key === '전기' && admin){
       dbAll = dbInspections.filter(function(r){ return dbZoneMatch(r.zone, state.zone); });
       dbCur = dbAll.filter(function(r){ return r.cycleKey === cy.key && dbInPeriod(cy.key, r); });
     }
@@ -2677,10 +2813,10 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       + '</div>';
 
     var addHref = 'tcn-pm-input.html?part=' + encodeURIComponent(p.key) + '&cycle=' + encodeURIComponent(cy.key) + (state.zone !== 'ALL' ? '&zone=' + encodeURIComponent(state.zone) : '');
-    var saunaHeadBtn = (p.key === '보일러') ? '<a class="m-tcn-add sauna-btn" id="saunaHeadLink" href="tcn-sauna-boiler.html" target="_blank" rel="noopener">🔥 Sauna boiler</a>' : '';
-    var dbHeadBtn = (p.key === '전기') ? '<a class="m-tcn-add db-btn" id="dbHeadLink" href="tcn-db-inspection.html?cycle=' + encodeURIComponent(dbCyParam) + '" target="_blank" rel="noopener">📋 ' + esc(u.dbOpen) + '</a>' : '';
+    var saunaHeadBtn = (p.key === '보일러' && admin) ? '<a class="m-tcn-add sauna-btn" id="saunaHeadLink" href="tcn-sauna-boiler.html" target="_blank" rel="noopener">🔥 Sauna boiler</a>' : '';
+    var dbHeadBtn = (p.key === '전기' && admin) ? '<a class="m-tcn-add db-btn" id="dbHeadLink" href="tcn-db-inspection.html?cycle=' + encodeURIComponent(dbCyParam) + '" target="_blank" rel="noopener">📋 ' + esc(u.dbOpen) + '</a>' : '';
     var dbCycleSum = '';
-    if(p.key === '전기'){
+    if(p.key === '전기' && admin){
       var dbLink = '<a href="tcn-db-inspection.html?cycle=' + encodeURIComponent(dbCyParam) + '" target="_blank" rel="noopener">' + esc(u.dbNew) + '</a>';
       if(cy.key === 'daily'){
         dbCycleSum = '<div class="db-cycle-sum" id="dbCycleSum">📋 ' + esc(u.dbPeriodDaily) + dbLink + '</div>';
@@ -2777,7 +2913,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
     /* ----- v10: Sauna boiler 일일 기록 (보일러 파트 · 관리자) ----- */
     var saunaSection = '';
-    if(p.key === '보일러'){
+    if(p.key === '보일러' && admin){
       var sHtml = saunaDates.length ? saunaDates.slice(0, 30).map(function(sr){
         var href = 'tcn-sauna-boiler.html?date=' + encodeURIComponent(sr.date);
         return '<div class="sauna-rec' + (sr.faultCount > 0 ? ' has-fault' : '') + '">'
@@ -2796,7 +2932,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
     /* ----- v11: 분전함 정기점검표 기록 (전기 파트) — 주기 필터 · 열기 · 삭제 · 새 점검표 ----- */
     var dbSection = '';
-    if(p.key === '전기'){
+    if(p.key === '전기' && admin){
       var dbFilters = [['all', u.dbFilterAll], ['monthly', u.dbFilterMonthly], ['quarterly', u.dbFilterQuarterly], ['yearly', u.dbFilterYearly], ['adhoc', u.dbFilterAdhoc]];
       var dbList = dbAll.filter(function(r){ return dbFilter === 'all' || r.cycleKey === dbFilter; }).slice().sort(function(x, y){
         var cmp = String(y.date || '').localeCompare(String(x.date || ''));
@@ -2869,8 +3005,161 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     setupFold($('#modalInfoFold'));
   }
 
+  /* ===== v12: 정밀 점검 · 리포트 센터 (관리자 전용 통합 진입) ===== */
+  var scTab = 'all';
+  var SC_PART_TOOLS = { '전기': ['db', 'analytics'], '보일러': ['sauna'] };   // 공종별 전용 점검표 슬롯 — 여기에 도구 키를 추가하면 해당 탭에 카드가 바로 붙음
+  function scOpen(){ var b = $('#specialCenterBackdrop'); return !!b && !b.hidden; }
+  function scDbStats(){
+    var issue = 0, action = 0;
+    dbInspections.forEach(function(r){
+      if(r.overall === '조치 필요' || r.overall === '주의') issue++;
+      var c = r.counts || {};
+      action += Number(c.action || 0) + Number(c.defect || 0);
+    });
+    return { total: dbInspections.length, issue: issue, action: action, baseline: 20, loaded: dbLoaded };
+  }
+  function scSaunaStats(){
+    var faults = 0, latest = '';
+    saunaDates.forEach(function(s){
+      faults += Number(s.faultCount || 0);
+      if(s.date && String(s.date) > latest) latest = String(s.date);
+    });
+    return { total: saunaDates.length, faults: faults, latest: latest, loaded: saunaLoaded };
+  }
+  function scRepStats(){
+    var byPart = {};
+    reports.forEach(function(r){ if(r && r.part) byPart[r.part] = (byPart[r.part] || 0) + 1; });
+    return { total: reports.length, byPart: byPart };
+  }
+  function scPartStats(partKey){
+    var list = D.tasks.filter(function(t){ return t.part === partKey && zoneVisibleForTask(t); });
+    var a = agg(list);
+    return { pct: a.pct, done: a.done, total: a.total, issue: a.issue };
+  }
+  function scC(icon, html){
+    return '<span class="sc-chip">' + (icon ? '<span aria-hidden="true">' + icon + '</span> ' : '') + html + '</span>';
+  }
+  function scCard(opt){
+    return '<article class="sc-card' + (opt.cls ? ' ' + opt.cls : '') + '"' + (opt.kind ? ' data-sc-card="' + esc(opt.kind) + '"' : '') + '>'
+      + '<div class="sc-card-h"><span class="sc-ic' + (opt.icCls ? ' ' + opt.icCls : '') + '" aria-hidden="true">' + opt.icon + '</span>'
+      + '<div class="sc-card-tt"><b>' + esc(opt.title) + '</b><small>' + esc(opt.desc) + '</small></div></div>'
+      + (opt.chips ? '<div class="sc-chips">' + opt.chips + '</div>' : '')
+      + (opt.act ? '<div class="sc-card-act">' + opt.act + '</div>' : '')
+      + '</article>';
+  }
+  function scPartDoneChip(partKey){
+    var u = ui(); var p = partByKey(partKey); var ps = scPartStats(partKey);
+    return scC('📊', esc(u.scPartDone.replace('{part}', p ? partName(p) : partKey).replace('{pct}', ps.pct).replace('{done}', ps.done).replace('{total}', ps.total)));
+  }
+  function scSummaryHtml(st){
+    var u = ui();
+    var live = LIVE ? (liveError ? u.modeError : u.modeLive) : u.modeLocal;
+    return '<div class="sc-summary" id="scSummary">'
+      + '<span class="sc-sum-b">📌 ' + esc(u.scSumTitle) + '</span>'
+      + scC('🗂', esc(u.scBaselineChip))
+      + scC('📋', esc(u.scDbSaved.replace('{n}', st.db.total)))
+      + scC('🔥', esc(u.scSaunaSaved.replace('{n}', st.sauna.total)))
+      + scC('📄', esc(u.scReportSaved.replace('{n}', st.rep.total)))
+      + scC('☁', esc(u.scSheetStatus) + ' <b>' + esc(live) + '</b>')
+      + '</div>';
+  }
+  function scCardAnalytics(st){
+    var u = ui();
+    return scCard({ kind:'analytics', icon:'📊', icCls:'o', title:u.scAnalyticsTitle, desc:u.scAnalyticsDesc,
+      chips: scC('🗂', esc(u.scBaselineChip)) + scC('📋', esc(u.scDbSaved.replace('{n}', st.db.total))) + scC('🔥', esc(u.scSaunaSaved.replace('{n}', st.sauna.total))) + scC('📄', esc(u.scReportSaved.replace('{n}', st.rep.total))),
+      act: '<a class="sc-btn primary" href="pm-analytics.html" target="_blank" rel="noopener">📊 ' + esc(u.scAnalyticsOpenBtn) + '</a>' });
+  }
+  function scCardDb(st){
+    var u = ui();
+    return scCard({ kind:'db', icon:'📋', icCls:'p', title:u.scDbTitle, desc:u.scDbDesc,
+      chips: scC('📋', esc(u.scDbSaved.replace('{n}', st.db.total))) + scC('⚠', esc(u.scDbIssue.replace('{n}', st.db.issue))) + scC('🗂', esc(u.scBaselineChip)) + scPartDoneChip('전기'),
+      act: '<a class="sc-btn primary" href="tcn-db-inspection.html" target="_blank" rel="noopener">📋 ' + esc(u.scDbOpenBtn) + '</a>' });
+  }
+  function scCardDbAnalytics(st){
+    var u = ui();
+    return scCard({ kind:'db-analytics', icon:'📊', icCls:'o', title:u.scDbAnalyticsTitle, desc:u.scDbAnalyticsDesc,
+      chips: scC('🗂', esc(u.scBaselineChip)) + scC('📋', esc(u.scDbSaved.replace('{n}', st.db.total))),
+      act: '<a class="sc-btn primary" href="pm-analytics.html" target="_blank" rel="noopener">📊 ' + esc(u.scAnalyticsOpenBtn) + '</a>' });
+  }
+  function scCardSauna(st){
+    var u = ui();
+    return scCard({ kind:'sauna', icon:'🔥', icCls:'o', title:u.scSaunaTitle, desc:u.scSaunaDesc,
+      chips: scC('🔥', esc(u.scSaunaSaved.replace('{n}', st.sauna.total))) + scC('⚠', esc(u.scSaunaFault.replace('{n}', st.sauna.faults))) + (st.sauna.latest ? scC('🗓', esc(u.scSaunaLatest.replace('{d}', st.sauna.latest))) : '') + scPartDoneChip('보일러'),
+      act: '<a class="sc-btn orange" href="tcn-sauna-boiler.html" target="_blank" rel="noopener">🔥 ' + esc(u.scSaunaOpenBtn) + '</a>' });
+  }
+  function scCardReport(st, partKey){
+    var u = ui(); var p = partKey ? partByKey(partKey) : null;
+    var desc = partKey ? u.scReportPartDesc.replace('{part}', p ? partName(p) : partKey) : u.scReportDesc;
+    var chips = partKey
+      ? scC('📄', esc(u.scReportPartSaved.replace('{part}', p ? partName(p) : partKey).replace('{n}', Number(st.rep.byPart[partKey] || 0))))
+      : scC('📄', esc(u.scReportSaved.replace('{n}', st.rep.total)));
+    var act = '<button type="button" class="sc-btn primary" data-sc-rep="' + esc(partKey || '') + '">📄 ' + esc(u.scReportNew) + '</button>'
+      + '<button type="button" class="sc-btn" data-sc-rep-list="' + esc(partKey || '') + '">📋 ' + esc(u.scReportList) + '</button>';
+    return scCard({ kind:'report', cls:'sc-card-report', icon:'📄', title:u.scReportTitle, desc:desc, chips:chips, act:act });
+  }
+  function scCardSlot(partKey){
+    var u = ui(); var p = partKey ? partByKey(partKey) : null;
+    var nm = p ? partName(p) : partKey;
+    return '<article class="sc-card sc-slot" data-sc-card="slot">'
+      + '<div class="sc-card-h"><span class="sc-ic" aria-hidden="true">＋</span>'
+      + '<div class="sc-card-tt"><b>' + esc(u.scSlotTitle) + ' <span class="sc-slot-badge">' + esc(u.scSlotBadge) + '</span></b>'
+      + '<small>' + esc(u.scSlotDesc.replace('{part}', nm)) + '</small></div></div></article>';
+  }
+  function scPanelHtml(tab){
+    var st = { db: scDbStats(), sauna: scSaunaStats(), rep: scRepStats() };
+    if(!tab || tab === 'all' || !partByKey(tab)){
+      return scSummaryHtml(st) + '<div class="sc-grid">'
+        + scCardAnalytics(st) + scCardDb(st) + scCardSauna(st) + scCardReport(st, '') + '</div>';
+    }
+    var tools = SC_PART_TOOLS[tab] || [];
+    var html = '';
+    tools.forEach(function(tk){
+      if(tk === 'db') html += scCardDb(st);
+      else if(tk === 'analytics') html += scCardDbAnalytics(st);
+      else if(tk === 'sauna') html += scCardSauna(st);
+    });
+    html += scCardReport(st, tab);
+    if(!tools.length) html += scCardSlot(tab);
+    return '<div class="sc-grid">' + html + '</div>';
+  }
+  function renderSpecialCenter(){
+    var b = $('#specialCenterBackdrop');
+    if(!b || b.hidden) return;
+    var u = ui();
+    $('#specialCenterTitle').textContent = u.specialCenter;
+    $('#specialCenterSub').textContent = u.specialCenterSub;
+    $('#specialCenterClose').setAttribute('aria-label', state.lang === 'en' ? 'Close' : '닫기');
+    var tabs = [{ key:'all', label:u.scTabAll }].concat(D.parts.map(function(p){ return { key:p.key, label:partName(p) }; }));
+    var ok = false;
+    tabs.forEach(function(t){ if(t.key === scTab) ok = true; });
+    if(!ok) scTab = 'all';
+    var tl = $('#specialCenterTabs');
+    tl.setAttribute('aria-label', state.lang === 'en' ? 'Tabs by trade' : '공종별 탭');
+    tl.innerHTML = tabs.map(function(t){
+      var on = t.key === scTab;
+      return '<button type="button" role="tab" class="sc-tab' + (on ? ' on' : '') + '" data-sc-tab="' + esc(t.key) + '" aria-selected="' + (on ? 'true' : 'false') + '">' + esc(t.label) + '</button>';
+    }).join('');
+    $('#specialCenterPanel').innerHTML = scPanelHtml(scTab);
+  }
+  function openSpecialCenter(tab){
+    if(!admin) return;
+    if(typeof tab === 'string' && tab) scTab = tab;
+    if(!scTab) scTab = 'all';
+    $('#specialCenterBackdrop').hidden = false;
+    renderSpecialCenter();
+    syncBodyLock();
+    try { $('#specialCenterClose').focus(); } catch(e){}
+    if(LIVE && admin) refreshReportsFromServer().then(function(){ if(scOpen()) renderSpecialCenter(); });
+  }
+  function closeSpecialCenter(){
+    var b = $('#specialCenterBackdrop');
+    if(!b || b.hidden) return;
+    b.hidden = true;
+    syncBodyLock();
+  }
+
   function syncBodyLock(){
-    var locked = !$('#modalBackdrop').hidden || !$('#loginBackdrop').hidden || !$('#zmBackdrop').hidden || !$('#gateBackdrop').hidden || !$('#repBackdrop').hidden;
+    var locked = !$('#modalBackdrop').hidden || !$('#loginBackdrop').hidden || !$('#zmBackdrop').hidden || !$('#gateBackdrop').hidden || !$('#repBackdrop').hidden || !$('#specialCenterBackdrop').hidden;
     document.body.style.overflow = locked ? 'hidden' : '';
   }
   function setupFold(d){
@@ -2962,6 +3251,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     if(modalPart) renderModal(modalPart);
     else if(modalZone) renderZoneModal(modalZone);
     if(!$('#zmBackdrop').hidden) renderZoneManager();
+    if(scOpen()) renderSpecialCenter();
     // 리포트 워크스페이스가 열려 있을 때는 여기서 리포트 폼을 다시 그리지 않는다
     // (renderRepForm 이 #repForm.innerHTML 을 교체하면 입력 중인 포커스·한글 IME 조합·모바일 키보드가 끊김 → closeReport 에서 한 번에 갱신)
   }
@@ -3463,6 +3753,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
           if(nd !== repCur.docNo){ repCur.docNo = nd; var dn = document.querySelector('#repForm [data-rf="docNo"]'); if(dn) dn.value = nd; renderReportSheet(); }
         }
         renderRepList(); updateRepTopTexts();
+        if(scOpen()) renderSpecialCenter();
         return true;
       })
       .catch(function(err){
@@ -3472,6 +3763,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
           try { sessionStorage.removeItem(SS_TOK); } catch(e){}
           repServer.error = 'unauth';
           mergeReportsList();
+          if(scOpen()) renderSpecialCenter();
           setRepSync('local', repSyncText('syncLocalFail'));
           toast(ui().unauthorized, 'err');
         } else {
@@ -4901,10 +5193,36 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       }
       closeReport(true); return;
     }
+    if(scOpen()){ closeSpecialCenter(); return; }
     if(!$('#gateBackdrop').hidden){ closeGate(); return; }
     if(!$('#zmBackdrop').hidden){ closeZoneManager(); return; }
     if(!$('#loginBackdrop').hidden){ closeLogin(); return; }
     if(modalPart || modalZone) closeModal();
+  });
+  /* ===== v12: 정밀 점검 · 리포트 센터 이벤트 ===== */
+  $('#specialCenterBtn').addEventListener('click', function(){ openSpecialCenter('all'); });
+  $('#specialCenterClose').addEventListener('click', closeSpecialCenter);
+  $('#specialCenterBackdrop').addEventListener('click', function(e){ if(e.target === this) closeSpecialCenter(); });
+  $('#specialCenterTabs').addEventListener('click', function(e){
+    var tb = e.target.closest('[data-sc-tab]'); if(!tb) return;
+    scTab = tb.getAttribute('data-sc-tab') || 'all';
+    renderSpecialCenter();
+  });
+  $('#specialCenterPanel').addEventListener('click', function(e){
+    var rl = e.target.closest('[data-sc-rep-list]');
+    if(rl){
+      var pk2 = rl.getAttribute('data-sc-rep-list') || '';
+      closeSpecialCenter();
+      openReport(pk2 || undefined, state.zone !== 'ALL' ? state.zone : '');
+      toggleRepList(true);
+      return;
+    }
+    var rp = e.target.closest('[data-sc-rep]');
+    if(rp){
+      var pk = rp.getAttribute('data-sc-rep') || '';
+      closeSpecialCenter();
+      openReport(pk || undefined, state.zone !== 'ALL' ? state.zone : '');
+    }
   });
   $('#adminBtn').addEventListener('click', function(){
     if(!LIVE){ toast(ui().adminLocalMsg); return; }

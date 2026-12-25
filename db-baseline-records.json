@@ -2873,8 +2873,9 @@
   "zone": "HENC Zone",
   "panelNo": "Sauna - Boiler room",
   "inspector": "김 수 환",
-  "date": "",
+  "date": "2026-10-11",
   "dateRaw": "2026-10-011",
+  "dateFixNote": "원본 엑셀 점검일자 '2026-10-011' — 사용자 확인(2026-12-25) 후 2026-10-11로 정정 (dateRaw에 원본 보존)",
   "time": "13:30",
   "voltage": "3상 4선식 380V/220V",
   "mainBreakerA": "",
@@ -5583,5 +5584,324 @@
   },
   "overall": "조치 필요",
   "compliance": 0.4706
+ },
+ {
+  "id": "DB-BASE-L-H-06",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": true,
+  "circuitDiagram": {
+   "title": "L - H - 06",
+   "mainBreakerA": "250A",
+   "rows": [
+    {
+     "label": "HB1동",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 6
+    },
+    {
+     "label": "HB2동",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 6
+    },
+    {
+     "label": "HB3동\nSpare",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 11
+    },
+    {
+     "label": "Spare",
+     "amp": "125A",
+     "isSpare": true,
+     "side": "right",
+     "rowIndex": 11
+    },
+    {
+     "label": "Check",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 16
+    },
+    {
+     "label": "Spare",
+     "amp": "125A",
+     "isSpare": true,
+     "side": "right",
+     "rowIndex": 16
+    }
+   ],
+   "notes": []
+  },
+  "sourceFormat": "19-item",
+  "sourceFile": "1_HB_ 배전반 L-H-6-ada2c090a6d543aab876563dfcc07f29.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "배전함",
+  "zone": "HB-Main",
+  "panelNo": "L-H-06",
+  "inspector": "김 수 환",
+  "date": "2026-09-28",
+  "dateRaw": null,
+  "time": "09:00",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "함제 외관 부식, 도장 필요",
+    "action": "추후 보수 예정",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "37"
+    },
+    "memo": "최고 온도 37℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "양호",
+    "fields": {},
+    "memo": "열 변색 및 피복 손상 없음.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "양호",
+    "fields": {},
+    "memo": "상간 격리판 정상 설치됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "409",
+     "st": "409",
+     "tr": "407"
+    },
+    "memo": "",
+    "action": "0.5% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "양호",
+    "fields": {
+     "rn": "236.4",
+     "sn": "237.2",
+     "tn": "236"
+    },
+    "memo": "",
+    "action": "0.3% (정상)",
+    "manual": true
+   },
+   {
+    "no": 11,
+    "judge": "양호",
+    "fields": {
+     "ir": "16.34",
+     "is": "8.05",
+     "it": "17.82"
+    },
+    "memo": "",
+    "action": "부적합 (S상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "양호"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "69.4% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "8.75"
+    },
+    "memo": "주의(불평형)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "N",
+    "fields": {
+     "re": "0",
+     "se": "0",
+     "te": "0",
+     "ne": "0"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "N"
+    }
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {
+     "re": "2000",
+     "se": "2000",
+     "te": "2000",
+     "ne": "0"
+    },
+    "memo": "[HB-01] R-E 2000 · S-E 2000 · T-E 2000 · N-E 0 MΩ",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "HB-01"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {
+     "re": "2000",
+     "se": "2000",
+     "te": "2000",
+     "ne": "0"
+    },
+    "memo": "[HB-02] R-E 2000 · S-E 2000 · T-E 2000 · N-E 0 MΩ",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "HB-02"
+   },
+   {
+    "no": 18,
+    "judge": "불량",
+    "fields": {
+     "re": "2000",
+     "se": "2000",
+     "te": "2000",
+     "ne": "0"
+    },
+    "memo": "[HB-03] R-E 2000 · S-E 2000 · T-E 2000 · N-E 0 MΩ",
+    "action": "HB-03동 탈거 된 상태",
+    "manual": true,
+    "srcCat": "HB-03"
+   },
+   {
+    "no": 19,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [
+   {
+    "srcNo": 18,
+    "srcCat": "00-00",
+    "judge": "양호",
+    "fields": {
+     "re": "2000",
+     "se": "2000",
+     "te": "2000",
+     "ne": "0"
+    },
+    "memo": "[00-00] R-E 2000 · S-E 2000 · T-E 2000 · N-E 0 MΩ",
+    "action": "없음"
+   }
+  ],
+  "counts": {
+   "total": 21,
+   "good": 11,
+   "caution": 2,
+   "action": 2,
+   "defect": 1,
+   "unchecked": 3,
+   "na": 2
+  },
+  "overall": "조치 필요",
+  "compliance": 0.6111
  }
 ]

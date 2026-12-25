@@ -1,0 +1,74 @@
+/* =====================================================================
+ * BNCP PM 공통 스타일 — assets/common.css · v2026.12.25
+ *  - 공통 컬러 변수(--accent/--accent-d/--navy/--bg/--card/--line/--muted)
+ *  - 공통 버전 배지(.bncp-ver-badge) + 푸터(.bncp-footer) — assets/common.js 가 자동 주입
+ *  - 공통 토스트(.bncp-toast) / 안내 배너(.bncp-notice) 기본형
+ *  주의: 이 파일은 각 HTML 의 인라인 <style> 보다 먼저 로드된다.
+ *        페이지별 :root 변수와 .toast/.base-notice 규칙이 뒤에서 선언되어 우선하므로
+ *        기존 페이지 색·레이아웃은 그대로 유지된다(이 변수들은 공통 기본값/폴백).
+ * ===================================================================== */
+:root{
+  --accent:#f37321;
+  --accent-d:#d95f10;
+  --navy:#1f3152;
+  --bg:#f8f4ed;
+  --card:#fffdf9;
+  --line:#e8dfd0;
+  --muted:#6d6458;
+}
+
+/* ---------- 푸터 + 버전 배지 (renderVersionBadge 자동 주입) ---------- */
+.bncp-footer{
+  display:flex; align-items:center; justify-content:center; gap:6px 10px; flex-wrap:wrap;
+  margin:0; padding:12px 10px 6px; text-align:center;
+  font-family:"Pretendard","Noto Sans KR","Noto Sans Bengali","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:11px; font-weight:700; line-height:1.4; color:#8a94a2;
+  -webkit-font-smoothing:antialiased;
+}
+/* tcn 모바일 하단 고정 바(#bar, 높이 최대 ~131px)가 푸터를 가리지 않도록 .wrap 안 푸터 아래에 여유 공간 */
+.wrap > .bncp-footer{margin-bottom:40px}
+.bncp-ver-badge{
+  display:inline-flex; align-items:center; gap:5px;
+  padding:3px 10px 3px 8px; border-radius:999px;
+  border:1px solid rgba(243,115,33,.38);
+  background:rgba(243,115,33,.09);
+  color:#b94f0c;
+  font-size:11px; font-weight:800; letter-spacing:.2px; line-height:1.35;
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+  text-decoration:none; vertical-align:middle;
+}
+.bncp-ver-badge::before{
+  content:""; display:inline-block; flex:none;
+  width:6px; height:6px; border-radius:50%; background:var(--accent,#f37321);
+}
+
+/* ---------- 공통 안내 배너 기본형 (페이지 인라인 .base-notice 가 있으면 그쪽이 우선) ---------- */
+.bncp-notice{
+  margin:0 0 14px; padding:9px 12px;
+  border:1.5px solid #e6b26a; background:#fff3dc; color:#8a4d05;
+  border-radius:12px; font-size:12.5px; font-weight:800; line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.bncp-notice[hidden]{display:none}
+
+/* ---------- 공통 토스트 기본형 (페이지 인라인 .toast 가 있으면 그쪽이 우선) ---------- */
+.bncp-toast{
+  position:fixed; left:50%; bottom:22px; transform:translate(-50%,14px);
+  z-index:120; max-width:min(92vw,540px);
+  padding:10px 16px; border-radius:12px;
+  background:var(--navy,#1f3152); color:#fff;
+  font-size:12.5px; font-weight:800; line-height:1.45;
+  text-align:center; overflow-wrap:anywhere;
+  box-shadow:0 12px 30px rgba(9,25,50,.30);
+  opacity:0; pointer-events:none;
+  transition:opacity .2s, transform .2s;
+}
+.bncp-toast.show{opacity:1; transform:translate(-50%,0)}
+.bncp-toast.ok{background:#145c39}
+.bncp-toast.warn{background:#8a4d05}
+.bncp-toast.err{background:#8f1d16}
+
+/* ---------- 인쇄 시 푸터·버전 배지 숨김 ---------- */
+@media print{
+  .bncp-footer, .bncp-ver-badge{display:none !important}
+}

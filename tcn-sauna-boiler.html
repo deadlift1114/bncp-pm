@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f37321">
 <title>Sauna boiler 기록 작성 · Sauna Steam boiler daily report · সনা বয়লার দৈনিক রিপোর্ট</title>
+<link rel="stylesheet" href="assets/common.css?v=20261225">
+<script src="assets/common.js?v=20261225"></script>
 <style>
 :root{
   --accent:#f37321; --accent-d:#cf5c10; --accent-soft:#fff3e8;
@@ -508,7 +510,7 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
   D.ITEM_BY_ID = {};
   D.ITEMS.forEach(function(it){ D.ITEM_BY_ID[it.id] = it; });
 
-  var CONFIG = { sheetUrl: 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec' };
+  var CONFIG = { sheetUrl: (window.BNCP_PM && window.BNCP_PM.SHEET_URL) || 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec' };
   var SHEET_URL = String(CONFIG.sheetUrl || '').trim();
   var LS_NAME = 'bncp-pm-sauna-name-v1';
   var LS_LANG = 'bncp-pm-sauna-lang-v1';

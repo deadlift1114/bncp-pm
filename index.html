@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>캠프설비 예방보전(PM) 현황 — BNCP Camp Maintenance Portal</title>
+<link rel="stylesheet" href="assets/common.css?v=20261225">
+<script src="assets/common.js?v=20261225"></script>
 <style>
 :root{
   --navy:#12315a; --navy-d:#0d2545; --ink:#1e2a3d; --muted:#7b7566; --line:#e5dac4;
@@ -1132,6 +1134,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   .sc-chip{font-size:10.5px;padding:2px 8px}
   .sc-btn{padding:5px 11px;font-size:11px}
 }
+.base-notice{margin:0 0 14px;padding:9px 12px;border:1.5px solid #e6b26a;background:#fff3dc;color:#8a4d05;border-radius:12px;font-size:12.5px;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1205,6 +1208,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 </header>
 
 <main class="board">
+  <div class="base-notice" id="baseNotice" role="status" hidden>⚠️ 로컬 파일 직접 열기에서는 기준 JSON을 불러올 수 없습니다 — GitHub Pages 주소로 열어 주세요 (시트·이 기기 기록은 계속 동작합니다)</div>
   <section class="board-kpis" aria-label="Preventive maintenance KPIs">
     <div class="head-kpis board-kpi-row">
       <span class="hk todo" id="kpiTodo"></span>
@@ -1429,10 +1433,10 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   /* ===== 구글 시트 연동 설정 =====
    * CONFIG.sheetUrl 이 비어 있으면 로컬 모드(localStorage 전용)로 100% 동작합니다.
    * Apps Script 배포(/exec) 주소를 아래 '' 안에 붙여넣으면 즉시 시트 연동(LIVE) 모드로 바뀝니다. */
-  var CONFIG = { sheetUrl: 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec' };
+  var CONFIG = { sheetUrl: (window.BNCP_PM && window.BNCP_PM.SHEET_URL) || 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec' };
   var SHEET_URL = String(CONFIG.sheetUrl || '').trim();
   var LIVE = SHEET_URL.length > 0;
-  var SS_TOK = 'bncp-pm-token';
+  var SS_TOK = (window.BNCP_PM && window.BNCP_PM.ADMIN_TOKEN_KEY) || 'bncp-pm-token';
   var ST_ICON = { done:'ic-checkc', doing:'ic-halfc', todo:'ic-circ', issue:'ic-alert' };
   var CYCLE_ICON = { daily:'ic-sun', monthly:'ic-cal', quarterly:'ic-thermo', yearly:'ic-clipboard' };
 
@@ -1589,7 +1593,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       specialCenterSub:'공종별 정밀 점검표와 공용부 하자보수 리포트를 한곳에서 열고 작성합니다',
       scTabAll:'전체',
       scSumTitle:'시트 · 기준 데이터 요약',
-      scBaselineChip:'기준 데이터 분전함 20대',
+      scBaselineChip:'기준 데이터 분전함 {n}대',
       scDbSaved:'분전함 저장 {n}건',
       scDbIssue:'주의·조치 {n}건',
       scSaunaSaved:'Sauna 기록 {n}건',
@@ -1600,13 +1604,13 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       scPartDone:'{part} PM 달성 {pct}% ({done}/{total})',
       scSheetStatus:'시트 상태',
       scAnalyticsTitle:'통합 점검 집계·검색',
-      scAnalyticsDesc:'분전함 20대 · Sauna boiler · PM 점검 기록 통합 집계와 검색 (pm-analytics.html)',
+      scAnalyticsDesc:'분전함 {n}대 · Sauna boiler · PM 점검 기록 통합 집계와 검색 (pm-analytics.html)',
       scAnalyticsOpenBtn:'집계·검색 열기 ↗',
       scDbTitle:'분전함 정기점검표',
-      scDbDesc:'전기 · 분전함 20대 정기점검표 작성·기록 (tcn-db-inspection.html)',
+      scDbDesc:'전기 · 분전함 {n}대 정기점검표 작성·기록 (tcn-db-inspection.html)',
       scDbOpenBtn:'정기점검표 열기 ↗',
-      scDbAnalyticsTitle:'분전함 20대 집계·검색',
-      scDbAnalyticsDesc:'분전함 정기점검 20대 통합 집계와 검색 (pm-analytics.html)',
+      scDbAnalyticsTitle:'분전함 {n}대 집계·검색',
+      scDbAnalyticsDesc:'분전함 정기점검 {n}대 통합 집계와 검색 (pm-analytics.html)',
       scSaunaTitle:'Sauna boiler 기록',
       scSaunaDesc:'보일러 · 사우나 증기보일러 일일 기록 · A3 가로 대칭 인쇄 (tcn-sauna-boiler.html)',
       scSaunaOpenBtn:'기록 작성 · 열기 ↗',
@@ -1617,7 +1621,8 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       scReportList:'저장 목록 열기',
       scSlotTitle:'+ 전용 점검표 추가 예정',
       scSlotBadge:'확장 슬롯',
-      scSlotDesc:'{part} 공종 전용 점검표(엑셀·양식)가 준비되면 이 자리에 바로 추가됩니다.'
+      scSlotDesc:'{part} 공종 전용 점검표(엑셀·양식)가 준비되면 이 자리에 바로 추가됩니다.',
+      baseNotice:'로컬 파일 직접 열기에서는 기준 JSON을 불러올 수 없습니다 — GitHub Pages 주소로 열어 주세요 (시트·이 기기 기록은 계속 동작합니다)'
     },
     en: {
       brandSub:'Bismayah Camp Integrated Maintenance Portal',
@@ -1771,7 +1776,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       specialCenterSub:'Open special inspection checklists and public-area defect repair reports by trade in one place',
       scTabAll:'All',
       scSumTitle:'Sheet · baseline data summary',
-      scBaselineChip:'Baseline 20 distribution boards',
+      scBaselineChip:'Baseline {n} distribution boards',
       scDbSaved:'DB records {n}',
       scDbIssue:'Caution/action {n}',
       scSaunaSaved:'Sauna records {n}',
@@ -1782,13 +1787,13 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       scPartDone:'{part} PM {pct}% ({done}/{total})',
       scSheetStatus:'Sheet',
       scAnalyticsTitle:'Integrated inspection analytics & search',
-      scAnalyticsDesc:'Distribution boards (20) · Sauna boiler · PM inspection integrated analytics & search (pm-analytics.html)',
+      scAnalyticsDesc:'Distribution boards ({n}) · Sauna boiler · PM inspection integrated analytics & search (pm-analytics.html)',
       scAnalyticsOpenBtn:'Open analytics ↗',
       scDbTitle:'Distribution board checklist',
-      scDbDesc:'Electrical · 20 distribution board periodic checklists (tcn-db-inspection.html)',
+      scDbDesc:'Electrical · {n} distribution board periodic checklists (tcn-db-inspection.html)',
       scDbOpenBtn:'Open checklist ↗',
-      scDbAnalyticsTitle:'Distribution boards (20) analytics & search',
-      scDbAnalyticsDesc:'Integrated analytics and search for the 20 distribution board inspections (pm-analytics.html)',
+      scDbAnalyticsTitle:'Distribution boards ({n}) analytics & search',
+      scDbAnalyticsDesc:'Integrated analytics and search for the {n} distribution board inspections (pm-analytics.html)',
       scSaunaTitle:'Sauna boiler record',
       scSaunaDesc:'Boiler · sauna steam boiler daily record · A3 landscape symmetric print (tcn-sauna-boiler.html)',
       scSaunaOpenBtn:'New / open record ↗',
@@ -1799,7 +1804,8 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       scReportList:'Open saved list',
       scSlotTitle:'+ Dedicated checklist coming soon',
       scSlotBadge:'Extensible slot',
-      scSlotDesc:'A dedicated checklist (Excel/form) for {part} will be added right here when ready.'
+      scSlotDesc:'A dedicated checklist (Excel/form) for {part} will be added right here when ready.',
+      baseNotice:'The baseline JSON cannot be loaded when this file is opened directly — open it via the GitHub Pages address (sheet and this-device records keep working)'
     }
   };
 
@@ -2495,6 +2501,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
   function renderStatic(){
     var u = ui();
+    renderBaseNotice();
     document.documentElement.lang = state.lang === 'en' ? 'en' : 'ko';
     document.title = (state.lang === 'en' ? 'Camp Facility PM Status' : '캠프설비 예방보전(PM) 현황') + ' — BNCP Camp Maintenance Portal';
     $('#brandSub').textContent = u.brandSub;
@@ -3005,6 +3012,33 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     setupFold($('#modalInfoFold'));
   }
 
+  /* ===== 2026-12-25: 기준 데이터 단일 원본 (db-baseline-records.json fetch 1순위) ===== */
+  var BASELINE_URL = (window.BNCP_PM && window.BNCP_PM.BASELINE_URL) || './db-baseline-records.json';
+  var baselineRecords = [], baselineLoaded = false, baselineError = '';
+  function baselineNumText(){ return baselineLoaded ? String(baselineRecords.length) : (baselineError ? '—' : '…'); }
+  function scTxt(s){ return String(s == null ? '' : s).replace(/\{n\}/g, baselineNumText()); }
+  function renderBaseNotice(){
+    var el = $('#baseNotice'); if(!el) return;
+    el.hidden = !baselineError;
+    if(baselineError) el.textContent = '⚠️ ' + ui().baseNotice;
+  }
+  function loadBaseline(){
+    return fetch(BASELINE_URL, { cache:'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(data){
+        if(Object.prototype.toString.call(data) !== '[object Array]') throw new Error('invalid baseline json');
+        baselineRecords = data; baselineLoaded = true; baselineError = '';
+        renderBaseNotice();
+        if(scOpen()) renderSpecialCenter();
+        return data;
+      })
+      .catch(function(err){
+        baselineRecords = []; baselineLoaded = false; baselineError = String((err && err.message) || err || '');
+        renderBaseNotice();
+        if(scOpen()) renderSpecialCenter();
+        return [];
+      });
+  }
   /* ===== v12: 정밀 점검 · 리포트 센터 (관리자 전용 통합 진입) ===== */
   var scTab = 'all';
   var SC_PART_TOOLS = { '전기': ['db', 'analytics'], '보일러': ['sauna'] };   // 공종별 전용 점검표 슬롯 — 여기에 도구 키를 추가하면 해당 탭에 카드가 바로 붙음
@@ -3016,7 +3050,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       var c = r.counts || {};
       action += Number(c.action || 0) + Number(c.defect || 0);
     });
-    return { total: dbInspections.length, issue: issue, action: action, baseline: 20, loaded: dbLoaded };
+    return { total: dbInspections.length, issue: issue, action: action, baseline: baselineRecords.length, loaded: dbLoaded };
   }
   function scSaunaStats(){
     var faults = 0, latest = '';
@@ -3056,7 +3090,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     var live = LIVE ? (liveError ? u.modeError : u.modeLive) : u.modeLocal;
     return '<div class="sc-summary" id="scSummary">'
       + '<span class="sc-sum-b">📌 ' + esc(u.scSumTitle) + '</span>'
-      + scC('🗂', esc(u.scBaselineChip))
+      + scC('🗂', esc(scTxt(u.scBaselineChip)))
       + scC('📋', esc(u.scDbSaved.replace('{n}', st.db.total)))
       + scC('🔥', esc(u.scSaunaSaved.replace('{n}', st.sauna.total)))
       + scC('📄', esc(u.scReportSaved.replace('{n}', st.rep.total)))
@@ -3065,20 +3099,20 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   }
   function scCardAnalytics(st){
     var u = ui();
-    return scCard({ kind:'analytics', icon:'📊', icCls:'o', title:u.scAnalyticsTitle, desc:u.scAnalyticsDesc,
-      chips: scC('🗂', esc(u.scBaselineChip)) + scC('📋', esc(u.scDbSaved.replace('{n}', st.db.total))) + scC('🔥', esc(u.scSaunaSaved.replace('{n}', st.sauna.total))) + scC('📄', esc(u.scReportSaved.replace('{n}', st.rep.total))),
+    return scCard({ kind:'analytics', icon:'📊', icCls:'o', title:u.scAnalyticsTitle, desc:scTxt(u.scAnalyticsDesc),
+      chips: scC('🗂', esc(scTxt(u.scBaselineChip))) + scC('📋', esc(u.scDbSaved.replace('{n}', st.db.total))) + scC('🔥', esc(u.scSaunaSaved.replace('{n}', st.sauna.total))) + scC('📄', esc(u.scReportSaved.replace('{n}', st.rep.total))),
       act: '<a class="sc-btn primary" href="pm-analytics.html" target="_blank" rel="noopener">📊 ' + esc(u.scAnalyticsOpenBtn) + '</a>' });
   }
   function scCardDb(st){
     var u = ui();
-    return scCard({ kind:'db', icon:'📋', icCls:'p', title:u.scDbTitle, desc:u.scDbDesc,
-      chips: scC('📋', esc(u.scDbSaved.replace('{n}', st.db.total))) + scC('⚠', esc(u.scDbIssue.replace('{n}', st.db.issue))) + scC('🗂', esc(u.scBaselineChip)) + scPartDoneChip('전기'),
+    return scCard({ kind:'db', icon:'📋', icCls:'p', title:u.scDbTitle, desc:scTxt(u.scDbDesc),
+      chips: scC('📋', esc(u.scDbSaved.replace('{n}', st.db.total))) + scC('⚠', esc(u.scDbIssue.replace('{n}', st.db.issue))) + scC('🗂', esc(scTxt(u.scBaselineChip))) + scPartDoneChip('전기'),
       act: '<a class="sc-btn primary" href="tcn-db-inspection.html" target="_blank" rel="noopener">📋 ' + esc(u.scDbOpenBtn) + '</a>' });
   }
   function scCardDbAnalytics(st){
     var u = ui();
-    return scCard({ kind:'db-analytics', icon:'📊', icCls:'o', title:u.scDbAnalyticsTitle, desc:u.scDbAnalyticsDesc,
-      chips: scC('🗂', esc(u.scBaselineChip)) + scC('📋', esc(u.scDbSaved.replace('{n}', st.db.total))),
+    return scCard({ kind:'db-analytics', icon:'📊', icCls:'o', title:scTxt(u.scDbAnalyticsTitle), desc:scTxt(u.scDbAnalyticsDesc),
+      chips: scC('🗂', esc(scTxt(u.scBaselineChip))) + scC('📋', esc(u.scDbSaved.replace('{n}', st.db.total))),
       act: '<a class="sc-btn primary" href="pm-analytics.html" target="_blank" rel="noopener">📊 ' + esc(u.scAnalyticsOpenBtn) + '</a>' });
   }
   function scCardSauna(st){
@@ -5238,6 +5272,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     try { var savedTok = sessionStorage.getItem(SS_TOK); if(savedTok){ token = savedTok; admin = true; } } catch(e){}
   }
   renderAll();
+  loadBaseline();
   if(LIVE){
     loadLiveStatuses();
     loadLiveSubmissions();

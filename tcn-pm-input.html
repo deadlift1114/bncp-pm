@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f37321">
 <title>BNCP PM Field Checklist · ফিল্ড চেকলিস্ট · 현장 점검 체크리스트</title>
+<link rel="stylesheet" href="assets/common.css?v=20261225">
+<script src="assets/common.js?v=20261225"></script>
 <style>
 :root{
   --navy:#12315a; --navy-d:#0d2545; --accent:#f26a1b; --accent-d:#d4560f;
@@ -339,7 +341,7 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 
 
   var D = window.PM_TCN_DATA;
-  var CONFIG = { sheetUrl: 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec' };
+  var CONFIG = { sheetUrl: (window.BNCP_PM && window.BNCP_PM.SHEET_URL) || 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec' };
   var SHEET_URL = String(CONFIG.sheetUrl || '').trim();
   var LS_NAME = 'bncp-pm-tcn-name-v1';
   var LS_QUEUE = 'bncp-pm-tcn-queue-v2';

@@ -4,6 +4,55 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": true,
+  "circuitDiagram": {
+   "title": "L - H - 14",
+   "mainBreakerA": "250A",
+   "rows": [
+    {
+     "label": "28동",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 6
+    },
+    {
+     "label": "Spare",
+     "amp": "50A",
+     "isSpare": true,
+     "side": "right",
+     "rowIndex": 6
+    },
+    {
+     "label": "Main Gate",
+     "amp": "50A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 11
+    },
+    {
+     "label": "30동",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 11
+    },
+    {
+     "label": "가로등",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 16
+    },
+    {
+     "label": "Spare",
+     "amp": "125A",
+     "isSpare": true,
+     "side": "right",
+     "rowIndex": 16
+    }
+   ],
+   "notes": []
+  },
   "sourceFormat": "19-item",
   "sourceFile": "1_HM_ 배전반 L-H-14-4b19239d947e45c2bf1e8d401ca7c2fa.xlsx",
   "sourceFileCount": 1,
@@ -274,6 +323,41 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": true,
+  "circuitDiagram": {
+   "title": "L - H - 15",
+   "mainBreakerA": "250A",
+   "rows": [
+    {
+     "label": "31동",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 6
+    },
+    {
+     "label": "Spare",
+     "amp": "125A",
+     "isSpare": true,
+     "side": "right",
+     "rowIndex": 6
+    },
+    {
+     "label": "29동",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 11
+    },
+    {
+     "label": "Spare",
+     "amp": "125A",
+     "isSpare": true,
+     "side": "right",
+     "rowIndex": 11
+    }
+   ],
+   "notes": []
+  },
   "sourceFormat": "19-item",
   "sourceFile": "1_HM_ 배전반 L-H-15-58741354e3a542b6a3a779b949aa1265.xlsx",
   "sourceFileCount": 1,
@@ -540,6 +624,55 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": true,
+  "circuitDiagram": {
+   "title": "L - H - 03",
+   "mainBreakerA": "400A",
+   "rows": [
+    {
+     "label": "보일러실",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 6
+    },
+    {
+     "label": "클럽 하우스 #1",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 6
+    },
+    {
+     "label": "스크린 골프 #1",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 11
+    },
+    {
+     "label": "사우나 홀",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 11
+    },
+    {
+     "label": "체육관 #1",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 16
+    },
+    {
+     "label": "영빈관",
+     "amp": "250A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 16
+    }
+   ],
+   "notes": []
+  },
   "sourceFormat": "19-item",
   "sourceFile": "1_L-H-03 배전함-3b1cce16dfe943949f53a264bb5b39b9.xlsx",
   "sourceFileCount": 1,
@@ -836,6 +969,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "19-item",
   "sourceFile": "2_Screen Golf #1-a86abe6f27cb41719735320322123072.xlsx",
   "sourceFileCount": 1,
@@ -1068,6 +1202,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "19-item",
   "sourceFile": "3_HM-28-dc9532b57ee54c719908319f7caf49cb.xlsx",
   "sourceFileCount": 1,
@@ -1304,6 +1439,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "19-item",
   "sourceFile": "3_HM-29-d161c9bdd0d64da2a39be46a52cd2921.xlsx",
   "sourceFileCount": 1,
@@ -1540,6 +1676,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "19-item",
   "sourceFile": "3_HM-30-0c4139f2ac2741da989b2a263454dd15.xlsx",
   "sourceFileCount": 1,
@@ -1776,6 +1913,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "19-item",
   "sourceFile": "3_HM-31-d5cb9f2fb2794a1b8672a46f754bd96a.xlsx",
   "sourceFileCount": 1,
@@ -2012,6 +2150,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "19-item",
   "sourceFile": "3_Indoor Sports #1-54ba55abdeb345dd8aeaeb5720125bac.xlsx",
   "sourceFileCount": 1,
@@ -2244,6 +2383,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "19-item",
   "sourceFile": "4_ClubHouse #1-ab73b12fd47743af8dbb08eb1c916fab.xlsx",
   "sourceFileCount": 1,
@@ -2484,6 +2624,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "19-item",
   "sourceFile": "5_Sauna-896013642f3d4d9fbcdbc5b1f1052741.xlsx",
   "sourceFileCount": 1,
@@ -2724,6 +2865,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "19-item",
   "sourceFile": "5_Sauna (보일러실)-ae5606e4ca9640bb8b0587b1750f71d9.xlsx",
   "sourceFileCount": 1,
@@ -2956,6 +3098,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "21-item",
   "sourceFile": "6_Screen Golf #2-d3ab816a90f7495fa26e503f37d99911.xlsx",
   "sourceFileCount": 1,
@@ -3200,6 +3343,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "21-item",
   "sourceFile": "7_Indoor sports #2-9f733768dab74173bc930e9c383a539d.xlsx",
   "sourceFileCount": 1,
@@ -3463,6 +3607,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "21-item",
   "sourceFile": "8_HENC Camp Store-8d6f8315a8f847b98ca82820cd019d07.xlsx",
   "sourceFileCount": 3,
@@ -3722,6 +3867,83 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": true,
+  "circuitDiagram": {
+   "title": "L - H - 10",
+   "mainBreakerA": "250A",
+   "rows": [
+    {
+     "label": "Spare",
+     "amp": "50A",
+     "isSpare": true,
+     "side": "left",
+     "rowIndex": 5
+    },
+    {
+     "label": "Spare",
+     "amp": "50A",
+     "isSpare": true,
+     "side": "right",
+     "rowIndex": 5
+    },
+    {
+     "label": "",
+     "amp": "50A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 7
+    },
+    {
+     "label": "",
+     "amp": "50A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 7
+    },
+    {
+     "label": "Spare",
+     "amp": "50A",
+     "isSpare": true,
+     "side": "left",
+     "rowIndex": 9
+    },
+    {
+     "label": "Spare",
+     "amp": "50A",
+     "isSpare": true,
+     "side": "right",
+     "rowIndex": 9
+    },
+    {
+     "label": "영화관",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 13
+    },
+    {
+     "label": "스크린골프 2",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 13
+    },
+    {
+     "label": "클럽하우스\n#2",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 18
+    },
+    {
+     "label": "창고",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 18
+    }
+   ],
+   "notes": []
+  },
   "sourceFormat": "21-item",
   "sourceFile": "8_L-H-10 배전함-a238c30ddb6542aa984fe62c352cc2ae.xlsx",
   "sourceFileCount": 2,
@@ -3979,6 +4201,41 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": true,
+  "circuitDiagram": {
+   "title": "L - H - 11",
+   "mainBreakerA": "250A",
+   "rows": [
+    {
+     "label": "테니스 코트",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 6
+    },
+    {
+     "label": "클럽 하우스 #3",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 6
+    },
+    {
+     "label": "스크린골프",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 11
+    },
+    {
+     "label": "체육관",
+     "amp": "125A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 11
+    }
+   ],
+   "notes": []
+  },
   "sourceFormat": "21-item",
   "sourceFile": "9_L-H-11 배전함-82e377138c974501a74f9022619a35a3.xlsx",
   "sourceFileCount": 2,
@@ -4236,6 +4493,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "21-item",
   "sourceFile": "10_HENC Camp Office-41c3be458bac45bd922e0ef333c16375.xlsx",
   "sourceFileCount": 2,
@@ -4495,6 +4753,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "21-item",
   "sourceFile": "11_L-H-04-debc6837db3049fc8cd6e70721ff21f5.xlsx",
   "sourceFileCount": 2,
@@ -4753,6 +5012,7 @@
   "typeKey": "db",
   "typeLabel": "분전함 정기점검표",
   "hasCircuitDiagram": false,
+  "circuitDiagram": null,
   "sourceFormat": "21-item",
   "sourceFile": "11_L-H-16-444a559b1a524ce9b0903623671767de.xlsx",
   "sourceFileCount": 2,
@@ -5005,5 +5265,321 @@
   },
   "overall": "조치 필요",
   "compliance": 0.7619
+ },
+ {
+  "id": "DB-BASE-L-H-01",
+  "typeKey": "db",
+  "typeLabel": "분전함 정기점검표",
+  "hasCircuitDiagram": true,
+  "circuitDiagram": {
+   "title": "L - H - 01",
+   "mainBreakerA": "250A",
+   "rows": [
+    {
+     "label": "Spare",
+     "amp": "50A",
+     "isSpare": true,
+     "side": "left",
+     "rowIndex": 6
+    },
+    {
+     "label": "Submersible\nPump",
+     "amp": "50A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 6
+    },
+    {
+     "label": "HV-1",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 11
+    },
+    {
+     "label": "HV-2",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 11
+    },
+    {
+     "label": "HV-3",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "left",
+     "rowIndex": 16
+    },
+    {
+     "label": "영빈관",
+     "amp": "100A",
+     "isSpare": false,
+     "side": "right",
+     "rowIndex": 16
+    }
+   ],
+   "notes": []
+  },
+  "sourceFormat": "19-item",
+  "sourceFile": "1_HV_ 배전반 L-H-1-427c24938a5f4380895046205faea837.xlsx",
+  "sourceFileCount": 1,
+  "sourceSheet": "배전함",
+  "zone": "HV-Main",
+  "panelNo": "L-H-01",
+  "inspector": "김 수 환",
+  "date": "2026-09-23",
+  "dateRaw": null,
+  "time": "10:45",
+  "voltage": "3상 4선식 380V/220V",
+  "mainBreakerA": "",
+  "earthing": "",
+  "opState": "Normal",
+  "cycle": "미지정",
+  "cycleKey": "adhoc",
+  "cycleSpecified": false,
+  "remarks": "",
+  "items": [
+   {
+    "no": 1,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "함제 외관 부식, 도장 필요",
+    "action": "추후 보수 예정",
+    "manual": true
+   },
+   {
+    "no": 2,
+    "judge": "양호",
+    "fields": {},
+    "memo": "정전(무전원) 시 내부 먼지 청소 완료.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 3,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "명판 상태 양호, 단선도 최신화 진행중 .",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 4,
+    "judge": "양호",
+    "fields": {},
+    "memo": "접지선 단단히 체결됨.",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 5,
+    "judge": "양호",
+    "fields": {},
+    "memo": "전체 열 단자대 볼트 증임.",
+    "action": "재조임",
+    "manual": true
+   },
+   {
+    "no": 6,
+    "judge": "양호",
+    "fields": {
+     "temp": "33"
+    },
+    "memo": "최고 온도 33℃ (기준 50℃이내).",
+    "action": "없음",
+    "manual": true
+   },
+   {
+    "no": 7,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "일부 열 변색 및 피복 손상 없음",
+    "action": "지속 모니터링",
+    "manual": true
+   },
+   {
+    "no": 8,
+    "judge": "조치필요",
+    "fields": {},
+    "memo": "부수바 튜브 보수 필요",
+    "action": "추후 보수 예정",
+    "manual": true
+   },
+   {
+    "no": 9,
+    "judge": "양호",
+    "fields": {
+     "rs": "394",
+     "st": "398",
+     "tr": "396"
+    },
+    "memo": "",
+    "action": "1.0% (정상)",
+    "manual": true
+   },
+   {
+    "no": 10,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 11,
+    "judge": "양호",
+    "fields": {
+     "ir": "14.52",
+     "is": "19.67",
+     "it": "16.04"
+    },
+    "memo": "",
+    "action": "부적합 (R상으로 부하 재배치 필요)",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "양호"
+    }
+   },
+   {
+    "no": 12,
+    "judge": "주의",
+    "fields": {},
+    "memo": "30.8% (부적합: 30% 초과)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 13,
+    "judge": "주의",
+    "fields": {
+     "in": "6.03"
+    },
+    "memo": "주의(불평형)",
+    "action": "",
+    "manual": true
+   },
+   {
+    "no": 14,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 15,
+    "judge": "N",
+    "fields": {
+     "re": "0",
+     "se": "0",
+     "te": "0",
+     "ne": "0"
+    },
+    "memo": "",
+    "action": "없음",
+    "manual": true,
+    "judgeAutoDiff": {
+     "rule": "조치필요",
+     "kept": "N"
+    }
+   },
+   {
+    "no": 16,
+    "judge": "양호",
+    "fields": {
+     "re": "2000",
+     "se": "2000",
+     "te": "2000",
+     "ne": "0"
+    },
+    "memo": "[HV-1] R-E 2000 · S-E 2000 · T-E 2000 · N-E 0 MΩ",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "HV-1"
+   },
+   {
+    "no": 17,
+    "judge": "양호",
+    "fields": {
+     "re": "2000",
+     "se": "500",
+     "te": "2000",
+     "ne": "0"
+    },
+    "memo": "[HV-2] R-E 2000 · S-E 500 · T-E 2000 · N-E 0 MΩ",
+    "action": "없음",
+    "manual": true,
+    "srcCat": "HV-2"
+   },
+   {
+    "no": 18,
+    "judge": "불량",
+    "fields": {
+     "re": "2.21",
+     "se": "0.85",
+     "te": "1.85",
+     "ne": "0"
+    },
+    "memo": "[HV-3] R-E 2.21 · S-E 0.85 · T-E 1.85 · N-E 0 MΩ",
+    "action": "세부 점검 요함",
+    "manual": true,
+    "srcCat": "HV-3"
+   },
+   {
+    "no": 19,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 20,
+    "judge": "미점검",
+    "fields": {},
+    "memo": "",
+    "action": "",
+    "manual": true,
+    "missing": true
+   },
+   {
+    "no": 21,
+    "judge": "N",
+    "fields": {},
+    "memo": "N",
+    "action": "N",
+    "manual": true
+   }
+  ],
+  "legacyExtras": [
+   {
+    "srcNo": 17,
+    "srcCat": "영빈관",
+    "judge": "양호",
+    "fields": {
+     "re": "200",
+     "se": "1",
+     "te": "200",
+     "ne": "0"
+    },
+    "memo": "[영빈관] R-E 200 · S-E 1 · T-E 200 · N-E 0 MΩ",
+    "action": "분전함 스위치 ON 상태"
+   }
+  ],
+  "counts": {
+   "total": 21,
+   "good": 8,
+   "caution": 2,
+   "action": 4,
+   "defect": 1,
+   "unchecked": 4,
+   "na": 2
+  },
+  "overall": "조치 필요",
+  "compliance": 0.4706
  }
 ]

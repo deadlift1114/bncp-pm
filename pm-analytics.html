@@ -186,6 +186,46 @@ main{padding:14px 0 40px}
 .toast.ok{background:#145c39}.toast.warn{background:#8a4d05}.toast.err{background:#8f1d16}
 hr.sep{border:0;border-top:1px dashed #e6dcc9;margin:10px 0}
 .muted{color:var(--muted);font-weight:700;font-size:11.5px}
+
+/* ---------- 2026-12-25: KPI·종합판정 칩 클릭 필터 + 함 유형(배전함/분전함) ---------- */
+.kpi{cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s,transform .12s,background .15s}
+.kpi:hover{border-color:#f0b384;box-shadow:0 4px 14px rgba(243,115,33,.18);transform:translateY(-1px)}
+.kpi:active{transform:translateY(0);background:#fffaf5}
+.kpi:focus-visible{outline:3px solid rgba(243,115,33,.45);outline-offset:2px}
+.kpi.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 3px rgba(243,115,33,.16)}
+.kpi.active .lab{color:var(--accent-d)}
+.kpi.active .lab::before{content:'✓ '}
+#listSection{scroll-margin-top:58px}
+
+.ov-strip .ovp{cursor:pointer;font-family:inherit;transition:all .12s}
+.ov-strip .ovp:hover{filter:brightness(.97);transform:translateY(-1px)}
+.ov-strip .ovp:focus-visible{outline:3px solid rgba(243,115,33,.45);outline-offset:1px}
+.ovp.on{color:#fff !important;border-color:transparent !important}
+.ovp.ov-bad.on{background:#b3261e}
+.ovp.ov-warn.on{background:#c77a12}
+.ovp.ov-ok.on{background:#1c7449}
+.ovp.ov-none.on{background:#4b586b}
+.ovp.on::after{content:' ✕';font-size:9px;opacity:.85}
+.ov-sum{margin-left:auto;font-size:11px;font-weight:800;color:#4b586b;white-space:nowrap}
+.ov-sum b{color:var(--ink)}
+@media(max-width:640px){.ov-sum{margin-left:0;flex-basis:100%}}
+
+.ptype-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed #e6dcc9}
+.ptype-lab{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.1px}
+.ptype-chip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #d9dee8;background:#f8fafc;color:#3a475c;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;transition:all .15s}
+.ptype-chip b{font-size:11px;font-weight:900;opacity:.82}
+.ptype-chip:hover{border-color:#f0b384;background:#fff7ef}
+.ptype-chip:focus-visible{outline:3px solid rgba(243,115,33,.4);outline-offset:1px}
+.ptype-chip.on{color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.ptype-chip.pt-all.on{background:var(--navy)}
+.ptype-chip.pt-dist.on{background:#1e3f7a}
+.ptype-chip.pt-sub.on{background:#cf5c10}
+.ptype-note{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--muted)}
+@media(max-width:640px){.ptype-note{margin-left:0;flex-basis:100%}}
+
+.badge.pt{font-weight:900;letter-spacing:.1px}
+.badge.pt-dist{background:#e7edfb;border-color:#9fb6e8;color:#1e3f7a}
+.badge.pt-sub{background:#fff1e2;border-color:#f3c9a2;color:#8f4210}
 </style>
 </head>
 <body>
@@ -214,20 +254,20 @@ hr.sep{border:0;border-top:1px dashed #e6dcc9;margin:10px 0}
 
   <section class="sec">
     <div class="kpi-grid" id="kpiGrid">
-      <div class="kpi k-cnt"><div class="lab">전체 점검 건수</div><div class="val" id="kpiCount">–</div><div class="sub" id="kpiCountSub"></div></div>
-      <div class="kpi k-ok"><div class="lab">양호 (항목)</div><div class="val" id="kpiGood">–</div><div class="sub" id="kpiGoodSub"></div></div>
-      <div class="kpi k-warn"><div class="lab">주의 (항목)</div><div class="val" id="kpiWarn">–</div><div class="sub" id="kpiWarnSub"></div></div>
-      <div class="kpi k-act"><div class="lab">조치 필요 (항목)</div><div class="val" id="kpiAction">–</div><div class="sub" id="kpiActionSub"></div></div>
-      <div class="kpi k-bad"><div class="lab">불량 (항목)</div><div class="val" id="kpiDefect">–</div><div class="sub" id="kpiDefectSub"></div></div>
-      <div class="kpi k-rate"><div class="lab">평균 준수율</div><div class="val" id="kpiRate">–</div><div class="sub" id="kpiRateSub"></div></div>
+      <div class="kpi k-cnt" role="button" tabindex="0" data-kpi="count" aria-pressed="false" title="클릭: 판정·항목 필터를 초기화하고 전체 목록을 봅니다"><div class="lab">전체 점검 건수</div><div class="val" id="kpiCount">–</div><div class="sub" id="kpiCountSub"></div></div>
+      <div class="kpi k-ok" role="button" tabindex="0" data-kpi="good" aria-pressed="false" title="클릭: 양호 항목이 1건 이상인 기록 · 준수율 높은 순 정렬 (종합판정 양호만은 위 종합판정 '양호' 칩)"><div class="lab">양호 (항목)</div><div class="val" id="kpiGood">–</div><div class="sub" id="kpiGoodSub"></div></div>
+      <div class="kpi k-warn" role="button" tabindex="0" data-kpi="warn" aria-pressed="false" title="클릭: 주의 항목이 1건 이상인 기록만 (다시 클릭 = 해제)"><div class="lab">주의 (항목)</div><div class="val" id="kpiWarn">–</div><div class="sub" id="kpiWarnSub"></div></div>
+      <div class="kpi k-act" role="button" tabindex="0" data-kpi="action" aria-pressed="false" title="클릭: 조치필요 또는 불량 항목이 1건 이상인 기록만 (다시 클릭 = 해제)"><div class="lab">조치 필요 (항목)</div><div class="val" id="kpiAction">–</div><div class="sub" id="kpiActionSub"></div></div>
+      <div class="kpi k-bad" role="button" tabindex="0" data-kpi="defect" aria-pressed="false" title="클릭: 불량 항목이 1건 이상인 기록만 (다시 클릭 = 해제)"><div class="lab">불량 (항목)</div><div class="val" id="kpiDefect">–</div><div class="sub" id="kpiDefectSub"></div></div>
+      <div class="kpi k-rate" role="button" tabindex="0" data-kpi="rate" aria-pressed="false" title="클릭: 준수율 낮은 순 정렬 (다시 클릭 = 높은 순)"><div class="lab">평균 준수율</div><div class="val" id="kpiRate">–</div><div class="sub" id="kpiRateSub"></div></div>
     </div>
     <div class="ov-strip" id="ovStrip"></div>
   </section>
 
   <section class="sec card filter-card" aria-label="검색과 필터">
     <div class="fgrid">
-      <label class="fld f-q"><span>키워드 검색 (분전함 번호 · 장소 · 점검자 · 측정 비고 · 조치사항 · 특이사항)</span>
-        <input id="fq" type="search" placeholder="예: Camp store / 0.769 / 단선도 / 절연저하 / 김 수 환" autocomplete="off"></label>
+      <label class="fld f-q"><span>키워드 검색 (배전함·분전함 · 함 번호 · 장소 · 점검자 · 측정 비고 · 조치사항 · 특이사항)</span>
+        <input id="fq" type="search" placeholder="예: 배전함 / 분전함 / Camp store / 0.769 / 단선도 / 김 수 환" autocomplete="off"></label>
       <label class="fld f-sec"><span>점검표 종류</span><select id="fType"></select></label>
       <label class="fld f-sec"><span>구역</span><select id="fZone"></select></label>
       <label class="fld f-sec"><span>점검 주기</span><select id="fCycle"></select></label>
@@ -237,13 +277,16 @@ hr.sep{border:0;border-top:1px dashed #e6dcc9;margin:10px 0}
       <label class="fld f-sec"><span>정렬</span><select id="fSort">
         <option value="risk">위험도 높은 순</option>
         <option value="date">최신 날짜 순</option>
-        <option value="panel">분전함 번호 순</option></select></label>
+        <option value="panel">분전함 번호 순</option>
+        <option value="rate-asc">준수율 낮은 순</option>
+        <option value="rate-desc">준수율 높은 순</option></select></label>
       <div class="f-acts">
         <button type="button" class="btn ghost" id="resetBtn">↺ 필터 초기화</button>
         <button type="button" class="btn accent" id="csvBtn">⬇ Excel/CSV 내보내기</button>
         <button type="button" class="btn" id="importBtn" title="관리자 로그인 후, 기준 데이터를 구글 시트 PM_DbInspections 로 가져옵니다">☁ 시트로 일괄 가져오기</button>
       </div>
     </div>
+    <div class="ptype-row" id="ptypeSeg" role="group" aria-label="함 유형 (배전함 / 분전함)"></div>
     <div class="active-filters" id="activeFilters"></div>
   </section>
 
@@ -267,13 +310,13 @@ hr.sep{border:0;border-top:1px dashed #e6dcc9;margin:10px 0}
     <div class="focus-grid" id="focusList"></div>
   </section>
 
-  <section class="sec card">
+  <section class="sec card" id="listSection">
     <h2>전체 기록 <span class="cnt" id="listCnt">0</span><span class="hint" id="listHint"></span></h2>
     <div class="rec-list" id="recordList"></div>
   </section>
 </main>
 
-<p class="foot">BNCP Camp Maintenance · PM Inspection Analytics · 기준 데이터 20개 분전함 (2026-12-25 정규화)</p>
+<p class="foot">BNCP Camp Maintenance · PM Inspection Analytics · 기준 데이터 20개 함 (배전함 7 · 분전함 13, 2026-12-25 정규화)</p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -300,9 +343,14 @@ var TYPES = [ { key:'db', label:'분전함 정기점검표' } ];
 
 var st = {
   records: [],
-  f: { q:'', type:'all', zone:'', cycle:'', overall:'', from:'', to:'', problemNo:null },
+  f: { q:'', type:'all', ptype:'all', zone:'', cycle:'', overall:'', from:'', to:'', problemNo:null, itemFilter:'' },
   sort: 'risk',
+  sortAuto: '',
   src: { baseline:0, sheet:0, local:0, sheetFailed:false, sheetLoading:true }
+};
+var ITEM_FILTER_LABEL = {
+  good:'양호 항목 있음', caution:'주의 항목 있음', action:'조치필요·불량 항목 있음',
+  defect:'불량 항목 있음', unchecked:'미점검 항목 있음', na:'해당없음(N) 항목 있음'
 };
 
 function $(s){ return document.querySelector(s); }
@@ -356,6 +404,11 @@ function normItems(items){
     };
   }).filter(function(it){ return it.no >= 1 && it.no <= 21; });
 }
+function panelTypeOf(panelNo, sourceFile){
+  var re = /L-H-\d+/i;
+  if(re.test(String(panelNo || '')) || re.test(String(sourceFile || ''))) return '배전함';
+  return '분전함';
+}
 function normRecord(raw, source){
   if(!raw) return null;
   var items = normItems(raw.items);
@@ -365,7 +418,7 @@ function normRecord(raw, source){
   var comp = (typeof raw.compliance === 'number' && isFinite(raw.compliance)) ? raw.compliance : (done > 0 ? counts.good / done : null);
   return {
     id: String(raw.id || ''), typeKey: String(raw.typeKey || 'db'), typeLabel: String(raw.typeLabel || '분전함 정기점검표'),
-    zone: String(raw.zone || ''), panelNo: String(raw.panelNo || ''), inspector: String(raw.inspector || ''),
+    zone: String(raw.zone || ''), panelNo: String(raw.panelNo || ''), panelType: panelTypeOf(raw.panelNo, raw.sourceFile), inspector: String(raw.inspector || ''),
     date: String(raw.date || ''), dateRaw: raw.dateRaw ? String(raw.dateRaw) : '', time: String(raw.time || ''),
     voltage: String(raw.voltage || ''), mainBreakerA: raw.mainBreakerA == null ? '' : String(raw.mainBreakerA),
     earthing: String(raw.earthing || ''), opState: String(raw.opState || ''),
@@ -387,7 +440,7 @@ function problemItems(rec){
 }
 function sev(j){ return j === '불량' ? 3 : j === '조치필요' ? 2 : j === '주의' ? 1 : 0; }
 function hayOf(rec){
-  var p = [rec.panelNo, rec.zone, rec.inspector, rec.date, rec.cycle, rec.overall, rec.remarks, rec.voltage, rec.earthing, rec.id, rec.typeLabel];
+  var p = [rec.panelNo, rec.panelType, rec.zone, rec.inspector, rec.date, rec.cycle, rec.overall, rec.remarks, rec.voltage, rec.earthing, rec.id];
   (rec.items || []).forEach(function(it){
     p.push(it.memo, it.action, it.srcCat);
     if(it.fields) Object.keys(it.fields).forEach(function(k){ p.push(it.fields[k]); });
@@ -405,12 +458,27 @@ function matchText(rec){
   var terms = q.split(/\s+/);
   return terms.every(function(t){ return rec._hay.indexOf(t) >= 0; });
 }
+function hasItemFilter(rec, k){
+  var c = rec.counts || {};
+  if(k === 'good') return num(c.good) > 0;
+  if(k === 'caution') return num(c.caution) > 0;
+  if(k === 'action') return (num(c.action) + num(c.defect)) > 0;
+  if(k === 'defect') return num(c.defect) > 0;
+  if(k === 'unchecked') return num(c.unchecked) > 0;
+  if(k === 'na') return num(c.na) > 0;
+  return true;
+}
 function passes(rec, skip){
   skip = skip || {};
   if(!skip.type && st.f.type !== 'all' && rec.typeKey !== st.f.type) return false;
+  if(!skip.ptype && st.f.ptype !== 'all'){
+    var want = st.f.ptype === 'dist' ? '배전함' : '분전함';
+    if(rec.panelType !== want) return false;
+  }
   if(!skip.zone && st.f.zone && rec.zone !== st.f.zone) return false;
   if(st.f.cycle && rec.cycle !== st.f.cycle) return false;
-  if(st.f.overall && rec.overall !== st.f.overall) return false;
+  if(!skip.overall && st.f.overall && rec.overall !== st.f.overall) return false;
+  if(!skip.itemFilter && st.f.itemFilter && !hasItemFilter(rec, st.f.itemFilter)) return false;
   if(st.f.from || st.f.to){
     if(!rec.date) return false;
     if(st.f.from && rec.date < st.f.from) return false;
@@ -435,6 +503,18 @@ function sortRecords(list){
     });
   } else if(st.sort === 'panel'){
     arr.sort(function(a, b){ return naturalPanel(a.panelNo, b.panelNo); });
+  } else if(st.sort === 'rate-asc' || st.sort === 'rate-desc'){
+    var dir = st.sort === 'rate-asc' ? 1 : -1;
+    arr.sort(function(a, b){
+      var ra = (typeof a.compliance === 'number' && isFinite(a.compliance)) ? a.compliance : null;
+      var rb = (typeof b.compliance === 'number' && isFinite(b.compliance)) ? b.compliance : null;
+      if(ra === null && rb === null) return naturalPanel(a.panelNo, b.panelNo);
+      if(ra === null) return 1;
+      if(rb === null) return -1;
+      var d = (ra - rb) * dir; if(d) return d;
+      var dd = riskScore(b) - riskScore(a); if(dd) return dd;
+      return naturalPanel(a.panelNo, b.panelNo);
+    });
   } else {
     arr.sort(function(a, b){
       var d = riskScore(b) - riskScore(a); if(d) return d;
@@ -517,33 +597,81 @@ function sumCounts(list){
   list.forEach(function(r){ ['total','good','caution','action','defect','unchecked','na'].forEach(function(k){ c[k] += num(r.counts[k]); }); });
   return c;
 }
-function renderKPIs(list){
+function isCountActive(){ return !st.f.overall && !st.f.itemFilter && !st.f.problemNo && st.sort !== 'rate-asc' && st.sort !== 'rate-desc'; }
+function setKpiActive(kind, on){
+  var card = document.querySelector('#kpiGrid [data-kpi="' + kind + '"]'); if(!card) return;
+  card.classList.toggle('active', !!on);
+  card.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function renderKPIs(list, listCur){
+  listCur = listCur || list;
   var c = sumCounts(list);
   var checked = c.total - c.unchecked;
+  var curN = listCur.length;
+  var nd = 0, ns = 0;
+  list.forEach(function(r){ if(r.panelType === '배전함') nd++; else ns++; });
+  setKpiActive('count', isCountActive());
+  setKpiActive('good', st.f.itemFilter === 'good');
+  setKpiActive('warn', st.f.itemFilter === 'caution');
+  setKpiActive('action', st.f.itemFilter === 'action');
+  setKpiActive('defect', st.f.itemFilter === 'defect');
+  setKpiActive('rate', st.sort === 'rate-asc' || st.sort === 'rate-desc');
   $('#kpiCount').innerHTML = list.length + '<small>건</small>';
-  $('#kpiCountSub').textContent = '분전함 ' + list.length + '대 · 항목 ' + c.total + '건';
+  $('#kpiCountSub').textContent = '배전함 ' + nd + ' · 분전함 ' + ns + ' · 항목 ' + c.total + '건 · ' + (isCountActive() ? '전체 보기 중' : ('현재 ' + curN + '건 표시'));
   $('#kpiGood').innerHTML = c.good + '<small>건</small>';
-  $('#kpiGoodSub').textContent = checked > 0 ? ('점검완료의 ' + pctTxt(c.good / checked * 100) + ' · 항목 판정 기준') : '—';
+  $('#kpiGoodSub').textContent = st.f.itemFilter === 'good'
+    ? ('적용 중 · 양호 항목 ≥1 기록 ' + curN + '건 · 준수율 높은 순')
+    : (checked > 0 ? ('점검완료의 ' + pctTxt(c.good / checked * 100) + ' · 항목 판정 기준') : '—');
   $('#kpiWarn').innerHTML = c.caution + '<small>건</small>';
-  $('#kpiWarnSub').textContent = c.total > 0 ? ('전체 항목의 ' + pctTxt(c.caution / c.total * 100)) : '—';
+  $('#kpiWarnSub').textContent = st.f.itemFilter === 'caution'
+    ? ('적용 중 · 주의 항목 ≥1 기록 ' + curN + '건')
+    : (c.total > 0 ? ('전체 항목의 ' + pctTxt(c.caution / c.total * 100)) : '—');
   $('#kpiAction').innerHTML = (c.action + c.defect) + '<small>건</small>';
-  $('#kpiActionSub').textContent = '조치필요 ' + c.action + (c.defect ? ' + 불량 ' + c.defect : '');
+  $('#kpiActionSub').textContent = '조치필요 ' + c.action + (c.defect ? ' + 불량 ' + c.defect : '') +
+    (st.f.itemFilter === 'action' ? (' · 적용 중 · 조치필요·불량 ≥1 기록 ' + curN + '건') : '');
   $('#kpiDefect').innerHTML = c.defect + '<small>건</small>';
-  $('#kpiDefectSub').textContent = '판정 불량 항목';
+  $('#kpiDefectSub').textContent = st.f.itemFilter === 'defect'
+    ? ('적용 중 · 불량 항목 ≥1 기록 ' + curN + '건')
+    : '판정 불량 항목';
   var rates = list.map(function(r){ return r.compliance; }).filter(function(v){ return typeof v === 'number' && isFinite(v); });
   var mean = rates.length ? rates.reduce(function(a, b){ return a + b; }, 0) / rates.length : null;
   $('#kpiRate').textContent = fmtRate(mean);
-  $('#kpiRateSub').textContent = '기록별 평균 · 합계 기준 ' + (checked > 0 ? pctTxt(c.good / checked * 100) : '—') + ' (양호÷점검완료)';
+  var rateSub = '기록별 평균 · 합계 기준 ' + (checked > 0 ? pctTxt(c.good / checked * 100) : '—') + ' (양호÷점검완료)';
+  if(st.sort === 'rate-asc') rateSub = '정렬 중 · 준수율 낮은 순 (다시 클릭: 높은 순)';
+  else if(st.sort === 'rate-desc') rateSub = '정렬 중 · 준수율 높은 순 (다시 클릭: 낮은 순)';
+  $('#kpiRateSub').textContent = rateSub;
+  renderOvStrip(list, listCur);
+}
+function renderOvStrip(list, listCur){
+  listCur = listCur || list;
+  var c = sumCounts(list);
   var ov = { '조치 필요':0, '주의':0, '양호':0, '미점검':0 };
   list.forEach(function(r){ if(ov[r.overall] !== undefined) ov[r.overall]++; else ov['미점검']++; });
+  function b(cls, attr, label, on, title){
+    return '<button type="button" class="ovp ' + cls + (on ? ' on' : '') + '" ' + attr + ' aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(title) + '">' + label + '</button>';
+  }
   var strip = '<span>종합판정</span>';
-  strip += '<span class="ovp ov-bad">조치 필요 ' + ov['조치 필요'] + '</span>';
-  strip += '<span class="ovp ov-warn">주의 ' + ov['주의'] + '</span>';
-  strip += '<span class="ovp ov-ok">양호 ' + ov['양호'] + '</span>';
-  strip += '<span class="ovp ov-none">미점검 ' + ov['미점검'] + '</span>';
-  strip += '<span class="ovp ov-none" title="원본 파일에 해당 점검 행이 없어 미점검으로 둔 항목">미점검 항목 ' + c.unchecked + '</span>';
-  strip += '<span class="ovp ov-none">해당없음(N) ' + c.na + '</span>';
+  strip += b('ov-bad', 'data-ov="조치 필요"', '조치 필요 ' + ov['조치 필요'], st.f.overall === '조치 필요', '종합판정이 조치 필요인 기록만 표시 (다시 클릭 = 해제)');
+  strip += b('ov-warn', 'data-ov="주의"', '주의 ' + ov['주의'], st.f.overall === '주의', '종합판정이 주의인 기록만 표시 (다시 클릭 = 해제)');
+  strip += b('ov-ok', 'data-ov="양호"', '양호 ' + ov['양호'], st.f.overall === '양호', '종합판정이 양호인 기록만 표시 (다시 클릭 = 해제)');
+  strip += b('ov-none', 'data-ov="미점검"', '미점검 ' + ov['미점검'], st.f.overall === '미점검', '종합판정이 미점검인 기록만 표시 (다시 클릭 = 해제)');
+  strip += b('ov-none', 'data-item="unchecked"', '미점검 항목 ' + c.unchecked, st.f.itemFilter === 'unchecked', '원본 파일에 해당 점검 행이 없어 미점검으로 둔 항목이 1건 이상인 기록만 표시 (다시 클릭 = 해제)');
+  strip += b('ov-none', 'data-item="na"', '해당없음(N) ' + c.na, st.f.itemFilter === 'na', '해당없음(N) 항목이 1건 이상인 기록만 표시 (다시 클릭 = 해제)');
+  strip += '<span class="ov-sum">표시 <b>' + listCur.length + '</b>건 / 기준 ' + list.length + '건</span>';
   $('#ovStrip').innerHTML = strip;
+}
+function renderPtypeSeg(){
+  var box = $('#ptypeSeg'); if(!box) return;
+  var base = filtered({ ptype:true });
+  var nd = 0, ns = 0;
+  base.forEach(function(r){ if(r.panelType === '배전함') nd++; else ns++; });
+  var opts = [['all', '전체', base.length, '함 유형 필터 해제 (전체)'], ['dist', '배전함', nd, '패널 번호 L-H-숫자 = 배전함'], ['sub', '분전함', ns, '배전함 외 나머지 = 분전함']];
+  var h = '<span class="ptype-lab">함 유형</span>' + opts.map(function(o){
+    var on = st.f.ptype === o[0];
+    return '<button type="button" class="ptype-chip pt-' + o[0] + (on ? ' on' : '') + '" data-ptype="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(o[3]) + '">' + o[1] + ' <b>(' + o[2] + ')</b></button>';
+  }).join('');
+  h += '<span class="ptype-note">분류: 패널 번호 L-H-숫자 → 배전함 · 그 외 → 분전함</span>';
+  box.innerHTML = h;
 }
 
 /* ---------- 렌더: 구역별 건전성 ---------- */
@@ -636,7 +764,7 @@ function renderFocus(list){
     }).join('');
     var c = r.counts; var bad = c.action + c.defect;
     return '<div class="fc ' + riskCls(r.overall) + '">' +
-      '<div class="fc-head"><b>' + esc(r.panelNo || '—') + '</b><span class="ovp ' + ovCls(r.overall) + '">' + esc(r.overall) + '</span>' +
+      '<div class="fc-head"><b>' + esc(r.panelNo || '—') + '</b>' + ptBadge(r) + '<span class="ovp ' + ovCls(r.overall) + '">' + esc(r.overall) + '</span>' +
       '<span class="meta">' + esc(r.zone || '구역 —') + ' · ' + esc(r.date || '날짜 미상') + ' · 조치 ' + bad + ' · 주의 ' + c.caution + '</span></div>' +
       '<div class="fc-issues">' + issueHtml + '</div>' + (more > 0 ? '<div class="fc-more">외 ' + more + '항목</div>' : '') +
       '<div class="fc-acts"><a class="btn sm primary" href="tcn-db-inspection.html?id=' + encodeURIComponent(r.id) + '" target="_blank" rel="noopener">열기</a>' +
@@ -646,16 +774,20 @@ function renderFocus(list){
 
 function ovCls(ov){ return ov === '양호' ? 'ov-ok' : ov === '주의' ? 'ov-warn' : ov === '조치 필요' ? 'ov-bad' : 'ov-none'; }
 function riskCls(ov){ return ov === '양호' ? 'risk-ok' : ov === '주의' ? 'risk-warn' : ov === '조치 필요' ? 'risk-bad' : 'risk-none'; }
+function ptBadge(r){
+  var pt = r.panelType === '배전함' ? '배전함' : '분전함';
+  return '<span class="badge pt ' + (pt === '배전함' ? 'pt-dist' : 'pt-sub') + '" title="함 유형: ' + pt + (pt === '배전함' ? ' (패널 번호 L-H-숫자)' : ' (배전함 외)') + '">' + pt + '</span>';
+}
 
 /* ---------- 렌더: 전체 기록 목록 ---------- */
 function renderList(list){
   var box = $('#recordList'); if(!box) return;
   $('#listCnt').textContent = list.length;
-  $('#listHint').textContent = list.length ? ('정렬: ' + ({ risk:'위험도 높은 순', date:'최신 날짜 순', panel:'분전함 번호 순' })[st.sort]) : '';
+  $('#listHint').textContent = list.length ? ('정렬: ' + ({ risk:'위험도 높은 순', date:'최신 날짜 순', panel:'분전함 번호 순', 'rate-asc':'준수율 낮은 순', 'rate-desc':'준수율 높은 순' })[st.sort]) : '';
   if(!list.length){ box.innerHTML = '<p class="empty">조건에 맞는 점검 기록이 없습니다. 필터를 초기화해 보세요.</p>'; return; }
   box.innerHTML = list.map(function(r){
     var c = r.counts; var bad = c.action + c.defect; var done = c.total - c.unchecked;
-    var badges = '';
+    var badges = ptBadge(r);
     if(r.hasCircuitDiagram) badges += '<span class="badge circuit">회로도</span>';
     if(r.sourceFormat !== '21-item') badges += '<span class="badge old" title="구형 19항목 양식 원본을 최신 21항목 표준으로 변환">구형→21항목</span>';
     if(r.cycle === '미지정') badges += '<span class="badge warn" title="원본 파일에 점검 주기가 비어 있어 미지정(추정 안 함)">주기 미지정</span>';
@@ -668,7 +800,7 @@ function renderList(list){
     var sum = oneLine(r, 3);
     return '<div class="rec ' + riskCls(r.overall) + '" data-id="' + esc(r.id) + '">' +
       '<div><div class="rc-top"><span class="ovp ' + ovCls(r.overall) + '">' + esc(r.overall) + '</span>' +
-      '<b class="rc-panel">' + esc(r.panelNo || '분전함 —') + '</b>' + badges + '</div>' +
+      '<b class="rc-panel">' + esc(r.panelNo || '함 번호 —') + '</b>' + badges + '</div>' +
       '<div class="rc-meta">' + esc(r.zone || '구역 —') + ' · ' + esc(r.date || '날짜 미상') + (r.time ? ' ' + esc(r.time) : '') + ' · 점검자 ' + esc(r.inspector || '—') + ' · ' + esc(r.cycle || '—') + (r.mainBreakerA ? ' · 메인 ' + esc(r.mainBreakerA) + 'A' : '') + '</div>' +
       '<div class="rc-chips"><span class="chip act">조치필요 ' + bad + '</span><span class="chip warn">주의 ' + c.caution + '</span><span class="chip ok">양호 ' + c.good + '</span><span class="chip none">미점검 ' + c.unchecked + '</span><span class="chip na">N ' + c.na + '</span>' +
       '<span class="rc-rate">준수율 ' + fmtRate(done > 0 ? c.good / done : null) + '</span></div>' +
@@ -684,12 +816,16 @@ function renderActiveFilters(){
   var chips = [];
   if(st.f.q.trim()) chips.push(['q', '검색: ' + st.f.q.trim()]);
   if(st.f.type !== 'all') chips.push(['type', '종류: ' + ((TYPES.filter(function(t){ return t.key === st.f.type; })[0] || {}).label || st.f.type)]);
+  if(st.f.ptype !== 'all') chips.push(['ptype', '함 유형: ' + (st.f.ptype === 'dist' ? '배전함' : '분전함')]);
   if(st.f.zone) chips.push(['zone', '구역: ' + st.f.zone]);
   if(st.f.cycle) chips.push(['cycle', '주기: ' + st.f.cycle]);
   if(st.f.overall) chips.push(['overall', '판정: ' + st.f.overall]);
+  if(st.f.itemFilter) chips.push(['itemFilter', ITEM_FILTER_LABEL[st.f.itemFilter] || st.f.itemFilter]);
   if(st.f.from) chips.push(['from', '시작일: ' + st.f.from]);
   if(st.f.to) chips.push(['to', '종료일: ' + st.f.to]);
   if(st.f.problemNo) chips.push(['problemNo', st.f.problemNo + '번 항목 문제만']);
+  if(st.sort === 'rate-asc') chips.push(['sort', '정렬: 준수율 낮은 순']);
+  else if(st.sort === 'rate-desc') chips.push(['sort', '정렬: 준수율 높은 순']);
   box.innerHTML = chips.length ? chips.map(function(c){ return '<span class="af-chip">' + esc(c[1]) + ' <button type="button" data-clear="' + c[0] + '" aria-label="해제">✕</button></span>'; }).join('') : '';
 }
 
@@ -698,13 +834,15 @@ function renderAll(){
   buildHay();
   renderTypeTabs();
   renderDataNote();
-  var listAll = filtered();
-  var listNoProblem = filtered({ problemNo:true });
-  renderKPIs(listAll);
-  renderZoneBars(listNoProblem);
-  renderTopItems(listNoProblem);
-  renderFocus(sortRecords(listAll));
-  renderList(sortRecords(listAll));
+  var listBase = filtered({ overall:true, itemFilter:true, problemNo:true });
+  var listCur = filtered();
+  var listSide = filtered({ problemNo:true, itemFilter:true });
+  renderKPIs(listBase, listCur);
+  renderPtypeSeg();
+  renderZoneBars(listSide);
+  renderTopItems(listSide);
+  renderFocus(sortRecords(listCur));
+  renderList(sortRecords(listCur));
   renderActiveFilters();
 }
 
@@ -713,13 +851,13 @@ function csvCell(v){ var s = String(v == null ? '' : v).replace(/"/g, '""'); ret
 function exportCsv(){
   var list = sortRecords(filtered());
   if(!list.length){ toast('내보낼 기록이 없습니다.', 'warn'); return; }
-  var head = ['ID','점검표 종류','구역','분전함 번호','점검일','시간','점검자','점검 주기','종합판정','양호','주의','조치필요','불량','미점검','해당없음(N)','준수율(%)','회로도','원본 형식','데이터 출처','메인 차단기(A)','접지 방식','운전 상태','특이사항'];
+  var head = ['ID','점검표 종류','구역','분전함 번호','함유형(배전함/분전함)','점검일','시간','점검자','점검 주기','종합판정','양호','주의','조치필요','불량','미점검','해당없음(N)','준수율(%)','회로도','원본 형식','데이터 출처','메인 차단기(A)','접지 방식','운전 상태','특이사항'];
   var rows = [head.map(csvCell).join(',')];
   list.forEach(function(r){
     var c = r.counts; var done = c.total - c.unchecked;
     var src = r.source === 'baseline' ? '기준 데이터' : r.source === 'sheet' ? '시트' : '이 기기';
     rows.push([
-      r.id, r.typeLabel, r.zone, r.panelNo, r.date, r.time, r.inspector, r.cycle, r.overall,
+      r.id, r.typeLabel, r.zone, r.panelNo, r.panelType, r.date, r.time, r.inspector, r.cycle, r.overall,
       c.good, c.caution, c.action, c.defect, c.unchecked, c.na,
       done > 0 ? (Math.round(c.good / done * 1000) / 10) : '',
       r.hasCircuitDiagram ? 'Y' : '', r.sourceFormat === '21-item' ? '21항목' : '구형19→21항목',
@@ -890,10 +1028,10 @@ $('#fCycle').addEventListener('change', function(e){ st.f.cycle = e.target.value
 $('#fOverall').addEventListener('change', function(e){ st.f.overall = e.target.value; renderAll(); });
 $('#fFrom').addEventListener('change', function(e){ st.f.from = e.target.value; renderAll(); });
 $('#fTo').addEventListener('change', function(e){ st.f.to = e.target.value; renderAll(); });
-$('#fSort').addEventListener('change', function(e){ st.sort = e.target.value; renderAll(); });
+$('#fSort').addEventListener('change', function(e){ st.sort = e.target.value; st.sortAuto = ''; renderAll(); });
 $('#resetBtn').addEventListener('click', function(){
-  st.f = { q:'', type:'all', zone:'', cycle:'', overall:'', from:'', to:'', problemNo:null };
-  st.sort = 'risk'; renderFilterSelects(); renderAll(); toast('필터를 초기화했습니다.', 'ok');
+  st.f = { q:'', type:'all', ptype:'all', zone:'', cycle:'', overall:'', from:'', to:'', problemNo:null, itemFilter:'' };
+  st.sort = 'risk'; st.sortAuto = ''; renderFilterSelects(); renderAll(); toast('필터를 초기화했습니다.', 'ok');
 });
 $('#csvBtn').addEventListener('click', exportCsv);
 $('#importBtn').addEventListener('click', importToSheet);
@@ -910,16 +1048,97 @@ $('#topItems').addEventListener('click', function(e){
   renderAll();
   if(st.f.problemNo) toast(no + '번 항목이 주의·조치필요인 분전함만 표시합니다.', 'ok');
 });
+function scrollToList(){
+  var el = document.getElementById('listSection');
+  if(el && el.scrollIntoView){ try { el.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){ el.scrollIntoView(); } }
+}
+function toggleItemFilter(k, msgOn){
+  if(st.f.itemFilter === k){ st.f.itemFilter = ''; toast('항목 필터를 해제했습니다.', 'ok'); }
+  else {
+    st.f.itemFilter = k;
+    if(st.sortAuto === 'good' && k !== 'good'){ st.sort = 'risk'; st.sortAuto = ''; }
+    if(msgOn) toast(msgOn, 'ok');
+  }
+  renderFilterSelects(); renderAll(); scrollToList();
+}
+function handleKpi(kind){
+  var msg = '';
+  if(kind === 'count'){
+    st.f.overall = ''; st.f.itemFilter = ''; st.f.problemNo = null;
+    if(st.sort === 'rate-asc' || st.sort === 'rate-desc' || st.sortAuto){ st.sort = 'risk'; st.sortAuto = ''; }
+    msg = '판정·항목 필터를 초기화하고 전체 목록을 표시합니다.';
+  } else if(kind === 'good'){
+    if(st.f.itemFilter === 'good'){
+      st.f.itemFilter = '';
+      if(st.sortAuto === 'good'){ st.sort = 'risk'; st.sortAuto = ''; }
+      msg = '양호 항목 필터를 해제했습니다.';
+    } else {
+      st.f.itemFilter = 'good'; st.sort = 'rate-desc'; st.sortAuto = 'good';
+      msg = '양호 항목이 1건 이상인 기록을 준수율 높은 순으로 표시합니다. (종합판정 양호만은 종합판정 양호 칩)';
+    }
+  } else if(kind === 'warn'){
+    if(st.f.itemFilter === 'caution'){ st.f.itemFilter = ''; msg = '주의 항목 필터를 해제했습니다.'; }
+    else { st.f.itemFilter = 'caution'; if(st.sortAuto === 'good'){ st.sort = 'risk'; st.sortAuto = ''; } msg = '주의 항목이 1건 이상인 기록만 표시합니다.'; }
+  } else if(kind === 'action'){
+    if(st.f.itemFilter === 'action'){ st.f.itemFilter = ''; msg = '조치필요·불량 항목 필터를 해제했습니다.'; }
+    else { st.f.itemFilter = 'action'; if(st.sortAuto === 'good'){ st.sort = 'risk'; st.sortAuto = ''; } msg = '조치필요 또는 불량 항목이 1건 이상인 기록만 표시합니다.'; }
+  } else if(kind === 'defect'){
+    if(st.f.itemFilter === 'defect'){ st.f.itemFilter = ''; msg = '불량 항목 필터를 해제했습니다.'; }
+    else { st.f.itemFilter = 'defect'; if(st.sortAuto === 'good'){ st.sort = 'risk'; st.sortAuto = ''; } msg = '불량 항목이 1건 이상인 기록만 표시합니다.'; }
+  } else if(kind === 'rate'){
+    st.sort = (st.sort === 'rate-asc') ? 'rate-desc' : 'rate-asc';
+    st.sortAuto = 'rate';
+    msg = (st.sort === 'rate-asc') ? '준수율 낮은 순으로 정렬했습니다. (다시 클릭: 높은 순)' : '준수율 높은 순으로 정렬했습니다. (다시 클릭: 낮은 순)';
+  }
+  renderFilterSelects(); renderAll(); scrollToList();
+  if(msg) toast(msg, 'ok');
+}
+$('#kpiGrid').addEventListener('click', function(e){
+  var c = e.target.closest('[data-kpi]'); if(!c) return;
+  handleKpi(c.getAttribute('data-kpi'));
+});
+$('#kpiGrid').addEventListener('keydown', function(e){
+  if(e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+  var c = e.target.closest('[data-kpi]'); if(!c) return;
+  e.preventDefault(); handleKpi(c.getAttribute('data-kpi'));
+});
+$('#ovStrip').addEventListener('click', function(e){
+  var b = e.target.closest('[data-ov]');
+  if(b){
+    var v = b.getAttribute('data-ov');
+    st.f.overall = (st.f.overall === v) ? '' : v;
+    renderFilterSelects(); renderAll(); scrollToList();
+    toast(st.f.overall ? ('종합판정 "' + st.f.overall + '" 기록만 표시합니다. (다시 클릭 = 해제)') : '종합판정 필터를 해제했습니다.', 'ok');
+    return;
+  }
+  var it = e.target.closest('[data-item]');
+  if(it){
+    var k = it.getAttribute('data-item');
+    toggleItemFilter(k, k === 'na' ? '해당없음(N) 항목이 1건 이상인 기록만 표시합니다.' : '미점검 항목이 1건 이상인 기록만 표시합니다.');
+  }
+});
+$('#ptypeSeg').addEventListener('click', function(e){
+  var b = e.target.closest('[data-ptype]'); if(!b) return;
+  st.f.ptype = b.getAttribute('data-ptype');
+  renderAll();
+});
 $('#activeFilters').addEventListener('click', function(e){
   var b = e.target.closest('[data-clear]'); if(!b) return;
   var k = b.getAttribute('data-clear');
   if(k === 'q') st.f.q = ''; else if(k === 'type') st.f.type = 'all'; else if(k === 'problemNo') st.f.problemNo = null;
+  else if(k === 'ptype') st.f.ptype = 'all';
+  else if(k === 'itemFilter'){
+    if(st.f.itemFilter === 'good' && st.sortAuto === 'good'){ st.sort = 'risk'; st.sortAuto = ''; }
+    st.f.itemFilter = '';
+  }
+  else if(k === 'sort'){ st.sort = 'risk'; st.sortAuto = ''; }
   else st.f[k] = '';
   renderFilterSelects(); renderAll();
 });
 
 /* ---------- 부팅 ---------- */
-st.f.q = ''; st.f.type = 'all'; st.f.zone = ''; st.f.cycle = ''; st.f.overall = ''; st.f.from = ''; st.f.to = '';
+st.f.q = ''; st.f.type = 'all'; st.f.ptype = 'all'; st.f.zone = ''; st.f.cycle = ''; st.f.overall = ''; st.f.from = ''; st.f.to = ''; st.f.itemFilter = ''; st.f.problemNo = null;
+st.sort = 'risk'; st.sortAuto = '';
 rebuildRecords({}, {});
 loadSheet(false);
 })();

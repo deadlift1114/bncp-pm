@@ -25,27 +25,40 @@ input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:0 14px}
 
-/* ---------- header ---------- */
-.top{background:linear-gradient(140deg,#f37321 0%,#c95a12 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;box-shadow:0 6px 20px rgba(120,50,0,.28)}
+/* ---------- unified chrome (identical in tcn-pm-input · tcn-sauna-boiler · tcn-db-inspection) ---------- */
+.top{background:linear-gradient(140deg,#f37321 0%,#c95a12 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;box-shadow:0 6px 20px rgba(120,50,0,.28);font-family:'Noto Sans Bengali','Hind Siliguri','Pretendard','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif}
+.top-in{max-width:680px;margin:0 auto;padding:0 14px}
 .top-row{display:flex;align-items:center;gap:10px}
 .logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.3px;flex:none;color:#fff}
 .tt{flex:1;min-width:0;line-height:1.25}
-.tt h1{font-size:17.5px;font-weight:900;letter-spacing:-.2px}
-.tt .sub{font-size:11.5px;color:#ffe4d2;font-weight:600;margin-top:1px}
-.lang-btn{flex:none;min-width:46px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff0e5;font-size:12px;font-weight:900;letter-spacing:.4px;padding:0 10px}
-.lang-btn.on{background:#fff;color:var(--accent-d);border-color:#fff}
+.tt h1{font-size:17.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt .sub{font-size:11.5px;color:#ffe4d2;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-seg{flex:none;display:flex;align-items:center;gap:3px;padding:3px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.32)}
+.lang-btn{flex:none;min-width:34px;height:28px;border-radius:999px;border:0;background:transparent;color:#fff0e5;font-size:11.5px;font-weight:900;letter-spacing:.3px;padding:0 8px;line-height:1}
+.lang-btn.on{background:#fff;color:#cf5c10}
 .state{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.17);border-radius:999px;padding:5px 11px;width:fit-content;max-width:100%}
 .state i{width:8px;height:8px;border-radius:50%;background:#ffe0a8;flex:none}
 .state.ok i{background:#8ef0b8}.state.bad i{background:#ffb3b3}
 
-/* ---------- mode switcher (점검 기록 작성 | Sauna boiler 기록 작성) ---------- */
-.mode-bar{background:#fff;border-bottom:2px solid #f37321;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(16,36,70,.08)}
-.mode-in{max-width:560px;margin:0 auto;padding:0 14px;display:flex;gap:8px}
-.mode-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:1.5px solid #e6e2dc;border-bottom:0;border-radius:12px 12px 0 0;background:#f7f6f3;color:#5b6472;padding:7px 8px;text-decoration:none;line-height:1.2;min-width:0;text-align:center}
-.mode-tab b{font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.mode-tab span{font-size:10.5px;font-weight:700;color:#8a93a3}
+/* ---------- unified 3-tab nav (identical in all 3 pages) ---------- */
+.mode-bar{background:#fff;border-bottom:2px solid #f37321;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(16,36,70,.08);font-family:'Noto Sans Bengali','Hind Siliguri','Pretendard','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif}
+.mode-in{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+.mode-tab{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:1.5px solid #e6e2dc;border-bottom:0;border-radius:12px 12px 0 0;background:#f7f6f3;color:#5b6472;padding:6px 5px;text-decoration:none;line-height:1.18;min-width:0;text-align:center}
+.mode-tab b{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mode-tab span{font-size:9.6px;font-weight:700;color:#8a93a3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mode-tab.on{background:#f37321;border-color:#f37321;color:#fff;box-shadow:0 -2px 10px rgba(243,115,33,.25)}
 .mode-tab.on span{color:#ffe3d1}
+@media(max-width:430px){
+  .top-in,.mode-in{padding:0 10px}
+  .mode-in{gap:4px}
+  .top-row{gap:8px}
+  .tt h1{font-size:15.5px}
+  .tt .sub{font-size:10.5px}
+  .lang-btn{min-width:30px;padding:0 6px;font-size:11px}
+  .mode-tab{padding:5px 3px}
+  .mode-tab b{font-size:11.4px}
+  .mode-tab span{font-size:9px}
+}
 
 /* ---------- cards ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 15px;box-shadow:var(--shadow);margin-top:12px}
@@ -268,23 +281,28 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 <body>
 
 <header class="top">
-  <div class="wrap top-row">
+  <div class="top-in top-row">
     <div class="logo">BNCP</div>
     <div class="tt">
-      <h1 id="hTitle">Sauna boiler 기록 작성</h1>
-      <div class="sub" id="hSub">Sauna Steam boiler daily report · সনা স্টিম বয়লার দৈনিক রিপোর্ট</div>
+      <h1 id="hTitle">পিএম পরিদর্শন রেকর্ড</h1>
+      <div class="sub" id="hSub">সনা স্টিম বয়লার দৈনিক রিপোর্ট</div>
     </div>
-    <button type="button" class="lang-btn" id="langBtn" aria-pressed="false" aria-label="Language toggle">KR</button>
+    <div class="lang-seg" id="langSeg" role="group" aria-label="Language / ভাষা / 언어">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-btn on" data-lang="bn" aria-pressed="true">BN</button>
+      <button type="button" class="lang-btn" data-lang="kr" aria-pressed="false">KR</button>
+    </div>
   </div>
-  <div class="wrap">
-    <div class="state" id="netState"><i></i><span id="netTxt">Ready · প্রস্তুত</span></div>
+  <div class="top-in">
+    <div class="state" id="netState"><i></i><span id="netTxt">প্রস্তুত</span></div>
   </div>
 </header>
 
-<nav class="mode-bar" aria-label="기록 작성 모드 / Record mode">
+<nav class="mode-bar" aria-label="Record mode / রেকর্ড মোড / 기록 작성 모드">
   <div class="mode-in">
-    <a class="mode-tab" id="tabPm" href="tcn-pm-input.html"><b>점검 기록 작성</b><span>PM Field Checklist</span></a>
-    <a class="mode-tab on" id="tabSauna" href="tcn-sauna-boiler.html" aria-current="page"><b>Sauna boiler 기록 작성</b><span>Sauna boiler daily report</span></a>
+    <a class="mode-tab" id="tabPm" href="tcn-pm-input.html"><b>পিএম চেকলিস্ট</b><span>PM Checklist</span></a>
+    <a class="mode-tab" id="tabSauna" href="tcn-sauna-boiler.html"><b>সওনা বয়লার</b><span>Sauna Boiler</span></a>
+    <a class="mode-tab" id="tabDb" href="tcn-db-inspection.html"><b>ডিবি চেকলিস্ট</b><span>DB Inspection</span></a>
   </div>
 </nav>
 
@@ -392,49 +410,99 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 (function(){
   'use strict';
 
+  /* ---------- unified chrome (identical in tcn-pm-input · tcn-sauna-boiler · tcn-db-inspection) ---------- */
+  var TN_LANG_KEY = 'bncp.tcnLang';
+  var TN_HEAD_TITLE = { en:'PM Field Checklist', bn:'পিএম পরিদর্শন রেকর্ড', kr:'PM 점검 기록 작성' };
+  var TN_TABS = [
+    { id:'tabPm', href:'tcn-pm-input.html', ko:'점검 기록 작성', en:'PM Checklist', bn:'পিএম চেকলিস্ট' },
+    { id:'tabSauna', href:'tcn-sauna-boiler.html', ko:'Sauna boiler', en:'Sauna Boiler', bn:'সওনা বয়লার' },
+    { id:'tabDb', href:'tcn-db-inspection.html', ko:'배·분전함 점검표', en:'DB Inspection', bn:'ডিবি চেকলিস্ট' }
+  ];
+  function tnNormLang(v){ if(v === 'en' || v === 'bn' || v === 'kr') return v; if(v === 'bi') return 'bn'; if(v === 'ko') return 'kr'; return 'bn'; }
+  function tnReadLang(legacyKeys){
+    try {
+      var v = localStorage.getItem(TN_LANG_KEY); if(v) return tnNormLang(v);
+      if(legacyKeys){ for(var i=0;i<legacyKeys.length;i++){ var lv = localStorage.getItem(legacyKeys[i]); if(lv) return tnNormLang(lv); } }
+    } catch(e){}
+    return 'bn';
+  }
+  function tnSaveLang(l){ try { localStorage.setItem(TN_LANG_KEY, l); } catch(e){} }
+  function tnApplyTabs(lang){
+    var path = String(location.pathname || '').toLowerCase();
+    var cur = path.indexOf('tcn-sauna-boiler') >= 0 ? 'tabSauna' : path.indexOf('tcn-db-inspection') >= 0 ? 'tabDb' : 'tabPm';
+    for(var i=0;i<TN_TABS.length;i++){
+      var tb = TN_TABS[i], a = document.getElementById(tb.id); if(!a) continue;
+      var main = lang === 'kr' ? tb.ko : (lang === 'en' ? tb.en : tb.bn);
+      var sub = lang === 'kr' ? tb.en : (lang === 'en' ? tb.ko : tb.en);
+      var b = a.querySelector('b'), sp = a.querySelector('span');
+      if(b) b.textContent = main;
+      if(sp) sp.textContent = sub;
+      var on = tb.id === cur;
+      a.className = 'mode-tab' + (on ? ' on' : '');
+      if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+  }
+  function tnApplyLangSeg(lang){
+    var seg = document.getElementById('langSeg'); if(!seg) return;
+    var bs = seg.querySelectorAll('[data-lang]');
+    for(var i=0;i<bs.length;i++){
+      var on = bs[i].getAttribute('data-lang') === lang;
+      bs[i].className = 'lang-btn' + (on ? ' on' : '');
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function tnApplyChrome(lang){
+    document.documentElement.lang = lang === 'kr' ? 'ko' : (lang === 'bn' ? 'bn' : 'en');
+    var ht = document.getElementById('hTitle'); if(ht) ht.textContent = TN_HEAD_TITLE[lang] || TN_HEAD_TITLE.en;
+    tnApplyTabs(lang);
+    tnApplyLangSeg(lang);
+  }
+
+
+
   /* ---------- Excel Sheet1 (2) 블루프린트: 36행(섹션 2 + 항목 34) × 21열 ---------- */
   var D = {
     SLOTS: ['06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','21:50'],
     SECTIONS: [
-      { no: 1,  en: 'Main steam boiler',   ko: '메인 증기보일러' },
-      { no: 14, en: 'Auxiliary equipment', ko: '부속 설비' }
+      { no: 1,  en: 'Main steam boiler',   ko: '메인 증기보일러',  bn: 'মূল স্টিম বয়লার' },
+      { no: 14, en: 'Auxiliary equipment', ko: '부속 설비',       bn: 'সহায়ক যন্ত্রপাতি' }
     ],
     ITEMS: [
       /* no, id, en, ko, measure(ms), refHint, opts, multi, ph */
-      { no:2,  id:'sb-02', sec:1, en:'Feed pump mode', ko:'급수펌프 모드', ms:'Manual / Auto', opts:['Manual','Auto'] },
-      { no:3,  id:'sb-03', sec:1, en:'Feed pump position', ko:'급수펌프 위치', ms:'No1, No2', opts:['No1','No2'] },
-      { no:4,  id:'sb-04', sec:1, en:'Burner operation & level', ko:'버너 운전 · 단계', ms:'Local, Remote & High, Low', opts:['Local','Remote','High','Low'], multi:true },
-      { no:5,  id:'sb-05', sec:1, en:'Blower unit position', ko:'블로어 위치', ms:'Manual / Auto', opts:['Manual','Auto'] },
-      { no:6,  id:'sb-06', sec:1, en:'Voltage & Ampere', ko:'전압 · 전류', ms:'', ph:'V / A (ex: 220V / 5.2A)' },
-      { no:7,  id:'sb-07', sec:1, en:'Flash water flow meter', ko:'Flash water 유량계', ms:'m³ (ex: 002105)', ph:'m³ (ex: 002105)' },
-      { no:8,  id:'sb-08', sec:1, en:'Water level', ko:'수위', ms:'High, Low', opts:['High','Low'] },
-      { no:9,  id:'sb-09', sec:1, en:'Exhaust Gas', ko:'배기가스', ms:'Digital / Manual, °C', opts:['Digital','Manual'], ph:'°C (ex: Digital 65)' },
-      { no:10, id:'sb-10', sec:1, en:'Fuel oil pressure', ko:'연료유 압력', ms:'Kgf / ㎠', ph:'Kgf / ㎠' },
-      { no:11, id:'sb-11', sec:1, en:'Fuel oil flow meter', ko:'연료유 유량계', ms:'(ex: 180089)', ph:'ex: 180089' },
-      { no:12, id:'sb-12', sec:1, en:'Differential pressure', ko:'차압', ms:'Kgf / ㎠', ph:'Kgf / ㎠' },
-      { no:13, id:'sb-13', sec:1, en:'Steam pressure', ko:'증기압', ms:'Bar', ph:'Bar' },
-      { no:15, id:'sb-15', sec:14, en:'Filter motor (Warm, hot, cold)', ko:'필터 모터 (Warm, hot, cold)', ms:'Off / On', opts:['Off','On'] },
-      { no:16, id:'sb-16', sec:14, en:'Control valve 1 (Warm, hot, cold)', ko:'제어밸브 1 (Warm, hot, cold)', ms:'Off / On', opts:['Off','On'] },
-      { no:17, id:'sb-17', sec:14, en:'Control valve 2 (Loess, wet-1, 2)', ko:'제어밸브 2 (Loess, wet-1, 2)', ms:'Off / On', opts:['Off','On'] },
-      { no:18, id:'sb-18', sec:14, en:'Warm filter unit pressure', ko:'Warm 필터 유닛 압력', ms:'Off / On', opts:['Off','On'] },
-      { no:19, id:'sb-19', sec:14, en:'Warm temperature', ko:'Warm 온도 (온수)', ms:'°C', ph:'°C' },
-      { no:20, id:'sb-20', sec:14, en:'Hot temperature', ko:'Hot 온도 (온돌)', ms:'°C', ph:'°C' },
-      { no:21, id:'sb-21', sec:14, en:'Cold temperature', ko:'Cold 온도 (냉수)', ms:'°C', ph:'°C' },
-      { no:22, id:'sb-22', sec:14, en:'Stove temperature', ko:'스토브 온도', ms:'°C', ph:'°C' },
-      { no:23, id:'sb-23', sec:14, en:'Loess temperature', ko:'황토(Loess) 온도', ms:'°C', ph:'°C' },
-      { no:24, id:'sb-24', sec:14, en:'Wet temperature', ko:'습식(Wet) 온도', ms:'°C', ph:'°C' },
-      { no:25, id:'sb-25', sec:14, en:'Ozonizer', ko:'오존 발생기', ms:'Off / On', opts:['Off','On'] },
-      { no:26, id:'sb-26', sec:14, en:'Hot filter unit pressure', ko:'Hot 필터 유닛 압력', ms:'Bar', ph:'Bar' },
-      { no:27, id:'sb-27', sec:14, en:'Hot filter discharge temperature', ko:'Hot 필터 토출 온도', ms:'°C', ph:'°C' },
-      { no:28, id:'sb-28', sec:14, en:'Warm filter unit pressure', ko:'Warm 필터 유닛 압력', ms:'Bar', ph:'Bar' },
-      { no:29, id:'sb-29', sec:14, en:'Warm filter discharge temperature', ko:'Warm 필터 토출 온도', ms:'°C', ph:'°C' },
-      { no:30, id:'sb-30', sec:14, en:'Cold filter unit pressure', ko:'Cold 필터 유닛 압력', ms:'Bar', ph:'Bar' },
-      { no:31, id:'sb-31', sec:14, en:'Cold filter discharge temperature', ko:'Cold 필터 토출 온도', ms:'°C', ph:'°C' },
-      { no:32, id:'sb-32', sec:14, en:'Waterfall pump', ko:'워터폴 펌프', ms:'Bar', ph:'Bar' },
-      { no:33, id:'sb-33', sec:14, en:'Circulation pump', ko:'순환펌프', ms:'Bar', ph:'Bar' },
-      { no:34, id:'sb-34', sec:14, en:'Electric Heater temperature', ko:'전기히터 온도', ms:'°C', ph:'°C' },
-      { no:35, id:'sb-35', sec:14, en:'Chilling unit temperature', ko:'냉각 유닛 온도', ms:'°C', ph:'°C' },
-      { no:36, id:'sb-36', sec:14, en:'Voltage & Ampere', ko:'전압 · 전류', ms:'', ph:'V / A (ex: 220V / 5.2A)' }
+      { no:2,  id:'sb-02', sec:1, en:'Feed pump mode', ko:'급수펌프 모드', bn:'ফিড পাম্প মোড', ms:'Manual / Auto', opts:['Manual','Auto'] },
+      { no:3,  id:'sb-03', sec:1, en:'Feed pump position', ko:'급수펌프 위치', bn:'ফিড পাম্প অবস্থান', ms:'No1, No2', opts:['No1','No2'] },
+      { no:4,  id:'sb-04', sec:1, en:'Burner operation & level', ko:'버너 운전 · 단계', bn:'বার্নার চালু ও ধাপ', ms:'Local, Remote & High, Low', opts:['Local','Remote','High','Low'], multi:true },
+      { no:5,  id:'sb-05', sec:1, en:'Blower unit position', ko:'블로어 위치', bn:'ব্লোয়ার অবস্থান', ms:'Manual / Auto', opts:['Manual','Auto'] },
+      { no:6,  id:'sb-06', sec:1, en:'Voltage & Ampere', ko:'전압 · 전류', bn:'ভোল্টেজ ও অ্যাম্পিয়ার', ms:'', ph:'V / A (ex: 220V / 5.2A)' },
+      { no:7,  id:'sb-07', sec:1, en:'Flash water flow meter', ko:'Flash water 유량계', bn:'ফ্ল্যাশ ওয়াটার ফ্লো মিটার', ms:'m³ (ex: 002105)', ph:'m³ (ex: 002105)' },
+      { no:8,  id:'sb-08', sec:1, en:'Water level', ko:'수위', bn:'পানির লেভেল', ms:'High, Low', opts:['High','Low'] },
+      { no:9,  id:'sb-09', sec:1, en:'Exhaust Gas', ko:'배기가스', bn:'নিষ্কাশন গ্যাস', ms:'Digital / Manual, °C', opts:['Digital','Manual'], ph:'°C (ex: Digital 65)' },
+      { no:10, id:'sb-10', sec:1, en:'Fuel oil pressure', ko:'연료유 압력', bn:'ফুয়েল অয়েল প্রেশার', ms:'Kgf / ㎠', ph:'Kgf / ㎠' },
+      { no:11, id:'sb-11', sec:1, en:'Fuel oil flow meter', ko:'연료유 유량계', bn:'ফুয়েল অয়েল ফ্লো মিটার', ms:'(ex: 180089)', ph:'ex: 180089' },
+      { no:12, id:'sb-12', sec:1, en:'Differential pressure', ko:'차압', bn:'চাপের পার্থক্য', ms:'Kgf / ㎠', ph:'Kgf / ㎠' },
+      { no:13, id:'sb-13', sec:1, en:'Steam pressure', ko:'증기압', bn:'স্টিম প্রেশার', ms:'Bar', ph:'Bar' },
+      { no:15, id:'sb-15', sec:14, en:'Filter motor (Warm, hot, cold)', ko:'필터 모터 (Warm, hot, cold)', bn:'ফিল্টার মোটর (Warm, Hot, Cold)', ms:'Off / On', opts:['Off','On'] },
+      { no:16, id:'sb-16', sec:14, en:'Control valve 1 (Warm, hot, cold)', ko:'제어밸브 1 (Warm, hot, cold)', bn:'কন্ট্রোল ভালভ ১ (Warm, Hot, Cold)', ms:'Off / On', opts:['Off','On'] },
+      { no:17, id:'sb-17', sec:14, en:'Control valve 2 (Loess, wet-1, 2)', ko:'제어밸브 2 (Loess, wet-1, 2)', bn:'কন্ট্রোল ভালভ ২ (Loess, Wet-1, 2)', ms:'Off / On', opts:['Off','On'] },
+      { no:18, id:'sb-18', sec:14, en:'Warm filter unit pressure', ko:'Warm 필터 유닛 압력', bn:'Warm ফিল্টার ইউনিট প্রেশার', ms:'Off / On', opts:['Off','On'] },
+      { no:19, id:'sb-19', sec:14, en:'Warm temperature', ko:'Warm 온도 (온수)', bn:'Warm তাপমাত্রা (গরম পানি)', ms:'°C', ph:'°C' },
+      { no:20, id:'sb-20', sec:14, en:'Hot temperature', ko:'Hot 온도 (온돌)', bn:'Hot তাপমাত্রা (উনান)', ms:'°C', ph:'°C' },
+      { no:21, id:'sb-21', sec:14, en:'Cold temperature', ko:'Cold 온도 (냉수)', bn:'Cold তাপমাত্রা (ঠান্ডা পানি)', ms:'°C', ph:'°C' },
+      { no:22, id:'sb-22', sec:14, en:'Stove temperature', ko:'스토브 온도', bn:'চুলার তাপমাত্রা', ms:'°C', ph:'°C' },
+      { no:23, id:'sb-23', sec:14, en:'Loess temperature', ko:'황토(Loess) 온도', bn:'Loess (হলদে মাটি) তাপমাত্রা', ms:'°C', ph:'°C' },
+      { no:24, id:'sb-24', sec:14, en:'Wet temperature', ko:'습식(Wet) 온도', bn:'Wet তাপমাত্রা', ms:'°C', ph:'°C' },
+      { no:25, id:'sb-25', sec:14, en:'Ozonizer', ko:'오존 발생기', bn:'ওজোন জেনারেটর', ms:'Off / On', opts:['Off','On'] },
+      { no:26, id:'sb-26', sec:14, en:'Hot filter unit pressure', ko:'Hot 필터 유닛 압력', bn:'Hot ফিল্টার ইউনিট প্রেশার', ms:'Bar', ph:'Bar' },
+      { no:27, id:'sb-27', sec:14, en:'Hot filter discharge temperature', ko:'Hot 필터 토출 온도', bn:'Hot ফিল্টার ডিসচার্জ তাপমাত্রা', ms:'°C', ph:'°C' },
+      { no:28, id:'sb-28', sec:14, en:'Warm filter unit pressure', ko:'Warm 필터 유닛 압력', bn:'Warm ফিল্টার ইউনিট প্রেশার', ms:'Bar', ph:'Bar' },
+      { no:29, id:'sb-29', sec:14, en:'Warm filter discharge temperature', ko:'Warm 필터 토출 온도', bn:'Warm ফিল্টার ডিসচার্জ তাপমাত্রা', ms:'°C', ph:'°C' },
+      { no:30, id:'sb-30', sec:14, en:'Cold filter unit pressure', ko:'Cold 필터 유닛 압력', bn:'Cold ফিল্টার ইউনিট প্রেশার', ms:'Bar', ph:'Bar' },
+      { no:31, id:'sb-31', sec:14, en:'Cold filter discharge temperature', ko:'Cold 필터 토출 온도', bn:'Cold ফিল্টার ডিসচার্জ তাপমাত্রা', ms:'°C', ph:'°C' },
+      { no:32, id:'sb-32', sec:14, en:'Waterfall pump', ko:'워터폴 펌프', bn:'ওয়াটারফল পাম্প', ms:'Bar', ph:'Bar' },
+      { no:33, id:'sb-33', sec:14, en:'Circulation pump', ko:'순환펌프', bn:'সঞ্চালন পাম্প', ms:'Bar', ph:'Bar' },
+      { no:34, id:'sb-34', sec:14, en:'Electric Heater temperature', ko:'전기히터 온도', bn:'ইলেকট্রিক হিটার তাপমাত্রা', ms:'°C', ph:'°C' },
+      { no:35, id:'sb-35', sec:14, en:'Chilling unit temperature', ko:'냉각 유닛 온도', bn:'চিলিং ইউনিট তাপমাত্রা', ms:'°C', ph:'°C' },
+      { no:36, id:'sb-36', sec:14, en:'Voltage & Ampere', ko:'전압 · 전류', bn:'ভোল্টেজ ও অ্যাম্পিয়ার', ms:'', ph:'V / A (ex: 220V / 5.2A)' }
     ]
   };
   D.ITEM_BY_ID = {};
@@ -484,7 +552,7 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 
   /* ---------- 문구 (EN · BN 병기 기본, KR 토글) ---------- */
   var TXT = {
-    hSub:{ en:'Sauna Steam boiler daily report', bn:'সনা স্টিম বয়লার দৈনিক রিপোর্ট', ko:'사우나 증기보일러 일일 점검 기록 (Sauna Steam boiler daily report)' },
+    hSub:{ en:'Sauna Steam boiler daily report', bn:'সনা স্টিম বয়লার দৈনিক রিপোর্ট', ko:'사우나 증기보일러 일일 점검 기록' },
     langName:{ en:'English + বাংলা', bn:'English + বাংলা', ko:'한국어' },
     date:{ en:'Date', bn:'তারিখ', ko:'날짜' },
     actionBy:{ en:'Action by (Inspector)', bn:'সম্পাদনকারী (পরিদর্শক)', ko:'점검자 (Action by)' },
@@ -537,7 +605,7 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
   };
   function tPlain(key, vars){
     var o = TXT[key] || { en:key, bn:'', ko:key };
-    var out = st.lang === 'kr' ? o.ko : (o.en + (o.bn ? ' · ' + o.bn : ''));
+    var out = st.lang === 'kr' ? o.ko : (st.lang === 'en' || !o.bn ? o.en : (o.en + ' · ' + o.bn));
     if(vars) Object.keys(vars).forEach(function(k){ out = out.split('{' + k + '}').join(vars[k]); });
     return out;
   }
@@ -548,10 +616,11 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
   function labHtml(key){
     var o = TXT[key] || {};
     if(st.lang === 'kr') return '<b>' + esc(o.ko || key) + '</b><span class="ko">' + esc(o.en || '') + '</span>';
-    return '<b>' + esc(o.en || key) + '</b><span class="bn">' + esc(o.bn || '') + '</span>';
+    if(st.lang === 'en' || !o.bn) return '<b>' + esc(o.en || key) + '</b>';
+    return '<b>' + esc(o.en || key) + '</b><span class="bn">' + esc(o.bn) + '</span>';
   }
   function itemMain(it){ return st.lang === 'kr' ? it.ko : it.en; }
-  function itemSub(it){ return st.lang === 'kr' ? it.en : it.ko; }
+  function itemSub(it){ return st.lang === 'kr' ? it.en : (st.lang === 'bn' ? (it.bn || '') : ''); }
   function statusLabel(s){
     if(s === 'fault') return tShort('stFault');
     if(s === 'repair') return tShort('stRepair');
@@ -562,14 +631,14 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 
   /* ---------- 상태 ---------- */
   var st = {
-    lang: 'bi', date: baghdadToday(), slot: defaultSlot(), actionBy: '',
+    lang: 'bn', date: baghdadToday(), slot: defaultSlot(), actionBy: '',
     data: emptyDay(baghdadToday()), exists: false,
     dirtySlots: {}, clearedFaults: {}, dirtyRowRemarks: {},
     dirty: false, busy: false, loading: false, view: 'entry',
     savedAt: '', recentDates: [], recentLoaded: false, netKind: '', netKey: 'netReady', netVars: { n: 0 }
   };
   try {
-    var sl = localStorage.getItem(LS_LANG); if(sl === 'bi' || sl === 'kr') st.lang = sl;
+    st.lang = tnReadLang([LS_LANG]);
     var sn = localStorage.getItem(LS_NAME); if(sn) st.actionBy = sn;
   } catch(e){}
 
@@ -896,15 +965,10 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 
   /* ---------- 렌더: 정적 문구 ---------- */
   function applyStatic(){
-    document.documentElement.lang = st.lang === 'kr' ? 'ko' : 'en';
-    document.title = 'Sauna boiler 기록 작성 · Sauna Steam boiler daily report';
-    $('#hTitle').textContent = 'Sauna boiler 기록 작성';
+    tnApplyChrome(st.lang);
+    document.title = st.lang === 'kr' ? 'PM 점검 기록 작성 · Sauna boiler · 사우나 증기보일러 일일 점검' : (st.lang === 'en' ? 'PM Field Checklist · Sauna boiler daily report' : 'PM Field Checklist · সওনা বয়লার দৈনিক রিপোর্ট');
     var hs = TXT.hSub;
-    $('#hSub').textContent = st.lang === 'kr' ? hs.ko : (hs.en + ' · ' + hs.bn);
-    var lb = $('#langBtn');
-    lb.className = 'lang-btn' + (st.lang === 'kr' ? ' on' : '');
-    lb.setAttribute('aria-pressed', st.lang === 'kr' ? 'true' : 'false');
-    lb.title = st.lang === 'kr' ? 'Switch to English + বাংলা' : '한국어로 보기';
+    $('#hSub').textContent = st.lang === 'kr' ? hs.ko : (st.lang === 'en' ? hs.en : (hs.bn + ' · ' + hs.en));
     $('#labDate').innerHTML = labHtml('date');
     $('#labBy').innerHTML = labHtml('actionBy');
     $('#actionBy').placeholder = tPlain('actionByPh');
@@ -927,8 +991,6 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     $('#shByInp').setAttribute('aria-label', tPlain('actionBy'));
     $('#shDateInp').setAttribute('aria-label', tPlain('date'));
     $('#footTxt').textContent = 'BNCP Camp Maintenance · Sauna Steam Boiler Daily Report (A3 Landscape)';
-    var ta = $('#tabPm'), ts = $('#tabSauna');
-    ta.className = 'mode-tab'; ts.className = 'mode-tab on';
   }
 
   function renderFaultBox(){
@@ -940,9 +1002,12 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     var cnt = fN + rN;
     box.className = 'faultbox' + (cnt ? '' : ' clear');
     $('#fbCount').textContent = String(cnt);
+    var naTx = st.lang === 'kr' ? '미사용 ' : (st.lang === 'bn' ? 'ব্যবহার হয়নি ' : 'N/A ');
     $('#fbSub').textContent = cnt
-      ? (st.lang === 'kr' ? ('고장 ' + fN + ' · 점검중 ' + rN + (na ? ' · 미사용 ' + na : '')) : ('Fault ' + fN + ' · Repair ' + rN + (na ? ' · N/A ' + na : '')))
-      : (tPlain('fbNone') + (na ? (st.lang === 'kr' ? ' · 미사용 ' + na : ' · N/A ' + na) : ''));
+      ? (st.lang === 'kr' ? ('고장 ' + fN + ' · 점검중 ' + rN + (na ? ' · ' + naTx + na : ''))
+        : (st.lang === 'bn' ? ('ত্রুটি ' + fN + ' · মেরামত ' + rN + (na ? ' · ' + naTx + na : ''))
+          : ('Fault ' + fN + ' · Repair ' + rN + (na ? ' · ' + naTx + na : ''))))
+      : (tPlain('fbNone') + (na ? ' · ' + naTx + na : ''));
     if(!list.length){ $('#fbList').innerHTML = ''; return; }
     $('#fbList').innerHTML = list.map(function(x){
       var info = faultInfo(x.it.id);
@@ -980,7 +1045,7 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     }
     return '<div class="it-card' + (s ? ' ' + s : '') + '" data-id="' + it.id + '">'
       + '<div class="it-head"><span class="it-no">' + it.no + '</span>'
-      + '<div class="it-nm"><b>' + esc(itemMain(it)) + '</b><span>' + esc(itemSub(it)) + '</span></div>'
+      + '<div class="it-nm"><b>' + esc(itemMain(it)) + '</b>' + (itemSub(it) ? '<span>' + esc(itemSub(it)) + '</span>' : '') + '</div>'
       + (it.ms ? '<span class="it-meas">' + esc(it.ms) + '</span>' : '') + '</div>'
       + '<input class="it-val" data-k="val" type="text" maxlength="60" autocomplete="off" placeholder="' + esc(it.ph || tPlain('valPh')) + '" value="' + esc(v) + '">'
       + optsHtml
@@ -997,7 +1062,8 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     var h = '';
     D.SECTIONS.forEach(function(sec){
       var rows = D.ITEMS.filter(function(it){ return it.sec === sec.no; });
-      h += '<div class="item-sec"><b>' + sec.no + '</b><span>' + esc(st.lang === 'kr' ? sec.ko : sec.en) + '</span></div>';
+      var secTx = st.lang === 'kr' ? sec.ko : (st.lang === 'en' ? sec.en : (sec.en + ' · ' + sec.bn));
+      h += '<div class="item-sec"><b>' + sec.no + '</b><span>' + esc(secTx) + '</span></div>';
       h += rows.map(itemCardHtml).join('');
     });
     $('#itemList').innerHTML = h;
@@ -1175,11 +1241,18 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
   }
 
   /* ---------- 이벤트: 상단 ---------- */
-  $('#langBtn').addEventListener('click', function(){
-    st.lang = st.lang === 'kr' ? 'bi' : 'kr';
-    try { localStorage.setItem(LS_LANG, st.lang); } catch(e){}
+  $('#langSeg').addEventListener('click', function(e){
+    var b = e.target.closest('[data-lang]'); if(!b) return;
+    st.lang = tnNormLang(b.getAttribute('data-lang'));
+    tnSaveLang(st.lang);
     renderAll();
     if(st.view === 'sheet') renderSheetView();
+  });
+  window.addEventListener('storage', function(e){
+    if(e.key === TN_LANG_KEY){
+      var nl = tnReadLang([]);
+      if(nl !== st.lang){ st.lang = nl; renderAll(); if(st.view === 'sheet') renderSheetView(); }
+    }
   });
   $('#actionBy').addEventListener('input', function(){
     st.actionBy = this.value;

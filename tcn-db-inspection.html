@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,7 +15,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
-  font-family:'Pretendard','Noto Sans KR','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif;
+  font-family:'Noto Sans Bengali','Hind Siliguri','Pretendard','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif;
   background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;
   padding-bottom:calc(112px + env(safe-area-inset-bottom));
   overflow-x:hidden;
@@ -25,27 +25,36 @@ input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 .wrap{max-width:680px;margin:0 auto;padding:0 14px}
 
-/* ---------- header ---------- */
-.top{background:linear-gradient(140deg,#f37321 0%,#c95a12 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;box-shadow:0 6px 20px rgba(120,50,0,.28)}
+/* ---------- unified chrome (identical in tcn-pm-input · tcn-sauna-boiler · tcn-db-inspection) ---------- */
+.top{background:linear-gradient(140deg,#f37321 0%,#c95a12 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;box-shadow:0 6px 20px rgba(120,50,0,.28);font-family:'Noto Sans Bengali','Hind Siliguri','Pretendard','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif}
+.top-in{max-width:680px;margin:0 auto;padding:0 14px}
 .top-row{display:flex;align-items:center;gap:10px}
 .logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.3px;flex:none;color:#fff}
 .tt{flex:1;min-width:0;line-height:1.25}
-.tt h1{font-size:17.5px;font-weight:900;letter-spacing:-.2px}
-.tt .sub{font-size:10.5px;color:#ffe4d2;font-weight:800;margin-top:2px;letter-spacing:.2px;overflow-wrap:anywhere}
+.tt h1{font-size:17.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt .sub{font-size:11.5px;color:#ffe4d2;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-seg{flex:none;display:flex;align-items:center;gap:3px;padding:3px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.32)}
+.lang-btn{flex:none;min-width:34px;height:28px;border-radius:999px;border:0;background:transparent;color:#fff0e5;font-size:11.5px;font-weight:900;letter-spacing:.3px;padding:0 8px;line-height:1}
+.lang-btn.on{background:#fff;color:#cf5c10}
 .state{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.17);border-radius:999px;padding:5px 11px;width:fit-content;max-width:100%}
 .state i{width:8px;height:8px;border-radius:50%;background:#ffe0a8;flex:none}
 .state.ok i{background:#8ef0b8}.state.bad i{background:#ffb3b3}
 
-/* ---------- mode switcher (3 tabs · 390px no overflow) ---------- */
-.mode-bar{background:#fff;border-bottom:2px solid #f37321;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(16,36,70,.08)}
+/* ---------- unified 3-tab nav (identical in all 3 pages) ---------- */
+.mode-bar{background:#fff;border-bottom:2px solid #f37321;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(16,36,70,.08);font-family:'Noto Sans Bengali','Hind Siliguri','Pretendard','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif}
 .mode-in{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 .mode-tab{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:1.5px solid #e6e2dc;border-bottom:0;border-radius:12px 12px 0 0;background:#f7f6f3;color:#5b6472;padding:6px 5px;text-decoration:none;line-height:1.18;min-width:0;text-align:center}
-.mode-tab b{font-size:12.5px;font-weight:900;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mode-tab b{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .mode-tab span{font-size:9.6px;font-weight:700;color:#8a93a3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mode-tab.on{background:#f37321;border-color:#f37321;color:#fff;box-shadow:0 -2px 10px rgba(243,115,33,.25)}
 .mode-tab.on span{color:#ffe3d1}
 @media(max-width:430px){
-  .mode-in{padding:0 10px;gap:4px}
+  .top-in,.mode-in{padding:0 10px}
+  .mode-in{gap:4px}
+  .top-row{gap:8px}
+  .tt h1{font-size:15.5px}
+  .tt .sub{font-size:10.5px}
+  .lang-btn{min-width:30px;padding:0 6px;font-size:11px}
   .mode-tab{padding:5px 3px}
   .mode-tab b{font-size:11.4px}
   .mode-tab span{font-size:9px}
@@ -68,15 +77,16 @@ a{color:inherit}
 select.field{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2368758a' stroke-width='2.4'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px;text-overflow:ellipsis}
 textarea.field{height:auto;min-height:84px;padding:10px 11px;resize:vertical;line-height:1.45}
 .flab{display:block;font-size:12px;font-weight:800;color:#3e4b5d;margin-top:0}
-.flab .en{font-weight:700;color:#8a93a3;font-size:10.5px;margin-left:4px}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px;margin-top:10px}
+.flab .en,.flab .bn{font-weight:700;color:#8a93a3;font-size:10.5px;margin-left:4px}
+.lab .hd span.bn{font-size:11.5px;color:var(--muted);font-weight:700;display:block}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px;margin-top:10px}
 .fgrid .full{grid-column:1 / -1}
-@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 
 /* cycle badge */
 .cyc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cyc-row select{flex:1 1 130px;min-width:0}
-.cyc-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:900;border-radius:999px;padding:6px 11px;background:#eef8f2;border:1.5px solid #a9d9bd;color:#145c39;white-space:nowrap}
+.cyc-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:900;border-radius:999px;padding:6px 11px;background:#eef8f2;border:1.5px solid #a9d9bd;color:#145c39;white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.25;max-width:100%}
 .cyc-badge.adhoc{background:#f3f5f9;border-color:#cfd8e4;color:#4b586b}
 .cyc-badge.bad{background:#fff8ea;border-color:#e6b26a;color:#8a4d05}
 
@@ -140,7 +150,7 @@ select.it-f{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg x
 .sumgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
 @media(min-width:560px){.sumgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .sbox{border:1.5px solid var(--line);border-radius:12px;padding:8px 5px;text-align:center;background:#fff;min-width:0}
-.sbox b{display:block;font-size:11px;font-weight:800;color:#5b6879;white-space:nowrap}
+.sbox b{display:block;font-size:11px;font-weight:800;color:#5b6879;white-space:normal;line-height:1.15}
 .sbox span{display:block;font-size:20px;font-weight:900;line-height:1.2;color:var(--navy)}
 .sbox small{display:block;font-size:9px;color:#8a93a3;font-weight:700;white-space:nowrap}
 .sbox.good span{color:var(--ok)} .sbox.caution span{color:var(--warn)} .sbox.action span{color:var(--bad)}
@@ -247,6 +257,8 @@ select.it-f{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg x
 .a4-sumtbl th:last-child,.a4-sumtbl td:last-child{border-right:0}
 .a4-sumtbl tr:first-child th{border-top:0}
 
+.lang-seg .lang-btn{cursor:pointer}
+.rec-baseline-note{font-size:11px;color:var(--muted)}
 /* ---------- print (A4 landscape · symmetric 8mm margins · exactly 1 page) ---------- */
 @media print{
   @page{size:A4 landscape;margin:8mm}
@@ -281,23 +293,28 @@ a.qt-btn{text-decoration:none}
 <body>
 
 <header class="top">
-  <div class="wrap top-row">
+  <div class="top-in top-row">
     <div class="logo">BNCP</div>
     <div class="tt">
-      <h1 id="hTitle">분전함 정기점검표</h1>
-      <div class="sub" id="hSub">DISTRIBUTION BOARD PERIODIC INSPECTION CHECKLIST · 3상 4선식 계통</div>
+      <h1 id="hTitle">পিএম পরিদর্শন রেকর্ড</h1>
+      <div class="sub" id="hSub">ডিস্ট্রিবিউশন বোর্ড নিয়মিত পরিদর্শন · ৩-ফেজ ৪-তার ব্যবস্থা</div>
+    </div>
+    <div class="lang-seg" id="langSeg" role="group" aria-label="Language / ভাষা / 언어">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-btn on" data-lang="bn" aria-pressed="true">BN</button>
+      <button type="button" class="lang-btn" data-lang="kr" aria-pressed="false">KR</button>
     </div>
   </div>
-  <div class="wrap">
-    <div class="state" id="netState"><i></i><span id="netTxt">준비됨</span></div>
+  <div class="top-in">
+    <div class="state" id="netState"><i></i><span id="netTxt">প্রস্তুত</span></div>
   </div>
 </header>
 
-<nav class="mode-bar" aria-label="기록 작성 모드 / Record mode">
+<nav class="mode-bar" aria-label="Record mode / রেকর্ড মোড / 기록 작성 모드">
   <div class="mode-in">
-    <a class="mode-tab" id="tabPm" href="tcn-pm-input.html"><b>점검 기록 작성</b><span>PM Field Checklist</span></a>
-    <a class="mode-tab" id="tabSauna" href="tcn-sauna-boiler.html"><b>Sauna boiler 기록 작성</b><span>Sauna boiler daily report</span></a>
-    <a class="mode-tab on" id="tabDb" href="tcn-db-inspection.html" aria-current="page"><b>분전함 정기점검표</b><span>Distribution Board Checklist</span></a>
+    <a class="mode-tab" id="tabPm" href="tcn-pm-input.html"><b>পিএম চেকলিস্ট</b><span>PM Checklist</span></a>
+    <a class="mode-tab" id="tabSauna" href="tcn-sauna-boiler.html"><b>সওনা বয়লার</b><span>Sauna Boiler</span></a>
+    <a class="mode-tab" id="tabDb" href="tcn-db-inspection.html"><b>ডিবি চেকলিস্ট</b><span>DB Inspection</span></a>
   </div>
 </nav>
 
@@ -316,18 +333,18 @@ a.qt-btn{text-decoration:none}
   <section class="card" id="infoCard" aria-labelledby="labInfo">
     <div class="lab"><span class="n">1</span><span class="hd" id="labInfo"><b>기본 정보</b><span>Inspection information · 엑셀 상단 2행</span></span></div>
     <div class="fgrid">
-      <div><label class="flab" for="zone">점검 장소<span class="en">Location</span></label><input class="field" id="zone" type="text" maxlength="60" placeholder="HENC Zone" autocomplete="off"></div>
-      <div><label class="flab" for="panelNo">분전함 번호<span class="en">Panel No.</span></label><input class="field" id="panelNo" type="text" maxlength="60" placeholder="Camp store" autocomplete="off"></div>
-      <div><label class="flab" for="inspector">점검자<span class="en">Inspector</span></label><input class="field" id="inspector" type="text" maxlength="60" placeholder="예: 김 수 환" autocomplete="name"></div>
-      <div><label class="flab" for="voltage">계통 전압<span class="en">System voltage</span></label><input class="field" id="voltage" type="text" maxlength="60" placeholder="3상 4선식 380V/220V" autocomplete="off"></div>
-      <div><label class="flab" for="date">점검 일자<span class="en">Date</span></label><input class="field" id="date" type="date"></div>
-      <div><label class="flab" for="time">시간<span class="en">Time</span></label><input class="field" id="time" type="time"></div>
-      <div><label class="flab" for="mainBreakerA">메인 배선 차단기 정격 (A)<span class="en">Main breaker</span></label><input class="field" id="mainBreakerA" type="number" inputmode="decimal" min="0" step="any" maxlength="10" placeholder="125" autocomplete="off"></div>
-      <div><label class="flab" for="earthing">접지 방식<span class="en">Earthing</span></label><select class="field" id="earthing"></select></div>
-      <div><label class="flab" for="cycle">점검 주기<span class="en">Cycle</span></label>
+      <div><label class="flab" id="labZone" for="zone">점검 장소<span class="en">Location</span></label><input class="field" id="zone" type="text" maxlength="60" placeholder="HENC Zone" autocomplete="off"></div>
+      <div><label class="flab" id="labPanel" for="panelNo">분전함 번호<span class="en">Panel No.</span></label><input class="field" id="panelNo" type="text" maxlength="60" placeholder="Camp store" autocomplete="off"></div>
+      <div><label class="flab" id="labInspector" for="inspector">점검자<span class="en">Inspector</span></label><input class="field" id="inspector" type="text" maxlength="60" placeholder="예: 김 수 환" autocomplete="name"></div>
+      <div><label class="flab" id="labVoltage" for="voltage">계통 전압<span class="en">System voltage</span></label><input class="field" id="voltage" type="text" maxlength="60" placeholder="3상 4선식 380V/220V" autocomplete="off"></div>
+      <div><label class="flab" id="labDate" for="date">점검 일자<span class="en">Date</span></label><input class="field" id="date" type="date"></div>
+      <div><label class="flab" id="labTime" for="time">시간<span class="en">Time</span></label><input class="field" id="time" type="time"></div>
+      <div><label class="flab" id="labMain" for="mainBreakerA">메인 배선 차단기 정격 (A)<span class="en">Main breaker</span></label><input class="field" id="mainBreakerA" type="number" inputmode="decimal" min="0" step="any" maxlength="10" placeholder="125" autocomplete="off"></div>
+      <div><label class="flab" id="labEarth" for="earthing">접지 방식<span class="en">Earthing</span></label><select class="field" id="earthing"></select></div>
+      <div><label class="flab" id="labCycle" for="cycle">점검 주기<span class="en">Cycle</span></label>
         <div class="cyc-row"><select class="field" id="cycle"></select><span class="cyc-badge" id="cycleBadge"></span></div>
       </div>
-      <div><label class="flab" for="opState">운전 상태<span class="en">Operating state</span></label><select class="field" id="opState"></select></div>
+      <div><label class="flab" id="labOp" for="opState">운전 상태<span class="en">Operating state</span></label><select class="field" id="opState"></select></div>
     </div>
   </section>
 
@@ -345,16 +362,16 @@ a.qt-btn{text-decoration:none}
   <section class="card" id="summaryCard" aria-labelledby="labSummary">
     <div class="lab"><span class="n">3</span><span class="hd" id="labSummary"><b>종합 집계 및 종합판정</b><span>Summary &amp; overall verdict</span></span></div>
     <div class="sumgrid">
-      <div class="sbox"><b>전체 항목</b><span id="sumTotal">21</span></div>
-      <div class="sbox good"><b>양호</b><span id="sumGood">0</span></div>
-      <div class="sbox caution"><b>주의</b><span id="sumCaution">0</span></div>
-      <div class="sbox action"><b>조치필요</b><span id="sumAction">0</span><small>불량 포함</small></div>
-      <div class="sbox unchecked"><b>미점검</b><span id="sumUnchecked">21</span></div>
-      <div class="sbox na"><b>N</b><span id="sumNa">0</span><small>해당없음</small></div>
+      <div class="sbox"><b id="sbTotal">전체 항목</b><span id="sumTotal">21</span></div>
+      <div class="sbox good"><b id="sbGood">양호</b><span id="sumGood">0</span></div>
+      <div class="sbox caution"><b id="sbCaution">주의</b><span id="sumCaution">0</span></div>
+      <div class="sbox action"><b id="sbAction">조치필요</b><span id="sumAction">0</span><small id="sbActionSub">불량 포함</small></div>
+      <div class="sbox unchecked"><b id="sbUnchecked">미점검</b><span id="sumUnchecked">21</span></div>
+      <div class="sbox na"><b id="sbNa">N</b><span id="sumNa">0</span><small id="sbNaSub">해당없음</small></div>
     </div>
-    <div class="overall none" id="overallBox"><span class="ol">종합 판정</span><b class="big" id="overallVal">미점검</b><small id="overallRule">조치필요 ≥ 1 → 조치 필요 · 주의 ≥ 1 → 주의 · 전체 미점검 → 미점검</small></div>
+    <div class="overall none" id="overallBox"><span class="ol" id="ovLabel">종합 판정</span><b class="big" id="overallVal">미점검</b><small id="overallRule">조치필요 ≥ 1 → 조치 필요 · 주의 ≥ 1 → 주의 · 전체 미점검 → 미점검</small></div>
     <div class="extras-box no-print" id="extrasBox" style="display:none"></div>
-    <label class="flab" for="remarks" style="margin-top:12px">특이사항 · 의견<span class="en">Remarks</span></label>
+    <label class="flab" id="labRemarks" for="remarks" style="margin-top:12px">특이사항 · 의견<span class="en">Remarks</span></label>
     <textarea class="field" id="remarks" maxlength="1000" placeholder="예: 1. 15번 기준은 600V 이하 / 0.2~0.4MΩ 기준 경계선, 장기적으로 지락이나 단락 사고로 발전 가능"></textarea>
   </section>
 
@@ -372,7 +389,7 @@ a.qt-btn{text-decoration:none}
     <div class="rec-list" id="recordList"></div>
   </section>
 
-  <p class="foot">BNCP Camp Maintenance · Distribution Board Periodic Inspection Checklist (A4 Landscape · 21 items)</p>
+  <p class="foot" id="foot">BNCP Camp Maintenance · Distribution Board Periodic Inspection Checklist (A4 Landscape · 21 items)</p>
 </div>
 
 <!-- bottom bar -->
@@ -401,7 +418,70 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
 (function(){
   'use strict';
 
-  /* ---------- 원본 엑셀 10월 시트: 21항목 · Section A~E ---------- */
+  /* ---------- unified chrome (identical in tcn-pm-input · tcn-sauna-boiler · tcn-db-inspection) ---------- */
+  var TN_LANG_KEY = 'bncp.tcnLang';
+  var TN_HEAD_TITLE = { en:'PM Field Checklist', bn:'পিএম পরিদর্শন রেকর্ড', kr:'PM 점검 기록 작성' };
+  var TN_TABS = [
+    { id:'tabPm', href:'tcn-pm-input.html', ko:'점검 기록 작성', en:'PM Checklist', bn:'পিএম চেকলিস্ট' },
+    { id:'tabSauna', href:'tcn-sauna-boiler.html', ko:'Sauna boiler', en:'Sauna Boiler', bn:'সওনা বয়লার' },
+    { id:'tabDb', href:'tcn-db-inspection.html', ko:'배·분전함 점검표', en:'DB Inspection', bn:'ডিবি চেকলিস্ট' }
+  ];
+  function tnNormLang(v){ if(v === 'en' || v === 'bn' || v === 'kr') return v; if(v === 'bi') return 'bn'; if(v === 'ko') return 'kr'; return 'bn'; }
+  function tnReadLang(legacyKeys){
+    try {
+      var v = localStorage.getItem(TN_LANG_KEY); if(v) return tnNormLang(v);
+      if(legacyKeys){ for(var i=0;i<legacyKeys.length;i++){ var lv = localStorage.getItem(legacyKeys[i]); if(lv) return tnNormLang(lv); } }
+    } catch(e){}
+    return 'bn';
+  }
+  function tnSaveLang(l){ try { localStorage.setItem(TN_LANG_KEY, l); } catch(e){} }
+  function tnApplyTabs(lang){
+    var path = String(location.pathname || '').toLowerCase();
+    var cur = path.indexOf('tcn-sauna-boiler') >= 0 ? 'tabSauna' : path.indexOf('tcn-db-inspection') >= 0 ? 'tabDb' : 'tabPm';
+    for(var i=0;i<TN_TABS.length;i++){
+      var tb = TN_TABS[i], a = document.getElementById(tb.id); if(!a) continue;
+      var main = lang === 'kr' ? tb.ko : (lang === 'en' ? tb.en : tb.bn);
+      var sub = lang === 'kr' ? tb.en : (lang === 'en' ? tb.ko : tb.en);
+      var b = a.querySelector('b'), sp = a.querySelector('span');
+      if(b) b.textContent = main;
+      if(sp) sp.textContent = sub;
+      var on = tb.id === cur;
+      a.className = 'mode-tab' + (on ? ' on' : '');
+      if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+  }
+  function tnApplyLangSeg(lang){
+    var seg = document.getElementById('langSeg'); if(!seg) return;
+    var bs = seg.querySelectorAll('[data-lang]');
+    for(var i=0;i<bs.length;i++){
+      var on = bs[i].getAttribute('data-lang') === lang;
+      bs[i].className = 'lang-btn' + (on ? ' on' : '');
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function tnApplyChrome(lang){
+    document.documentElement.lang = lang === 'kr' ? 'ko' : (lang === 'bn' ? 'bn' : 'en');
+    var ht = document.getElementById('hTitle'); if(ht) ht.textContent = TN_HEAD_TITLE[lang] || TN_HEAD_TITLE.en;
+    tnApplyTabs(lang);
+    tnApplyLangSeg(lang);
+  }
+
+  var LANG = tnReadLang([]);
+
+  /* ---------- i18n helpers (KR · EN · BN display · stored values stay Korean) ---------- */
+  function isKr(){ return LANG === 'kr'; }
+  function isEn(){ return LANG === 'en'; }
+  function isBn(){ return LANG === 'bn'; }
+  function pick(t){ if(!t) return ''; if(isKr()) return t[0]; if(isEn() || !t[2] || t[2] === t[1]) return t[1]; return t[1] + ' · ' + t[2]; }
+  function Lh(ko, en, bn){ if(isKr()) return '<b>' + esc(ko) + '</b><span class="en">' + esc(en) + '</span>'; if(isEn() || !bn) return '<b>' + esc(en) + '</b>'; return '<b>' + esc(en) + '</b><span class="bn">' + esc(bn) + '</span>'; }
+  function ui(key, vars){
+    var o = U[key] || { ko:key, en:key, bn:key };
+    var s = pick([o.ko, o.en, o.bn]);
+    if(vars) Object.keys(vars).forEach(function(k){ s = s.split('{' + k + '}').join(String(vars[k])); });
+    return s;
+  }
+
+  /* ---------- 원본 엑셀 10월 시트: 21항목 · Section A~E (한국어 원문 = 인쇄/저장 기준) ---------- */
   function fd(k, lab, ph){ return { k: k, lab: lab, ph: ph }; }
   var ITEMS = [
     { no:1, sec:'A', cat:'외형 및 함체 상태', name:'함체 외관 손상, 부식, 도장 변색 및 도어 잠금장치 동작 확인', std:'육안 점검' },
@@ -442,6 +522,225 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
   var ITEM_BY_NO = {};
   ITEMS.forEach(function(it){ ITEM_BY_NO[it.no] = it; });
 
+  /* ---------- 21항목 EN / BN 번역 (화면 전용 · 저장·인쇄 값은 한국어 원문 유지) ---------- */
+  var IT = {
+    1: { cat:['외형 및 함체 상태','Appearance & enclosure condition','বাহ্যিক ও বক্সের অবস্থা'], name:['함체 외관 손상, 부식, 도장 변색 및 도어 잠금장치 동작 확인','Check enclosure for damage, corrosion, paint discoloration and door lock operation','বক্সের বাইরে ক্ষতি, মরিচা, রঙের বিবর্ণতা ও দরজার তালার কার্যকারিতা পরীক্ষা করুন'], std:['육안 점검','Visual check','চোখে পরীক্ষা'] },
+    2: { cat:['내부 청결 상태','Internal cleanliness','ভেতরের পরিচ্ছন্নতা'], name:['분전함 내부 먼지 누적, 습기 침입, 이물질 및 침입 흔적 확인','Check inside DB for dust build-up, moisture, foreign objects and signs of intrusion','ডিবির ভেতরে ধুলো জমা, আর্দ্রতা, বাইরের বস্তু ও অনুপ্রবেশের চিহ্ন পরীক্ষা করুন'], std:['육안 점검','Visual check','চোখে পরীক্ষা'] },
+    3: { cat:['경고 표지 및 단선도','Warning labels & single-line diagram','সতর্কতা লেবেল ও সিঙ্গেল-লাইন ডায়াগ্রাম'], name:['단선도(Single-line diagram) 비치, 감전 경고 표지 및 단자 명판 상태 확인','Check single-line diagram posting, electric-shock warning signs and terminal nameplates','সিঙ্গেল-লাইন ডায়াগ্রাম টানানো আছে কি না, বিদ্যুৎস্পৃষ্ট হওয়ার সতর্কতা চিহ্ন ও টার্মিনাল নেমপ্লেটের অবস্থা পরীক্ষা করুন'], std:['육안 점검','Visual check','চোখে পরীক্ষা'] },
+    4: { cat:['접지 및 접지판 상태','Earthing & earth bar condition','আর্থিং ও আর্থ বার-এর অবস্থা'], name:['도어 접지점프선, 접지 단자대 결속 상태 및 케이블 관통부 밀폐 상태 확인','Check door earth bonding wire, earth terminal tightening and cable entry sealing','দরজার আর্থিং জাম্পার তার, আর্থ টার্মিনালের সংযোগ ও কেবল ঢোকার মুখ বন্ধ আছে কি না পরীক্ষা করুন'], std:['육안 및 가압 점검','Visual & tightening check','চোখে ও টাইট করে পরীক্ষা'] },
+    5: { cat:['단자대 볼트/나사 증임','Terminal bolt/screw tightening','টার্মিনাল বোল্ট/স্ক্রু টাইট করা'], name:['메인 및 분기 차단기 단자대 볼트 풀림 여부 점검 (비틀림 증임 실시)','Check main and branch breaker terminal bolts for looseness (torque tightening)','মেইন ও ব্রাঞ্চ ব্রেকারের টার্মিনাল বোল্ট ঢিলা আছে কি না পরীক্ষা করুন (টর্ক দিয়ে টাইট করুন)'], std:['무전원(정전) 조임 점검','De-energized tightening check','বিদ্যুৎ বন্ধ করে টাইট পরীক্ষা'],
+      hint:['풀림 수 · 볼트증임 수 입력 → 판정 자동 (풀림 0 = 양호 · 증임 수 ≥ 풀림 수 = 양호)','Enter loose count & tightened count → auto verdict (0 loose = Good · tightened ≥ loose = Good)','ঢিলা সংখ্যা ও টাইট করা সংখ্যা দিন → স্বয়ংক্রিয় রায় (ঢিলা ০ = ভালো · টাইট ≥ ঢিলা = ভালো)'],
+      memo:['비고 (예: 전체 열 단자대)','Memo (e.g. all terminal rows)','মন্তব্য (যেমন: সব টার্মিনাল সারি)'] },
+    6: { cat:['열화상 핫스팟 점검','Thermal hot-spot check','থার্মাল হটস্পট পরীক্ষা'], name:['단자대 연결부, 부스바, 케이블 터미널의 국부 발열(Hot Spot) 점검','Check terminal connections, busbars and cable terminals for local overheating (hot spots)','টার্মিনাল সংযোগ, বাসবার ও কেবল টার্মিনালে স্থানীয় অতিরিক্ত গরম (হটস্পট) আছে কি না পরীক্ষা করুন'], std:['적외선 열화상 카메라','Infrared thermal camera','ইনফ্রারেড থার্মাল ক্যামেরা'],
+      hint:['온도(℃) 입력 → 50 ℃ 이하 양호 · 60 ℃ 초과 조치필요','Enter temperature (℃) → ≤50 ℃ Good · >60 ℃ Action needed','তাপমাত্রা (℃) দিন → ৫০ ℃ বা কম ভালো · ৬০ ℃ বেশি হলে ব্যবস্থা প্রয়োজন'],
+      memo:['비고 (예: 인입선로 S상 국부 과열)','Memo (e.g. local overheating on S-phase incoming line)','মন্তব্য (যেমন: ইনকামিং লাইনের S ফেজে স্থানীয় অতিরিক্ত গরম)'] },
+    7: { cat:['케이블 절연피복 상태','Cable insulation sheath condition','কেবলের ইনসুলেশন আবরণের অবস্থা'], name:['케이블 피복 변색, 경화, 열화, 열 손상 여부 점검','Check cable sheath for discoloration, hardening, deterioration and heat damage','কেবলের আবরণে বিবর্ণতা, শক্ত হয়ে যাওয়া, ক্ষয় ও তাপের ক্ষতি পরীক্ষা করুন'], std:['육안 및 열화상 점검','Visual & thermal check','চোখে ও থার্মাল পরীক্ষা'] },
+    8: { cat:['부스바 및 격리판 상태','Busbar & barrier condition','বাসবার ও ব্যারিয়ারের অবস্থা'], name:['상간 격리판 설치 상태 및 부스바 고정 절연물 상태 점검','Check phase barrier installation and busbar insulating supports','ফেজের মাঝের ব্যারিয়ার লাগানো ও বাসবারের ইনসুলেটিং সাপোর্টের অবস্থা পরীক্ষা করুন'], std:['육안 점검','Visual check','চোখে পরীক্ষা'] },
+    9: { cat:['선간 전압 (3상)','Line-to-line voltage (3-phase)','লাইন-টু-লাইন ভোল্টেজ (৩-ফেজ)'], name:['선간 전압(R-S, S-T, T-R) 측정하여 공정 전압 유지 확인 (380V ±10% 이내)','Measure line-to-line voltage (R-S, S-T, T-R) and confirm nominal voltage (within 380 V ±10%)','লাইন-টু-লাইন ভোল্টেজ (R-S, S-T, T-R) মেপে স্বাভাবিক ভোল্টেজ আছে কি না নিশ্চিত করুন (৩৮০V ±১০% এর মধ্যে)'], std:['디지털 멀티미터(DMM)','Digital multimeter (DMM)','ডিজিটাল মাল্টিমিটার (DMM)'],
+      hint:['R-S · S-T · T-R 입력 → 전압 불평형률 (max-min)/avg×100 자동 계산','Enter R-S · S-T · T-R → auto voltage unbalance (max-min)/avg×100','R-S · S-T · T-R দিন → ভোল্টেজ অসামঞ্জস্য (max-min)/avg×100 স্বয়ংক্রিয় হিসাব'],
+      memo:['비고','Memo','মন্তব্য'] },
+    10: { cat:['상 전압 (상-중성선)','Phase voltage (phase-neutral)','ফেজ ভোল্টেজ (ফেজ-নিউট্রাল)'], name:['상 전압(R-N, S-N, T-N) 측정하여 단상 전압 유지 확인 (220V ±10% 이내)','Measure phase voltage (R-N, S-N, T-N) and confirm single-phase voltage (within 220 V ±10%)','ফেজ ভোল্টেজ (R-N, S-N, T-N) মেপে সিঙ্গেল-ফেজ ভোল্টেজ ঠিক আছে কি না নিশ্চিত করুন (২২০V ±১০% এর মধ্যে)'], std:['디지털 멀티미터(DMM)','Digital multimeter (DMM)','ডিজিটাল মাল্টিমিটার (DMM)'],
+      hint:['R-N · S-N · T-N 입력 → 전압 불평형률 자동 계산','Enter R-N · S-N · T-N → auto voltage unbalance','R-N · S-N · T-N দিন → ভোল্টেজ অসামঞ্জস্য স্বয়ংক্রিয় হিসাব'],
+      memo:['비고','Memo','মন্তব্য'] },
+    11: { cat:['상별 부하 전류 측정','Load current per phase','প্রতি ফেজের লোড কারেন্ট পরিমাপ'], name:['후크온메타를 이용하여 R상, S상, T상 운전 전류 측정','Measure running current of R, S and T phases with a clamp meter','ক্ল্যাম্প মিটার দিয়ে R, S ও T ফেজের চলমান কারেন্ট মাপুন'], std:['클램프 메터(True-RMS)','Clamp meter (True-RMS)','ক্ল্যাম্প মিটার (True-RMS)'],
+      hint:['R · S · T 입력 → 부하 불평형률 자동 계산 (10% 이하 정상 · 30% 초과 부적합)','Enter R · S · T → auto load unbalance (≤10% normal · >30% non-compliant)','R · S · T দিন → লোড অসামঞ্জস্য স্বয়ংক্রিয় হিসাব (১০% বা কম স্বাভাবিক · ৩০% বেশি হলে অনুপযুক্ত)'],
+      memo:['비고','Memo','মন্তব্য'] },
+    12: { cat:['전류 부하 불평형률','Current load unbalance rate','কারেন্ট লোড অসামঞ্জস্যের হার'], name:['부하 불평형률 계산: (최대전류 - 최저전류 / 평균전류) * 100 (기준: 30% 이하)','Load unbalance = (max current − min current) / average current × 100 (limit: ≤30%)','লোড অসামঞ্জস্য = (সর্বোচ্চ কারেন্ট − সর্বনিম্ন কারেন্ট) / গড় কারেন্ট × ১০০ (সীমা: ৩০% বা কম)'], std:['계산 항목','Calculated item','হিসাবকৃত আইটেম'],
+      hint:['11번 상별 부하 전류에서 자동 계산 (기준 30% 이하 · 30% 초과 시 경고)','Auto-calculated from item 11 (≤30% limit · warning above 30%)','১১ নং ফেজ কারেন্ট থেকে স্বয়ংক্রিয় হিসাব (সীমা ৩০% · ৩০% বেশি হলে সতর্কতা)'] },
+    13: { cat:['중성선(N상) 전류','Neutral (N) current','নিউট্রাল (N) কারেন্ট'], name:['중성선에 흐르는 영상 잔류 전류 측정 (상간 불평형 결과 확인)','Measure residual zero-sequence current flowing in the neutral (confirms phase unbalance)','নিউট্রালে চলমান রেসিডুয়াল কারেন্ট মাপুন (ফেজ অসামঞ্জস্যের ফল নিশ্চিত করে)'], std:['클램프 메터(True-RMS)','Clamp meter (True-RMS)','ক্ল্যাম্প মিটার (True-RMS)'],
+      hint:['N상 전류 입력 → 최대 상전류의 20% 초과 주의 · 100% 초과 조치필요','Enter N current → >20% of max phase current Caution · >100% Action needed','N কারেন্ট দিন → সর্বোচ্চ ফেজ কারেন্টের ২০% বেশি হলে সতর্কতা · ১০০% বেশি হলে ব্যবস্থা প্রয়োজন'],
+      memo:['비고','Memo','মন্তব্য'] },
+    14: { cat:['부하율 / 상순측정','Load rate / phase sequence','লোডের হার / ফেজ সিকোয়েন্স'], name:['최대 상전류 ÷ 메인 차단기 정격 / 상순 테스트기','Max phase current ÷ main breaker rating / phase sequence tester','সর্বোচ্চ ফেজ কারেন্ট ÷ মেইন ব্রেকারের রেটিং / ফেজ সিকোয়েন্স টেস্টার'], std:['정격 대비 80% 이하 양호, 초과 주의, 100% 초과 조치필요','≤80% of rating Good · above Caution · >100% Action needed','রেটিংয়ের ৮০% বা কম ভালো · বেশি হলে সতর্কতা · ১০০% বেশি হলে ব্যবস্থা প্রয়োজন'],
+      hint:['11번 최대 상전류 ÷ 메인 차단기 정격 × 100 자동 계산 (80% 이하 양호 · 100% 초과 조치필요)','Auto: item 11 max phase current ÷ main breaker rating × 100 (≤80% Good · >100% Action needed)','স্বয়ংক্রিয়: ১১ নং সর্বোচ্চ ফেজ কারেন্ট ÷ মেইন ব্রেকার রেটিং × ১০০ (৮০% বা কম ভালো · ১০০% বেশি হলে ব্যবস্থা প্রয়োজন)'] },
+    15: { cat:['메인 전원선 절연저항','Main supply insulation resistance','মেইন সাপ্লাইয়ের ইনসুলেশন রেজিস্ট্যান্স'], name:['메인 차단기 1차/2차 측 상간(R-S, S-T, T-R) 및 대지간(R-E, S-E, T-E, N-E) 절연저항 측정','Measure insulation resistance of main breaker primary/secondary side: phase-to-phase (R-S, S-T, T-R) and to earth (R-E, S-E, T-E, N-E)','মেইন ব্রেকারের ১ম/২য় পাশে ফেজ-ফেজ (R-S, S-T, T-R) ও আর্থের সাথে (R-E, S-E, T-E, N-E) ইনসুলেশন রেজিস্ট্যান্স মাপুন'], std:['절연저항계 (메거 500V DC) (기준: 1.0 MΩ 이상)','Insulation tester (megger 500 V DC) (limit: ≥1.0 MΩ)','ইনসুলেশন টেস্টার (মেগার ৫০০V DC) (সীমা: ১.০ MΩ বা বেশি)'],
+      hint:['R-E · S-E · T-E · N-E 입력 → 최저값 1.0 MΩ 미만 경고 강조','Enter R-E · S-E · T-E · N-E → lowest value below 1.0 MΩ highlighted','R-E · S-E · T-E · N-E দিন → সর্বনিম্ন মান ১.০ MΩ এর কম হলে সতর্কতা হাইলাইট'],
+      memo:['비고','Memo','মন্তব্য'] },
+    16: { cat:['분기 회로 절연저항 (조명)','Branch circuit insulation resistance (Lighting)','ব্রাঞ্চ সার্কিট ইনসুলেশন রেজিস্ট্যান্স (লাইটিং)'], name:['각 분기 차단기 2차 측 전선과 접지(대지) 간 절연저항 측정','Measure insulation resistance between each branch breaker load side and earth','প্রতিটি ব্রাঞ্চ ব্রেকারের লোড পাশের তার ও আর্থের মধ্যে ইনসুলেশন রেজিস্ট্যান্স মাপুন'], std:['절연저항계 (메거 500V DC) · 1.0 MΩ 이상','Insulation tester (megger 500 V DC) · ≥1.0 MΩ','ইনসুলেশন টেস্টার (মেগার ৫০০V DC) · ১.০ MΩ বা বেশি'],
+      hint:['분기 차단기 MCB·ELB(A) · 측정 범위(min ~ max) 입력 → 최저값 1.0 MΩ 미만 조치필요','Enter branch breaker MCB·ELB(A) · measuring range (min ~ max) → lowest <1.0 MΩ Action needed','ব্রাঞ্চ ব্রেকার MCB·ELB(A) · পরিমাপের সীমা (min ~ max) দিন → সর্বনিম্ন ১.০ MΩ এর কম হলে ব্যবস্থা প্রয়োজন'],
+      memo:['비고','Memo','মন্তব্য'] },
+    17: { cat:['분기 회로 절연저항 (콘센트/전열)','Branch circuit insulation resistance (Socket / heating)','ব্রাঞ্চ সার্কিট ইনসুলেশন রেজিস্ট্যান্স (সকেট / হিটিং)'], name:['각 분기 차단기 2차 측 전선과 접지(대지) 간 절연저항 측정','Measure insulation resistance between each branch breaker load side and earth','প্রতিটি ব্রাঞ্চ ব্রেকারের লোড পাশের তার ও আর্থের মধ্যে ইনসুলেশন রেজিস্ট্যান্স মাপুন'], std:['절연저항계 (메거 500V DC) · 1.0 MΩ 이상','Insulation tester (megger 500 V DC) · ≥1.0 MΩ','ইনসুলেশন টেস্টার (মেগার ৫০০V DC) · ১.০ MΩ বা বেশি'],
+      hint:['분기 차단기 MCB·ELB(A) · 측정 범위(min ~ max) 입력 → 최저값 1.0 MΩ 미만 조치필요','Enter branch breaker MCB·ELB(A) · measuring range (min ~ max) → lowest <1.0 MΩ Action needed','ব্রাঞ্চ ব্রেকার MCB·ELB(A) · পরিমাপের সীমা (min ~ max) দিন → সর্বনিম্ন ১.০ MΩ এর কম হলে ব্যবস্থা প্রয়োজন'],
+      memo:['비고','Memo','মন্তব্য'] },
+    18: { cat:['동력 회로 절연저항 (공조)','Power circuit insulation resistance (HVAC)','পাওয়ার সার্কিট ইনসুলেশন রেজিস্ট্যান্স (এইচভিএসি)'], name:['냉난방 공조기 전용 분기 회로의 대지간 절연저항 측정','Measure insulation resistance to earth of the dedicated HVAC branch circuit','এইচভিএসি এসির জন্য আলাদা ব্রাঞ্চ সার্কিটের আর্থের সাথে ইনসুলেশন রেজিস্ট্যান্স মাপুন'], std:['절연저항계 (메거 500V DC) · 1.0 MΩ 이상','Insulation tester (megger 500 V DC) · ≥1.0 MΩ','ইনসুলেশন টেস্টার (মেগার ৫০০V DC) · ১.০ MΩ বা বেশি'],
+      hint:['분기 차단기 MCB·ELB(A) · 측정 범위(min ~ max) 입력 → 최저값 1.0 MΩ 미만 조치필요','Enter branch breaker MCB·ELB(A) · measuring range (min ~ max) → lowest <1.0 MΩ Action needed','ব্রাঞ্চ ব্রেকার MCB·ELB(A) · পরিমাপের সীমা (min ~ max) দিন → সর্বনিম্ন ১.০ MΩ এর কম হলে ব্যবস্থা প্রয়োজন'],
+      memo:['비고','Memo','মন্তব্য'] },
+    19: { cat:['누전차단기(ELCB) 시험','Earth leakage breaker (ELCB) test','আর্থ লিকেজ ব্রেকার (ELCB) পরীক্ষা'], name:['분기 누전차단기 시험 버튼(Test Button)을 눌러 기계적 트립 동작 확인','Press the branch ELCB test button to confirm mechanical trip operation','ব্রাঞ্চ ELCB-এর টেস্ট বাটন চেপে যান্ত্রিক ট্রিপ কাজ করছে কি না নিশ্চিত করুন'], std:['시험 버튼 수동 동작','Manual test button operation','টেস্ট বাটন হাতে চেপে পরীক্ষা'] },
+    20: { cat:['중성선. 대지전압 (N-E)','Neutral-to-earth voltage (N-E)','নিউট্রাল-টু-আর্থ ভোল্টেজ (N-E)'], name:['N-PE 혼촉 및 접지 불량 확인 (TT 계통은 해당없음 처리)','Check for N-PE contact and poor earthing (mark N/A for TT system)','N-PE সংযোগ ও দুর্বল আর্থিং পরীক্ষা করুন (TT সিস্টেমে প্রযোজ্য নয় = N)'], std:['디지털 멀티미터(DMM)','Digital multimeter (DMM)','ডিজিটাল মাল্টিমিটার (DMM)'],
+      hint:['N-E 전압(V) 입력 → 4 V 이하 양호 · 9 V 초과 조치필요 (TT 계통 = 해당없음 N)','Enter N-E voltage (V) → ≤4 V Good · >9 V Action needed (TT system = N/A)','N-E ভোল্টেজ (V) দিন → ৪ V বা কম ভালো · ৯ V বেশি হলে ব্যবস্থা প্রয়োজন (TT সিস্টেম = প্রযোজ্য নয় N)'],
+      memo:['비고','Memo','মন্তব্য'] },
+    21: { cat:['접지저항 측정','Earth resistance measurement','আর্থ রেজিস্ট্যান্স পরিমাপ'], name:['주 접지 단자대 접지저항 측정 (기준: 설비 접지 100 Ω 이하)','Measure earth resistance at the main earth terminal (limit: equipment earth ≤100 Ω)','মেইন আর্থ টার্মিনালে আর্থ রেজিস্ট্যান্স মাপুন (সীমা: যন্ত্রপাতির আর্থিং ১০০ Ω বা কম)'], std:['접지저항 측정기','Earth resistance tester','আর্থ রেজিস্ট্যান্স টেস্টার'],
+      hint:['접지저항(Ω) 입력 → 100 Ω 이하 양호 · 150 Ω 초과 조치필요','Enter earth resistance (Ω) → ≤100 Ω Good · >150 Ω Action needed','আর্থ রেজিস্ট্যান্স (Ω) দিন → ১০০ Ω বা কম ভালো · ১৫০ Ω বেশি হলে ব্যবস্থা প্রয়োজন'],
+      memo:['비고','Memo','মন্তব্য'] }
+  };
+  var MEMO_DEF = ['비고','Memo','মন্তব্য'];
+  var FLD = {
+    loose:['풀림 수','Loose count','ঢিলা সংখ্যা'],
+    tight:['볼트증임 수','Tightened count','টাইট করা সংখ্যা'],
+    temp:['온도 (℃)','Temperature (℃)','তাপমাত্রা (℃)'],
+    rs:['R-S (V)','R-S (V)','R-S (V)'], st:['S-T (V)','S-T (V)','S-T (V)'], tr:['T-R (V)','T-R (V)','T-R (V)'],
+    rn:['R-N (V)','R-N (V)','R-N (V)'], sn:['S-N (V)','S-N (V)','S-N (V)'], tn:['T-N (V)','T-N (V)','T-N (V)'],
+    ir:['R상 (A)','R phase (A)','R ফেজ (A)'], is:['S상 (A)','S phase (A)','S ফেজ (A)'], it:['T상 (A)','T phase (A)','T ফেজ (A)'],
+    'in':['N상 전류 (A)','N current (A)','N কারেন্ট (A)'],
+    seq:['상순','Phase sequence','ফেজ সিকোয়েন্স'],
+    re:['R-E (MΩ)','R-E (MΩ)','R-E (MΩ)'], se:['S-E (MΩ)','S-E (MΩ)','S-E (MΩ)'], te:['T-E (MΩ)','T-E (MΩ)','T-E (MΩ)'], ne:['N-E (MΩ)','N-E (MΩ)','N-E (MΩ)'],
+    mcb:['MCB (A)','MCB (A)','MCB (A)'], elb:['ELB (A)','ELB (A)','ELB (A)'],
+    mn:['측정 min (MΩ)','Measured min (MΩ)','পরিমাপ min (MΩ)'], mx:['측정 max (MΩ)','Measured max (MΩ)','পরিমাপ max (MΩ)'],
+    nev:['N-E 전압 (V)','N-E voltage (V)','N-E ভোল্টেজ (V)'],
+    gnd:['접지저항 (Ω)','Earth resistance (Ω)','আর্থ রেজিস্ট্যান্স (Ω)']
+  };
+
+  var SEC_T = {
+    A: ['Section A: 외관 및 구조 점검','Section A: Appearance & structure check','সেকশন A: বাহ্যিক অবস্থা ও কাঠামো পরীক্ষা'],
+    B: ['Section B: 전기·기계적 결속 상태 점검','Section B: Electrical & mechanical connection check','সেকশন B: বৈদ্যুতিক ও যান্ত্রিক সংযোগ পরীক্ষা'],
+    C: ['Section C: 운전 및 전기적 특성 측정 (동적 전류 / 부하 가변)','Section C: Operating & electrical measurement (live current / variable load)','সেকশন C: পরিচালনা ও বৈদ্যুতিক বৈশিষ্ট্য পরিমাপ (সক্রিয় কারেন্ট / পরিবর্তনশীল লোড)'],
+    D: ['Section D: 절연저항 측정 (정전/무전원 상태 점검)','Section D: Insulation resistance measurement (de-energized check)','সেকশন D: ইনসুলেশন রেজিস্ট্যান্স পরিমাপ (বিদ্যুৎবিহীন অবস্থায়)'],
+    E: ['Section E: 보호 장치 및 동작 시험','Section E: Protective devices & operation test','সেকশন E: সুরক্ষা যন্ত্র ও পরিচালনা পরীক্ষা']
+  };
+  var JUDGE_T = {
+    '양호': ['양호','Good','ভালো'],
+    '주의': ['주의','Caution','সতর্কতা'],
+    '조치필요': ['조치필요','Action needed','ব্যবস্থা প্রয়োজন'],
+    '불량': ['불량','Defect','ত্রুটিপূর্ণ'],
+    'N': ['N','N','N'],
+    '미점검': ['미점검','Not checked','পরীক্ষা হয়নি']
+  };
+  var OV_T = {
+    '조치 필요': ['조치 필요','Action needed','ব্যবস্থা প্রয়োজন'],
+    '주의': ['주의','Caution','সতর্কতা'],
+    '미점검': ['미점검','Not checked','পরীক্ষা হয়নি'],
+    '양호': ['양호','Good','ভালো']
+  };
+  var CYCLE_T = {
+    '월 1회': ['월 1회','Monthly','মাসে ১ বার'],
+    '분기 1회': ['분기 1회','Quarterly','ত্রৈমাসিকে ১ বার'],
+    '반기 1회': ['반기 1회','Semi-annual','ছয় মাসে ১ বার'],
+    '연 1회': ['연 1회','Annual','বছরে ১ বার'],
+    '수시': ['수시','Ad-hoc','যেকোনো সময়'],
+    '미지정': ['미지정','Unspecified','নির্ধারিত নয়']
+  };
+  var SEQ_T = { '정방향': ['정방향','Forward','ফরোয়ার্ড'], '역방향': ['역방향','Reverse','রিভার্স'], '미측정': ['미측정','Not measured','মাপা হয়নি'] };
+  var EARTH_T = { '기타': ['기타','Other','অন্যান্য'] };
+  var OP_T = { 'Normal': ['Normal','Normal','স্বাভাবিক (Normal)'], 'Abnormal': ['Abnormal','Abnormal','অস্বাভাবিক (Abnormal)'] };
+  var CB_T = {
+    '월 1회': ['→ 월간 점검 자동 포함','→ Auto-included in monthly check','→ মাসিক পরীক্ষায় স্বয়ংক্রিয়ভাবে যুক্ত'],
+    '분기 1회': ['→ 분기 점검 자동 포함','→ Auto-included in quarterly check','→ ত্রৈমাসিক পরীক্ষায় স্বয়ংক্রিয়ভাবে যুক্ত'],
+    '반기 1회': ['→ 연간 점검 자동 포함','→ Auto-included in annual check','→ বার্ষিক পরীক্ষায় স্বয়ংক্রিয়ভাবে যুক্ত'],
+    '연 1회': ['→ 연간 점검 자동 포함','→ Auto-included in annual check','→ বার্ষিক পরীক্ষায় স্বয়ংক্রিয়ভাবে যুক্ত'],
+    '수시': ['→ 기록 목록만 보관','→ Saved to record list only','→ শুধু রেকর্ড তালিকায় রাখা হবে']
+  };
+
+  var U = {
+    actNew: { ko:'＋ 새 점검표', en:'＋ New checklist', bn:'＋ নতুন চেকলিস্ট' },
+    actRecords: { ko:'📂 저장된 기록', en:'📂 Saved records', bn:'📂 সংরক্ষিত রেকর্ড' },
+    actAnalytics: { ko:'📊 집계·검색', en:'📊 Analytics & search', bn:'📊 বিশ্লেষণ ও অনুসন্ধান' },
+    actAnalyticsTitle: { ko:'통합 점검 집계·검색', en:'All inspection analytics & search', bn:'সব পরিদর্শনের বিশ্লেষণ ও অনুসন্ধান' },
+    actPrint: { ko:'🖨 A4 인쇄', en:'🖨 A4 Print', bn:'🖨 A4 প্রিন্ট' },
+    infoTitle: { ko:'기본 정보', en:'Basic information', bn:'মৌলিক তথ্য' },
+    infoSub: { ko:'Inspection information · 엑셀 상단 2행', en:'Inspection information', bn:'পরিদর্শনের তথ্য' },
+    fZone: { ko:'점검 장소', en:'Inspection location', bn:'পরিদর্শনের স্থান' },
+    fPanel: { ko:'분전함 번호', en:'DB panel No.', bn:'ডিবি প্যানেল নম্বর' },
+    fInspector: { ko:'점검자', en:'Inspector', bn:'পরিদর্শক' },
+    fVoltage: { ko:'계통 전압', en:'System voltage', bn:'সিস্টেম ভোল্টেজ' },
+    fDate: { ko:'점검 일자', en:'Inspection date', bn:'পরিদর্শনের তারিখ' },
+    fTime: { ko:'시간', en:'Time', bn:'সময়' },
+    fMain: { ko:'메인 배선 차단기 정격 (A)', en:'Main breaker rating (A)', bn:'মেইন ব্রেকার রেটিং (A)' },
+    fEarth: { ko:'접지 방식', en:'Earthing system', bn:'আর্থিং ব্যবস্থা' },
+    fCycle: { ko:'점검 주기', en:'Inspection cycle', bn:'পরিদর্শনের সময়কাল' },
+    fOp: { ko:'운전 상태', en:'Operating state', bn:'পরিচালনার অবস্থা' },
+    enZone: { ko:'Location', en:'Location', bn:'Location' },
+    enPanel: { ko:'Panel No.', en:'Panel No.', bn:'Panel No.' },
+    enInspector: { ko:'Inspector', en:'Inspector', bn:'Inspector' },
+    enVoltage: { ko:'System voltage', en:'System voltage', bn:'System voltage' },
+    enDate: { ko:'Date', en:'Date', bn:'Date' },
+    enTime: { ko:'Time', en:'Time', bn:'Time' },
+    enMain: { ko:'Main breaker', en:'Main breaker', bn:'Main breaker' },
+    enEarth: { ko:'Earthing', en:'Earthing', bn:'Earthing' },
+    enCycle: { ko:'Cycle', en:'Cycle', bn:'Cycle' },
+    enOp: { ko:'Operating state', en:'Operating state', bn:'Operating state' },
+    phInspector: { ko:'예: 김 수 환', en:'e.g. Rahim Uddin', bn:'যেমন: রহিম উদ্দিন' },
+    phVoltage: { ko:'3상 4선식 380V/220V', en:'3-phase 4-wire 380V/220V', bn:'৩-ফেজ ৪-তার 380V/220V' },
+    itemsTitle: { ko:'세부 점검 항목', en:'Detailed inspection items', bn:'বিস্তারিত পরিদর্শন আইটেম' },
+    itemsSub: { ko:'Section A~E · 21항목 · 판정·측정값·조치', en:'Section A–E · 21 items · verdict, reading, action', bn:'সেকশন A–E · ২১টি আইটেম · রায়, পরিমাপ, ব্যবস্থা' },
+    itemCnt: { ko:'21항목', en:'21 items', bn:'২১ আইটেম' },
+    judge: { ko:'판정', en:'Verdict', bn:'রায়' },
+    autoTag: { ko:'자동 계산', en:'Auto calc', bn:'স্বয়ংক্রিয় হিসাব' },
+    phMemo: { ko:'측정값 및 비고', en:'Reading / memo', bn:'পরিমাপ ও মন্তব্য' },
+    phAction: { ko:'조치 사항 (없으면 비움)', en:'Action taken (leave blank if none)', bn:'নেওয়া ব্যবস্থা (না থাকলে খালি)' },
+    ariaJudge: { ko:'번 판정', en:' verdict', bn:' নম্বরের রায়' },
+    ariaMemo: { ko:'번 측정값 및 비고', en:' reading / memo', bn:' নম্বরের পরিমাপ ও মন্তব্য' },
+    ariaAction: { ko:'번 조치 사항', en:' action taken', bn:' নম্বরের নেওয়া ব্যবস্থা' },
+    srcMissing: { ko:'원본 파일에 없음 → 미점검', en:'Not in source file → Not checked', bn:'মূল ফাইলে নেই → পরীক্ষা হয়নি' },
+    srcCat: { ko:'원본 분류: ', en:'Source category: ', bn:'মূল বিভাগ: ' },
+    progTx: { ko:'판정 입력 {a} / {t} 항목', en:'Verdict entered {a} / {t} items', bn:'রায় দেওয়া হয়েছে {a} / {t} আইটেম' },
+    sumTitle: { ko:'종합 집계 및 종합판정', en:'Overall summary & verdict', bn:'সার্বিক হিসাব ও চূড়ান্ত রায়' },
+    sumSub: { ko:'Summary & overall verdict', en:'Summary & overall verdict', bn:'সারসংক্ষেপ ও চূড়ান্ত রায়' },
+    sTotal: { ko:'전체 항목', en:'Total items', bn:'মোট আইটেম' },
+    sGood: { ko:'양호', en:'Good', bn:'ভালো' },
+    sCaution: { ko:'주의', en:'Caution', bn:'সতর্কতা' },
+    sAction: { ko:'조치필요', en:'Action needed', bn:'ব্যবস্থা প্রয়োজন' },
+    sActionSub: { ko:'불량 포함', en:'incl. defect', bn:'ত্রুটি সহ' },
+    sUnchecked: { ko:'미점검', en:'Not checked', bn:'পরীক্ষা হয়নি' },
+    sNa: { ko:'N', en:'N', bn:'N' },
+    sNaSub: { ko:'해당없음', en:'N/A', bn:'প্রযোজ্য নয়' },
+    ovLabel: { ko:'종합 판정', en:'Overall verdict', bn:'চূড়ান্ত রায়' },
+    ovRule: { ko:'조치필요 ≥ 1 → 조치 필요 · 주의 ≥ 1 → 주의 · 전체 미점검 → 미점검', en:'Action needed ≥ 1 → Action needed · Caution ≥ 1 → Caution · All unchecked → Not checked', bn:'ব্যবস্থা প্রয়োজন ≥ ১ → ব্যবস্থা প্রয়োজন · সতর্কতা ≥ ১ → সতর্কতা · সব পরীক্ষা হয়নি → পরীক্ষা হয়নি' },
+    remarkLabel: { ko:'특이사항 · 의견', en:'Remarks / comments', bn:'বিশেষ মন্তব্য / মতামত' },
+    remarkEn: { ko:'Remarks', en:'Remarks', bn:'Remarks' },
+    remarkPh: { ko:'예: 1. 15번 기준은 600V 이하 / 0.2~0.4MΩ 기준 경계선, 장기적으로 지락이나 단락 사고로 발전 가능', en:'e.g. Item 15 is borderline: 600 V max / 0.2–0.4 MΩ; may develop into an earth fault or short circuit long-term', bn:'যেমন: ১৫ নং সীমা ৬০০V বা কম / ০.২~০.৪MΩ সীমার কাছাকাছি, দীর্ঘমেয়াদে আর্থ ফল্ট বা শর্ট সার্কিট হতে পারে' },
+    recTitle: { ko:'저장된 분전함 점검 기록', en:'Saved DB inspection records', bn:'সংরক্ষিত ডিবি পরিদর্শন রেকর্ড' },
+    recSub: { ko:'PM_DbInspections · 시트 + 이 기기 오프라인 저장', en:'PM_DbInspections · sheet + offline copy on this device', bn:'PM_DbInspections · শিট + এই ডিভাইসে অফলাইন সংরক্ষণ' },
+    fAll: { ko:'전체', en:'All', bn:'সব' },
+    fMonthly: { ko:'월간', en:'Monthly', bn:'মাসিক' },
+    fQuarterly: { ko:'분기', en:'Quarterly', bn:'ত্রৈমাসিক' },
+    fYearly: { ko:'연간', en:'Yearly', bn:'বার্ষিক' },
+    fAdhoc: { ko:'수시', en:'Ad-hoc', bn:'যেকোনো সময়' },
+    fUnspec: { ko:'미지정', en:'Unspecified', bn:'নির্ধারিত নয়' },
+    recNoneAll: { ko:'아직 저장된 분전함 점검 기록이 없습니다. 첫 점검표를 작성해 저장해 보세요.', en:'No saved DB inspection records yet. Fill in the first checklist and save it.', bn:'এখনো কোনো ডিবি পরিদর্শন রেকর্ড নেই। প্রথম চেকলিস্ট পূরণ করে সংরক্ষণ করুন।' },
+    recNoneFilter: { ko:'이 주기의 저장된 기록이 없습니다.', en:'No saved records for this cycle.', bn:'এই সময়কালের কোনো রেকর্ড নেই।' },
+    badgeBaseline: { ko:'기준', en:'Baseline', bn:'বেসলাইন' },
+    badgeDiagram: { ko:'회로도', en:'Diagram', bn:'ডায়াগ্রাম' },
+    badgeLegacy: { ko:'구형→21항목', en:'Legacy→21-item', bn:'পুরনো→২১ আইটেম' },
+    badgeLocal: { ko:'이 기기 저장', en:'Saved on device', bn:'এই ডিভাইসে সংরক্ষিত' },
+    btnOpen: { ko:'열기', en:'Open', bn:'খুলুন' },
+    btnNewWin: { ko:'새 창', en:'New window', bn:'নতুন ট্যাব' },
+    btnDelete: { ko:'삭제', en:'Delete', bn:'মুছুন' },
+    panelDash: { ko:'분전함 —', en:'DB —', bn:'ডিবি —' },
+    foot: { ko:'BNCP Camp Maintenance · Distribution Board Periodic Inspection Checklist (A4 Landscape · 21 items)', en:'BNCP Camp Maintenance · Distribution Board Periodic Inspection Checklist (A4 Landscape · 21 items)', bn:'BNCP ক্যাম্প মেইনটেন্যান্স · ডিস্ট্রিবিউশন বোর্ড নিয়মিত পরিদর্শন চেকলিস্ট (A4 ল্যান্ডস্কেপ · ২১ আইটেম)' },
+    saveBtn: { ko:'저장', en:'Save', bn:'সংরক্ষণ' },
+    savingBtn: { ko:'저장 중…', en:'Saving…', bn:'সংরক্ষণ হচ্ছে…' },
+    extrasTitle: { ko:'구형 원본 추가 분기 회로 기록', en:'Legacy extra branch circuit records', bn:'পুরনো মূল ফাইলের অতিরিক্ত ব্রাঞ্চ সার্কিট রেকর্ড' },
+    extrasSub: { ko:'{n}행 · 21항목 표준에 자리가 없어 원본 그대로 보존 (A4 인쇄 시 특이사항 아래에 함께 표시)', en:'{n} rows · kept as-is because the 21-item standard has no slot (shown below remarks on A4 print)', bn:'{n} সারি · ২১-আইটেম স্ট্যান্ডার্ডে জায়গা না থাকায় মূল মতোই রাখা (A4 প্রিন্টে মন্তব্যের নিচে দেখানো হয়)' },
+    extrasAction: { ko:'조치: ', en:'Action: ', bn:'ব্যবস্থা: ' },
+    sumLine: { ko:'양호 {g} · 주의 {c} · 조치필요 {a} · 미점검 {u} · 종합 {o}', en:'Good {g} · Caution {c} · Action needed {a} · Not checked {u} · Overall {o}', bn:'ভালো {g} · সতর্কতা {c} · ব্যবস্থা {a} · পরীক্ষা হয়নি {u} · চূড়ান্ত {o}' },
+    netReady: { ko:'준비됨 · 저장된 기록 {n}건', en:'Ready · {n} saved records', bn:'প্রস্তুত · সংরক্ষিত রেকর্ড {n}টি' },
+    netLoading: { ko:'불러오는 중…', en:'Loading…', bn:'লোড হচ্ছে…' },
+    netSaving: { ko:'저장 중…', en:'Saving…', bn:'সংরক্ষণ হচ্ছে…' },
+    netOffline: { ko:'오프라인 · 이 기기 저장본', en:'Offline · this device copy', bn:'অফলাইন · এই ডিভাইসের কপি' },
+    netErr: { ko:'연결 오류', en:'Connection error', bn:'সংযোগ ত্রুটি' },
+    netLocal: { ko:'로컬 모드 (시트 미연결)', en:'Local mode (sheet not connected)', bn:'লোকাল মোড (শিট সংযুক্ত নয়)' },
+    tSaved: { ko:'저장 완료 ✓', en:'Saved ✓', bn:'সংরক্ষণ সম্পন্ন ✓' },
+    tSaveFail: { ko:'저장하지 못했습니다', en:'Could not save', bn:'সংরক্ষণ করা যায়নি' },
+    tNeedInspector: { ko:'점검자 이름을 입력하세요.', en:'Enter the inspector name.', bn:'পরিদর্শকের নাম লিখুন।' },
+    tNeedDate: { ko:'점검 일자를 선택하세요.', en:'Choose the inspection date.', bn:'পরিদর্শনের তারিখ নির্বাচন করুন।' },
+    tOffline: { ko:'오프라인 — 이 기기에 저장됨. 연결되면 [저장]을 한 번 더 눌러 시트로 보내세요.', en:'Offline — saved on this device. Tap [Save] again when connected to send it to the sheet.', bn:'অফলাইন — এই ডিভাইসে সংরক্ষিত। সংযোগ এলে [সংরক্ষণ] আবার চাপলে শিটে পাঠানো হবে।' },
+    tOpened: { ko:'{p} 기록을 열었습니다.', en:'{p} record opened.', bn:'{p} রেকর্ড খোলা হয়েছে।' },
+    tBaselineOpened: { ko:'{p} 기준 데이터를 열었습니다.', en:'{p} baseline data opened.', bn:'{p} বেসলাইন ডেটা খোলা হয়েছে।' },
+    tNotFound: { ko:'찾을 수 없는 기록입니다.', en:'Record not found.', bn:'রেকর্ড পাওয়া যায়নি।' },
+    tNotFoundDel: { ko:'찾을 수 없는 기록입니다 (삭제되었을 수 있습니다).', en:'Record not found (it may have been deleted).', bn:'রেকর্ড পাওয়া যায়নি (মুছে ফেলা হতে পারে)।' },
+    tLoadFail: { ko:'기록을 불러오지 못했습니다.', en:'Could not load the record.', bn:'রেকর্ড লোড করা যায়নি।' },
+    tDateUnknown: { ko:'날짜 미상', en:'date unknown', bn:'তারিখ অজানা' },
+    tLocalDeleted: { ko:'이 기기 기록을 삭제했습니다.', en:'This device copy deleted.', bn:'এই ডিভাইসের রেকর্ড মুছে ফেলা হয়েছে।' },
+    tNeedAdmin: { ko:'관리자 로그인 후 삭제할 수 있습니다. (bncp-pm 현황판에서 로그인)', en:'Admin login is required to delete. (log in from the bncp-pm dashboard)', bn:'মুছতে অ্যাডমিন লগইন প্রয়োজন। (bncp-pm ড্যাশবোর্ড থেকে লগইন করুন)' },
+    tDeleted: { ko:'기록을 삭제했습니다.', en:'Record deleted.', bn:'রেকর্ড মুছে ফেলা হয়েছে।' },
+    tNeedAuth: { ko:'관리자 인증이 필요합니다. 현황판에서 다시 로그인해 주세요.', en:'Admin authentication required. Log in again from the dashboard.', bn:'অ্যাডমিন অনুমোদন প্রয়োজন। ড্যাশবোর্ড থেকে আবার লগইন করুন।' },
+    tDelFail: { ko:'삭제하지 못했습니다.', en:'Could not delete.', bn:'মুছে ফেলা যায়নি।' },
+    tNewStarted: { ko:'새 점검표를 시작했습니다.', en:'New checklist started.', bn:'নতুন চেকলিস্ট শুরু হয়েছে।' },
+    tConfirmNew: { ko:'저장하지 않은 변경이 있습니다. 새 점검표로 시작할까요?', en:'You have unsaved changes. Start a new checklist?', bn:'অসংরক্ষিত পরিবর্তন আছে। নতুন চেকলিস্ট শুরু করবেন?' },
+    tConfirmDelLocal: { ko:'{p} 이 기기에 저장된 기록을 삭제할까요?', en:'Delete {p} saved on this device?', bn:'এই ডিভাইসে সংরক্ষিত {p} মুছে ফেলবেন?' },
+    tConfirmDel: { ko:'{p} 분전함 점검 기록을 삭제할까요?\n\n삭제하면 되돌릴 수 없습니다.', en:'Delete the {p} DB inspection record?\n\nThis cannot be undone.', bn:'{p} ডিবি পরিদর্শন রেকর্ড মুছে ফেলবেন?\n\nমুছে ফেললে ফেরানো যাবে না।' },
+    conflictManual: { ko:'원본 판정 {j} 유지', en:'keeps original verdict {j}', bn:'মূল রায় {j} রাখা' }
+  };
+
   var D = {
     TITLE_EN: 'DISTRIBUTION BOARD PERIODIC INSPECTION CHECKLIST',
     TITLE_SUB: '표준 작업 절차서 및 기술 안전 점검표 (3상 4선식 계통)',
@@ -461,6 +760,12 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
       E: 'Section E: 보호 장치 및 동작 시험'
     }
   };
+
+  function secLabel(sec){ return pick(SEC_T[sec]) || D.SECTIONS[sec] || ''; }
+  function judgeLabel(j){ return pick(JUDGE_T[j]) || j || ''; }
+  function cycleLabel(c){ return pick(CYCLE_T[c]) || c || ''; }
+  function overallLabel(o){ return pick(OV_T[o]) || o || ''; }
+  function conflictTxt(j){ return ui('conflictManual', { j: judgeLabel(j) }); }
 
   var CONFIG = { sheetUrl: 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec' };
   var SHEET_URL = String(CONFIG.sheetUrl || '').trim();
@@ -560,102 +865,105 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     return r;
   }
 
-  /* ---------- 자동 계산 엔진 ---------- */
+  /* ---------- 자동 계산 엔진 (note = 한국어 원문(인쇄용) · nt = [ko, en, bn] 화면용) ---------- */
+  function autoRes(judge, ko, en, bn, level){ return { judge: judge, note: ko, nt: [ko, en, bn], level: level }; }
   function computeAll(){
     var r = st.rec, out = {};
     var F = function(no){ return itemState(no).f || {}; };
     var mb = num(r.mainBreakerA);
 
     (function(){ var f = F(5); var loose = num(f.loose), tight = num(f.tight); if(loose === null) return;
-      if(loose === 0) out[5] = { judge:'양호', note:'볼트 풀림 없음', level:'ok' };
-      else if(tight !== null && tight >= loose) out[5] = { judge:'양호', note:'볼트 증임 완료 (' + fmtN(tight) + '/' + fmtN(loose) + ')', level:'ok' };
-      else out[5] = { judge:'조치필요', note:'볼트 증임 필요 (풀림 ' + fmtN(loose) + ' · 증임 ' + fmtN(tight === null ? 0 : tight) + ')', level:'bad' };
+      if(loose === 0) out[5] = autoRes('양호', '볼트 풀림 없음', 'No loose bolts', 'ঢিলা বোল্ট নেই', 'ok');
+      else if(tight !== null && tight >= loose) out[5] = autoRes('양호', '볼트 증임 완료 (' + fmtN(tight) + '/' + fmtN(loose) + ')', 'Tightening done (' + fmtN(tight) + '/' + fmtN(loose) + ')', 'টাইট সম্পন্ন (' + fmtN(tight) + '/' + fmtN(loose) + ')', 'ok');
+      else out[5] = autoRes('조치필요', '볼트 증임 필요 (풀림 ' + fmtN(loose) + ' · 증임 ' + fmtN(tight === null ? 0 : tight) + ')', 'Tightening needed (loose ' + fmtN(loose) + ' · tightened ' + fmtN(tight === null ? 0 : tight) + ')', 'টাইট করা প্রয়োজন (ঢিলা ' + fmtN(loose) + ' · টাইট ' + fmtN(tight === null ? 0 : tight) + ')', 'bad');
     })();
 
     (function(){ var t = num(F(6).temp); if(t === null) return;
-      if(t <= 50) out[6] = { judge:'양호', note: fmtN(t) + ' ℃ (50 ℃ 이하 양호)', level:'ok' };
-      else if(t <= 60) out[6] = { judge:'주의', note: fmtN(t) + ' ℃ (50~60 ℃ · 주의)', level:'warn' };
-      else out[6] = { judge:'조치필요', note: fmtN(t) + ' ℃ (60 ℃ 초과 · 조치필요)', level:'bad' };
+      if(t <= 50) out[6] = autoRes('양호', fmtN(t) + ' ℃ (50 ℃ 이하 양호)', fmtN(t) + ' ℃ (≤50 ℃ good)', fmtN(t) + ' ℃ (৫০ ℃ বা কম ভালো)', 'ok');
+      else if(t <= 60) out[6] = autoRes('주의', fmtN(t) + ' ℃ (50~60 ℃ · 주의)', fmtN(t) + ' ℃ (50–60 ℃ · caution)', fmtN(t) + ' ℃ (৫০~৬০ ℃ · সতর্কতা)', 'warn');
+      else out[6] = autoRes('조치필요', fmtN(t) + ' ℃ (60 ℃ 초과 · 조치필요)', fmtN(t) + ' ℃ (>60 ℃ · action needed)', fmtN(t) + ' ℃ (৬০ ℃ বেশি · ব্যবস্থা প্রয়োজন)', 'bad');
     })();
 
     (function(){ var f = F(9); var vals = [num(f.rs), num(f.st), num(f.tr)]; var u = unbal(vals[0], vals[1], vals[2]); if(!u) return;
       var bad = vals.some(function(v){ return v < 342 || v > 418; });
       var pct = u.pct.toFixed(1) + '%';
-      if(bad) out[9] = { judge:'조치필요', note: pct + ' (380V ±10% 이탈)', level:'bad' };
-      else if(u.pct > 3) out[9] = { judge:'주의', note: pct + ' (점검 필요)', level:'warn' };
-      else out[9] = { judge:'양호', note: pct + ' (정상)', level:'ok' };
+      if(bad) out[9] = autoRes('조치필요', pct + ' (380V ±10% 이탈)', pct + ' (outside 380 V ±10%)', pct + ' (৩৮০V ±১০% এর বাইরে)', 'bad');
+      else if(u.pct > 3) out[9] = autoRes('주의', pct + ' (점검 필요)', pct + ' (check required)', pct + ' (পরীক্ষা প্রয়োজন)', 'warn');
+      else out[9] = autoRes('양호', pct + ' (정상)', pct + ' (normal)', pct + ' (স্বাভাবিক)', 'ok');
     })();
 
     (function(){ var f = F(10); var vals = [num(f.rn), num(f.sn), num(f.tn)]; var u = unbal(vals[0], vals[1], vals[2]); if(!u) return;
       var bad = vals.some(function(v){ return v < 198 || v > 242; });
       var pct = u.pct.toFixed(1) + '%';
-      if(bad) out[10] = { judge:'조치필요', note: pct + ' (220V ±10% 이탈)', level:'bad' };
-      else if(u.pct > 3) out[10] = { judge:'주의', note: pct + ' (점검 필요)', level:'warn' };
-      else out[10] = { judge:'양호', note: pct + ' (정상)', level:'ok' };
+      if(bad) out[10] = autoRes('조치필요', pct + ' (220V ±10% 이탈)', pct + ' (outside 220 V ±10%)', pct + ' (২২০V ±১০% এর বাইরে)', 'bad');
+      else if(u.pct > 3) out[10] = autoRes('주의', pct + ' (점검 필요)', pct + ' (check required)', pct + ' (পরীক্ষা প্রয়োজন)', 'warn');
+      else out[10] = autoRes('양호', pct + ' (정상)', pct + ' (normal)', pct + ' (স্বাভাবিক)', 'ok');
     })();
 
     (function(){ var f = F(11); var arr = [num(f.ir), num(f.is), num(f.it)]; var u = unbal(arr[0], arr[1], arr[2]); if(!u) return;
       var names = ['R', 'S', 'T']; var label = names[arr.indexOf(u.min)];
-      if(u.pct <= 10) out[11] = { judge:'양호', note:'정상 (' + u.pct.toFixed(1) + '%)', level:'ok' };
-      else if(u.pct <= 30) out[11] = { judge:'주의', note:'주의 (' + label + '상 부하 추가 권장 · ' + u.pct.toFixed(1) + '%)', level:'warn' };
-      else out[11] = { judge:'조치필요', note:'부적합 (' + label + '상으로 부하 재배치 필요 · ' + u.pct.toFixed(1) + '%)', level:'bad' };
+      if(u.pct <= 10) out[11] = autoRes('양호', '정상 (' + u.pct.toFixed(1) + '%)', 'Normal (' + u.pct.toFixed(1) + '%)', 'স্বাভাবিক (' + u.pct.toFixed(1) + '%)', 'ok');
+      else if(u.pct <= 30) out[11] = autoRes('주의', '주의 (' + label + '상 부하 추가 권장 · ' + u.pct.toFixed(1) + '%)', 'Caution (add load on ' + label + ' phase recommended · ' + u.pct.toFixed(1) + '%)', 'সতর্কতা (' + label + ' ফেজে লোড যোগ করা ভালো · ' + u.pct.toFixed(1) + '%)', 'warn');
+      else out[11] = autoRes('조치필요', '부적합 (' + label + '상으로 부하 재배치 필요 · ' + u.pct.toFixed(1) + '%)', 'Non-compliant (redistribute load to ' + label + ' phase · ' + u.pct.toFixed(1) + '%)', 'অনুপযুক্ত (' + label + ' ফেজে লোড পুনর্বিন্যাস প্রয়োজন · ' + u.pct.toFixed(1) + '%)', 'bad');
     })();
 
     (function(){ var f = F(11); var u = unbal(num(f.ir), num(f.is), num(f.it)); if(!u) return;
       var pct = u.pct.toFixed(1) + '%';
-      if(u.pct > 30) out[12] = { judge:'조치필요', note: pct + ' (부적합: 30% 초과)', level:'bad' };
-      else out[12] = { judge:'양호', note: pct + ' (정상 · 30% 이하)', level:'ok' };
+      if(u.pct > 30) out[12] = autoRes('조치필요', pct + ' (부적합: 30% 초과)', pct + ' (non-compliant: over 30%)', pct + ' (অনুপযুক্ত: ৩০% এর বেশি)', 'bad');
+      else out[12] = autoRes('양호', pct + ' (정상 · 30% 이하)', pct + ' (normal · ≤30%)', pct + ' (স্বাভাবিক · ৩০% বা কম)', 'ok');
     })();
 
     (function(){ var n = num(F(13).in); if(n === null) return;
       var f11 = F(11); var arr = [num(f11.ir), num(f11.is), num(f11.it)]; if(arr.some(function(v){ return v === null; })) return;
       var mx = Math.max(arr[0], arr[1], arr[2]); if(!(mx > 0)) return;
-      if(n > mx) out[13] = { judge:'조치필요', note:'부적합 (N상 과전류 · 최대 상전류의 100% 초과)', level:'bad' };
-      else if(n > mx * 0.2) out[13] = { judge:'주의', note:'주의 (불평형 · 최대 상전류의 20% 초과)', level:'warn' };
-      else out[13] = { judge:'양호', note:'정상', level:'ok' };
+      if(n > mx) out[13] = autoRes('조치필요', '부적합 (N상 과전류 · 최대 상전류의 100% 초과)', 'Non-compliant (N overcurrent · over 100% of max phase current)', 'অনুপযুক্ত (N অতিরিক্ত কারেন্ট · সর্বোচ্চ ফেজ কারেন্টের ১০০% এর বেশি)', 'bad');
+      else if(n > mx * 0.2) out[13] = autoRes('주의', '주의 (불평형 · 최대 상전류의 20% 초과)', 'Caution (unbalance · over 20% of max phase current)', 'সতর্কতা (অসামঞ্জস্য · সর্বোচ্চ ফেজ কারেন্টের ২০% এর বেশি)', 'warn');
+      else out[13] = autoRes('양호', '정상', 'Normal', 'স্বাভাবিক', 'ok');
     })();
 
     (function(){ var f = F(14); var seq = f.seq || '미측정';
+      var sq = SEQ_T[seq] || [seq, seq, seq];
       var f11 = F(11); var arr = [num(f11.ir), num(f11.is), num(f11.it)];
       var rate = (arr.every(function(v){ return v !== null; }) && mb !== null && mb > 0) ? Math.max(arr[0], arr[1], arr[2]) / mb * 100 : null;
       if(rate === null && seq === '미측정') return;
-      var j, lvl, note;
+      var j, lvl, ko, en, bn;
       if(rate !== null){
         var rt = rate.toFixed(1) + '%';
-        if(rate > 100){ j = '조치필요'; lvl = 'bad'; note = rt + ' (100% 초과 · 조치필요)'; }
-        else if(rate > 80){ j = '주의'; lvl = 'warn'; note = rt + ' (80% 초과 · 주의)'; }
-        else { j = '양호'; lvl = 'ok'; note = rt + ' (80% 이하 양호)'; }
-        note += ' · 상순 ' + seq;
-      } else { j = (seq === '역방향' ? '조치필요' : '양호'); lvl = (seq === '역방향' ? 'bad' : 'ok'); note = '상순 ' + seq; }
+        if(rate > 100){ j = '조치필요'; lvl = 'bad'; ko = rt + ' (100% 초과 · 조치필요)'; en = rt + ' (over 100% · action needed)'; bn = rt + ' (১০০% এর বেশি · ব্যবস্থা প্রয়োজন)'; }
+        else if(rate > 80){ j = '주의'; lvl = 'warn'; ko = rt + ' (80% 초과 · 주의)'; en = rt + ' (over 80% · caution)'; bn = rt + ' (৮০% এর বেশি · সতর্কতা)'; }
+        else { j = '양호'; lvl = 'ok'; ko = rt + ' (80% 이하 양호)'; en = rt + ' (≤80% good)'; bn = rt + ' (৮০% বা কম ভালো)'; }
+        ko += ' · 상순 ' + seq; en += ' · phase sequence ' + sq[1]; bn += ' · ফেজ সিকোয়েন্স ' + sq[2];
+      } else { j = (seq === '역방향' ? '조치필요' : '양호'); lvl = (seq === '역방향' ? 'bad' : 'ok'); ko = '상순 ' + seq; en = 'Phase sequence ' + sq[1]; bn = 'ফেজ সিকোয়েন্স ' + sq[2]; }
       if(seq === '역방향'){ j = '조치필요'; lvl = 'bad'; }
-      out[14] = { judge: j, note: note, level: lvl };
+      out[14] = autoRes(j, ko, en, bn, lvl);
     })();
 
     (function(){ var f = F(15); var vals = [['R-E', num(f.re)], ['S-E', num(f.se)], ['T-E', num(f.te)], ['N-E', num(f.ne)]].filter(function(x){ return x[1] !== null; }); if(!vals.length) return;
       var mn = vals.reduce(function(a, b){ return b[1] < a[1] ? b : a; });
-      if(mn[1] < 1.0) out[15] = { judge:'조치필요', note:'최저 ' + fmtN(mn[1]) + ' MΩ (' + mn[0] + ') — 1.0 MΩ 미만', level:'bad' };
-      else out[15] = { judge:'양호', note:'최저 ' + fmtN(mn[1]) + ' MΩ (' + mn[0] + ') — 1.0 MΩ 이상', level:'ok' };
+      if(mn[1] < 1.0) out[15] = autoRes('조치필요', '최저 ' + fmtN(mn[1]) + ' MΩ (' + mn[0] + ') — 1.0 MΩ 미만', 'Lowest ' + fmtN(mn[1]) + ' MΩ (' + mn[0] + ') — below 1.0 MΩ', 'সর্বনিম্ন ' + fmtN(mn[1]) + ' MΩ (' + mn[0] + ') — ১.০ MΩ এর কম', 'bad');
+      else out[15] = autoRes('양호', '최저 ' + fmtN(mn[1]) + ' MΩ (' + mn[0] + ') — 1.0 MΩ 이상', 'Lowest ' + fmtN(mn[1]) + ' MΩ (' + mn[0] + ') — 1.0 MΩ or more', 'সর্বনিম্ন ' + fmtN(mn[1]) + ' MΩ (' + mn[0] + ') — ১.০ MΩ বা বেশি', 'ok');
     })();
 
     [16, 17, 18].forEach(function(no){
       var f = F(no); var mn = num(f.mn), mx = num(f.mx); if(mn === null) return;
       var range = fmtN(mn) + ' ~ ' + fmtN(mx === null ? mn : mx) + ' MΩ';
-      if(mn < 1.0) out[no] = { judge:'조치필요', note: range + ' — 1.0 MΩ 미만', level:'bad' };
-      else out[no] = { judge:'양호', note: range + ' — 1.0 MΩ 이상', level:'ok' };
+      if(mn < 1.0) out[no] = autoRes('조치필요', range + ' — 1.0 MΩ 미만', range + ' — below 1.0 MΩ', range + ' — ১.০ MΩ এর কম', 'bad');
+      else out[no] = autoRes('양호', range + ' — 1.0 MΩ 이상', range + ' — 1.0 MΩ or more', range + ' — ১.০ MΩ বা বেশি', 'ok');
     });
 
     (function(){ var n = num(F(20).nev); var tt = (r.earthing === 'TT');
-      if(tt){ out[20] = { judge:'N', note:'TT 계통 — 해당없음 (N)' + (n !== null ? ' · 측정 ' + fmtN(n) + ' V' : ''), level:'none' }; return; }
+      if(tt){ var extraKo = (n !== null ? ' · 측정 ' + fmtN(n) + ' V' : ''); var extraEn = (n !== null ? ' · measured ' + fmtN(n) + ' V' : ''); var extraBn = (n !== null ? ' · পরিমাপ ' + fmtN(n) + ' V' : '');
+        out[20] = autoRes('N', 'TT 계통 — 해당없음 (N)' + extraKo, 'TT system — N/A (N)' + extraEn, 'TT সিস্টেম — প্রযোজ্য নয় (N)' + extraBn, 'none'); return; }
       if(n === null) return;
-      if(n <= 4) out[20] = { judge:'양호', note: fmtN(n) + ' V (4 V 이하 양호)', level:'ok' };
-      else if(n <= 9) out[20] = { judge:'주의', note: fmtN(n) + ' V (4~9 V · 주의)', level:'warn' };
-      else out[20] = { judge:'조치필요', note: fmtN(n) + ' V (9 V 초과 · 조치필요)', level:'bad' };
+      if(n <= 4) out[20] = autoRes('양호', fmtN(n) + ' V (4 V 이하 양호)', fmtN(n) + ' V (≤4 V good)', fmtN(n) + ' V (৪ V বা কম ভালো)', 'ok');
+      else if(n <= 9) out[20] = autoRes('주의', fmtN(n) + ' V (4~9 V · 주의)', fmtN(n) + ' V (4–9 V · caution)', fmtN(n) + ' V (৪~৯ V · সতর্কতা)', 'warn');
+      else out[20] = autoRes('조치필요', fmtN(n) + ' V (9 V 초과 · 조치필요)', fmtN(n) + ' V (>9 V · action needed)', fmtN(n) + ' V (৯ V বেশি · ব্যবস্থা প্রয়োজন)', 'bad');
     })();
 
     (function(){ var g = num(F(21).gnd); if(g === null) return;
-      if(g <= 100) out[21] = { judge:'양호', note: fmtN(g) + ' Ω (100 Ω 이하 양호)', level:'ok' };
-      else if(g <= 150) out[21] = { judge:'주의', note: fmtN(g) + ' Ω (100~150 Ω · 주의)', level:'warn' };
-      else out[21] = { judge:'조치필요', note: fmtN(g) + ' Ω (150 Ω 초과 · 조치필요)', level:'bad' };
+      if(g <= 100) out[21] = autoRes('양호', fmtN(g) + ' Ω (100 Ω 이하 양호)', fmtN(g) + ' Ω (≤100 Ω good)', fmtN(g) + ' Ω (১০০ Ω বা কম ভালো)', 'ok');
+      else if(g <= 150) out[21] = autoRes('주의', fmtN(g) + ' Ω (100~150 Ω · 주의)', fmtN(g) + ' Ω (100–150 Ω · caution)', fmtN(g) + ' Ω (১০০~১৫০ Ω · সতর্কতা)', 'warn');
+      else out[21] = autoRes('조치필요', fmtN(g) + ' Ω (150 Ω 초과 · 조치필요)', fmtN(g) + ' Ω (>150 Ω · action needed)', fmtN(g) + ' Ω (১৫০ Ω বেশি · ব্যবস্থা প্রয়োজন)', 'bad');
     })();
 
     ITEMS.forEach(function(it){
@@ -682,7 +990,7 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     return { auto: out, counts: counts, overall: overall };
   }
 
-  /* ---------- 측정값 및 비고 문구 (화면/인쇄 공통) ---------- */
+  /* ---------- 측정값 및 비고 문구 (인쇄용 · 한국어 공식 양식 유지) ---------- */
   function valsText(no){
     var f = itemState(no).f || {}; var ps = [];
     if(no === 5){ ps.push('풀림 ' + (f.loose || '—')); ps.push('볼트증임 ' + (f.tight || '—')); }
@@ -721,14 +1029,8 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     st.netKind = kind || ''; st.netKey = key || 'netReady'; st.netVars = vars || { n: 0 };
     var el = $('#netState'); if(!el) return;
     el.className = 'state' + (kind ? ' ' + kind : '');
-    var txt = '';
-    if(st.netKey === 'netReady') txt = '준비됨 · 저장된 기록 ' + (st.netVars.n || 0) + '건';
-    else if(st.netKey === 'netLoading') txt = '불러오는 중…';
-    else if(st.netKey === 'netSaving') txt = '저장 중…';
-    else if(st.netKey === 'netOffline') txt = '오프라인 · 이 기기 저장본';
-    else if(st.netKey === 'netErr') txt = '연결 오류';
-    else if(st.netKey === 'netLocal') txt = '로컬 모드 (시트 미연결)';
-    $('#netTxt').textContent = txt;
+    var n = (st.netVars && st.netVars.n) || 0;
+    $('#netTxt').textContent = ui(st.netKey, { n: n });
   }
   function toast(msg, kind){
     var el = $('#toast'); if(!el) return;
@@ -759,37 +1061,38 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
   function removeLocalRec(id){ try { var all = readLocalAll(); if(all[id]){ delete all[id]; localStorage.setItem(LS_LOCAL, JSON.stringify(all)); } } catch(e){} }
   function findLocal(id){ var all = readLocalAll(); return all[id] || null; }
 
-  /* ---------- 항목 카드 렌더 (1회) ---------- */
+  /* ---------- 항목 카드 렌더 (언어 전환 시 재생성) ---------- */
   function buildItemsHtml(){
     var h = ''; var lastSec = '';
     ITEMS.forEach(function(it){
+      var T = IT[it.no] || {};
       if(it.sec !== lastSec){
         lastSec = it.sec;
-        h += '<div class="item-sec" id="sec-' + it.sec + '"><b>' + it.sec + '</b><span>' + esc(D.SECTIONS[it.sec]) + '</span></div>';
+        h += '<div class="item-sec" id="sec-' + it.sec + '"><b>' + it.sec + '</b><span>' + esc(secLabel(it.sec)) + '</span></div>';
       }
       h += '<div class="it-card" id="it-' + it.no + '" data-no="' + it.no + '">';
-      h += '<div class="it-head"><span class="it-no">' + it.no + '</span><div class="it-nm"><b>' + esc(it.cat) + '</b><span>' + esc(it.name) + '</span></div><span class="it-meas">' + esc(it.std) + '</span><span class="it-src" id="isrc-' + it.no + '"></span></div>';
-      h += '<div class="it-judge-row"><label class="jsel"><span>판정</span><select class="it-j" data-j="' + it.no + '" aria-label="' + it.no + '번 판정">'
-        + D.JUDGES.map(function(j){ return '<option value="' + j + '"' + (j === '미점검' ? ' selected' : '') + '>' + j + '</option>'; }).join('')
+      h += '<div class="it-head"><span class="it-no">' + it.no + '</span><div class="it-nm"><b>' + esc(pick(T.cat)) + '</b><span>' + esc(pick(T.name)) + '</span></div><span class="it-meas">' + esc(pick(T.std)) + '</span><span class="it-src" id="isrc-' + it.no + '"></span></div>';
+      h += '<div class="it-judge-row"><label class="jsel"><span>' + esc(ui('judge')) + '</span><select class="it-j" data-j="' + it.no + '" aria-label="' + esc(it.no + ui('ariaJudge')) + '">'
+        + D.JUDGES.map(function(j){ return '<option value="' + esc(j) + '"' + (j === '미점검' ? ' selected' : '') + '>' + esc(judgeLabel(j)) + '</option>'; }).join('')
         + '</select></label>'
-        + (it.auto ? '<span class="auto-tag">자동 계산</span>' : '')
+        + (it.auto ? '<span class="auto-tag">' + esc(ui('autoTag')) + '</span>' : '')
         + (it.auto ? '<span class="auto-note empty" id="an-' + it.no + '"></span>' : '')
         + '</div>';
       var flds = it.fields || [];
       var inputs = flds.filter(function(f){ return f.type !== 'select'; });
       if(inputs.length){
         h += '<div class="it-fields">' + inputs.map(function(f){
-          return '<label class="fld"><span>' + esc(f.lab) + '</span><input class="it-f" data-f="' + it.no + ':' + f.k + '" type="text" inputmode="decimal" placeholder="' + esc(f.ph || '') + '" autocomplete="off" maxlength="20"></label>';
+          return '<label class="fld"><span>' + esc(pick(FLD[f.k]) || f.lab) + '</span><input class="it-f" data-f="' + it.no + ':' + f.k + '" type="text" inputmode="decimal" placeholder="' + esc(f.ph || '') + '" autocomplete="off" maxlength="20"></label>';
         }).join('') + '</div>';
       }
       var sels = flds.filter(function(f){ return f.type === 'select'; });
       if(sels.length){
         h += '<div class="it-fields">' + sels.map(function(f){
-          return '<label class="fld"><span>' + esc(f.lab) + '</span><select class="it-f" data-f="' + it.no + ':' + f.k + '" data-def="' + esc(f.def || '') + '">' + f.opts.map(function(o){ return '<option' + (o === f.def ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></label>';
+          return '<label class="fld"><span>' + esc(pick(FLD[f.k]) || f.lab) + '</span><select class="it-f" data-f="' + it.no + ':' + f.k + '" data-def="' + esc(f.def || '') + '">' + f.opts.map(function(o){ return '<option value="' + esc(o) + '"' + (o === f.def ? ' selected' : '') + '>' + esc(pick(SEQ_T[o]) || o) + '</option>'; }).join('') + '</select></label>';
         }).join('') + '</div>';
       }
-      h += '<input class="it-val" data-m="' + it.no + '" type="text" maxlength="200" autocomplete="off" placeholder="' + esc(it.memoPh || '측정값 및 비고') + '" aria-label="' + it.no + '번 측정값 및 비고">';
-      h += '<input class="it-act" data-a="' + it.no + '" type="text" maxlength="200" autocomplete="off" placeholder="조치 사항 (없으면 비움)" aria-label="' + it.no + '번 조치 사항">';
+      h += '<input class="it-val" data-m="' + it.no + '" type="text" maxlength="200" autocomplete="off" placeholder="' + esc(pick(T.memo || MEMO_DEF)) + '" aria-label="' + esc(it.no + ui('ariaMemo')) + '">';
+      h += '<input class="it-act" data-a="' + it.no + '" type="text" maxlength="200" autocomplete="off" placeholder="' + esc(ui('phAction')) + '" aria-label="' + esc(it.no + ui('ariaAction')) + '">';
       h += '</div>';
     });
     return h;
@@ -820,7 +1123,7 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     if(csel){
       var hasUn = false;
       Array.prototype.forEach.call(csel.options, function(o){ if(o.value === '미지정') hasUn = true; });
-      if(r.cycle === '미지정' && !hasUn){ var op = document.createElement('option'); op.value = '미지정'; op.textContent = '미지정'; csel.appendChild(op); }
+      if(r.cycle === '미지정' && !hasUn){ var op = document.createElement('option'); op.value = '미지정'; op.textContent = cycleLabel('미지정'); csel.appendChild(op); }
       if(r.cycle !== '미지정' && hasUn){ Array.prototype.slice.call(csel.options).forEach(function(o){ if(o.value === '미지정') csel.removeChild(o); }); }
       csel.value = r.cycle;
     }
@@ -840,8 +1143,8 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
       if(sb){
         var sc = String(s.srcCat || '');
         var std = (it.no === 16 ? '조명' : it.no === 17 ? '콘센트/전열' : it.no === 18 ? '공조' : '');
-        if(s._missing){ sb.textContent = '원본 파일에 없음 → 미점검'; sb.className = 'it-src on miss'; }
-        else if(sc && sc !== std){ sb.textContent = '원본 분류: ' + sc; sb.className = 'it-src on'; }
+        if(s._missing){ sb.textContent = ui('srcMissing'); sb.className = 'it-src on miss'; }
+        else if(sc && sc !== std){ sb.textContent = ui('srcCat') + sc; sb.className = 'it-src on'; }
         else { sb.textContent = ''; sb.className = 'it-src'; }
       }
       var sel = card.querySelector('select[data-j]');
@@ -852,10 +1155,10 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
         if(note){
           if(a){
             var conflict = (s._manual && a.judge !== s.j);
-            note.textContent = a.note + (conflict ? (' · 원본 판정 ' + s.j + ' 유지') : '');
+            note.textContent = pick(a.nt) + (conflict ? (' · ' + conflictTxt(s.j)) : '');
             note.className = 'auto-note' + (conflict ? ' conflict' : (a.level === 'ok' ? ' ok' : a.level === 'warn' ? ' warn' : a.level === 'bad' ? ' bad' : ''));
           }
-          else { note.textContent = it.hint || ''; note.className = 'auto-note empty'; }
+          else { note.textContent = pick((IT[it.no] || {}).hint) || ''; note.className = 'auto-note empty'; }
         }
       }
       var warnKeys = {};
@@ -872,15 +1175,15 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     t('sumTotal', c.total); t('sumGood', c.good); t('sumCaution', c.caution); t('sumAction', c.action + c.defect); t('sumUnchecked', c.unchecked); t('sumNa', c.na);
     var ovb = $('#overallBox'); var ovv = $('#overallVal');
     if(ovb) ovb.className = 'overall ' + (calc.overall === '양호' ? 'ok' : calc.overall === '주의' ? 'warn' : calc.overall === '조치 필요' ? 'bad' : 'none');
-    if(ovv) ovv.textContent = calc.overall;
+    if(ovv) ovv.textContent = overallLabel(calc.overall);
     var done = c.total - c.unchecked;
-    t('progTx', '판정 입력 ' + done + ' / ' + c.total + ' 항목');
+    t('progTx', ui('progTx', { a: done, t: c.total }));
     var pb = $('#progBar'); if(pb) pb.style.width = (done / c.total * 100) + '%';
     var cb = $('#cycleBadge');
-    if(cb){ cb.textContent = D.CYCLE_BADGE[st.rec.cycle] || ''; cb.className = 'cyc-badge' + (st.rec.cycle === '수시' ? ' adhoc' : (st.rec.cycle === '반기 1회' || st.rec.cycle === '연 1회' ? ' bad' : '')); }
+    if(cb){ cb.textContent = pick(CB_T[st.rec.cycle]) || ''; cb.className = 'cyc-badge' + (st.rec.cycle === '수시' ? ' adhoc' : (st.rec.cycle === '반기 1회' || st.rec.cycle === '연 1회' ? ' bad' : '')); }
     var ps = document.getElementById('printSheet'); if(ps) ps.innerHTML = buildPrintInner(calc);
     renderExtras();
-    var sl = $('#sumLine'); if(sl) sl.textContent = '양호 ' + c.good + ' · 주의 ' + c.caution + ' · 조치필요 ' + (c.action + c.defect) + ' · 미점검 ' + c.unchecked + ' · 종합 ' + calc.overall;
+    var sl = $('#sumLine'); if(sl) sl.textContent = ui('sumLine', { g: c.good, c: c.caution, a: c.action + c.defect, u: c.unchecked, o: overallLabel(calc.overall) });
   }
 
   /* ---------- 구형 원본 추가 분기 회로 (원본 보존 · 화면 전용) ---------- */
@@ -889,15 +1192,15 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     var ex = (st.rec && st.rec.extras) ? st.rec.extras : [];
     if(!ex.length){ box.style.display = 'none'; box.innerHTML = ''; return; }
     box.style.display = 'block';
-    box.innerHTML = '<div class="ex-h"><b>구형 원본 추가 분기 회로 기록</b><span>' + ex.length + '행 · 21항목 표준에 자리가 없어 원본 그대로 보존 (A4 인쇄 시 특이사항 아래에 함께 표시)</span></div>'
+    box.innerHTML = '<div class="ex-h"><b>' + esc(ui('extrasTitle')) + '</b><span>' + esc(ui('extrasSub', { n: ex.length })) + '</span></div>'
       + ex.map(function(e){
         var memo = String(e.memo || '').replace(/^\[[^\]]*\]\s*/, '');
         var jc = (e.judge === '조치필요' || e.judge === '불량') ? 'ex-bad' : e.judge === '주의' ? 'ex-warn' : e.judge === 'N' ? 'ex-na' : 'ex-ok';
-        return '<div class="ex-row"><b>' + esc(e.srcCat || '—') + '</b><span class="ex-j ' + jc + '">' + esc(e.judge || '') + '</span><span class="ex-m">' + esc(memo) + (e.action && e.action !== '없음' ? ' · 조치: ' + esc(e.action) : '') + '</span></div>';
+        return '<div class="ex-row"><b>' + esc(e.srcCat || '—') + '</b><span class="ex-j ' + jc + '">' + esc(judgeLabel(e.judge || '')) + '</span><span class="ex-m">' + esc(memo) + (e.action && e.action !== '없음' ? ' · ' + esc(ui('extrasAction')) + esc(e.action) : '') + '</span></div>';
       }).join('');
   }
 
-  /* ---------- 인쇄용 A4 가로 시트 ---------- */
+  /* ---------- 인쇄용 A4 가로 시트 (한국어 공식 양식 100% 보존) ---------- */
   function buildPrintInner(calc){
     var r = st.rec, c = calc.counts, ov = calc.overall;
     var h = '<div class="a4-title">' + esc(D.TITLE_EN) + '<span>' + esc(D.TITLE_SUB) + '</span></div>';
@@ -988,29 +1291,29 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     var cnt = $('#recCnt'); if(cnt) cnt.textContent = String(totalAll);
     Array.prototype.forEach.call(document.querySelectorAll('#recFilters [data-rf]'), function(b){ b.className = 'rf-chip' + (b.getAttribute('data-rf') === st.recFilter ? ' on' : ''); });
     if(!list.length){
-      box.innerHTML = '<p class="rec-none">' + (st.recFilter === 'all' ? '아직 저장된 분전함 점검 기록이 없습니다. 첫 점검표를 작성해 저장해 보세요.' : '이 주기의 저장된 기록이 없습니다.') + '</p>';
+      box.innerHTML = '<p class="rec-none">' + esc(ui(st.recFilter === 'all' ? 'recNoneAll' : 'recNoneFilter')) + '</p>';
       return;
     }
     box.innerHTML = list.map(function(x){
       var c = x.counts || {};
       var action = Number(c.action || 0) + Number(c.defect || 0);
-      var sub = [x.inspector || '—', '양호 ' + Number(c.good || 0), '주의 ' + Number(c.caution || 0), '조치필요 ' + action, '미점검 ' + Number(c.unchecked || 0), 'N ' + Number(c.na || 0)].join(' · ');
+      var sub = [x.inspector || '—', ui('sGood') + ' ' + Number(c.good || 0), ui('sCaution') + ' ' + Number(c.caution || 0), ui('sAction') + ' ' + action, ui('sUnchecked') + ' ' + Number(c.unchecked || 0), 'N ' + Number(c.na || 0)].join(' · ');
       var href = 'tcn-db-inspection.html?id=' + encodeURIComponent(x.id);
       return '<div class="rec-item' + (x.id === st.id ? ' cur' : '') + '" data-open="' + esc(x.id) + '">'
         + '<div class="ri-main"><b class="ri-date">' + esc(x.date || '—') + '</b>'
-        + '<span class="ri-panel">' + esc(x.panelNo || '분전함 —') + '</span>'
+        + '<span class="ri-panel">' + esc(x.panelNo || ui('panelDash')) + '</span>'
         + (x.zone ? '<span class="ri-zone">' + esc(x.zone) + '</span>' : '')
-        + '<span class="ri-cy">' + esc(x.cycle || '—') + '</span>'
-        + '<span class="ovp ' + overallClass(x.overall) + '">' + esc(x.overall || '미점검') + '</span>'
-        + (x.baseline ? '<span class="ri-base" title="2026-12-25 정규화 기준 데이터">기준</span>' : '')
-        + (x.hasCircuitDiagram ? '<span class="ri-dia">회로도</span>' : '')
-        + (x.sourceFormat && x.sourceFormat !== '21-item' ? '<span class="ri-old" title="구형 19항목 양식을 최신 21항목 표준으로 변환">구형→21항목</span>' : '')
-        + (x.local ? '<span class="ri-local">이 기기 저장</span>' : '')
+        + '<span class="ri-cy">' + esc(x.cycle ? cycleLabel(x.cycle) : '—') + '</span>'
+        + '<span class="ovp ' + overallClass(x.overall) + '">' + esc(x.overall ? overallLabel(x.overall) : ui('ovUnchecked')) + '</span>'
+        + (x.baseline ? '<span class="ri-base" title="2026-12-25 정규화 기준 데이터">' + esc(ui('badgeBaseline')) + '</span>' : '')
+        + (x.hasCircuitDiagram ? '<span class="ri-dia">' + esc(ui('badgeDiagram')) + '</span>' : '')
+        + (x.sourceFormat && x.sourceFormat !== '21-item' ? '<span class="ri-old" title="구형 19항목 양식을 최신 21항목 표준으로 변환">' + esc(ui('badgeLegacy')) + '</span>' : '')
+        + (x.local ? '<span class="ri-local">' + esc(ui('badgeLocal')) + '</span>' : '')
         + '</div>'
         + '<div class="ri-sub">' + esc(sub) + (x.updatedAt ? ' · ' + esc(fmtDT(x.updatedAt)) : '') + '</div>'
-        + '<div class="ri-act"><button type="button" class="sr-btn primary" data-open="' + esc(x.id) + '">열기</button>'
-        + '<a class="sr-btn" href="' + esc(href) + '" target="_blank" rel="noopener">새 창</a>'
-        + '<button type="button" class="sr-del" data-del="' + esc(x.id) + '">삭제</button></div>'
+        + '<div class="ri-act"><button type="button" class="sr-btn primary" data-open="' + esc(x.id) + '">' + esc(ui('btnOpen')) + '</button>'
+        + '<a class="sr-btn" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(ui('btnNewWin')) + '</a>'
+        + '<button type="button" class="sr-del" data-del="' + esc(x.id) + '">' + esc(ui('btnDelete')) + '</button></div>'
         + '</div>';
     }).join('');
   }
@@ -1039,7 +1342,7 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     refreshDerived();
     st.dirty = false;
     renderRecords();
-    if(notify) toast((rec.panelNo ? rec.panelNo + ' · ' : '') + (rec.date || '') + ' 기록을 열었습니다.', 'ok');
+    if(notify) toast(ui('tOpened', { p: (rec.panelNo ? rec.panelNo + ' · ' : '') + (rec.date || '') }), 'ok');
   }
   function openRecordById(id){
     if(!id) return Promise.resolve(false);
@@ -1049,11 +1352,11 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     function useBaseline(){
       if(!base) return false;
       loadRecIntoState(base, false);
-      toast(((base.panelNo ? base.panelNo + ' · ' : '') + (base.date || '날짜 미상') + ' 기준 데이터를 열었습니다.'), 'ok');
+      toast(ui('tBaselineOpened', { p: ((base.panelNo ? base.panelNo + ' · ' : '') + (base.date || ui('tDateUnknown'))) }), 'ok');
       window.scrollTo(0, 0);
       return true;
     }
-    if(!LIVE){ if(useBaseline()) return Promise.resolve(true); toast('찾을 수 없는 기록입니다.', 'err'); return Promise.resolve(false); }
+    if(!LIVE){ if(useBaseline()) return Promise.resolve(true); toast(ui('tNotFound'), 'err'); return Promise.resolve(false); }
     return getJson({ action:'dbInspection', id: id, t: String(Date.now()) }).then(function(data){
       if(!data || !data.ok || !data.record) throw new Error((data && data.error) || 'load failed');
       loadRecIntoState(data.record, true);
@@ -1061,8 +1364,8 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
       return true;
     }).catch(function(err){
       if(useBaseline()) return true;
-      if(err && err.message === 'NOT_FOUND') toast('찾을 수 없는 기록입니다 (삭제되었을 수 있습니다).', 'err');
-      else toast('기록을 불러오지 못했습니다.', 'err');
+      if(err && err.message === 'NOT_FOUND') toast(ui('tNotFoundDel'), 'err');
+      else toast(ui('tLoadFail'), 'err');
       return false;
     });
   }
@@ -1083,17 +1386,17 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     st.busy = b;
     var btn = $('#saveBtn'); if(!btn) return;
     btn.disabled = b; btn.classList.toggle('busy', b);
-    $('#saveTx').textContent = b ? '저장 중…' : '저장';
+    $('#saveTx').textContent = b ? ui('savingBtn') : ui('saveBtn');
   }
   function uid(){ return 'db-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9); }
   function saveRec(){
     if(st.busy) return;
     if(!String(st.rec.inspector || '').trim()){
-      toast('점검자 이름을 입력하세요.', 'warn');
+      toast(ui('tNeedInspector'), 'warn');
       var el = $('#inspector'); if(el){ el.classList.add('warn'); try { el.focus(); } catch(e){} }
       return;
     }
-    if(!st.rec.date){ toast('점검 일자를 선택하세요.', 'warn'); return; }
+    if(!st.rec.date){ toast(ui('tNeedDate'), 'warn'); return; }
     var calc = computeAll(); curCalc = calc;
     var payload = collectPayload(calc);
     try { localStorage.setItem(LS_NAME, String(st.rec.inspector || '').trim()); } catch(e){}
@@ -1107,7 +1410,7 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
         removeLocalRec(data.id);
         st.records = [normSummary(Object.assign({}, payload, { id: data.id, overall: data.overall, counts: data.counts, cycleKey: data.cycleKey, updatedAt: data.updatedAt }))].filter(function(x){ return x.id; }).concat(st.records.filter(function(x){ return x.id !== data.id; }));
         setNet('', 'netReady', { n: st.records.length });
-        toast('저장 완료 ✓ ' + (st.rec.panelNo ? st.rec.panelNo + ' · ' : '') + st.rec.date + ' (' + data.overall + ')', 'ok');
+        toast(ui('tSaved') + ' ' + (st.rec.panelNo ? st.rec.panelNo + ' · ' : '') + st.rec.date + ' (' + overallLabel(data.overall) + ')', 'ok');
         try { history.replaceState(null, '', '?id=' + encodeURIComponent(st.id)); } catch(e){}
         renderRecords();
         loadRecords();
@@ -1116,7 +1419,7 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
         setBusy(false);
         if(err && err.code === 'NET'){ saveLocalCopy(calc); return; }
         setNet('bad', 'netErr', {});
-        toast('저장하지 못했습니다: ' + ((err && err.message) || '오류'), 'err');
+        toast(ui('tSaveFail') + ': ' + ((err && err.message) || ''), 'err');
       });
   }
   function saveLocalCopy(calc){
@@ -1130,42 +1433,42 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     setNet('bad', 'netOffline', {});
     renderRecords();
     try { history.replaceState(null, '', '?id=' + encodeURIComponent(st.id)); } catch(e){}
-    toast('오프라인 — 이 기기에 저장됨. 연결되면 [저장]을 한 번 더 눌러 시트로 보내세요.', 'warn');
+    toast(ui('tOffline'), 'warn');
   }
 
   /* ---------- 삭제 ---------- */
   function deleteRecord(id, btn){
     var all = readLocalAll();
     if(all[id]){
-      if(!window.confirm((all[id].panelNo || '분전함') + ' · ' + (all[id].date || '') + ' 이 기기에 저장된 기록을 삭제할까요?')) return;
+      if(!window.confirm(ui('tConfirmDelLocal', { p: (all[id].panelNo || ui('panelDash')) + ' · ' + (all[id].date || '') }))) return;
       removeLocalRec(id);
       if(st.id === id) st.id = '';
       renderRecords();
-      toast('이 기기 기록을 삭제했습니다.', 'ok');
+      toast(ui('tLocalDeleted'), 'ok');
       return;
     }
     var tok = st.token;
     if(!tok){ try { tok = sessionStorage.getItem('bncp-pm-token') || ''; } catch(e){} }
-    if(!tok){ toast('관리자 로그인 후 삭제할 수 있습니다. (bncp-pm 현황판에서 로그인)', 'warn'); return; }
+    if(!tok){ toast(ui('tNeedAdmin'), 'warn'); return; }
     var s = st.records.filter(function(x){ return x.id === id; })[0];
-    if(!window.confirm((s ? (s.panelNo || '분전함') + ' · ' + s.date + ' ' : '') + '분전함 점검 기록을 삭제할까요?\n\n삭제하면 되돌릴 수 없습니다.')) return;
+    if(!window.confirm(ui('tConfirmDel', { p: (s ? (s.panelNo || ui('panelDash')) + ' · ' + s.date + ' ' : '') }))) return;
     if(btn) btn.disabled = true;
     postJson({ action:'deleteDbInspection', token: tok, id: id }).then(function(data){
       if(!data || !data.ok) throw new Error((data && data.error) || 'error');
       st.records = st.records.filter(function(x){ return x.id !== id; });
       if(st.id === id) st.id = '';
       renderRecords();
-      toast('기록을 삭제했습니다.', 'ok');
+      toast(ui('tDeleted'), 'ok');
     }).catch(function(err){
       if(btn) btn.disabled = false;
-      if(err && err.message === 'UNAUTHORIZED') toast('관리자 인증이 필요합니다. 현황판에서 다시 로그인해 주세요.', 'err');
-      else toast('삭제하지 못했습니다.', 'err');
+      if(err && err.message === 'UNAUTHORIZED') toast(ui('tNeedAuth'), 'err');
+      else toast(ui('tDelFail'), 'err');
     });
   }
 
   /* ---------- 새 점검표 / 초기화 ---------- */
   function newRecord(){
-    if(st.dirty && !window.confirm('저장하지 않은 변경이 있습니다. 새 점검표로 시작할까요?')) return;
+    if(st.dirty && !window.confirm(ui('tConfirmNew'))) return;
     var name = st.rec.inspector; var keepCycle = st.rec.cycle;
     st.id = ''; st.rec = emptyRec();
     if(name) st.rec.inspector = name;
@@ -1173,11 +1476,114 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
     syncFormFromState(); refreshDerived(); st.dirty = false;
     try { history.replaceState(null, '', location.pathname + (keepCycle ? '?cycle=' + encodeURIComponent(cycleKeyOf(keepCycle) || '') : '')); } catch(e){}
     renderRecords();
-    toast('새 점검표를 시작했습니다.', 'ok');
+    toast(ui('tNewStarted'), 'ok');
     window.scrollTo(0, 0);
   }
 
+  /* ---------- 정적 라벨 (언어 전환 시 갱신) ---------- */
+  function flabHtml(id, key, enKey){
+    var el = document.getElementById(id); if(!el) return;
+    var o = U[key] || {}; var eo = U[enKey] || {};
+    if(isKr()) el.innerHTML = esc(o.ko) + '<span class="en">' + esc(eo.ko || '') + '</span>';
+    else if(isEn()) el.textContent = o.en;
+    else el.innerHTML = esc(o.en) + '<span class="bn">' + esc(o.bn) + '</span>';
+  }
+  function labHd(titleKey, subKey){
+    var t = U[titleKey], s = U[subKey];
+    if(isKr()) return '<b>' + esc(t.ko) + '</b><span>' + esc(s.ko) + '</span>';
+    if(isEn()) return '<b>' + esc(t.en) + '</b><span>' + esc(s.en) + '</span>';
+    return '<b>' + esc(t.en) + '</b><span class="bn">' + esc(t.bn) + ' · ' + esc(s.bn) + '</span>';
+  }
+  function applyStatic(){
+    tnApplyChrome(LANG);
+    document.title = isKr() ? '분전함 정기점검표 · DISTRIBUTION BOARD PERIODIC INSPECTION CHECKLIST'
+      : (isEn() ? 'DB Inspection · Distribution Board Periodic Inspection Checklist' : 'DB Inspection · ডিস্ট্রিবিউশন বোর্ড পরিদর্শন চেকলিস্ট');
+    var sub = document.getElementById('hSub');
+    if(sub) sub.textContent = isKr() ? '분전함 정기점검표 · 3상 4선식 계통'
+      : (isEn() ? 'Distribution Board periodic inspection · 3-phase 4-wire' : 'ডিস্ট্রিবিউশন বোর্ড নিয়মিত পরিদর্শন · ৩-ফেজ ৪-তার ব্যবস্থা');
+
+    var bNew = $('#newBtn'); if(bNew) bNew.textContent = ui('actNew');
+    var bRec = $('#listJumpBtn'); if(bRec) bRec.textContent = ui('actRecords');
+    var aAn = $('#analyticsLink'); if(aAn){ aAn.textContent = ui('actAnalytics'); aAn.title = ui('actAnalyticsTitle'); }
+    var bPt = $('#printBtnTop'); if(bPt) bPt.textContent = ui('actPrint');
+    var bP = $('#printBtn'); if(bP) bP.textContent = ui('actPrint');
+    if(!st.busy){ var stx = $('#saveTx'); if(stx) stx.textContent = ui('saveBtn'); }
+
+    var labInfo = $('#labInfo'); if(labInfo) labInfo.innerHTML = labHd('infoTitle', 'infoSub');
+
+    flabHtml('labZone', 'fZone', 'enZone');
+    flabHtml('labPanel', 'fPanel', 'enPanel');
+    flabHtml('labInspector', 'fInspector', 'enInspector');
+    flabHtml('labVoltage', 'fVoltage', 'enVoltage');
+    flabHtml('labDate', 'fDate', 'enDate');
+    flabHtml('labTime', 'fTime', 'enTime');
+    flabHtml('labMain', 'fMain', 'enMain');
+    flabHtml('labEarth', 'fEarth', 'enEarth');
+    flabHtml('labCycle', 'fCycle', 'enCycle');
+    flabHtml('labOp', 'fOp', 'enOp');
+
+    var zi = $('#zone'); if(zi) zi.placeholder = 'HENC Zone';
+    var pi = $('#panelNo'); if(pi) pi.placeholder = 'Camp store';
+    var ii = $('#inspector'); if(ii) ii.placeholder = ui('phInspector');
+    var vi = $('#voltage'); if(vi) vi.placeholder = ui('phVoltage');
+    var rm = $('#remarks'); if(rm) rm.placeholder = ui('remarkPh');
+
+    var labItems = $('#labItems'); if(labItems) labItems.innerHTML = labHd('itemsTitle', 'itemsSub');
+    var ic = $('#itemCnt'); if(ic) ic.textContent = ui('itemCnt');
+
+    var labSum = $('#labSummary'); if(labSum) labSum.innerHTML = labHd('sumTitle', 'sumSub');
+    var sbT = $('#sbTotal'); if(sbT) sbT.textContent = ui('sTotal');
+    var sbG = $('#sbGood'); if(sbG) sbG.textContent = ui('sGood');
+    var sbC = $('#sbCaution'); if(sbC) sbC.textContent = ui('sCaution');
+    var sbA = $('#sbAction'); if(sbA) sbA.textContent = ui('sAction');
+    var sbAS = $('#sbActionSub'); if(sbAS) sbAS.textContent = ui('sActionSub');
+    var sbU = $('#sbUnchecked'); if(sbU) sbU.textContent = ui('sUnchecked');
+    var sbN = $('#sbNa'); if(sbN) sbN.textContent = ui('sNa');
+    var sbNS = $('#sbNaSub'); if(sbNS) sbNS.textContent = ui('sNaSub');
+    var ovl = $('#ovLabel'); if(ovl) ovl.textContent = ui('ovLabel');
+    var ovr = $('#overallRule'); if(ovr) ovr.textContent = ui('ovRule');
+
+    var labRem = $('#labRemarks'); if(labRem){ if(isKr()) labRem.innerHTML = esc(U.remarkLabel.ko) + '<span class="en">' + esc(U.remarkEn.ko) + '</span>'; else if(isEn()) labRem.textContent = U.remarkLabel.en; else labRem.innerHTML = esc(U.remarkLabel.en) + '<span class="bn">' + esc(U.remarkLabel.bn) + '</span>'; }
+
+    var labRec = $('#labRec'); if(labRec) labRec.innerHTML = labHd('recTitle', 'recSub');
+    var rfMap = { all:'fAll', monthly:'fMonthly', quarterly:'fQuarterly', yearly:'fYearly', adhoc:'fAdhoc', unspec:'fUnspec' };
+    Array.prototype.forEach.call(document.querySelectorAll('#recFilters [data-rf]'), function(b){ var k = rfMap[b.getAttribute('data-rf')]; if(k) b.textContent = ui(k); });
+    var foot = $('#foot'); if(foot) foot.textContent = ui('foot');
+  }
+
+  function fillSelects(){
+    var selE = $('#earthing');
+    selE.innerHTML = D.EARTH.map(function(x){ return '<option value="' + esc(x) + '">' + esc(pick(EARTH_T[x]) || x) + '</option>'; }).join('');
+    var selC = $('#cycle');
+    selC.innerHTML = D.CYCLES.map(function(x){ return '<option value="' + esc(x) + '">' + esc(cycleLabel(x)) + '</option>'; }).join('');
+    var selO = $('#opState');
+    selO.innerHTML = D.OP.map(function(x){ return '<option value="' + esc(x) + '">' + esc(pick(OP_T[x]) || x) + '</option>'; }).join('');
+  }
+
+  function rebuildScreen(){
+    applyStatic();
+    fillSelects();
+    var il = $('#itemList'); if(il) il.innerHTML = buildItemsHtml();
+    syncFormFromState();
+    refreshDerived();
+    renderRecords();
+    setNet(st.netKind, st.netKey, st.netVars);
+  }
+
   /* ---------- 이벤트 ---------- */
+  $('#langSeg').addEventListener('click', function(e){
+    var b = e.target.closest('[data-lang]'); if(!b) return;
+    LANG = tnNormLang(b.getAttribute('data-lang'));
+    tnSaveLang(LANG);
+    rebuildScreen();
+  });
+  window.addEventListener('storage', function(e){
+    if(e.key === TN_LANG_KEY){
+      var nl = tnReadLang([]);
+      if(nl !== LANG){ LANG = nl; rebuildScreen(); }
+    }
+  });
+
   $('#infoCard').addEventListener('input', function(e){
     var t = e.target; if(!t.id) return;
     if(t.id === 'earthing'){ itemState(20)._manual = false; }
@@ -1261,10 +1667,9 @@ window.DB_BASELINE_RECORDS = [{"id":"DB-BASE-L-H-14","typeKey":"db","typeLabel":
   }
 
   /* ---------- 부팅 ---------- */
+  applyStatic();
+  fillSelects();
   $('#itemList').innerHTML = buildItemsHtml();
-  var selE = $('#earthing'); selE.innerHTML = D.EARTH.map(function(x){ return '<option value="' + x + '">' + x + '</option>'; }).join('');
-  var selC = $('#cycle'); selC.innerHTML = D.CYCLES.map(function(x){ return '<option value="' + x + '">' + x + '</option>'; }).join('');
-  var selO = $('#opState'); selO.innerHTML = D.OP.map(function(x){ return '<option value="' + x + '">' + x + '</option>'; }).join('');
   syncFormFromState();
   refreshDerived();
   applyQuery();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#12315a">
+<meta name="theme-color" content="#f37321">
 <title>BNCP PM Field Checklist · ফিল্ড চেকলিস্ট · 현장 점검 체크리스트</title>
 <style>
 :root{
@@ -24,29 +24,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:0 14px}
 
-/* ---------- header ---------- */
-.top{background:linear-gradient(140deg,#173a66 0%,#0f2a4d 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;box-shadow:0 6px 20px rgba(9,25,50,.25)}
+/* ---------- unified chrome (identical in tcn-pm-input · tcn-sauna-boiler · tcn-db-inspection) ---------- */
+.top{background:linear-gradient(140deg,#f37321 0%,#c95a12 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;box-shadow:0 6px 20px rgba(120,50,0,.28);font-family:'Noto Sans Bengali','Hind Siliguri','Pretendard','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif}
+.top-in{max-width:680px;margin:0 auto;padding:0 14px}
 .top-row{display:flex;align-items:center;gap:10px}
-.logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.3px;flex:none;color:#ffb37e}
+.logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.3px;flex:none;color:#fff}
 .tt{flex:1;min-width:0;line-height:1.25}
-.tt h1{font-size:17.5px;font-weight:900;letter-spacing:-.2px}
-.tt .sub{font-size:11.5px;color:#b9cde4;font-weight:600;margin-top:1px}
-.lang-btn{flex:none;min-width:46px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#dbe7f5;font-size:12px;font-weight:900;letter-spacing:.4px;padding:0 10px}
-.lang-btn.on{background:#fff;color:var(--navy);border-color:#fff}
-.state{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.18);border-radius:999px;padding:5px 11px;width:fit-content;max-width:100%}
+.tt h1{font-size:17.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt .sub{font-size:11.5px;color:#ffe4d2;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-seg{flex:none;display:flex;align-items:center;gap:3px;padding:3px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.32)}
+.lang-btn{flex:none;min-width:34px;height:28px;border-radius:999px;border:0;background:transparent;color:#fff0e5;font-size:11.5px;font-weight:900;letter-spacing:.3px;padding:0 8px;line-height:1}
+.lang-btn.on{background:#fff;color:#cf5c10}
+.state{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.17);border-radius:999px;padding:5px 11px;width:fit-content;max-width:100%}
 .state i{width:8px;height:8px;border-radius:50%;background:#ffe0a8;flex:none}
 .state.ok i{background:#8ef0b8}.state.bad i{background:#ffb3b3}
 
-/* ---------- 기록 작성 모드 전환 (점검 기록 작성 | Sauna boiler 기록 작성 | 분전함 정기점검표) ---------- */
-.mode-bar{background:#fff;border-bottom:2px solid #f37321;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(16,36,70,.08)}
-.mode-in{max-width:560px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+/* ---------- unified 3-tab nav (identical in all 3 pages) ---------- */
+.mode-bar{background:#fff;border-bottom:2px solid #f37321;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(16,36,70,.08);font-family:'Noto Sans Bengali','Hind Siliguri','Pretendard','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif}
+.mode-in{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 .mode-tab{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:1.5px solid #e6e2dc;border-bottom:0;border-radius:12px 12px 0 0;background:#f7f6f3;color:#5b6472;padding:6px 5px;text-decoration:none;line-height:1.18;min-width:0;text-align:center}
-.mode-tab b{font-size:12.5px;font-weight:900;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mode-tab b{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .mode-tab span{font-size:9.6px;font-weight:700;color:#8a93a3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mode-tab.on{background:#f37321;border-color:#f37321;color:#fff;box-shadow:0 -2px 10px rgba(243,115,33,.25)}
 .mode-tab.on span{color:#ffe3d1}
 @media(max-width:430px){
-  .mode-in{padding:0 10px;gap:4px}
+  .top-in,.mode-in{padding:0 10px}
+  .mode-in{gap:4px}
+  .top-row{gap:8px}
+  .tt h1{font-size:15.5px}
+  .tt .sub{font-size:10.5px}
+  .lang-btn{min-width:30px;padding:0 6px;font-size:11px}
   .mode-tab{padding:5px 3px}
   .mode-tab b{font-size:11.4px}
   .mode-tab span{font-size:9px}
@@ -141,7 +148,7 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 .send{width:100%;min-height:56px;border-radius:14px;background:var(--accent);color:#fff;font-size:16.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px rgba(242,106,27,.3)}
 .send:active{background:var(--accent-d)}
 .send[disabled]{opacity:.65;box-shadow:none}
-.send .bn{font-size:12px;font-weight:600;opacity:.92}
+.send .bn{font-size:12px;font-weight:600;opacity:.92;margin-left:5px}
 .send .sp{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;display:none}
 .send.busy .sp{display:block}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -177,24 +184,28 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 <body>
 
 <header class="top">
-  <div class="wrap top-row">
+  <div class="top-in top-row">
     <div class="logo">BNCP</div>
     <div class="tt">
-      <h1 id="hTitle">PM Field Checklist</h1>
-      <div class="sub" id="hSub">প্রতিরোধমূলক রক্ষণাবেক্ষণ ফিল্ড চেকলিস্ট</div>
+      <h1 id="hTitle">পিএম পরিদর্শন রেকর্ড</h1>
+      <div class="sub" id="hSub">বিসমায়াহ ক্যাম্প · প্রতিরোধমূলক রক্ষণাবেক্ষণ (টিসিএন)</div>
     </div>
-    <button type="button" class="lang-btn" id="langBtn" aria-pressed="false" aria-label="Language toggle">KR</button>
+    <div class="lang-seg" id="langSeg" role="group" aria-label="Language / ভাষা / 언어">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-btn on" data-lang="bn" aria-pressed="true">BN</button>
+      <button type="button" class="lang-btn" data-lang="kr" aria-pressed="false">KR</button>
+    </div>
   </div>
-  <div class="wrap">
-    <div class="state" id="netState"><i></i><span id="netTxt">Ready · প্রস্তুত</span></div>
+  <div class="top-in">
+    <div class="state" id="netState"><i></i><span id="netTxt">প্রস্তুত</span></div>
   </div>
 </header>
 
-<nav class="mode-bar" aria-label="기록 작성 모드 / Record mode">
+<nav class="mode-bar" aria-label="Record mode / রেকর্ড মোড / 기록 작성 모드">
   <div class="mode-in">
-    <a class="mode-tab on" id="tabPm" href="tcn-pm-input.html" aria-current="page"><b>점검 기록 작성</b><span>PM Field Checklist</span></a>
-    <a class="mode-tab" id="tabSauna" href="tcn-sauna-boiler.html"><b>Sauna boiler 기록 작성</b><span>Sauna boiler daily report</span></a>
-    <a class="mode-tab" id="tabDb" href="tcn-db-inspection.html"><b>분전함 정기점검표</b><span>Distribution Board Checklist</span></a>
+    <a class="mode-tab" id="tabPm" href="tcn-pm-input.html"><b>পিএম চেকলিস্ট</b><span>PM Checklist</span></a>
+    <a class="mode-tab" id="tabSauna" href="tcn-sauna-boiler.html"><b>সওনা বয়লার</b><span>Sauna Boiler</span></a>
+    <a class="mode-tab" id="tabDb" href="tcn-db-inspection.html"><b>ডিবি চেকলিস্ট</b><span>DB Inspection</span></a>
   </div>
 </nav>
 
@@ -277,6 +288,56 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 <script>
 (function(){
   'use strict';
+
+  /* ---------- unified chrome (identical in tcn-pm-input · tcn-sauna-boiler · tcn-db-inspection) ---------- */
+  var TN_LANG_KEY = 'bncp.tcnLang';
+  var TN_HEAD_TITLE = { en:'PM Field Checklist', bn:'পিএম পরিদর্শন রেকর্ড', kr:'PM 점검 기록 작성' };
+  var TN_TABS = [
+    { id:'tabPm', href:'tcn-pm-input.html', ko:'점검 기록 작성', en:'PM Checklist', bn:'পিএম চেকলিস্ট' },
+    { id:'tabSauna', href:'tcn-sauna-boiler.html', ko:'Sauna boiler', en:'Sauna Boiler', bn:'সওনা বয়লার' },
+    { id:'tabDb', href:'tcn-db-inspection.html', ko:'배·분전함 점검표', en:'DB Inspection', bn:'ডিবি চেকলিস্ট' }
+  ];
+  function tnNormLang(v){ if(v === 'en' || v === 'bn' || v === 'kr') return v; if(v === 'bi') return 'bn'; if(v === 'ko') return 'kr'; return 'bn'; }
+  function tnReadLang(legacyKeys){
+    try {
+      var v = localStorage.getItem(TN_LANG_KEY); if(v) return tnNormLang(v);
+      if(legacyKeys){ for(var i=0;i<legacyKeys.length;i++){ var lv = localStorage.getItem(legacyKeys[i]); if(lv) return tnNormLang(lv); } }
+    } catch(e){}
+    return 'bn';
+  }
+  function tnSaveLang(l){ try { localStorage.setItem(TN_LANG_KEY, l); } catch(e){} }
+  function tnApplyTabs(lang){
+    var path = String(location.pathname || '').toLowerCase();
+    var cur = path.indexOf('tcn-sauna-boiler') >= 0 ? 'tabSauna' : path.indexOf('tcn-db-inspection') >= 0 ? 'tabDb' : 'tabPm';
+    for(var i=0;i<TN_TABS.length;i++){
+      var tb = TN_TABS[i], a = document.getElementById(tb.id); if(!a) continue;
+      var main = lang === 'kr' ? tb.ko : (lang === 'en' ? tb.en : tb.bn);
+      var sub = lang === 'kr' ? tb.en : (lang === 'en' ? tb.ko : tb.en);
+      var b = a.querySelector('b'), sp = a.querySelector('span');
+      if(b) b.textContent = main;
+      if(sp) sp.textContent = sub;
+      var on = tb.id === cur;
+      a.className = 'mode-tab' + (on ? ' on' : '');
+      if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+  }
+  function tnApplyLangSeg(lang){
+    var seg = document.getElementById('langSeg'); if(!seg) return;
+    var bs = seg.querySelectorAll('[data-lang]');
+    for(var i=0;i<bs.length;i++){
+      var on = bs[i].getAttribute('data-lang') === lang;
+      bs[i].className = 'lang-btn' + (on ? ' on' : '');
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function tnApplyChrome(lang){
+    document.documentElement.lang = lang === 'kr' ? 'ko' : (lang === 'bn' ? 'bn' : 'en');
+    var ht = document.getElementById('hTitle'); if(ht) ht.textContent = TN_HEAD_TITLE[lang] || TN_HEAD_TITLE.en;
+    tnApplyTabs(lang);
+    tnApplyLangSeg(lang);
+  }
+
+
   var D = window.PM_TCN_DATA;
   var CONFIG = { sheetUrl: 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec' };
   var SHEET_URL = String(CONFIG.sheetUrl || '').trim();
@@ -385,13 +446,13 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
   };
 
   var st = {
-    lang: 'bi', part: D.parts[0].key, cycle: 'daily', zone: D.zones[0], loc: '',
+    lang: 'bn', part: D.parts[0].key, cycle: 'daily', zone: D.zones[0], loc: '',
     locKind: '', locDetail: '',
     inspector: '', date: baghdadToday(), building: '', remarks: '',
     results: {}, values: {}, memos: {}, busy: false
   };
   try {
-    var sl = localStorage.getItem(LS_LANG); if(sl === 'bi' || sl === 'kr') st.lang = sl;
+    st.lang = tnReadLang([LS_LANG]);
     var sn = localStorage.getItem(LS_NAME); if(sn) st.inspector = sn;
   } catch(e){}
 
@@ -414,47 +475,52 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
   function locById(part, id){ var a = locsFor(part); for(var i=0;i<a.length;i++) if(a[i].id === id) return a[i]; return null; }
   function itemsFor(){ var p = D.checklists[st.part] || {}; var l = p[st.loc] || {}; return l[st.cycle] || []; }
   function zoneName(z){ return (D.zoneEn && D.zoneEn[z]) ? D.zoneEn[z] : z; }
+  function isKr(){ return st.lang === 'kr'; }
+  function isEn(){ return st.lang === 'en'; }
+  function isBn(){ return st.lang === 'bn'; }
   function zoneLabel(z){
     var en = (D.zoneEn && D.zoneEn[z]) ? D.zoneEn[z] : z;
     var bn = (D.zoneBn && D.zoneBn[z]) ? D.zoneBn[z] : '';
-    if(st.lang === 'kr') return z;
-    if(en.toLowerCase() !== String(z).toLowerCase()) return en + ' (' + z + ')' + (bn ? ' · ' + bn : '');
-    return z + (bn ? ' · ' + bn : '');
+    if(isKr()) return z;
+    var base = en.toLowerCase() !== String(z).toLowerCase() ? (en + ' (' + z + ')') : z;
+    return isEn() ? base : (base + (bn ? ' · ' + bn : ''));
   }
 
   /* ---------- i18n 렌더 도우미 ---------- */
   function tx(key, vars){
     var o = TXT[key] || { en:key, bn:'', ko:key };
     var out;
-    if(st.lang === 'kr') out = o.ko;
-    else out = esc(o.en) + (o.bn ? '<span class="bn">' + esc(o.bn) + '</span>' : '');
+    if(isKr()) out = o.ko;
+    else if(isEn() || !o.bn) out = esc(o.en);
+    else out = esc(o.en) + '<span class="bn">' + esc(o.bn) + '</span>';
     if(vars){ Object.keys(vars).forEach(function(k){ out = out.split('{' + k + '}').join(esc(vars[k])); }); }
     return out;
   }
   function txPlain(key, vars){
     var o = TXT[key] || { en:key, bn:'', ko:key };
-    var out = st.lang === 'kr' ? o.ko : (o.en + (o.bn ? ' · ' + o.bn : ''));
+    var out = isKr() ? o.ko : (isEn() || !o.bn ? o.en : (o.en + ' · ' + o.bn));
     if(vars){ Object.keys(vars).forEach(function(k){ out = out.split('{' + k + '}').join(vars[k]); }); }
     return out;
   }
   function labHtml(key){
     var o = TXT[key] || {};
-    if(st.lang === 'kr') return '<b>' + esc(o.ko || key) + '</b><span class="ko">' + esc(o.en || '') + '</span>';
-    return '<b>' + esc(o.en || key) + '</b><span class="bn">' + esc(o.bn || '') + '</span>';
+    if(isKr()) return '<b>' + esc(o.ko || key) + '</b><span class="ko">' + esc(o.en || '') + '</span>';
+    if(isEn() || !o.bn) return '<b>' + esc(o.en || key) + '</b>';
+    return '<b>' + esc(o.en || key) + '</b><span class="bn">' + esc(o.bn) + '</span>';
   }
   function plainLabel(key){
     var o = TXT[key] || {};
-    return st.lang === 'kr' ? (o.ko || key) : ((o.en || key) + ' · ' + (o.bn || ''));
+    return isKr() ? (o.ko || key) : (isEn() || !o.bn ? (o.en || key) : ((o.en || key) + ' · ' + o.bn));
   }
-  function partLabel(p){ return st.lang === 'kr' ? p.key : (p.en + ' · ' + p.bn); }
-  function cycleLabel(c){ return st.lang === 'kr' ? c.ko : (c.en + ' · ' + c.bn); }
-  function locLabel(l){ return st.lang === 'kr' ? l.ko : (l.en + ' · ' + l.bn); }
+  function partLabel(p){ return isKr() ? p.key : (isEn() ? p.en : (p.en + ' · ' + p.bn)); }
+  function cycleLabel(c){ return isKr() ? c.ko : (isEn() ? c.en : (c.en + ' · ' + c.bn)); }
+  function locLabel(l){ return isKr() ? l.ko : (isEn() ? l.en : (l.en + ' · ' + l.bn)); }
   function triHtml(o){
     if(!o) return '';
-    if(st.lang === 'kr') return esc(o.ko || o.en || '');
-    return esc(o.en || o.ko || '') + (o.bn ? '<span class="bn">' + esc(o.bn) + '</span>' : '');
+    if(isKr()) return esc(o.ko || o.en || '');
+    return esc(o.en || o.ko || '') + (!isEn() && o.bn ? '<span class="bn">' + esc(o.bn) + '</span>' : '');
   }
-  function triShort(o){ if(!o) return ''; return st.lang === 'kr' ? (o.ko || o.en || '') : (o.en || o.ko || ''); }
+  function triShort(o){ if(!o) return ''; return isKr() ? (o.ko || o.en || '') : (o.en || o.ko || ''); }
   function renderLocDetail(){
     var box = $('#locDetailBox');
     if(!box) return;
@@ -475,7 +541,7 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
         + '<div class="kind-grid" role="group">'
         + opts.map(function(o){
             return '<button type="button" class="kchip' + (o.value === st.locKind ? ' on' : '') + '" data-kind="' + esc(o.value) + '" aria-pressed="' + (o.value === st.locKind) + '">'
-              + '<b>' + esc(st.lang === 'kr' ? o.ko : o.en) + '</b><span>' + esc(st.lang === 'kr' ? o.en : o.bn) + '</span></button>';
+              + '<b>' + esc(isKr() ? o.ko : o.en) + '</b><span>' + esc(isKr() ? o.en : (isEn() ? '' : o.bn)) + '</span></button>';
           }).join('') + '</div>';
       if(opt){
         h += '<label class="flab" for="locDetail">' + triHtml(opt.field) + '</label>'
@@ -489,14 +555,8 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
   }
 
   function applyStatic(){
-    document.documentElement.lang = st.lang === 'kr' ? 'ko' : 'en';
-    $('#hTitle').textContent = st.lang === 'kr' ? TXT.hTitle.ko : TXT.hTitle.en;
-    $('#hSub').textContent = st.lang === 'kr' ? TXT.hSub.ko : (TXT.hSub.en + ' · ' + TXT.hSub.bn);
-    var lb = $('#langBtn');
-    lb.className = 'lang-btn' + (st.lang === 'kr' ? ' on' : '');
-    lb.setAttribute('aria-pressed', st.lang === 'kr' ? 'true' : 'false');
-    lb.textContent = 'KR';
-    lb.title = st.lang === 'kr' ? 'Switch to English + বাংলা' : '한국어로 보기';
+    tnApplyChrome(st.lang);
+    $('#hSub').textContent = isKr() ? TXT.hSub.ko : (isEn() ? TXT.hSub.en : (TXT.hSub.bn + ' · ' + TXT.hSub.en));
 
     $('#labInspector').innerHTML = labHtml('inspector');
     $('#labDate').innerHTML = labHtml('date');
@@ -513,7 +573,7 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     $('#remarks').placeholder = txPlain('remarksPh');
     $('#progLegend').textContent = txPlain('progLegend');
     $('#retryQueue').textContent = txPlain('queueRetry');
-    $('#againBtn').innerHTML = st.lang === 'kr' ? esc(TXT.again.ko) : (esc(TXT.again.en) + ' · <span class="bn">' + esc(TXT.again.bn) + '</span>');
+    $('#againBtn').innerHTML = isKr() ? esc(TXT.again.ko) : (esc(TXT.again.en) + (isEn() || !TXT.again.bn ? '' : ' · <span class="bn">' + esc(TXT.again.bn) + '</span>'));
     $('#rcFoot').textContent = txPlain('rcFoot');
     $('#footTxt').textContent = txPlain('footTxt');
     $('#sendTx').innerHTML = st.busy ? esc(txPlain('sending')) : tx('submit');
@@ -522,15 +582,15 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
   function renderPartChips(){
     $('#partChips').innerHTML = D.parts.map(function(p){
       return '<button type="button" class="pchip' + (p.key === st.part ? ' on' : '') + '" data-part="' + esc(p.key) + '">'
-        + '<b>' + esc(st.lang === 'kr' ? p.key : p.en) + '</b>'
-        + '<span>' + esc(st.lang === 'kr' ? p.en : p.bn) + '</span></button>';
+        + '<b>' + esc(isKr() ? p.key : p.en) + '</b>'
+        + '<span>' + esc(isKr() ? p.en : (isEn() ? '' : p.bn)) + '</span></button>';
     }).join('');
   }
   function renderCycleChips(){
     $('#cycleChips').innerHTML = D.cycles.map(function(c){
       return '<button type="button" class="cchip' + (c.key === st.cycle ? ' on' : '') + '" data-cycle="' + esc(c.key) + '">'
-        + '<b>' + esc(st.lang === 'kr' ? c.ko.replace(/ 점검$/, '') : c.en) + '</b>'
-        + '<span>' + esc(st.lang === 'kr' ? c.en : c.bn) + '</span></button>';
+        + '<b>' + esc(isKr() ? c.ko.replace(/ 점검$/, '') : c.en) + '</b>'
+        + '<span>' + esc(isKr() ? c.en : (isEn() ? '' : c.bn)) + '</span></button>';
     }).join('');
   }
   function renderSelects(){
@@ -550,14 +610,15 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     renderLocDetail();
   }
   function itemTextHtml(it){
-    if(st.lang === 'kr'){
+    if(isKr()){
       return '<b>' + esc(it.ko) + '</b><span class="bn">' + esc(it.en) + '</span>';
     }
+    if(isEn()) return '<b>' + esc(it.en) + '</b>';
     return '<b>' + esc(it.en) + '</b><span class="bn">' + esc(it.bn) + '</span>';
   }
   function renderChecklist(){
     var items = itemsFor();
-    $('#chkCount').textContent = items.length + (st.lang === 'kr' ? '항목' : ' items');
+    $('#chkCount').textContent = items.length + (isKr() ? '항목' : (isEn() ? ' items' : ' টি আইটেম'));
     $('#chkList').innerHTML = items.map(function(it, i){
       var r = st.results[it.id] || '';
       var val = st.values[it.id] || '';
@@ -585,7 +646,7 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     $('#progTx').textContent = txPlain('prog', { a: answered, t: total });
     $('#progBar').style.width = total ? Math.round(answered / total * 100) + '%' : '0%';
     $('#sendTx').innerHTML = st.busy ? esc(txPlain('sending')) : tx('submit');
-    var sum = st.lang === 'kr'
+    var sum = isKr()
       ? (st.part + ' · ' + (cycleByKey(st.cycle) || {}).ko + ' · ' + (locById(st.part, st.loc) || {}).ko + ' — ' + answered + '/' + total + '항목')
       : ((partByKey(st.part) || {}).en + ' · ' + (cycleByKey(st.cycle) || {}).en + ' · ' + (locById(st.part, st.loc) || {}).en + ' — ' + answered + '/' + total);
     $('#sumLine').textContent = sum;
@@ -606,8 +667,8 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     if(!q.length){ box.hidden = true; return; }
     box.hidden = false;
     var t = TXT.queueBanner;
-    var txt = st.lang === 'kr' ? t.ko.replace('{n}', q.length) : (t.en.replace('{n}', q.length) + ' ');
-    $('#queueTxt').innerHTML = '<span>' + esc(txt) + '</span>' + (st.lang === 'kr' ? '' : '<span class="bn">' + esc(t.bn.replace('{n}', q.length)) + '</span>');
+    var txt = isKr() ? t.ko.replace('{n}', q.length) : (t.en.replace('{n}', q.length) + (isBn() ? ' ' : ''));
+    $('#queueTxt').innerHTML = '<span>' + esc(txt) + '</span>' + (isBn() ? '<span class="bn">' + esc(t.bn.replace('{n}', q.length)) + '</span>' : '');
     if(!st.busy) setNet('', 'netQueued', { n: q.length });
   }
 
@@ -664,14 +725,14 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     var el = $('#err');
     if(clear){ el.className = 'err'; return; }
     var t = TXT[titleKey] || { en:titleKey, bn:'', ko:titleKey };
-    var title = st.lang === 'kr' ? t.ko : t.en;
-    var bn = st.lang === 'kr' ? '' : t.bn;
+    var title = isKr() ? t.ko : t.en;
+    var bn = isBn() ? t.bn : '';
     $('#errT').textContent = title;
     var body = bodyText || '';
     if(extraKey){
-      var e = TXT[extraKey]; var ex = st.lang === 'kr' ? e.ko : e.en;
+      var e = TXT[extraKey]; var ex = isKr() ? e.ko : e.en;
       body = (body ? body + ' ' : '') + ex;
-      if(st.lang !== 'kr' && e.bn) body += ' · ' + e.bn;
+      if(isBn() && e.bn) body += ' · ' + e.bn;
     }
     $('#errB').innerHTML = esc(body) + (bn ? '<span class="bn">' + esc(bn) + '</span>' : '');
     el.className = 'err on';
@@ -691,8 +752,8 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     var rc = $('#receipt'); rc.hidden = false; rc.className = 'wrap receipt on';
     var stK = res.overallStatus === 'issue' ? 'ng' : (res.overallStatus === 'done' ? 'ok' : 'na');
     var stKey = res.overallStatus === 'issue' ? 'stIssue' : (res.overallStatus === 'done' ? 'stDone' : 'stProgress');
-    $('#rcTitle').textContent = st.lang === 'kr' ? TXT.submittedTitle.ko : TXT.submittedTitle.en;
-    $('#rcSub').textContent = st.lang === 'kr' ? TXT.submittedSub.ko : (TXT.submittedSub.en + ' · ' + TXT.submittedSub.bn);
+    $('#rcTitle').textContent = isKr() ? TXT.submittedTitle.ko : TXT.submittedTitle.en;
+    $('#rcSub').textContent = isKr() ? TXT.submittedSub.ko : (isEn() ? TXT.submittedSub.en : (TXT.submittedSub.en + ' · ' + TXT.submittedSub.bn));
     var p = partByKey(res.part) || { key: res.part, en: res.part, bn: '' };
     var c = cycleByKey(res.cycle) || { key: res.cycle, ko: res.cycle, en: res.cycle, bn: '' };
     var l = locById(res.part, res.locationType) || { ko: res.locationType, en: res.locationType, bn: '' };
@@ -708,18 +769,18 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
       + row('rcTime', esc(fmtDT(res.submittedAt)))
       + row('rcInspector', esc(res.inspectorName))
       + row('rcDate', esc(res.date))
-      + row('rcPart', esc(st.lang === 'kr' ? p.key : p.en))
+      + row('rcPart', esc(isKr() ? p.key : p.en))
       + row('rcCycle', esc(cycleLabel(c)))
       + row('rcPlace', esc(place))
       + row('rcSummary', 'OK ' + (res.okCount || 0) + ' · NG ' + (res.ngCount || 0) + ' · N/A ' + (res.naCount || 0) + ' / ' + (res.totalCount || (res.items || []).length))
-      + row('rcStatus', '<span class="rc-st ' + stK + '">' + esc(st.lang === 'kr' ? TXT[stKey].ko : TXT[stKey].en) + '</span>')
+      + row('rcStatus', '<span class="rc-st ' + stK + '">' + esc(isKr() ? TXT[stKey].ko : TXT[stKey].en) + '</span>')
       + (res.remarks ? row('rcRemarks', esc(res.remarks)) : '');
     var items = res.items || [];
     $('#rcItems').innerHTML = items.map(function(it){
       var def = (D.checklists[res.part] || {})[res.locationType] && ((D.checklists[res.part][res.locationType] || {})[res.cycle] || []);
       var found = null;
       if(def){ for(var i=0;i<def.length;i++) if(def[i].id === it.id){ found = def[i]; break; } }
-      var label = found ? (st.lang === 'kr' ? found.ko : found.en) : it.id;
+      var label = found ? (isKr() ? found.ko : found.en) : it.id;
       var r = it.result || '';
       var extras = [it.value, it.memo].filter(function(x){ return x; }).join(' · ');
       return '<div class="rc-it ' + esc(r) + '"><b>' + esc(r ? r.toUpperCase() : '—') + '</b>' + esc(label) + (extras ? ' (' + esc(extras) + ')' : '') + '</div>';
@@ -824,10 +885,17 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
   }
 
   /* ---------- 이벤트 ---------- */
-  $('#langBtn').addEventListener('click', function(){
-    st.lang = st.lang === 'kr' ? 'bi' : 'kr';
-    try { localStorage.setItem(LS_LANG, st.lang); } catch(e){}
+  $('#langSeg').addEventListener('click', function(e){
+    var b = e.target.closest('[data-lang]'); if(!b) return;
+    st.lang = tnNormLang(b.getAttribute('data-lang'));
+    tnSaveLang(st.lang);
     renderAll();
+  });
+  window.addEventListener('storage', function(e){
+    if(e.key === TN_LANG_KEY){
+      var nl = tnReadLang([]);
+      if(nl !== st.lang){ st.lang = nl; renderAll(); }
+    }
   });
   $('#inspector').addEventListener('input', function(){
     st.inspector = this.value;

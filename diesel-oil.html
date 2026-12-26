@@ -171,6 +171,17 @@ table.tbl.rw-table td.rw-topcell{white-space:normal}
   table.rw-table .rw-bar{width:56px}
 }
 
+/* ---------- pagination ---------- */
+.pg-hide{display:none !important}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:2px 0}
+.pg-btn{display:inline-grid;place-items:center;min-width:34px;height:32px;padding:0 9px;border-radius:9px;border:1.5px solid #d9d2c4;background:#fff;color:#33405a;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
+.pg-btn:hover:not(:disabled){border-color:var(--b);color:var(--b-d)}
+.pg-btn.on{background:var(--b);border-color:var(--b);color:#fff;box-shadow:0 2px 8px rgba(212,86,15,.25)}
+.pg-btn:disabled{opacity:.38;cursor:not-allowed}
+.pg-gap{min-width:16px;text-align:center;color:var(--muted);font-weight:900}
+.pg-info{flex-basis:100%;text-align:center;font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:1px}
+@media(max-width:640px){.pager{gap:4px;margin-top:8px}.pg-btn{min-width:30px;height:30px;padding:0 6px;font-size:12px}}
+
 /* ---------- badges ---------- */
 .bdg{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 8px;white-space:nowrap;border:1px solid transparent;line-height:1.6}
 .bdg.ok{background:#e8f5ec;border-color:#a9d9bd;color:#145c39}
@@ -266,6 +277,9 @@ code.k{background:#f1ede4;border-radius:5px;padding:0 5px;font-size:11px}
   table.tbl,table.wk-table{font-size:10px}
   table.wk-table{display:table !important}
   .wk-cards{display:none !important}
+  .pager{display:none !important}
+  table.tbl tr.pg-hide,table.wk-table tr.pg-hide{display:table-row !important}
+  .pg-hide{display:revert !important}
   a[href]:after{content:''}
 }
 </style>
@@ -362,6 +376,7 @@ code.k{background:#f1ede4;border-radius:5px;padding:0 5px;font-size:11px}
     <div class="card" id="recentWeeksCard">
       <h2>📅 <span data-i18n="rwTitle">최근 주차별 사용량 (최근 12주)</span> <span class="cnt" id="rwCnt"></span> <span class="hint" data-i18n="rwHint">행을 누르면 해당 주차 상세로 이동</span></h2>
       <div class="tbl-wrap" id="recentWeeksWrap"></div>
+      <div id="rwPager"></div>
       <div class="rw-sum" id="rwSum"></div>
       <div class="rw-note" data-i18n="rwNote">※ 현재 필터 기준 · 사용량이 기록된 화~수요일 주간 기록 주차만 표시 · 기록이 없는 주는 건너뛰고 직전 기록 주차와 비교합니다 · 2025년 1월(연간 집계만 있음)은 제외</div>
     </div>
@@ -378,6 +393,7 @@ code.k{background:#f1ede4;border-radius:5px;padding:0 5px;font-size:11px}
         <button type="button" class="rb" data-rm="zone" data-i18n="rkZone">구역별 랭킹</button>
       </div>
       <div class="tbl-wrap" id="rankWrap"></div>
+      <div id="rankPager"></div>
     </div>
 
     <div class="card" id="yearCmpCard">
@@ -451,11 +467,13 @@ var T = {
   kpi3s:{ko:'전체의 {p}% · {v}ℓ',en:'{p}% of total · {v}ℓ'}, kpi4s:{ko:'{y} ~ {z} · 빈 양식 {t}주 제외',en:'{y}–{z} · excludes {t} blank templates'}, kpi5s:{ko:'기록된 건물 {n}개 중',en:'of {n} recorded buildings'},
   kpi6:{ko:'주간 평균 사용량 (ℓ/주)',en:'Avg per week (ℓ/wk)'}, kpi6s:{ko:'최고 주간 {d} · {v}ℓ',en:'Peak week {d} · {v}ℓ'}, kpi6n:{ko:'표시할 주간 기록이 없습니다',en:'No weekly records in filter'},
   rkColWkAvg:{ko:'주간 평균(ℓ/주)',en:'Avg / week (ℓ)'}, rkColWkAvgTip:{ko:'급유·가동 주차(주차 합계 > 0)의 사용량 합계 ÷ 그 주차 수 · 2025년 1월 연간 합계 제외',en:'Sum of refilled/active weeks (week total > 0) ÷ number of those weeks · excludes Jan 2025 annual total'}, rkSmAvg:{ko:'주간평균 {v}ℓ',en:'wk avg {v}ℓ'}, rkNoteWk:{ko:'주간 평균 = 급유·가동 주차(주차 합계 > 0)의 사용량 합계 ÷ 그 주차 수 · 2025년 1월 연간 합계는 미포함',en:'Avg / week = sum of refilled/active weeks (week total > 0) ÷ number of those weeks · Jan 2025 annual total not included'},
-  rwTitle:{ko:'최근 주차별 사용량 (최근 12주)',en:'Recent weekly usage (last 12 weeks)'}, rwHint:{ko:'행을 누르면 해당 주차 상세로 이동',en:'Click a row to open that week’s detail'},
+  rwTitle:{ko:'최근 주차별 사용량 (전체 주차 · 페이지당 12주)',en:'Recent weekly usage (all weeks · 12 per page)'}, rwHint:{ko:'행을 누르면 해당 주차 상세로 이동',en:'Click a row to open that week’s detail'},
   rwColWeek:{ko:'주차',en:'Week'}, rwColTotal:{ko:'총 사용량(ℓ)',en:'Total (ℓ)'}, rwColDelta:{ko:'전주 대비',en:'vs prev week'}, rwColTop:{ko:'최다 사용 건물',en:'Top building'},
-  rwCnt:{ko:'{n}주',en:'{n} wk'}, rwSum:{ko:'최근 {n}주 합계 {t}ℓ · 주간 평균 {a}ℓ/주',en:'Last {n} weeks: {t}ℓ total · {a}ℓ/wk avg'},
-  rwNote:{ko:'※ 현재 필터 기준 · 사용량이 기록된 화~수요일 주간 기록 주차만 표시 · 기록이 없는 주는 건너뛰고 직전 기록 주차와 비교합니다 · 2025년 1월(연간 집계만 있음)은 제외',en:'※ Current filter · only Tue–Wed weekly-record weeks with usage · weeks without a record are skipped and compared with the previous recorded week · Jan 2025 (annual summary only) is excluded'},
+  rwCnt:{ko:'{n}주 · {pg}페이지',en:'{n} wk · {pg} pages'}, rwSum:{ko:'표시 {n}주 합계 {t}ℓ · 주간 평균 {a}ℓ/주',en:'Shown {n} wk · {t}ℓ total · {a}ℓ/wk avg'},
+  rwNote:{ko:'※ 현재 필터 기준 · 사용량이 기록된 화~수요일 주간 기록 주차만 최신순 표시 · 기록이 없는 주는 건너뛰고 직전 기록 주차와 비교합니다 · 2025년 1월(연간 집계만 있음)은 제외',en:'※ Current filter · only Tue–Wed weekly-record weeks with usage, newest first · weeks without a record are skipped and compared with the previous recorded week · Jan 2025 (annual summary only) is excluded'},
   toastWeek:{ko:'주차 상세로 이동: {d}',en:'Opening week detail: {d}'},
+  pgInfo:{ko:'총 {n}건 중 {a}–{b}',en:'{a}–{b} of {n}'}, pgAria:{ko:'{n}페이지',en:'Page {n}'}, pgPrev:{ko:'이전 페이지',en:'Previous page'}, pgNext:{ko:'다음 페이지',en:'Next page'}, pgNav:{ko:'페이지 이동',en:'Pagination'},
+  wkSumRow:{ko:'합계 (이 주차 · 필터 기준)',en:'Total (week · filtered)'},
   rkColRank:{ko:'순위',en:'#',}, rkColZone:{ko:'구역',en:'Zone'}, rkColBld:{ko:'건물',en:'Building'}, rkColTotal:{ko:'총 사용량(ℓ)',en:'Total (ℓ)'}, rkColShare:{ko:'비중 %',en:'Share %'}, rkColAvg:{ko:'월평균(ℓ)',en:'Avg / month'}, rkColCnt:{ko:'가동 주차',en:'Active weeks'}, rkColMax:{ko:'최고 주간',en:'Peak week'},
   ycColYear:{ko:'연도',en:'Year'}, ycColWeeks:{ko:'주간 주차',en:'Weeks'}, ycColWeekly:{ko:'주간 합계(ℓ)',en:'Weekly sum (ℓ)'}, ycColAnnual:{ko:'연간 집계표(ℓ)',en:'Annual sheet (ℓ)'}, ycColDiff:{ko:'차이(주간−연간)',en:'Diff (weekly−annual)'}, ycColAvg:{ko:'월평균(ℓ)',en:'Avg / month'}, ycColMax:{ko:'최고월',en:'Peak month'}, ycColNote:{ko:'비고',en:'Note'},
   ycNoAnnual:{ko:'연간 집계표 없음 (2019)',en:'No annual sheet (2019)'}, ycMatch:{ko:'일치',en:'Match'}, ycDiff:{ko:'불일치',en:'Mismatch'}, ycNoWeekly:{ko:'주간 미첨부',en:'No weekly'}, ycNotUpdated:{ko:'연간 미갱신',en:'Annual not updated'},
@@ -500,6 +518,52 @@ function langMonth(m){ return lang==='kr'? (m+'월') : (['Jan','Feb','Mar','Apr'
 var RAW=null, D=null;
 var S={ year:'all', month:'all', zone:'all', bld:'', q:'', excludeZero:true, tab:'overview', weekI:null, rank:'building' };
 var hiddenSeries={}; // year -> true (legend toggled off)
+var PG={rw:1, rank:1, wklist:1, wkdet:1}; // pagination state (reset on filter change)
+var RW_PG=12, RANK_PG=10, WK_PG=20, WKD_PG=20;
+var wkListSyncI=null, wkDetWeekI=null;
+
+/* ---------------- pagination ---------------- */
+function pageNums(cur, pages){
+  if(pages<=7){ var a=[]; for(var i=1;i<=pages;i++) a.push(i); return a; }
+  var set={1:1}; set[pages]=1;
+  for(var j=cur-2;j<=cur+2;j++){ if(j>=1 && j<=pages) set[j]=1; }
+  var arr=Object.keys(set).map(Number).sort(function(x,y){ return x-y; });
+  var out=[], prev=0;
+  arr.forEach(function(n){ if(prev && n-prev>1) out.push(0); out.push(n); prev=n; });
+  return out;
+}
+function pagerHTML(key, total, page, size){
+  if(total<=0) return '';
+  var pages=Math.max(1, Math.ceil(total/size));
+  if(page<1) page=1; if(page>pages) page=pages;
+  var from=(page-1)*size+1, to=Math.min(total, page*size);
+  var info=esc(tf('pgInfo',{a:fmt0(from), b:fmt0(to), n:fmt0(total), p:fmt0(page), pages:fmt0(pages)}));
+  if(pages<=1) return '<div class="pager pager-single no-print" data-pg="'+key+'"><span class="pg-info">'+info+'</span></div>';
+  var h='<div class="pager no-print" data-pg="'+key+'" role="navigation" aria-label="'+esc(t('pgNav'))+'">';
+  h+='<button type="button" class="pg-btn pg-nav" data-pg-go="prev" aria-label="'+esc(t('pgPrev'))+'"'+(page<=1?' disabled':'')+'>‹</button>';
+  pageNums(page, pages).forEach(function(n){
+    if(!n) h+='<span class="pg-gap" aria-hidden="true">…</span>';
+    else h+='<button type="button" class="pg-btn'+(n===page?' on':'')+'" data-pg-n="'+n+'"'+(n===page?' aria-current="page"':'')+' aria-label="'+esc(tf('pgAria',{n:n}))+'">'+n+'</button>';
+  });
+  h+='<button type="button" class="pg-btn pg-nav" data-pg-go="next" aria-label="'+esc(t('pgNext'))+'"'+(page>=pages?' disabled':'')+'>›</button>';
+  h+='<span class="pg-info">'+info+'</span>';
+  h+='</div>';
+  return h;
+}
+function bindPager(slot, key, cb){
+  var el=(typeof slot==='string')? $(slot) : slot;
+  if(!el) return;
+  var box=el.querySelector('.pager'); if(!box) return;
+  box.addEventListener('click', function(e){
+    var btn=e.target.closest('button'); if(!btn || btn.disabled) return;
+    var cur=PG[key]||1;
+    var n=btn.getAttribute('data-pg-n');
+    if(n){ cur=+n; }
+    else { var go=btn.getAttribute('data-pg-go'); cur += (go==='prev'? -1 : 1); if(cur<1) cur=1; }
+    if(cur===PG[key]) return;
+    PG[key]=cur; cb();
+  });
+}
 
 /* ---------------- build model ---------------- */
 function readTcn(){
@@ -676,7 +740,8 @@ function renderFilterUI(){
   var rb=$('btnReset'); if(rb) rb.addEventListener('click', resetFilters);
 }
 function resetFilters(){ S.year='all'; S.month='all'; S.zone='all'; S.bld=''; S.q=''; S.excludeZero=true; S.weekI=null; refresh(); toast(t('toastReset')); }
-function refresh(){
+function refresh(preservePg){
+  if(!preservePg){ PG.rw=1; PG.rank=1; PG.wklist=1; PG.wkdet=1; }
   renderFilterUI();
   renderKpi();
   renderOverview();
@@ -813,22 +878,27 @@ function renderRecentWeeks(){
   var wrap=$('recentWeeksWrap'); if(!wrap) return;
   var ws=weeklySummary(fRecs());
   var ser=ws.series; // chronological, active weeks only
-  var last=ser.slice(-12);
-  var cntEl=$('rwCnt'); if(cntEl) cntEl.textContent=(lang==='kr'? (last.length+'주') : (last.length+' wk'));
-  var sumEl=$('rwSum');
-  if(!last.length){
+  var desc=ser.slice().reverse(); // newest first, all active weeks in filter
+  var total=desc.length;
+  var pages=Math.max(1, Math.ceil(total/RW_PG));
+  if(PG.rw>pages) PG.rw=pages; if(PG.rw<1) PG.rw=1;
+  var from=(PG.rw-1)*RW_PG, to=Math.min(total, from+RW_PG);
+  var cntEl=$('rwCnt'); if(cntEl) cntEl.textContent=(total? tf('rwCnt',{n:fmt0(total), pg:fmt0(pages)}) : '');
+  var sumEl=$('rwSum'); var pagerEl=$('rwPager');
+  if(!total){
     wrap.innerHTML='<div class="no-data">'+esc(t('noData'))+'</div>';
     if(sumEl) sumEl.textContent='';
+    if(pagerEl) pagerEl.innerHTML='';
     return;
   }
-  var maxV=0; last.forEach(function(g){ if(g.total>maxV) maxV=g.total; });
+  var maxV=0; desc.forEach(function(g){ if(g.total>maxV) maxV=g.total; });
   var idxOf={}; ser.forEach(function(g,i){ idxOf[g.wi]=i; });
-  var sum=0; last.forEach(function(g){ sum+=g.total; });
-  if(sumEl) sumEl.textContent=tf('rwSum',{n:last.length, t:fmt0(sum), a:fmt0(sum/last.length)});
+  var sum=0; var shown=desc.slice(from,to); shown.forEach(function(g){ sum+=g.total; });
+  if(sumEl) sumEl.textContent=tf('rwSum',{n:shown.length, t:fmt0(sum), a:fmt0(shown.length? sum/shown.length : 0)});
   var h='<table class="tbl rw-table"><thead><tr>';
   h+='<th>'+esc(t('rwColWeek'))+'</th><th class="num">'+esc(t('rwColTotal'))+'</th><th class="num">'+esc(t('rwColDelta'))+'</th><th>'+esc(t('rwColTop'))+'</th></tr></thead><tbody>';
-  for(var i=last.length-1;i>=0;i--){
-    var g=last[i]; var si=idxOf[g.wi]; var prev=(si>0)? ser[si-1] : null;
+  for(var i=0;i<total;i++){
+    var g=desc[i]; var si=idxOf[g.wi]; var prev=(si>0)? ser[si-1] : null;
     var delta=null; if(prev && prev.total>0) delta=(g.total-prev.total)/prev.total*100;
     var dtxt='–', dcls='eq';
     if(delta!=null && isFinite(delta)){
@@ -839,7 +909,8 @@ function renderRecentWeeks(){
     var w=g.w; var bpct=maxV? (g.total/maxV*100) : 0;
     var topTxt = g.top? esc(g.top.z+(g.top.b? ' · '+g.top.b : '')) : '–';
     var topVal = g.top? '<small>'+fmt0(g.top.v)+'ℓ</small>' : '';
-    h+='<tr class="click rw-row" data-wi="'+g.wi+'">';
+    var hide=(i<from || i>=to);
+    h+='<tr class="click rw-row'+(hide?' pg-hide':'')+'" data-wi="'+g.wi+'">';
     h+='<td><b class="mono">'+esc(w.date||w.label||('#'+w.i))+'</b><span class="rw-dow">'+esc(dateWD(w.date))+'</span>'+(w.tcn?' <span class="bdg tcn">📱 TCN</span>':'')+'</td>';
     h+='<td class="num"><b>'+fmt0(g.total)+'</b> ℓ<div class="rw-bar"><i style="width:'+Math.max(2,Math.round(bpct))+'%"></i></div></td>';
     h+='<td class="num"><span class="rw-delta '+dcls+'">'+dtxt+'</span></td>';
@@ -851,6 +922,7 @@ function renderRecentWeeks(){
   Array.prototype.forEach.call(wrap.querySelectorAll('tr.rw-row'), function(tr){
     tr.addEventListener('click', function(){ gotoWeek(+tr.getAttribute('data-wi')); });
   });
+  if(pagerEl){ pagerEl.innerHTML=pagerHTML('rw', total, PG.rw, RW_PG); bindPager(pagerEl, 'rw', renderRecentWeeks); }
 }
 function gotoWeek(wi){
   var w=D.byI[wi]; if(!w) return;
@@ -947,7 +1019,11 @@ function renderRank(){
   var total=list.reduce(function(a,g){return a+g.total;},0);
   $('rkCnt').textContent=(lang==='kr'? '구역 '+D.zones.length+' · 그룹 '+list.length : D.zones.length+' zones · '+list.length+' groups');
   Array.prototype.forEach.call($('rankModeBtns').querySelectorAll('.rb'), function(b){ b.classList.toggle('on', b.getAttribute('data-rm')===S.rank); });
-  if(!list.length){ $('rankWrap').innerHTML='<div class="no-data">'+esc(t('noData'))+'</div>'; return; }
+  var rp=$('rankPager');
+  if(!list.length){ $('rankWrap').innerHTML='<div class="no-data">'+esc(t('noData'))+'</div>'; if(rp) rp.innerHTML=''; return; }
+  var pages=Math.max(1, Math.ceil(list.length/RANK_PG));
+  if(PG.rank>pages) PG.rank=pages; if(PG.rank<1) PG.rank=1;
+  var from=(PG.rank-1)*RANK_PG, to=Math.min(list.length, from+RANK_PG);
   var maxT=list[0].total||1;
   var h='<table class="tbl"><thead><tr>';
   h+='<th>'+esc(t('rkColRank'))+'</th>';
@@ -957,7 +1033,8 @@ function renderRank(){
   list.forEach(function(g, i){
     var share=total? (g.total/total*100):0;
     var lbl=(S.rank==='building')? (g.b||'—') : g.z;
-    h+='<tr class="click" data-rz="'+esc(g.z)+'" data-rb="'+esc(g.b||'')+'">';
+    var hide=(i<from || i>=to);
+    h+='<tr class="click'+(hide?' pg-hide':'')+'" data-rz="'+esc(g.z)+'" data-rb="'+esc(g.b||'')+'">';
     h+='<td><span class="rank-no'+(i<3?(' r'+(i+1)):'')+'">'+(i+1)+'</span></td>';
     if(S.rank==='building') h+='<td><span class="zpill">'+esc(g.z)+'</span></td>';
     h+='<td><b>'+esc(lbl)+'</b><span class="bviz hide-sm" style="width:'+Math.max(2,Math.round(g.total/maxT*60))+'px"></span><span class="rk-smwk">'+(g.wcnt? esc(tf('rkSmAvg',{v:fmt0(g.wavg)})) : '–')+'</span></td>';
@@ -970,12 +1047,17 @@ function renderRank(){
     h+='</tr>';
   });
   h+='</tbody></table>';
-  if(virts.length) h+='<div class="hint" style="font-size:10.5px;color:var(--muted);font-weight:700;margin-top:5px">※ '+(lang==='kr'?'주간 상세가 없는 2025년 1월 값은 연간 집계표에서 가져와 합산했습니다.':'Jan 2025 (no weekly detail) is taken from the annual summary and included.')+'</div>';
-  h+='<div class="hint" style="font-size:10.5px;color:var(--muted);font-weight:700;margin-top:5px">※ '+esc(t('rkNoteWk'))+'</div>';
   $('rankWrap').innerHTML=h;
   Array.prototype.forEach.call($('rankWrap').querySelectorAll('tr.click'), function(tr){
     tr.addEventListener('click', function(){ drillTo(tr.getAttribute('data-rz'), tr.getAttribute('data-rb')); });
   });
+  if(rp){
+    var fh='';
+    if(virts.length) fh+='<div class="hint" style="font-size:10.5px;color:var(--muted);font-weight:700;margin-top:5px">※ '+(lang==='kr'?'주간 상세가 없는 2025년 1월 값은 연간 집계표에서 가져와 합산했습니다.':'Jan 2025 (no weekly detail) is taken from the annual summary and included.')+'</div>';
+    fh+='<div class="hint" style="font-size:10.5px;color:var(--muted);font-weight:700;margin-top:5px">※ '+esc(t('rkNoteWk'))+'</div>';
+    rp.innerHTML=pagerHTML('rank', list.length, PG.rank, RANK_PG)+fh;
+    bindPager(rp, 'rank', renderRank);
+  }
 }
 function drillTo(z, b){
   S.zone=z||'all'; S.bld=b? (z+'||'+b) : '';
@@ -1163,6 +1245,7 @@ function renderWeekly(){
     $('weekDetail').innerHTML='<div class="no-data">'+esc(t('wkNone'))+'</div>';
     $('weekList').innerHTML='';
     $('wkPrev').disabled=true; $('wkNext').disabled=true;
+    wkListSyncI=null; wkDetWeekI=null;
     return;
   }
   // ensure selection valid
@@ -1174,23 +1257,39 @@ function renderWeekly(){
   });
   sel.innerHTML=so; sel.value=String(S.weekI);
   $('wkPrev').disabled=(idx<=0); $('wkNext').disabled=(idx>=list.length-1);
+  // whenever the selected week changes, show the week-list page that contains it (newest first)
+  if(wkListSyncI!==S.weekI){ PG.wklist=Math.floor((list.length-1-idx)/WK_PG)+1; wkListSyncI=S.weekI; }
   renderWeekDetail(D.byI[S.weekI]);
-  // week list (chips-like rows)
+  renderWeekList(list);
+}
+function renderWeekList(list){
+  var total=list.length;
+  var pages=Math.max(1, Math.ceil(total/WK_PG));
+  if(PG.wklist>pages) PG.wklist=pages; if(PG.wklist<1) PG.wklist=1;
+  var from=(PG.wklist-1)*WK_PG, to=Math.min(total, from+WK_PG);
   var lh='';
-  // show most recent 60 weeks in filter
-  var start=Math.max(0, list.length-60);
-  for(var k=list.length-1;k>=start;k--){ var w=list[k];
-    lh+='<button type="button" class="wkl'+(w.i===S.weekI?' on':'')+'" data-wi="'+w.i+'"><span class="d">'+(w.date||w.label)+'</span><span>'+(w.label||w.sheet)+'</span>'+(w.tcn?'<span class="bdg tcn">📱 TCN</span>':'')+(w.q&&w.q.length? '<span class="bdg warn">'+esc(qLabel(w.q[0]))+'</span>':'')+'<span class="u">'+fmt0(w.u)+'ℓ</span></button>';
+  // newest first — every matching week, paged (WK_PG per page)
+  for(var d=0; d<total; d++){
+    var w=list[list.length-1-d];
+    var hide=(d<from || d>=to);
+    lh+='<button type="button" class="wkl'+(w.i===S.weekI?' on':'')+(hide?' pg-hide':'')+'" data-wi="'+w.i+'"><span class="d">'+(w.date||w.label)+'</span><span>'+(w.label||w.sheet)+'</span>'+(w.tcn?'<span class="bdg tcn">📱 TCN</span>':'')+(w.q&&w.q.length? '<span class="bdg warn">'+esc(qLabel(w.q[0]))+'</span>':'')+'<span class="u">'+fmt0(w.u)+'ℓ</span></button>';
   }
-  $('weekList').innerHTML=lh;
-  Array.prototype.forEach.call($('weekList').querySelectorAll('.wkl'), function(b){ b.addEventListener('click', function(){ S.weekI=+b.getAttribute('data-wi'); renderWeekly(); }); });
+  lh+=pagerHTML('wklist', total, PG.wklist, WK_PG);
+  var box=$('weekList'); box.innerHTML=lh;
+  Array.prototype.forEach.call(box.querySelectorAll('.wkl'), function(b){ b.addEventListener('click', function(){ S.weekI=+b.getAttribute('data-wi'); renderWeekly(); }); });
+  bindPager(box, 'wklist', renderWeekly);
 }
 function renderWeekDetail(w){
   if(!w){ $('weekDetail').innerHTML=''; return; }
+  if(wkDetWeekI!==w.i){ PG.wkdet=1; wkDetWeekI=w.i; }
   var allRows=D.recs.filter(function(r){ return r.wi===w.i; });
   var rows=allRows.filter(function(r){ return globalPass(r,w); });
   var hiddenZero=0;
   allRows.forEach(function(r){ if(!globalPass(r,w) && (r.used===0||r.used==null) && (S.zone==='all'||r.z===S.zone) && (!S.bld||(r.z+'||'+r.b)===S.bld) && (!S.q || recText(r,w).indexOf(S.q.toLowerCase())>=0)) hiddenZero++; });
+  var pgTotal=rows.length;
+  var pgPages=Math.max(1, Math.ceil(pgTotal/WKD_PG));
+  if(PG.wkdet>pgPages) PG.wkdet=pgPages; if(PG.wkdet<1) PG.wkdet=1;
+  var pgFrom=(PG.wkdet-1)*WKD_PG, pgTo=Math.min(pgTotal, pgFrom+WKD_PG);
   var title=(w.date? w.date+dateWD(w.date) : w.label+(w.date?'':' ('+t('tplBadge')+')'))+' · '+(w.label||w.sheet);
   var h='';
   h+='<div class="wk-head"><div class="wk-title">'+esc(title)+'</div>';
@@ -1214,21 +1313,24 @@ function renderWeekDetail(w){
   h+='<div class="tbl-wrap wk-wrap"><table class="wk-table"><thead><tr><th>'+esc(t('rkColZone'))+'</th><th>'+esc(t('rkColBld'))+'</th><th class="num">'+esc(t('wkBefore'))+'</th><th class="num">'+esc(t('wkCheck'))+'</th><th class="num">'+esc(t('wkUsed'))+'</th><th class="num">'+esc(t('wkAfter'))+'</th><th>'+esc(t('wkTemp'))+'</th></tr></thead><tbody>';
   var cards='<div class="wk-cards">';
   var prevZ=null;
-  rows.forEach(function(r){
+  rows.forEach(function(r, ri){
     var zstart=(r.z!==prevZ); prevZ=r.z;
+    var hide=(ri<pgFrom || ri>=pgTo);
     var zero=(r.used===0||r.used==null);
     var tempTxt=(r.temp==null? '–' : (typeof r.temp==='number'? (r.temp+'℃') : r.temp));
-    h+='<tr class="'+(zstart?'zstart ':'')+(zero?'zero':'')+'">';
+    h+='<tr class="'+(zstart?'zstart ':'')+(zero?'zero ':'')+(hide?'pg-hide':'')+'">';
     h+='<td>'+(zstart? '<span class="zname">'+esc(r.z)+'</span>':'')+'</td><td>'+esc(r.b||'—')+'</td>';
     h+='<td class="num">'+(r.before==null?'–':fmt0(r.before))+'</td><td class="num">'+(r.check==null?'–':fmt0(r.check))+'</td>';
     h+='<td class="num'+(r.used!=null&&r.used<0?' neg':'')+'">'+(r.used==null?'–':('<b>'+fmt0(r.used)+'</b>'))+'</td>';
     h+='<td class="num">'+(r.after==null?'–':fmt0(r.after))+'</td><td>'+esc(tempTxt)+'</td></tr>';
-    cards+='<div class="wkc'+(zero?' zero':'')+'"><div class="top"><b>'+esc(r.z)+' · '+esc(r.b||'—')+'</b><span class="u">'+esc(r.used==null?'–':fmt0(r.used)+'ℓ')+'</span></div><div class="grid"><div>Before<b>'+(r.before==null?'–':fmt0(r.before))+'</b></div><div>Check<b>'+(r.check==null?'–':fmt0(r.check))+'</b></div><div>Used<b>'+(r.used==null?'–':fmt0(r.used))+'</b></div><div>After<b>'+(r.after==null?'–':fmt0(r.after))+'</b></div></div><div class="wk-meta" style="margin-top:4px">'+esc(t('wkTemp'))+': '+esc(tempTxt)+'</div></div>';
+    cards+='<div class="wkc'+(zero?' zero':'')+(hide?' pg-hide':'')+'"><div class="top"><b>'+esc(r.z)+' · '+esc(r.b||'—')+'</b><span class="u">'+esc(r.used==null?'–':fmt0(r.used)+'ℓ')+'</span></div><div class="grid"><div>Before<b>'+(r.before==null?'–':fmt0(r.before))+'</b></div><div>Check<b>'+(r.check==null?'–':fmt0(r.check))+'</b></div><div>Used<b>'+(r.used==null?'–':fmt0(r.used))+'</b></div><div>After<b>'+(r.after==null?'–':fmt0(r.after))+'</b></div></div><div class="wk-meta" style="margin-top:4px">'+esc(t('wkTemp'))+': '+esc(tempTxt)+'</div></div>';
   });
-  h+='<tr class="isum"><td colspan="2">'+(lang==='kr'?'합계 (표시 행)':'Total (shown)')+'</td><td class="num">'+fmt0(sb)+'</td><td class="num">'+fmt0(sc)+'</td><td class="num">'+fmt0(su)+'</td><td class="num">'+fmt0(sa)+'</td><td></td></tr>';
+  h+='<tr class="isum"><td colspan="2">'+esc(t('wkSumRow'))+'</td><td class="num">'+fmt0(sb)+'</td><td class="num">'+fmt0(sc)+'</td><td class="num">'+fmt0(su)+'</td><td class="num">'+fmt0(sa)+'</td><td></td></tr>';
   h+='</tbody></table>'+cards+'</div>';
+  h+='<div id="wkdetPager">'+pagerHTML('wkdet', pgTotal, PG.wkdet, WKD_PG)+'</div>';
   if(hiddenZero>0) h+='<div class="wk-meta" style="margin-top:6px">'+esc(tf('wkHiddenZero',{n:hiddenZero}))+'</div>';
   $('weekDetail').innerHTML=h;
+  bindPager($('wkdetPager'), 'wkdet', function(){ renderWeekDetail(D.byI[S.weekI]); });
 }
 
 /* ---------------- CSV ---------------- */
@@ -1291,7 +1393,7 @@ function initEvents(){
     b.addEventListener('click', function(){
       var l=b.getAttribute('data-lang'); if(l===lang) return; lang=l;
       try{ localStorage.setItem(LS_LANG,l); }catch(e){}
-      applyStatic(); refresh(); renderResChip(); if(D) renderExtNote();
+      applyStatic(); refresh(true); renderResChip(); if(D) renderExtNote();
     });
   });
   // year chips (delegated)
@@ -1305,7 +1407,7 @@ function initEvents(){
   $('tabBtnOverview').addEventListener('click', function(){ setTab('overview'); });
   $('tabBtnWeekly').addEventListener('click', function(){ setTab('weekly'); });
   // rank mode
-  $('rankModeBtns').addEventListener('click', function(e){ var b=e.target.closest('[data-rm]'); if(!b) return; S.rank=b.getAttribute('data-rm'); renderRank(); });
+  $('rankModeBtns').addEventListener('click', function(e){ var b=e.target.closest('[data-rm]'); if(!b) return; var v=b.getAttribute('data-rm'); if(v===S.rank) return; S.rank=v; PG.rank=1; renderRank(); });
   // toolbar
   $('btnCsv').addEventListener('click', exportCsv);
   $('btnPrint').addEventListener('click', function(){ window.print(); });

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f37321">
 <title>점검 집계 · 검색 · BNCP PM Inspection Analytics</title>
-<link rel="stylesheet" href="assets/common.css?v=20261225">
-<script src="assets/common.js?v=20261225"></script>
+<link rel="stylesheet" href="assets/common.css?v=20261226">
+<script src="assets/common.js?v=20261226"></script>
 <style>
 :root{
   --accent:#f37321; --accent-d:#cf5c10; --accent-soft:#fff3e8;
@@ -181,6 +181,17 @@ main{padding:14px 0 40px}
 .rc-sum{font-size:11.5px;font-weight:700;color:#4a3440;margin-top:4px;overflow-wrap:anywhere}
 .rc-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 @media(max-width:680px){.rec{grid-template-columns:1fr}.rc-acts{justify-content:flex-start}}
+
+/* ---------- v14 (2026-12-26): 현장 증빙 배지 (사진·지도·QR 스캔·GPS 미확인·서버 시각) ---------- */
+.badge.ev{text-decoration:none}
+.badge.ev-photo{background:#eaf4ff;border-color:#a9c9ee;color:#164b8a}
+.badge.ev-map{background:#e8f5ec;border-color:#a9d9bd;color:#145c39}
+.badge.ev-qr{background:#fff1dd;border-color:#f0b27a;color:#8a3c06}
+.badge.ev-manual{background:#f1f3f7;border-color:#cfd6e2;color:#4b586b}
+.badge.ev-gpswarn{background:#fff4e5;border-color:#efb96f;color:#8a4d05}
+a.badge.ev-photo:hover{background:#dcecff;border-color:#86b1e8}
+a.badge.ev-map:hover{background:#dcf1e3;border-color:#86c9a3}
+.ev-srv{color:#5d5136;font-weight:800}
 
 .foot{text-align:center;font-size:11px;color:#8a94a2;font-weight:700;padding:18px 10px 26px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1b2432;color:#fff;font-size:12.5px;font-weight:800;border-radius:999px;padding:10px 18px;opacity:0;pointer-events:none;transition:all .2s;z-index:99;max-width:calc(100vw - 30px);text-align:center}
@@ -545,6 +556,10 @@ function normRecord(raw, source){
     sourceFormat: String(raw.sourceFormat || '21-item'),
     sourceFile: String(raw.sourceFile || ''), sourceFileCount: num(raw.sourceFileCount) || 0,
     legacyExtras: (raw.legacyExtras && raw.legacyExtras.length) ? raw.legacyExtras : [],
+    photoUrl: String(raw.photoUrl || ''), photoFileId: String(raw.photoFileId || ''),
+    gpsLat: raw.gpsLat == null ? '' : String(raw.gpsLat), gpsLng: raw.gpsLng == null ? '' : String(raw.gpsLng),
+    gpsAccM: raw.gpsAccM == null ? '' : String(raw.gpsAccM), gpsStatus: String(raw.gpsStatus || ''),
+    scanMode: String(raw.scanMode || ''), serverSubmittedAt: String(raw.serverSubmittedAt || ''),
     items: items, source: source || 'baseline'
   };
   var _ov = (typeof circOverride === 'function') ? circOverride(recOut.id) : null;
@@ -932,7 +947,7 @@ function renderFocus(list){
     }).join('');
     var c = r.counts; var bad = c.action + c.defect;
     return '<div class="fc ' + riskCls(r.overall) + '">' +
-      '<div class="fc-head"><b>' + esc(r.panelNo || '—') + '</b>' + ptBadge(r) + areaBadge(r) + circuitBtn(r) + circSourceBadge(r) + '<span class="ovp ' + ovCls(r.overall) + '">' + esc(r.overall) + '</span>' +
+      '<div class="fc-head"><b>' + esc(r.panelNo || '—') + '</b>' + ptBadge(r) + areaBadge(r) + circuitBtn(r) + circSourceBadge(r) + evidenceBadges(r) + '<span class="ovp ' + ovCls(r.overall) + '">' + esc(r.overall) + '</span>' +
       '<span class="meta">' + esc(r.zone || '구역 —') + ' · ' + esc(r.date || '날짜 미상') + ' · 조치 ' + bad + ' · 주의 ' + c.caution + '</span></div>' +
       '<div class="fc-issues">' + issueHtml + '</div>' + (more > 0 ? '<div class="fc-more">외 ' + more + '항목</div>' : '') +
       '<div class="fc-acts"><a class="btn sm primary" href="tcn-db-inspection.html?id=' + encodeURIComponent(r.id) + '" target="_blank" rel="noopener">열기</a>' +
@@ -962,6 +977,30 @@ function circSourceBadge(r){
   var tip = src === 'sheet' ? 'Google 시트(PM_CircuitDiagrams)에 저장된 회로도 — 모든 기기 공유' : (src === 'local' ? '이 브라우저에만 임시 저장된 회로도 — 관리자 로그인 후 시트 반영 가능' : '엑셀 회로도 시트 원본 도면');
   return '<span class="badge circ-src ' + src + '" data-circ-src="' + src + '" title="' + esc(tip) + '">' + esc(circSrcLabel(src)) + '</span>';
 }
+/* ---------- v14: 현장 증빙(사진 · GPS · QR 스캔 · 서버 시각) ---------- */
+function evHasCoord(r){
+  if(!r || r.gpsLat === '' || r.gpsLng === '' || r.gpsLat == null || r.gpsLng == null) return false;
+  var a = Number(r.gpsLat), b = Number(r.gpsLng);
+  return isFinite(a) && isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180;
+}
+function evidenceBadges(r){
+  var h = '';
+  if(r.photoUrl) h += '<a class="badge ev ev-photo" href="' + esc(r.photoUrl) + '" target="_blank" rel="noopener" title="현장 인증 사진 (Google Drive)">📷 현장사진</a>';
+  if(evHasCoord(r)) h += '<a class="badge ev ev-map" href="' + esc('https://www.google.com/maps?q=' + r.gpsLat + ',' + r.gpsLng) + '" target="_blank" rel="noopener" title="촬영 위치 (' + esc(r.gpsLat) + ', ' + esc(r.gpsLng) + ')">📍 지도 보기</a>';
+  if(r.scanMode === 'qr') h += '<span class="badge ev ev-qr" title="QR 라벨 스캔으로 진입">QR 스캔</span>';
+  else if(r.scanMode === 'manual') h += '<span class="badge ev ev-manual" title="직접 링크·입력으로 작성">직접 입력</span>';
+  if(r.gpsStatus && r.gpsStatus !== 'ok') h += '<span class="badge ev ev-gpswarn" title="위치 권한 거부·시간초과 등으로 GPS 좌표가 기록되지 않음">⚠ GPS 미확인</span>';
+  return h;
+}
+function fmtEvDT(iso){
+  if(!iso) return '—';
+  try {
+    var d = new Date(iso); if(isNaN(d.getTime())) return String(iso);
+    var p = {};
+    new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Baghdad', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }).formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
+    return p.year + '-' + p.month + '-' + p.day + ' ' + (p.hour === '24' ? '00' : p.hour) + ':' + p.minute;
+  } catch(e){ return String(iso).slice(0, 16).replace('T', ' '); }
+}
 
 /* ---------- 렌더: 전체 기록 목록 ---------- */
 function renderList(list){
@@ -973,6 +1012,7 @@ function renderList(list){
     var c = r.counts; var bad = c.action + c.defect; var done = c.total - c.unchecked;
     var badges = ptBadge(r) + areaBadge(r) + circuitBtn(r);
     badges += circSourceBadge(r);
+    badges += evidenceBadges(r);
     if(r.sourceFormat !== '21-item') badges += '<span class="badge old" title="구형 19항목 양식 원본을 최신 21항목 표준으로 변환">구형→21항목</span>';
     if(r.cycle === '미지정') badges += '<span class="badge warn" title="원본 파일에 점검 주기가 비어 있어 미지정(추정 안 함)">주기 미지정</span>';
     if(!r.date) badges += '<span class="badge warn" title="원본 점검일자: ' + esc(r.dateRaw || '') + '">날짜 확인 필요</span>';
@@ -985,7 +1025,7 @@ function renderList(list){
     return '<div class="rec ' + riskCls(r.overall) + '" data-id="' + esc(r.id) + '">' +
       '<div><div class="rc-top"><span class="ovp ' + ovCls(r.overall) + '">' + esc(r.overall) + '</span>' +
       '<b class="rc-panel">' + esc(r.panelNo || '함 번호 —') + '</b>' + badges + '</div>' +
-      '<div class="rc-meta">' + esc(r.zone || '구역 —') + ' · ' + esc(r.date || '날짜 미상') + (r.time ? ' ' + esc(r.time) : '') + ' · 점검자 ' + esc(r.inspector || '—') + ' · ' + esc(r.cycle || '—') + (r.mainBreakerA ? ' · 메인 ' + esc(r.mainBreakerA) + 'A' : '') + '</div>' +
+      '<div class="rc-meta">' + esc(r.zone || '구역 —') + ' · ' + esc(r.date || '날짜 미상') + (r.time ? ' ' + esc(r.time) : '') + ' · 점검자 ' + esc(r.inspector || '—') + ' · ' + esc(r.cycle || '—') + (r.mainBreakerA ? ' · 메인 ' + esc(r.mainBreakerA) + 'A' : '') + (r.serverSubmittedAt ? ' · <span class="ev-srv">🕒 서버 제출 ' + esc(fmtEvDT(r.serverSubmittedAt)) + '</span>' : '') + '</div>' +
       '<div class="rc-chips"><span class="chip act">조치필요 ' + bad + '</span><span class="chip warn">주의 ' + c.caution + '</span><span class="chip ok">양호 ' + c.good + '</span><span class="chip none">미점검 ' + c.unchecked + '</span><span class="chip na">N ' + c.na + '</span>' +
       '<span class="rc-rate">준수율 ' + fmtRate(done > 0 ? c.good / done : null) + '</span></div>' +
       (sum ? '<div class="rc-sum">💡 ' + esc(sum) + '</div>' : '') + '</div>' +

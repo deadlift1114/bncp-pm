@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f37321">
 <title>분전함 정기점검표 · DISTRIBUTION BOARD PERIODIC INSPECTION CHECKLIST</title>
-<link rel="stylesheet" href="assets/common.css?v=20261225">
-<script src="assets/common.js?v=20261225"></script>
+<link rel="stylesheet" href="assets/common.css?v=20261226">
+<script src="assets/common.js?v=20261226"></script>
 <style>
 :root{
   --accent:#f37321; --accent-d:#cf5c10; --accent-soft:#fff3e8;
@@ -378,6 +378,51 @@ body.circ-open{overflow:hidden}
   body.circ-print .circ-svg{width:100% !important;height:auto !important;max-height:170mm}
 }
 .base-notice{margin:0 0 12px;padding:9px 12px;border:1.5px solid #e6b26a;background:#fff3dc;color:#8a4d05;border-radius:12px;font-size:12px;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+
+/* ---------- v14 (2026-12-26): QR 자동 선택 배지 · 현장 인증 사진 · GPS · 증빙 배지 ---------- */
+[hidden]{display:none !important}
+.qr-banner{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:11px 13px;border-radius:14px;border:1.5px solid #f0b27a;background:linear-gradient(135deg,#fff3e3,#ffe9d2);color:#7a3a06;box-shadow:var(--shadow)}
+.qr-banner[hidden]{display:none}
+.qr-banner.qr{border-color:#e07a22;background:linear-gradient(135deg,#fff1dd,#ffd9b0)}
+.qr-banner.notfound{border-color:#e3a3a3;background:#fff1f1;color:#8c1d18}
+.qr-banner .qb-ic{font-size:22px;line-height:1.1;flex:none}
+.qr-banner .qb-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.qr-banner .qb-tx b{font-size:14px;font-weight:900;overflow-wrap:anywhere}
+.qr-banner .qb-tx span{font-size:12.5px;font-weight:800;overflow-wrap:anywhere}
+.qr-banner .qb-tx small{font-size:11px;font-weight:700;opacity:.85;line-height:1.4}
+.ev-card.need{border-color:var(--bad);box-shadow:0 0 0 3px rgba(179,38,30,.16)}
+.photo-grid{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;margin-top:10px;align-items:stretch}
+@media(max-width:430px){.photo-grid{grid-template-columns:104px minmax(0,1fr);gap:9px}}
+.photo-prev{position:relative;border:1.5px dashed #cfd6e2;border-radius:12px;background:#f7f8fb;overflow:hidden;min-height:132px;display:grid;place-items:center}
+.photo-prev.has{border-style:solid;border-color:#b9d9c3;background:#f2faf4}
+.photo-prev img{width:100%;height:100%;max-height:170px;object-fit:cover;display:block}
+.photo-empty{text-align:center;font-size:24px;color:#9aa5b5;line-height:1.2}
+.photo-empty span{display:block;font-size:10.5px;font-weight:800;color:#7d8797;margin-top:2px}
+.photo-side{display:flex;flex-direction:column;gap:7px;min-width:0}
+.photo-file{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.photo-take{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:11px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:900;padding:8px 12px;text-align:center;cursor:pointer;border:1.5px solid var(--accent);box-shadow:0 2px 8px rgba(243,115,33,.28)}
+.photo-take:active{background:var(--accent-d)}
+.photo-meta{font-size:11.5px;font-weight:800;color:#3e4b5d;line-height:1.45;overflow-wrap:anywhere}
+.photo-meta .pm-orig{color:#7b8494}
+.photo-meta .pm-comp{color:var(--ok)}
+.photo-meta .pm-warn{color:var(--bad)}
+.photo-actions{display:flex;gap:6px;flex-wrap:wrap}
+.photo-err{font-size:11.5px;font-weight:800;color:var(--bad);background:#fff1ef;border:1px solid #f0c4bf;border-radius:9px;padding:6px 8px}
+.photo-err[hidden]{display:none}
+.gps-box{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:11px;padding:9px 11px;border:1.5px solid #d9e3ef;border-radius:12px;background:#f5f9ff}
+.gps-box.ok{border-color:#a9d9bd;background:#f0faf4}
+.gps-box.warn{border-color:#f0c98a;background:#fff8ec}
+.gps-box.bad{border-color:#efc0bb;background:#fff4f2}
+.gps-tx{font-size:12px;font-weight:800;color:#2c3e58;line-height:1.45;overflow-wrap:anywhere;min-width:0;flex:1 1 180px}
+.gps-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ri-ev-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px}
+.ri-ev{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:900;line-height:1.45;border-radius:999px;padding:1px 8px;border:1px solid #cfd8e4;background:#f2f6fc;color:#27436f;text-decoration:none;white-space:nowrap}
+.ri-ev.photo{background:#eaf4ff;border-color:#a9c9ee;color:#164b8a}
+.ri-ev.map{background:#e8f5ec;border-color:#a9d9bd;color:#145c39}
+.ri-ev.qr{background:#fff1dd;border-color:#f0b27a;color:#8a3c06}
+.ri-ev.manual{background:#f1f3f7;border-color:#cfd6e2;color:#4b586b}
+.ri-ev.gpswarn{background:#fff4e5;border-color:#efb96f;color:#8a4d05}
+.ri-ev.srv{background:#f4f1ea;border-color:#ddd3c1;color:#5d5136}
 </style>
 </head>
 <body>
@@ -410,6 +455,7 @@ body.circ-open{overflow:hidden}
 
 <div class="wrap" id="entryView">
   <div class="base-notice" id="baseNotice" role="status" hidden>⚠️ 로컬 파일 직접 열기에서는 기준 JSON을 불러올 수 없습니다 — GitHub Pages 주소로 열어 주세요 (시트·이 기기 기록은 계속 동작합니다)</div>
+  <div class="qr-banner no-print" id="qrBanner" role="status" hidden></div>
   <section class="card" id="cardTools" aria-label="작업 도구">
     <div class="quick-tools">
       <button type="button" class="qt-btn" id="newBtn">＋ 새 점검표</button>
@@ -440,9 +486,38 @@ body.circ-open{overflow:hidden}
     </div>
   </section>
 
-  <!-- ===== 2. 점검 항목 (Section A~E · 21항목) ===== -->
+  <!-- ===== 2. 현장 인증 (사진 · 위치) — 2026-12-26 QR 스캔 증빙 ===== -->
+  <section class="card ev-card" id="evidenceCard" aria-labelledby="labEvidence">
+    <div class="lab"><span class="n">2</span><span class="hd" id="labEvidence"><b>현장 인증 사진 · 위치</b><span>On-site proof photo · GPS</span></span><span class="cnt" id="photoBadge">필수</span></div>
+    <p class="ev-hint" id="evHint">QR 스티커와 분전함 내부가 함께 보이도록 현장에서 사진 1장을 촬영하세요. 자동으로 긴 변 1,000px · JPEG 0.7로 압축됩니다.</p>
+    <div class="photo-grid">
+      <div class="photo-prev" id="photoPrevBox">
+        <img id="photoPreview" alt="" hidden>
+        <div class="photo-empty" id="photoEmpty">📷<br><span>사진 없음</span></div>
+      </div>
+      <div class="photo-side">
+        <input type="file" id="photoInput" accept="image/*" capture="environment" class="photo-file">
+        <label class="photo-take" id="photoTakeBtn" for="photoInput">📷 현장 사진 촬영 / 선택</label>
+        <div class="photo-meta" id="photoMeta"></div>
+        <div class="photo-actions">
+          <button type="button" class="sr-btn" id="photoRetake" hidden>🔄 다시 찍기</button>
+          <button type="button" class="sr-btn" id="photoClear" hidden>🗑 사진 삭제</button>
+        </div>
+        <div class="photo-err" id="photoErr" hidden></div>
+      </div>
+    </div>
+    <div class="gps-box" id="gpsBox">
+      <div class="gps-tx" id="gpsTx">📍 위치 확인 중…</div>
+      <div class="gps-actions">
+        <button type="button" class="sr-btn" id="gpsRetry">🔄 위치 다시 확인</button>
+        <a class="sr-btn" id="gpsMapLink" target="_blank" rel="noopener" hidden>🗺 지도 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 점검 항목 (Section A~E · 21항목) ===== -->
   <section class="card" id="cardItems" aria-labelledby="labItems">
-    <div class="lab"><span class="n">2</span><span class="hd" id="labItems"><b>세부 점검 항목</b><span>Section A~E · 21항목 · 판정·측정값·조치</span></span><span class="cnt" id="itemCnt">21항목</span></div>
+    <div class="lab"><span class="n">3</span><span class="hd" id="labItems"><b>세부 점검 항목</b><span>Section A~E · 21항목 · 판정·측정값·조치</span></span><span class="cnt" id="itemCnt">21항목</span></div>
     <div class="prog-wrap">
       <div class="prog-tx"><span id="progTx"></span></div>
       <div class="prog-bar"><i id="progBar"></i></div>
@@ -450,9 +525,9 @@ body.circ-open{overflow:hidden}
     <div id="itemList"></div>
   </section>
 
-  <!-- ===== 3. 종합 집계 및 종합판정 (엑셀 R31~R32) ===== -->
+  <!-- ===== 4. 종합 집계 및 종합판정 (엑셀 R31~R32) ===== -->
   <section class="card" id="summaryCard" aria-labelledby="labSummary">
-    <div class="lab"><span class="n">3</span><span class="hd" id="labSummary"><b>종합 집계 및 종합판정</b><span>Summary &amp; overall verdict</span></span></div>
+    <div class="lab"><span class="n">4</span><span class="hd" id="labSummary"><b>종합 집계 및 종합판정</b><span>Summary &amp; overall verdict</span></span></div>
     <div class="sumgrid">
       <div class="sbox"><b id="sbTotal">전체 항목</b><span id="sumTotal">21</span></div>
       <div class="sbox good"><b id="sbGood">양호</b><span id="sumGood">0</span></div>
@@ -467,9 +542,9 @@ body.circ-open{overflow:hidden}
     <textarea class="field" id="remarks" maxlength="1000" placeholder="예: 1. 15번 기준은 600V 이하 / 0.2~0.4MΩ 기준 경계선, 장기적으로 지락이나 단락 사고로 발전 가능"></textarea>
   </section>
 
-  <!-- ===== 4. 저장된 기분전함 점검 기록 ===== -->
+  <!-- ===== 5. 저장된 분전함 점검 기록 ===== -->
   <section class="card" id="recordsCard" aria-labelledby="labRec">
-    <div class="lab"><span class="n">4</span><span class="hd" id="labRec"><b>저장된 분전함 점검 기록</b><span>PM_DbInspections · 시트 + 이 기기 오프라인 저장</span></span><span class="cnt" id="recCnt">0</span></div>
+    <div class="lab"><span class="n">5</span><span class="hd" id="labRec"><b>저장된 분전함 점검 기록</b><span>PM_DbInspections · 시트 + 이 기기 오프라인 저장</span></span><span class="cnt" id="recCnt">0</span></div>
     <div class="rec-filters" id="recFilters" role="tablist" aria-label="주기 필터">
       <button type="button" class="rf-chip on" data-rf="all">전체</button>
       <button type="button" class="rf-chip" data-rf="monthly">월간</button>
@@ -836,7 +911,44 @@ body.circ-open{overflow:hidden}
     tConfirmNew: { ko:'저장하지 않은 변경이 있습니다. 새 점검표로 시작할까요?', en:'You have unsaved changes. Start a new checklist?', bn:'অসংরক্ষিত পরিবর্তন আছে। নতুন চেকলিস্ট শুরু করবেন?' },
     tConfirmDelLocal: { ko:'{p} 이 기기에 저장된 기록을 삭제할까요?', en:'Delete {p} saved on this device?', bn:'এই ডিভাইসে সংরক্ষিত {p} মুছে ফেলবেন?' },
     tConfirmDel: { ko:'{p} 분전함 점검 기록을 삭제할까요?\n\n삭제하면 되돌릴 수 없습니다.', en:'Delete the {p} DB inspection record?\n\nThis cannot be undone.', bn:'{p} ডিবি পরিদর্শন রেকর্ড মুছে ফেলবেন?\n\nমুছে ফেললে ফেরানো যাবে না।' },
-    conflictManual: { ko:'원본 판정 {j} 유지', en:'keeps original verdict {j}', bn:'মূল রায় {j} রাখা' }
+    conflictManual: { ko:'원본 판정 {j} 유지', en:'keeps original verdict {j}', bn:'মূল রায় {j} রাখা' },
+    /* v14: QR 자동 선택 · 현장 사진 · GPS 증빙 */
+    qrBadgeTitle: { ko:'📱 QR 스캔으로 자동 선택된 분전함', en:'📱 Panel auto-selected by QR scan', bn:'📱 QR স্ক্যানে স্বয়ংক্রিয়ভাবে নির্বাচিত প্যানেল' },
+    qrLinkedTitle: { ko:'🔗 링크로 선택된 분전함', en:'🔗 Panel selected by link', bn:'🔗 লিংক দিয়ে নির্বাচিত প্যানেল' },
+    qrFieldsNote: { ko:'기본 정보가 기준 데이터에서 자동 입력되었습니다. 현장 사진 1장을 촬영한 뒤 점검하고 저장하세요.', en:'Basic info was filled from the baseline data. Take 1 on-site photo, inspect, then save.', bn:'মৌলিক তথ্য বেসলাইন ডেটা থেকে স্বয়ংক্রিয়ভাবে পূরণ হয়েছে। ১টি মাঠের ছবি তুলে পরিদর্শন শেষে সংরক্ষণ করুন।' },
+    qrNotFound: { ko:'기준 데이터에서 이 분전함을 찾지 못했습니다: {p}', en:'Panel not found in baseline data: {p}', bn:'বেসলাইন ডেটায় এই প্যানেল পাওয়া যায়নি: {p}' },
+    qrNoPanel: { ko:'분전함 번호가 함께 전달되지 않았습니다. 아래에서 분전함을 직접 선택해 주세요.', en:'No panel number was passed. Please choose the panel below.', bn:'প্যানেল নম্বর আসেনি। নিচ থেকে প্যানেল বেছে নিন।' },
+    scanQr: { ko:'QR 스캔', en:'QR scan', bn:'QR স্ক্যান' },
+    scanManual: { ko:'직접 입력', en:'Manual entry', bn:'ম্যানুয়াল এন্ট্রি' },
+    evTitle: { ko:'현장 인증 사진 · 위치', en:'On-site proof photo · location', bn:'মাঠ প্রমাণ ছবি · অবস্থান' },
+    evSub: { ko:'QR 스티커 + 분전함 내부가 함께 보이게 촬영 · 자동 압축', en:'QR sticker + inside of the panel in one shot · auto-compressed', bn:'QR স্টিকার + প্যানেলের ভিতর একসাথে · স্বয়ংক্রিয় কমপ্রেশন' },
+    evHint: { ko:'QR 스티커와 분전함 내부가 함께 보이도록 현장에서 사진 1장을 촬영하세요. 자동으로 긴 변 1,000px · JPEG 0.7로 압축됩니다.', en:'Take 1 photo on site showing the QR sticker and the inside of the panel together. It is auto-compressed to max 1,000 px long edge · JPEG 0.7.', bn:'QR স্টিকার ও প্যানেলের ভিতর একসাথে দেখা যায় এমন ১টি ছবি মাঠে তুলুন। স্বয়ংক্রিয়ভাবে দীর্ঘ দিক ১,০০০px · JPEG ০.৭ এ কমপ্রেস হয়।' },
+    photoTake: { ko:'📷 현장 사진 촬영 / 선택', en:'📷 Take / choose on-site photo', bn:'📷 মাঠের ছবি তুলুন / বাছুন' },
+    photoRetake: { ko:'🔄 다시 찍기', en:'🔄 Retake', bn:'🔄 আবার তুলুন' },
+    photoClear: { ko:'🗑 사진 삭제', en:'🗑 Remove photo', bn:'🗑 ছবি মুছুন' },
+    photoNone: { ko:'사진 없음', en:'No photo', bn:'ছবি নেই' },
+    photoRequiredBadge: { ko:'필수', en:'Required', bn:'আবশ্যক' },
+    photoDoneBadge: { ko:'완료', en:'Ready', bn:'প্রস্তুত' },
+    photoExisting: { ko:'기존 사진 유지 — 다시 촬영하면 교체됩니다', en:'Existing photo kept — retake to replace', bn:'আগের ছবি রাখা হয়েছে — আবার তুললে বদলে যাবে' },
+    photoMeta: { ko:'원본 {o} → 압축 {c} · {w}×{h}px · JPEG 0.7', en:'Original {o} → compressed {c} · {w}×{h}px · JPEG 0.7', bn:'মূল {o} → কমপ্রেসড {c} · {w}×{h}px · JPEG ০.৭' },
+    photoReady: { ko:'사진 압축 완료 ({c} · {w}×{h}px)', en:'Photo compressed ({c} · {w}×{h}px)', bn:'ছবি কমপ্রেস সম্পন্ন ({c} · {w}×{h}px)' },
+    photoDeleted: { ko:'사진을 삭제했습니다.', en:'Photo removed.', bn:'ছবি মুছে ফেলা হয়েছে।' },
+    photoErrType: { ko:'이미지 파일(JPG·PNG·WebP)만 선택할 수 있습니다.', en:'Only image files (JPG, PNG, WebP) are allowed.', bn:'শুধু ছবি ফাইল (JPG·PNG·WebP) বাছা যায়।' },
+    photoErrRead: { ko:'사진을 읽지 못했습니다. 다시 시도해 주세요.', en:'Could not read the photo. Please try again.', bn:'ছবি পড়া যায়নি। আবার চেষ্টা করুন।' },
+    photoErrBig: { ko:'압축 후에도 사진이 너무 큽니다(1.5MB 초과). 다시 촬영해 주세요.', en:'The photo is still too large after compression (over 1.5 MB). Please retake it.', bn:'কমপ্রেসের পরেও ছবি অনেক বড় (১.৫MB বেশি)। আবার তুলুন।' },
+    tNeedPhoto: { ko:'현장 인증 사진을 1장 촬영해 주세요. (QR 스티커 + 분전함 내부)', en:'Take 1 on-site proof photo (QR sticker + inside of the panel).', bn:'১টি মাঠ প্রমাণ ছবি তুলুন (QR স্টিকার + প্যানেলের ভিতর)।' },
+    gpsLoading: { ko:'📍 위치 확인 중…', en:'📍 Getting location…', bn:'📍 অবস্থান পাওয়া হচ্ছে…' },
+    gpsOk: { ko:'📍 위치 확인됨 · 위도 {lat} · 경도 {lng} · 정확도 ±{a}m', en:'📍 Location confirmed · lat {lat} · lng {lng} · accuracy ±{a} m', bn:'📍 অবস্থান নিশ্চিত · অক্ষাংশ {lat} · দ্রাঘিমাংশ {lng} · নির্ভুলতা ±{a} মি' },
+    gpsDenied: { ko:'📍 위치 권한이 거부됨 — 저장은 가능하지만 “GPS 미확인”으로 기록됩니다.', en:'📍 Location permission denied — you can still save; recorded as “GPS unconfirmed”.', bn:'📍 অবস্থানের অনুমতি প্রত্যাখ্যাত — সংরক্ষণ করা যাবে; “GPS অসনাক্ত” হিসেবে লেখা হবে।' },
+    gpsTimeout: { ko:'📍 위치 확인 시간 초과 — 다시 시도하거나 그대로 저장할 수 있습니다.', en:'📍 Location timed out — retry, or save as is.', bn:'📍 অবস্থানের সময় শেষ — আবার চেষ্টা করুন বা এভাবেই সংরক্ষণ করুন।' },
+    gpsUnavailable: { ko:'📍 위치를 확인할 수 없음 (기기 지원 없음·실내 신호 약함) — 저장은 가능하며 “GPS 미확인”으로 기록됩니다.', en:'📍 Location unavailable (not supported or weak indoor signal) — you can save; recorded as “GPS unconfirmed”.', bn:'📍 অবস্থান পাওয়া যায়নি (সমর্থন নেই বা দুর্বল সংকেত) — সংরক্ষণ করা যাবে; “GPS অসনাক্ত” হিসেবে লেখা হবে।' },
+    gpsRetry: { ko:'🔄 위치 다시 확인', en:'🔄 Retry location', bn:'🔄 অবস্থান আবার দেখুন' },
+    gpsMap: { ko:'🗺 지도 보기', en:'🗺 View map', bn:'🗺 মানচিত্র দেখুন' },
+    evPhotoLink: { ko:'📷 현장사진', en:'📷 On-site photo', bn:'📷 মাঠের ছবি' },
+    evMapLink: { ko:'📍 지도 보기', en:'📍 View map', bn:'📍 মানচিত্র' },
+    evGpsWarn: { ko:'GPS 미확인', en:'GPS unconfirmed', bn:'GPS অসনাক্ত' },
+    gpsWarnTip: { ko:'위치 권한 거부·시간 초과 등으로 GPS 좌표가 기록되지 않았습니다.', en:'GPS coordinates were not recorded (permission denied, timeout, etc.).', bn:'অনুমতি প্রত্যাখ্যান বা সময় শেষ হওয়ায় GPS স্থানাঙ্ক লেখা হয়নি।' },
+    evServerAt: { ko:'서버 제출 {t}', en:'Submitted (server) {t}', bn:'সার্ভারে জমা {t}' }
   };
 
   var D = {
@@ -937,14 +1049,18 @@ body.circ-open{overflow:hidden}
 
   /* ---------- 상태 ---------- */
   function emptyRec(){
-    return { id:'', date: baghdadToday(), time: baghdadNowHM(), zone:'', panelNo:'', inspector:'', voltage:'3상 4선식 380V/220V', mainBreakerA:'', earthing:'TN-S', cycle:'분기 1회', opState:'Normal', remarks:'', items:{}, extras:[] };
+    return { id:'', date: baghdadToday(), time: baghdadNowHM(), zone:'', panelNo:'', inspector:'', voltage:'3상 4선식 380V/220V', mainBreakerA:'', earthing:'TN-S', cycle:'분기 1회', opState:'Normal', remarks:'', items:{}, extras:[],
+      photoUrl:'', photoFileId:'', gpsLat:'', gpsLng:'', gpsAccM:'', gpsStatus:'', scanMode:'', serverSubmittedAt:'', photoDataUrl:'' };
   }
   function emptyItem(){ return { j:'미점검', f:{}, m:'', a:'', srcCat:'', _auto:false, _manual:false, _missing:false }; }
   var st = {
     id: '', rec: emptyRec(), dirty: false, busy: false,
     records: [], recLoaded: false, recFilter: 'all',
     netKind: '', netKey: 'netReady', netVars: { n: 0 },
-    token: ''
+    token: '',
+    scanMode: 'manual', qrPanel: null, qrBanner: null,
+    photo: null, photoError: '',
+    gps: { status: 'unavailable', lat: '', lng: '', acc: '', at: '', loading: false }
   };
   try {
     var savedName = localStorage.getItem(LS_NAME); if(savedName) st.rec.inspector = savedName;
@@ -973,6 +1089,15 @@ body.circ-open{overflow:hidden}
     var cy = String(raw.cycle || '');
     r.cycle = (cy === '미지정') ? '미지정' : (D.CYCLES.indexOf(cy) >= 0 ? cy : (D.CYCLE_KEY_LABEL[cy] || '분기 1회'));
     r.remarks = String(raw.remarks || '').slice(0, 1000);
+    r.photoUrl = String(raw.photoUrl || '');
+    r.photoFileId = String(raw.photoFileId || '');
+    r.gpsLat = raw.gpsLat == null ? '' : String(raw.gpsLat);
+    r.gpsLng = raw.gpsLng == null ? '' : String(raw.gpsLng);
+    r.gpsAccM = raw.gpsAccM == null ? '' : String(raw.gpsAccM);
+    r.gpsStatus = String(raw.gpsStatus || '');
+    r.scanMode = (raw.scanMode === 'qr' || raw.scanMode === 'manual') ? raw.scanMode : '';
+    r.serverSubmittedAt = String(raw.serverSubmittedAt || '');
+    r.photoDataUrl = (typeof raw.photoDataUrl === 'string') ? raw.photoDataUrl : '';
     r.circuitDiagram = (raw.circuitDiagram && typeof raw.circuitDiagram === 'object') ? raw.circuitDiagram : null;
     r.hasCircuitDiagram = !!raw.hasCircuitDiagram || !!r.circuitDiagram;
     r.extras = Object.prototype.toString.call(raw.legacyExtras) === '[object Array]' ? raw.legacyExtras : [];
@@ -1377,7 +1502,10 @@ body.circ-open{overflow:hidden}
       zone: String(raw.zone || ''), panelNo: String(raw.panelNo || ''), inspector: String(raw.inspector || ''),
       cycle: String(raw.cycle || ''), cycleKey: String(raw.cycleKey || cycleKeyOf(raw.cycle || '')),
       overall: String(raw.overall || ''), counts: (c && typeof c === 'object') ? c : {}, updatedAt: String(raw.updatedAt || ''), local: false,
-      baseline: false, hasCircuitDiagram: !!raw.hasCircuitDiagram, circuitDiagram: raw.circuitDiagram || null, sourceFormat: String(raw.sourceFormat || ''), dateRaw: String(raw.dateRaw || '')
+      baseline: false, hasCircuitDiagram: !!raw.hasCircuitDiagram, circuitDiagram: raw.circuitDiagram || null, sourceFormat: String(raw.sourceFormat || ''), dateRaw: String(raw.dateRaw || ''),
+      photoUrl: String(raw.photoUrl || ''), photoFileId: String(raw.photoFileId || ''),
+      gpsLat: raw.gpsLat == null ? '' : String(raw.gpsLat), gpsLng: raw.gpsLng == null ? '' : String(raw.gpsLng), gpsAccM: raw.gpsAccM == null ? '' : String(raw.gpsAccM),
+      gpsStatus: String(raw.gpsStatus || ''), scanMode: String(raw.scanMode || ''), serverSubmittedAt: String(raw.serverSubmittedAt || '')
     };
   }
   function summaryFromLocal(rec){
@@ -1411,6 +1539,22 @@ body.circ-open{overflow:hidden}
     return list;
   }
 
+  function evHasCoord(x){
+    if(x.gpsLat === '' || x.gpsLng === '' || x.gpsLat == null || x.gpsLng == null) return false;
+    var a = Number(x.gpsLat), b = Number(x.gpsLng);
+    return isFinite(a) && isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180;
+  }
+  function evidenceHtml(x){
+    var h = '';
+    if(x.photoUrl) h += '<a class="ri-ev photo" href="' + esc(x.photoUrl) + '" target="_blank" rel="noopener">' + esc(ui('evPhotoLink')) + '</a>';
+    if(evHasCoord(x)) h += '<a class="ri-ev map" href="' + esc('https://www.google.com/maps?q=' + x.gpsLat + ',' + x.gpsLng) + '" target="_blank" rel="noopener">' + esc(ui('evMapLink')) + '</a>';
+    if(x.scanMode === 'qr') h += '<span class="ri-ev qr">' + esc(ui('scanQr')) + '</span>';
+    else if(x.scanMode === 'manual') h += '<span class="ri-ev manual">' + esc(ui('scanManual')) + '</span>';
+    if(x.gpsStatus && x.gpsStatus !== 'ok') h += '<span class="ri-ev gpswarn" title="' + esc(ui('gpsWarnTip')) + '">⚠ ' + esc(ui('evGpsWarn')) + '</span>';
+    if(x.serverSubmittedAt) h += '<span class="ri-ev srv">' + esc(ui('evServerAt', { t: fmtDT(x.serverSubmittedAt) })) + '</span>';
+    return h ? '<div class="ri-ev-row">' + h + '</div>' : '';
+  }
+
   function renderRecords(){
     var box = $('#recordList'); if(!box) return;
     var list = mergedRecords();
@@ -1438,6 +1582,7 @@ body.circ-open{overflow:hidden}
         + (x.local ? '<span class="ri-local">' + esc(ui('badgeLocal')) + '</span>' : '')
         + '</div>'
         + '<div class="ri-sub">' + esc(sub) + (x.updatedAt ? ' · ' + esc(fmtDT(x.updatedAt)) : '') + '</div>'
+        + evidenceHtml(x)
         + '<div class="ri-act">' + (tcnDiagramFor(x.id, x)
             ? '<button type="button" class="sr-btn" data-circuit="' + esc(x.id) + '">🔌 회로도 보기</button>'
             : '<button type="button" class="sr-btn" data-circuit-edit="' + esc(x.id) + '">🔌 + 회로도 만들기</button>')
@@ -1468,11 +1613,16 @@ body.circ-open{overflow:hidden}
   function loadRecIntoState(rec, notify){
     st.id = String(rec.id || '');
     st.rec = normalizeRec(rec);
+    st.photo = null; st.photoError = '';
+    if(st.scanMode !== 'qr') st.scanMode = (rec.scanMode === 'qr' || rec.scanMode === 'manual') ? rec.scanMode : 'manual';
+    st.rec.scanMode = st.scanMode;
+    st.qrPanel = null; setQrBanner(null, '', false);
     var _ov = circOverride(st.id);
     if(_ov){ st.rec.circuitDiagram = _ov; st.rec.hasCircuitDiagram = true; }
     else if(!st.rec.circuitDiagram){ var _bd = circBaselineDiagram(st.id); if(_bd){ st.rec.circuitDiagram = _bd; st.rec.hasCircuitDiagram = true; } }
     syncFormFromState();
     refreshDerived();
+    renderPhotoUi();
     st.dirty = false;
     renderRecords();
     circSyncBtn();
@@ -1504,6 +1654,126 @@ body.circ-open{overflow:hidden}
     });
   }
 
+  /* ============================================================
+     v14 (2026-12-26) — 현장 인증 사진 (capture=environment + canvas 자동 압축) · GPS
+     ============================================================ */
+  var PHOTO_MAX_SIDE = 1000, PHOTO_JPEG_Q = 0.7, PHOTO_MAX_BYTES = 1.5 * 1024 * 1024;
+  function fmtBytes(n){ n = Number(n) || 0; if(n >= 1048576) return (Math.round(n / 104857.6) / 10) + ' MB'; if(n >= 1024) return Math.round(n / 1024) + ' KB'; return n + ' B'; }
+  function dataUrlBytes(u){ if(!u || u.indexOf('base64,') < 0) return 0; var b = u.slice(u.indexOf('base64,') + 7); var pad = b.slice(-2) === '==' ? 2 : (b.slice(-1) === '=' ? 1 : 0); return Math.max(0, Math.floor(b.length * 3 / 4) - pad); }
+  function hasPhotoForSubmit(){ return !!((st.photo && st.photo.dataUrl) || (st.id && st.rec.photoUrl)); }
+  function clearPhotoWarn(){ var pc = $('#evidenceCard'); if(pc) pc.classList.remove('need'); }
+  function renderPhotoUi(){
+    var img = $('#photoPreview'), empty = $('#photoEmpty'), prev = $('#photoPrevBox');
+    var take = $('#photoTakeBtn'), retake = $('#photoRetake'), clear = $('#photoClear'), meta = $('#photoMeta'), errEl = $('#photoErr'), badge = $('#photoBadge');
+    if(take) take.textContent = ui('photoTake');
+    if(retake) retake.textContent = ui('photoRetake');
+    if(clear) clear.textContent = ui('photoClear');
+    if(empty) empty.innerHTML = '📷<br><span>' + esc(ui('photoNone')) + '</span>';
+    if(badge) badge.textContent = hasPhotoForSubmit() ? ui('photoDoneBadge') : ui('photoRequiredBadge');
+    var src = (st.photo && st.photo.dataUrl) ? st.photo.dataUrl : ((st.rec && st.rec.photoUrl) ? st.rec.photoUrl : '');
+    if(img && prev && empty){
+      if(src){ img.src = src; img.hidden = false; empty.style.display = 'none'; prev.classList.add('has'); }
+      else { img.removeAttribute('src'); img.hidden = true; empty.style.display = ''; prev.classList.remove('has'); }
+    }
+    if(retake) retake.hidden = !src;
+    if(clear) clear.hidden = !(st.photo && st.photo.dataUrl);
+    if(meta){
+      if(st.photo && st.photo.dataUrl){
+        meta.innerHTML = '<span class="pm-comp">' + esc(ui('photoMeta', { o: fmtBytes(st.photo.origBytes), c: fmtBytes(st.photo.compBytes), w: st.photo.w, h: st.photo.h })) + '</span>'
+          + (st.photo.compBytes > PHOTO_MAX_BYTES ? '<br><span class="pm-warn">' + esc(ui('photoErrBig')) + '</span>' : '');
+      } else if(st.rec && st.rec.photoUrl){
+        meta.innerHTML = '<span class="pm-orig">' + esc(ui('photoExisting')) + '</span>';
+      } else meta.textContent = '';
+    }
+    if(errEl){ if(st.photoError){ errEl.hidden = false; errEl.textContent = st.photoError; } else { errEl.hidden = true; errEl.textContent = ''; } }
+  }
+  function compressImageFile(file){
+    return new Promise(function(resolve, reject){
+      if(!file) return reject(new Error('nofile'));
+      var typeOk = /^image\//i.test(file.type || '') || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(file.name || '');
+      if(!typeOk) return reject(new Error('type'));
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var ow = img.naturalWidth || img.width, oh = img.naturalHeight || img.height;
+          if(!ow || !oh){ try { URL.revokeObjectURL(url); } catch(x){} return reject(new Error('read')); }
+          var scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(ow, oh));
+          var w = Math.max(1, Math.round(ow * scale)), h = Math.max(1, Math.round(oh * scale));
+          var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          var cx = cv.getContext('2d');
+          cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, w, h);
+          cx.drawImage(img, 0, 0, w, h);
+          try { URL.revokeObjectURL(url); } catch(x){}
+          var dataUrl = cv.toDataURL('image/jpeg', PHOTO_JPEG_Q);
+          var compBytes = dataUrlBytes(dataUrl);
+          resolve({ dataUrl: dataUrl, w: w, h: h, origW: ow, origH: oh, origBytes: file.size || 0, compBytes: compBytes, name: file.name || 'photo' });
+        } catch(e){ try { URL.revokeObjectURL(url); } catch(x){} reject(new Error('read')); }
+      };
+      img.onerror = function(){ try { URL.revokeObjectURL(url); } catch(x){} reject(new Error('read')); };
+      img.src = url;
+    });
+  }
+  function onPhotoPicked(file){
+    st.photoError = '';
+    compressImageFile(file).then(function(p){
+      if(p.compBytes > PHOTO_MAX_BYTES){ st.photoError = ui('photoErrBig'); renderPhotoUi(); return; }
+      st.photo = p; st.rec.photoDataUrl = p.dataUrl; st.dirty = true; clearPhotoWarn();
+      renderPhotoUi();
+      toast(ui('photoReady', { c: fmtBytes(p.compBytes), w: p.w, h: p.h }), 'ok');
+      refreshDerived();
+    }).catch(function(err){
+      var code = err && err.message;
+      st.photoError = (code === 'type') ? ui('photoErrType') : ui('photoErrRead');
+      renderPhotoUi();
+      toast(st.photoError, 'err');
+    });
+  }
+  function gpsClass(){ var s = st.gps.status; if(st.gps.loading) return ''; if(s === 'ok') return 'ok'; if(s === 'denied' || s === 'timeout') return 'warn'; return 'bad'; }
+  function renderGpsUi(){
+    var box = $('#gpsBox'), tx = $('#gpsTx'), retry = $('#gpsRetry'), map = $('#gpsMapLink');
+    if(box) box.className = 'gps-box ' + gpsClass();
+    if(retry) retry.textContent = ui('gpsRetry');
+    if(map){
+      map.textContent = ui('gpsMap');
+      if(st.gps.status === 'ok' && st.gps.lat !== '' && st.gps.lng !== ''){ map.href = 'https://www.google.com/maps?q=' + st.gps.lat + ',' + st.gps.lng; map.hidden = false; }
+      else { map.hidden = true; map.removeAttribute('href'); }
+    }
+    if(tx){
+      if(st.gps.loading) tx.textContent = ui('gpsLoading');
+      else if(st.gps.status === 'ok') tx.textContent = ui('gpsOk', { a: st.gps.acc || '?', lat: st.gps.lat, lng: st.gps.lng });
+      else if(st.gps.status === 'denied') tx.textContent = ui('gpsDenied');
+      else if(st.gps.status === 'timeout') tx.textContent = ui('gpsTimeout');
+      else tx.textContent = ui('gpsUnavailable');
+    }
+  }
+  function readGps(){
+    st.gps = { status: 'unavailable', lat: '', lng: '', acc: '', at: '', loading: false };
+    if(!navigator.geolocation){ renderGpsUi(); return; }
+    st.gps.loading = true; renderGpsUi();
+    var done = false;
+    var to = setTimeout(function(){ if(done) return; done = true; st.gps.loading = false; st.gps.status = 'timeout'; renderGpsUi(); }, 13000);
+    try {
+      navigator.geolocation.getCurrentPosition(function(pos){
+        if(done) return; done = true; clearTimeout(to);
+        var c = pos && pos.coords ? pos.coords : null;
+        if(!c || !isFinite(c.latitude) || !isFinite(c.longitude)){ st.gps.loading = false; st.gps.status = 'unavailable'; renderGpsUi(); return; }
+        st.gps.loading = false; st.gps.status = 'ok';
+        st.gps.lat = Number(c.latitude).toFixed(6); st.gps.lng = Number(c.longitude).toFixed(6);
+        st.gps.acc = String(Math.max(1, Math.round(c.accuracy || 0)));
+        st.gps.at = new Date().toISOString();
+        renderGpsUi();
+      }, function(err){
+        if(done) return; done = true; clearTimeout(to);
+        var code = err && err.code;
+        st.gps.loading = false;
+        st.gps.status = (code === 1) ? 'denied' : (code === 3 ? 'timeout' : 'unavailable');
+        renderGpsUi();
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    } catch(e){ clearTimeout(to); st.gps.loading = false; st.gps.status = 'unavailable'; renderGpsUi(); }
+  }
+  function renderEvidenceUi(){ renderPhotoUi(); renderGpsUi(); }
+
   /* ---------- 저장 ---------- */
   function collectPayload(calc){
     var r = st.rec;
@@ -1514,7 +1784,13 @@ body.circ-open{overflow:hidden}
     return {
       id: st.id || '', date: r.date, time: r.time, zone: r.zone, panelNo: r.panelNo, inspector: r.inspector, cycle: r.cycle,
       voltage: r.voltage, mainBreakerA: r.mainBreakerA, earthing: r.earthing, opState: r.opState, items: items, remarks: r.remarks,
-      circuitDiagram: r.circuitDiagram || null
+      circuitDiagram: r.circuitDiagram || null,
+      photoDataUrl: (st.photo && st.photo.dataUrl) ? st.photo.dataUrl : '',
+      gpsStatus: (st.gps && st.gps.status) || 'unavailable',
+      gpsLat: (st.gps && st.gps.status === 'ok') ? st.gps.lat : '',
+      gpsLng: (st.gps && st.gps.status === 'ok') ? st.gps.lng : '',
+      gpsAccM: (st.gps && st.gps.status === 'ok') ? st.gps.acc : '',
+      scanMode: st.scanMode || 'manual'
     };
   }
   function setBusy(b){
@@ -1533,6 +1809,12 @@ body.circ-open{overflow:hidden}
       return;
     }
     if(!st.rec.date){ toast(ui('tNeedDate'), 'warn'); return; }
+    if(!hasPhotoForSubmit()){
+      toast(ui('tNeedPhoto'), 'warn');
+      var pc = $('#evidenceCard');
+      if(pc){ pc.classList.add('need'); try { pc.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){} setTimeout(function(){ pc.classList.remove('need'); }, 2200); }
+      return;
+    }
     var calc = computeAll(); curCalc = calc;
     var payload = collectPayload(calc);
     try { localStorage.setItem(LS_NAME, String(st.rec.inspector || '').trim()); } catch(e){}
@@ -1543,9 +1825,19 @@ body.circ-open{overflow:hidden}
         if(!data || !data.ok) throw new Error((data && data.error) || 'error');
         setBusy(false);
         st.id = data.id; st.rec.id = data.id; st.dirty = false;
+        var dr = data.record || {};
+        if(dr.photoUrl){ st.rec.photoUrl = String(dr.photoUrl); st.rec.photoFileId = String(dr.photoFileId || ''); }
+        st.rec.gpsLat = dr.gpsLat != null ? String(dr.gpsLat) : '';
+        st.rec.gpsLng = dr.gpsLng != null ? String(dr.gpsLng) : '';
+        st.rec.gpsAccM = dr.gpsAccM != null ? String(dr.gpsAccM) : '';
+        st.rec.gpsStatus = String(dr.gpsStatus || '');
+        st.rec.scanMode = String(dr.scanMode || st.scanMode || 'manual');
+        st.rec.serverSubmittedAt = String(dr.serverSubmittedAt || data.serverSubmittedAt || '');
+        st.rec.photoDataUrl = '';
+        st.photo = null; st.photoError = ''; renderPhotoUi();
         if(_prevKey && _prevKey !== data.id){ var _all = circReadAll(); if(_all[_prevKey] && !_all[data.id]){ _all[data.id] = _all[_prevKey]; delete _all[_prevKey]; circWriteAll(_all); } }
         removeLocalRec(data.id);
-        st.records = [normSummary(Object.assign({}, payload, { id: data.id, overall: data.overall, counts: data.counts, cycleKey: data.cycleKey, updatedAt: data.updatedAt }))].filter(function(x){ return x.id; }).concat(st.records.filter(function(x){ return x.id !== data.id; }));
+        st.records = [normSummary(Object.assign({}, payload, dr, { photoDataUrl: '', id: data.id, overall: data.overall, counts: data.counts, cycleKey: data.cycleKey, updatedAt: data.updatedAt }))].filter(function(x){ return x.id; }).concat(st.records.filter(function(x){ return x.id !== data.id; }));
         setNet('', 'netReady', { n: st.records.length });
         toast(ui('tSaved') + ' ' + (st.rec.panelNo ? st.rec.panelNo + ' · ' : '') + st.rec.date + ' (' + overallLabel(data.overall) + ')', 'ok');
         try { history.replaceState(null, '', '?id=' + encodeURIComponent(st.id)); } catch(e){}
@@ -1613,7 +1905,9 @@ body.circ-open{overflow:hidden}
     st.id = ''; st.rec = emptyRec();
     if(name) st.rec.inspector = name;
     if(keepCycle) st.rec.cycle = keepCycle;
-    syncFormFromState(); refreshDerived(); st.dirty = false;
+    st.photo = null; st.photoError = ''; st.qrPanel = null; st.scanMode = 'manual'; st.rec.scanMode = 'manual';
+    setQrBanner(null, '', false);
+    syncFormFromState(); refreshDerived(); renderPhotoUi(); st.dirty = false;
     try { history.replaceState(null, '', location.pathname + (keepCycle ? '?cycle=' + encodeURIComponent(cycleKeyOf(keepCycle) || '') : '')); } catch(e){}
     renderRecords();
     circSyncBtn();
@@ -1686,11 +1980,15 @@ body.circ-open{overflow:hidden}
 
     var labRem = $('#labRemarks'); if(labRem){ if(isKr()) labRem.innerHTML = esc(U.remarkLabel.ko) + '<span class="en">' + esc(U.remarkEn.ko) + '</span>'; else if(isEn()) labRem.textContent = U.remarkLabel.en; else labRem.innerHTML = esc(U.remarkLabel.en) + '<span class="bn">' + esc(U.remarkLabel.bn) + '</span>'; }
 
+    var labEv = $('#labEvidence'); if(labEv) labEv.innerHTML = labHd('evTitle', 'evSub');
+    var evHint = $('#evHint'); if(evHint) evHint.textContent = ui('evHint');
     var labRec = $('#labRec'); if(labRec) labRec.innerHTML = labHd('recTitle', 'recSub');
     var rfMap = { all:'fAll', monthly:'fMonthly', quarterly:'fQuarterly', yearly:'fYearly', adhoc:'fAdhoc', unspec:'fUnspec' };
     Array.prototype.forEach.call(document.querySelectorAll('#recFilters [data-rf]'), function(b){ var k = rfMap[b.getAttribute('data-rf')]; if(k) b.textContent = ui(k); });
     var bn = $('#baseNotice'); if(bn) bn.textContent = '⚠️ ' + ui('baseNotice');
     refreshBaselineUi();
+    renderEvidenceUi();
+    drawQrBanner();
   }
 
   function fillSelects(){
@@ -1708,6 +2006,8 @@ body.circ-open{overflow:hidden}
     var il = $('#itemList'); if(il) il.innerHTML = buildItemsHtml();
     syncFormFromState();
     refreshDerived();
+    renderEvidenceUi();
+    drawQrBanner();
     renderRecords();
     setNet(st.netKind, st.netKey, st.netVars);
   }
@@ -1779,6 +2079,19 @@ body.circ-open{overflow:hidden}
     circOpen(circCurrentKey(), { rec: circCurrentRec(), edit: !dg });
   });
   $('#saveBtn').addEventListener('click', saveRec);
+  $('#photoInput').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    if(f) onPhotoPicked(f);
+    try { e.target.value = ''; } catch(x){}
+  });
+  $('#photoRetake').addEventListener('click', function(){ var pi = $('#photoInput'); if(pi) pi.click(); });
+  $('#photoClear').addEventListener('click', function(){
+    st.photo = null; st.photoError = ''; st.rec.photoDataUrl = '';
+    renderPhotoUi();
+    try { var pi = $('#photoInput'); if(pi) pi.value = ''; } catch(x){}
+    toast(ui('photoDeleted'), 'ok');
+  });
+  $('#gpsRetry').addEventListener('click', readGps);
 
   function doPrint(){ refreshDerived(); setTimeout(function(){ window.print(); }, 80); }
   window.addEventListener('beforeprint', function(){ var ps = document.getElementById('printSheet'); if(ps) ps.innerHTML = buildPrintInner(computeAll()); });
@@ -1802,15 +2115,91 @@ body.circ-open{overflow:hidden}
   window.addEventListener('online', function(){ loadRecords(); });
   window.addEventListener('offline', function(){ setNet('bad', 'netOffline', {}); });
 
+  /* ---------- v14: QR 자동 선택 (?panel=<id|panelNo>&qr=1) ---------- */
+  function panelNorm(v){ return String(v == null ? '' : v).trim().toLowerCase().replace(/\s+/g, ' '); }
+  function baselineByPanelNo(v){
+    var k = panelNorm(v); if(!k) return null;
+    var list = baselineList();
+    for(var i = 0; i < list.length; i++){ if(panelNorm(list[i].panelNo) === k) return list[i]; }
+    var k2 = k.replace(/[\s\-_#]+/g, '');
+    for(var j = 0; j < list.length; j++){ if(panelNorm(list[j].panelNo).replace(/[\s\-_#]+/g, '') === k2) return list[j]; }
+    return null;
+  }
+  function drawQrBanner(){
+    var el = $('#qrBanner'); if(!el) return;
+    var b = st.qrBanner || {};
+    if(!b.show){ el.hidden = true; el.innerHTML = ''; el.className = 'qr-banner no-print'; el.removeAttribute('data-scan-mode'); return; }
+    el.hidden = false;
+    if(b.panel && b.found){
+      el.className = 'qr-banner no-print' + (b.mode === 'qr' ? ' qr' : ' linked');
+      el.setAttribute('data-scan-mode', b.mode || 'manual');
+      el.innerHTML = '<div class="qb-ic">' + (b.mode === 'qr' ? '📱' : '🔗') + '</div><div class="qb-tx"><b>' + esc(ui(b.mode === 'qr' ? 'qrBadgeTitle' : 'qrLinkedTitle')) + '</b>'
+        + '<span>' + esc(b.panel.panelNo || '') + ' · ' + esc(b.panel.zone || '') + ' · ID ' + esc(b.panel.id || '') + (b.panel.cycle ? ' · ' + esc(cycleLabel(b.panel.cycle)) : '') + (b.panel.voltage ? ' · ' + esc(b.panel.voltage) : '') + '</span>'
+        + '<small>' + esc(ui('qrFieldsNote')) + '</small></div>';
+    } else if(b.panel && !b.found){
+      el.className = 'qr-banner no-print notfound';
+      el.innerHTML = '<div class="qb-ic">⚠️</div><div class="qb-tx"><b>' + esc(ui('qrNotFound', { p: String(b.raw || '') })) + '</b></div>';
+    } else {
+      el.className = 'qr-banner no-print qr';
+      el.setAttribute('data-scan-mode', 'qr');
+      el.innerHTML = '<div class="qb-ic">📱</div><div class="qb-tx"><b>' + esc(ui('qrBadgeTitle')) + '</b><span>' + esc(ui('qrNoPanel')) + '</span></div>';
+    }
+  }
+  function setQrBanner(panel, mode, found, raw){
+    if(!panel && !mode){ st.qrBanner = { show:false }; }
+    else st.qrBanner = { show:true, panel: panel, mode: mode || 'manual', found: !!found, raw: raw || '' };
+    drawQrBanner();
+  }
+  function applyBaselinePanel(b, mode){
+    var savedInspector = st.rec.inspector || '';
+    st.id = '';
+    st.rec = emptyRec();
+    if(savedInspector) st.rec.inspector = savedInspector;
+    st.qrPanel = b;
+    st.scanMode = (mode === 'qr') ? 'qr' : 'manual';
+    st.photo = null; st.photoError = '';
+    st.rec.zone = String(b.zone || '');
+    st.rec.panelNo = String(b.panelNo || '');
+    st.rec.voltage = String(b.voltage || st.rec.voltage);
+    st.rec.mainBreakerA = (b.mainBreakerA == null ? '' : String(b.mainBreakerA));
+    if(b.earthing && D.EARTH.indexOf(String(b.earthing)) >= 0) st.rec.earthing = String(b.earthing);
+    if(b.cycle && (D.CYCLES.indexOf(String(b.cycle)) >= 0 || String(b.cycle) === '미지정')) st.rec.cycle = String(b.cycle);
+    st.rec.opState = (b.opState === 'Abnormal') ? 'Abnormal' : 'Normal';
+    st.rec.extras = Object.prototype.toString.call(b.legacyExtras) === '[object Array]' ? b.legacyExtras : [];
+    if(b.circuitDiagram && typeof b.circuitDiagram === 'object'){ st.rec.circuitDiagram = b.circuitDiagram; st.rec.hasCircuitDiagram = true; }
+    st.rec.scanMode = st.scanMode;
+    syncFormFromState(); refreshDerived(); st.dirty = false;
+    setQrBanner(b, st.scanMode, true);
+    renderPhotoUi();
+    circSyncBtn();
+  }
   function applyQuery(){
     var q = {};
     try { var sp = new URLSearchParams(location.search || ''); sp.forEach(function(v, k){ q[k] = v; }); } catch(e){}
+    var isQr = (q.qr === '1' || q.qr === 'true');
+    st.scanMode = isQr ? 'qr' : 'manual';
+    var panelKey = q.panel || q.panelno || '';
+    if(panelKey){
+      var b = baselineById(panelKey) || baselineByPanelNo(panelKey);
+      if(b){ applyBaselinePanel(b, isQr ? 'qr' : 'manual'); if(q.print === '1') setTimeout(doPrint, 300); return Promise.resolve(); }
+      var keepIns = st.rec.inspector || '';
+      st.id = ''; st.rec = emptyRec(); if(keepIns) st.rec.inspector = keepIns;
+      st.rec.panelNo = String(panelKey);
+      st.scanMode = isQr ? 'qr' : 'manual'; st.rec.scanMode = st.scanMode;
+      st.photo = null; st.photoError = '';
+      syncFormFromState(); refreshDerived();
+      setQrBanner(String(panelKey), st.scanMode, false, String(panelKey));
+      renderPhotoUi();
+      if(q.print === '1') setTimeout(doPrint, 300);
+      return Promise.resolve();
+    }
     var cy = q.cycle ? (D.CYCLE_KEY[q.cycle] || D.CYCLE_KEY_LABEL[q.cycle] || (D.CYCLES.indexOf(q.cycle) >= 0 ? q.cycle : '')) : '';
     if(cy) st.rec.cycle = cy;
     if(q.zone) st.rec.zone = q.zone;
     if(q.panelNo) st.rec.panelNo = q.panelNo;
     if(q.date && /^\d{4}-\d{2}-\d{2}$/.test(q.date)) st.rec.date = q.date;
     syncFormFromState(); refreshDerived();
+    if(isQr) setQrBanner(null, 'qr', false);
     if(q.id){ return openRecordById(q.id).then(function(okd){ if(okd !== false && q.diagram === '1'){ setTimeout(function(){ circOpen(circCurrentKey(), { rec: circCurrentRec(), edit: !circCurrentDiagram() }); }, 80); } if(q.print === '1') setTimeout(doPrint, 300); }); }
     if(q.print === '1') setTimeout(doPrint, 300);
     return Promise.resolve();
@@ -2401,6 +2790,8 @@ function circOnSheetSync(){
   syncFormFromState();
   refreshDerived();
   circSyncBtn();
+  renderEvidenceUi();
+  readGps();
   Promise.all([loadBaseline(), circLoadSheet()]).then(function(){
     applyQuery();
     if(LIVE) loadRecords(); else { setNet('', 'netLocal', {}); renderRecords(); }

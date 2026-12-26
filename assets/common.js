@@ -1,7 +1,7 @@
 /*!
- * BNCP PM 공통 모듈 — assets/common.js · v2026.12.25
+ * BNCP PM 공통 모듈 — assets/common.js · v2026.12.26-qr
  *  window.BNCP_PM 단일 상수/유틸:
- *   - VERSION         : 'v2026.12.25'  ← 다음 버전은 이 한 줄만 바꾸면 5개 페이지 버전 배지가 모두 갱신됨
+ *   - VERSION         : 'v2026.12.26-qr'  ← 다음 버전은 이 한 줄만 바꾸면 5개 페이지 버전 배지가 모두 갱신됨
  *   - SHEET_URL       : bncp-pm Apps Script 배포(/exec) 주소 (단일 상수)
  *   - BASELINE_URL    : './db-baseline-records.json' (단일 원본 기준 데이터)
  *   - ADMIN_TOKEN_KEY : 'bncp-pm-token' (sessionStorage 관리자 토큰 키)
@@ -12,7 +12,7 @@
 (function (global) {
   'use strict';
 
-  var VERSION = 'v2026.12.25';
+  var VERSION = 'v2026.12.26-qr';
   var SHEET_URL = 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec';
   var BASELINE_URL = './db-baseline-records.json';
   var ADMIN_TOKEN_KEY = 'bncp-pm-token';
@@ -59,7 +59,7 @@
     return { host: document.querySelector('main') || document.body, after: null };
   }
 
-  /** 각 페이지 푸터에 깔끔한 버전 배지(`v2026.12.25`)를 자동 주입 — 중복 호출 안전 */
+  /** 각 페이지 푸터에 깔끔한 버전 배지(`v2026.12.26-qr`)를 자동 주입 — 중복 호출 안전 */
   function renderVersionBadge() {
     try {
       if (typeof document === 'undefined' || !document.createElement) return null;

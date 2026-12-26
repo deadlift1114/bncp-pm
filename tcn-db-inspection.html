@@ -390,6 +390,12 @@ body.circ-open{overflow:hidden}
 .qr-banner .qb-tx b{font-size:14px;font-weight:900;overflow-wrap:anywhere}
 .qr-banner .qb-tx span{font-size:12.5px;font-weight:800;overflow-wrap:anywhere}
 .qr-banner .qb-tx small{font-size:11px;font-weight:700;opacity:.85;line-height:1.4}
+/* 2026-12-26: QR 배지 안 '일일 점검 바로 가기' 1탭 버튼 */
+.qr-banner .qb-go{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;padding:9px 13px;border-radius:11px;background:#e07a22;color:#fff;font-size:13px;font-weight:900;line-height:1.25;text-decoration:none;box-shadow:0 2px 8px rgba(180,84,8,.3);width:fit-content;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center;box-sizing:border-box}
+.qr-banner .qb-go:hover{background:#cf6d18}
+.qr-banner .qb-go:active{background:#c25f10}
+.qr-banner .qb-go:focus-visible{outline:2px solid #7a3a06;outline-offset:2px}
+@media(max-width:430px){.qr-banner .qb-go{width:100%;min-height:44px;padding:10px 10px;font-size:13.5px}}
 .ev-card.need{border-color:var(--bad);box-shadow:0 0 0 3px rgba(179,38,30,.16)}
 .photo-grid{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;margin-top:10px;align-items:stretch}
 @media(max-width:430px){.photo-grid{grid-template-columns:104px minmax(0,1fr);gap:9px}}
@@ -642,6 +648,17 @@ body.circ-open{overflow:hidden}
     var s = pick([o.ko, o.en, o.bn]);
     if(vars) Object.keys(vars).forEach(function(k){ s = s.split('{' + k + '}').join(String(vars[k])); });
     return s;
+  }
+  /* 버튼 문구용 — 표시 언어 하나만 그대로 (KR=ko · EN=en · BN=bn) */
+  function uiOne(key){
+    var o = U[key] || { ko:key, en:key, bn:key };
+    return isKr() ? (o.ko || o.en || o.bn || key) : (isEn() ? (o.en || o.ko || o.bn || key) : (o.bn || o.en || o.ko || key));
+  }
+  function qrDailyShortcutHref(p){
+    p = p || {};
+    return 'tcn-pm-input.html?part=' + encodeURIComponent('전기') + '&cycle=daily'
+      + '&panel=' + encodeURIComponent(p.id || '') + '&panelNo=' + encodeURIComponent(p.panelNo || '')
+      + '&zone=' + encodeURIComponent(p.zone || '') + '&qr=1';
   }
 
   /* ---------- 원본 엑셀 10월 시트: 21항목 · Section A~E (한국어 원문 = 인쇄/저장 기준) ---------- */
@@ -918,6 +935,7 @@ body.circ-open{overflow:hidden}
     qrFieldsNote: { ko:'기본 정보가 기준 데이터에서 자동 입력되었습니다. 현장 사진 1장을 촬영한 뒤 점검하고 저장하세요.', en:'Basic info was filled from the baseline data. Take 1 on-site photo, inspect, then save.', bn:'মৌলিক তথ্য বেসলাইন ডেটা থেকে স্বয়ংক্রিয়ভাবে পূরণ হয়েছে। ১টি মাঠের ছবি তুলে পরিদর্শন শেষে সংরক্ষণ করুন।' },
     qrNotFound: { ko:'기준 데이터에서 이 분전함을 찾지 못했습니다: {p}', en:'Panel not found in baseline data: {p}', bn:'বেসলাইন ডেটায় এই প্যানেল পাওয়া যায়নি: {p}' },
     qrNoPanel: { ko:'분전함 번호가 함께 전달되지 않았습니다. 아래에서 분전함을 직접 선택해 주세요.', en:'No panel number was passed. Please choose the panel below.', bn:'প্যানেল নম্বর আসেনি। নিচ থেকে প্যানেল বেছে নিন।' },
+    qrGoDaily: { ko:'⚡ 일일 점검 바로 가기', en:'⚡ Daily Check', bn:'⚡ দৈনিক চেক' },
     scanQr: { ko:'QR 스캔', en:'QR scan', bn:'QR স্ক্যান' },
     scanManual: { ko:'직접 입력', en:'Manual entry', bn:'ম্যানুয়াল এন্ট্রি' },
     evTitle: { ko:'현장 인증 사진 · 위치', en:'On-site proof photo · location', bn:'মাঠ প্রমাণ ছবি · অবস্থান' },
@@ -2128,14 +2146,17 @@ body.circ-open{overflow:hidden}
   function drawQrBanner(){
     var el = $('#qrBanner'); if(!el) return;
     var b = st.qrBanner || {};
-    if(!b.show){ el.hidden = true; el.innerHTML = ''; el.className = 'qr-banner no-print'; el.removeAttribute('data-scan-mode'); return; }
+    if(!b.show){ el.hidden = true; el.innerHTML = ''; el.className = 'qr-banner no-print'; el.removeAttribute('data-scan-mode'); el.removeAttribute('data-go-daily'); return; }
     el.hidden = false;
     if(b.panel && b.found){
-      el.className = 'qr-banner no-print' + (b.mode === 'qr' ? ' qr' : ' linked');
+      el.className = 'qr-banner no-print' + (b.mode === 'qr' ? ' qr' : ' linked') + ' has-go';
       el.setAttribute('data-scan-mode', b.mode || 'manual');
+      el.setAttribute('data-go-daily', '1');
       el.innerHTML = '<div class="qb-ic">' + (b.mode === 'qr' ? '📱' : '🔗') + '</div><div class="qb-tx"><b>' + esc(ui(b.mode === 'qr' ? 'qrBadgeTitle' : 'qrLinkedTitle')) + '</b>'
         + '<span>' + esc(b.panel.panelNo || '') + ' · ' + esc(b.panel.zone || '') + ' · ID ' + esc(b.panel.id || '') + (b.panel.cycle ? ' · ' + esc(cycleLabel(b.panel.cycle)) : '') + (b.panel.voltage ? ' · ' + esc(b.panel.voltage) : '') + '</span>'
-        + '<small>' + esc(ui('qrFieldsNote')) + '</small></div>';
+        + '<small>' + esc(ui('qrFieldsNote')) + '</small>'
+        + '<a class="qb-go" id="qrGoDaily" href="' + esc(qrDailyShortcutHref(b.panel)) + '" title="' + esc(uiOne('qrGoDaily')) + '">' + esc(uiOne('qrGoDaily')) + '</a>'
+        + '</div>';
     } else if(b.panel && !b.found){
       el.className = 'qr-banner no-print notfound';
       el.innerHTML = '<div class="qb-ic">⚠️</div><div class="qb-tx"><b>' + esc(ui('qrNotFound', { p: String(b.raw || '') })) + '</b></div>';

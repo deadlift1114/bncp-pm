@@ -144,6 +144,10 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 .queue button{height:36px;border-radius:999px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;padding:0 13px;white-space:nowrap}
 .queue button:active{background:var(--accent-d)}
 
+/* QR 배지에서 이동했을 때 상단 안내 배지 (2026-12-26) */
+.qr-nav{display:block;margin-top:12px;border:1.5px solid #f0b27a;background:linear-gradient(135deg,#fff3e3,#ffe9d2);color:#7a3a06;border-radius:13px;padding:9px 12px;font-size:12.5px;font-weight:800;line-height:1.4;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.qr-nav[hidden]{display:none}
+
 /* submit bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .bar .wrap{padding:0}
@@ -212,6 +216,7 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 </nav>
 
 <div class="wrap" id="formView">
+  <div class="qr-nav" id="qrNav" role="status" hidden></div>
   <div class="queue" id="queueBox" hidden>
     <div class="qt" id="queueTxt"></div>
     <button type="button" id="retryQueue"></button>
@@ -444,7 +449,8 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     netQueued:{en:'Offline · saved in queue ({n})', bn:'অফলাইন · তালিকায় সংরক্ষিত ({n})', ko:'오프라인 · 대기열 저장 ({n})'},
     langName:{en:'English + বাংলা', bn:'English + বাংলা', ko:'한국어'},
     rcFoot:{en:'BNCP Camp Maintenance · TCN PM Field Input', bn:'বিএনসিপি ক্যাম্প রক্ষণাবেক্ষণ · টিসিএন পিএম ফিল্ড ইনপুট', ko:'BNCP 캠프 Maintenance · TCN PM 현장 입력'},
-    footTxt:{en:'BNCP Camp Maintenance · TCN PM Field Input', bn:'বিএনসিপি ক্যাম্প রক্ষণাবেক্ষণ · টিসিএন পিএম ফিল্ড ইনপুট', ko:'BNCP 캠프 Maintenance · TCN PM 현장 입력'}
+    footTxt:{en:'BNCP Camp Maintenance · TCN PM Field Input', bn:'বিএনসিপি ক্যাম্প রক্ষণাবেক্ষণ · টিসিএন পিএম ফিল্ড ইনপুট', ko:'BNCP 캠프 Maintenance · TCN PM 현장 입력'},
+    qrNavHead:{en:'📱 From QR', bn:'📱 QR থেকে এসেছে', ko:'📱 QR에서 이동'}
   };
 
   var st = {
@@ -458,19 +464,75 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
     var sn = localStorage.getItem(LS_NAME); if(sn) st.inspector = sn;
   } catch(e){}
 
-  /* URL 파라미터 프리필 (메인 모달의 "+ 점검 기록 작성" 링크) */
+  /* URL 파라미터 프리필 (메인 모달의 "+ 점검 기록 작성" 링크 · DB 점검 QR 배지의 "일일 점검 바로 가기") */
+  var QR_FROM = null;
   try {
     var q = new URLSearchParams(location.search);
     var qp = q.get('part'); if(qp && partByKey(qp)) st.part = qp;
     var qc = q.get('cycle'); if(qc && cycleByKey(qc)) st.cycle = qc;
-    var qz = q.get('zone'); if(qz && zoneListNow().indexOf(qz) >= 0) st.zone = qz;
+    var qzRaw = String(q.get('zone') || '').trim();
+    var qz = qzRaw ? resolveZoneParam(qzRaw) : null;
+    if(qz && qz.zone) st.zone = qz.zone;
     var ql = q.get('loc'); var qlocs = locsForCycle(st.part, st.cycle);
     if(ql && qlocs.some(function(l){ return l.id === ql; })) st.loc = ql;
+    var qPanel = String(q.get('panelNo') || '').trim();
+    var qPanelId = String(q.get('panel') || '').trim();
+    var qQr = (q.get('qr') === '1' || q.get('qr') === 'true');
+    if(qPanel || qQr){
+      QR_FROM = { panelNo: qPanel, panelId: qPanelId, zone: qzRaw, zoneMapped: !!(qz && qz.zone && qz.mapped), partKey: st.part, cycleKey: st.cycle, qr: qQr };
+    }
   } catch(e){}
   if(!st.loc){ var firstLocs = locsForCycle(st.part, st.cycle); st.loc = firstLocs.length ? firstLocs[0].id : ''; }
+  /* QR에서 넘어온 함 번호를 장소 칸에 바로 채움 — 구역이 PM 구역과 맞지 않으면 '구역 · 함번호'(드롭다운 구역은 유지) */
+  if(QR_FROM && QR_FROM.panelNo){
+    var qZoneMiss = QR_FROM.zone && !QR_FROM.zoneMapped && QR_FROM.zone.toLowerCase() !== String(st.zone).toLowerCase();
+    var qDetail = qZoneMiss ? (QR_FROM.zone + ' · ' + QR_FROM.panelNo) : QR_FROM.panelNo;
+    var qLocDef = locById(st.part, st.loc);
+    var qDet = qLocDef && qLocDef.detail;
+    if(qDet){
+      if(qDet.kind === 'db') st.locKind = /L-H-\d+/i.test(QR_FROM.panelNo) ? '배전함' : '분전함';
+      st.locDetail = qDetail;
+    } else {
+      st.building = qDetail;
+    }
+  }
 
   function partByKey(k){ for(var i=0;i<D.parts.length;i++) if(D.parts[i].key === k) return D.parts[i]; return null; }
   function cycleByKey(k){ for(var i=0;i<D.cycles.length;i++) if(D.cycles[i].key === k) return D.cycles[i]; return null; }
+  /* DB 점검 기준 데이터의 구역 이름(HENC Zone · HM-Main · HV-Main · HB-Main …)을 PM 구역 목록과 매칭 */
+  function resolveZoneParam(raw){
+    var z = String(raw == null ? '' : raw).trim();
+    if(!z) return null;
+    var list = zoneListNow();
+    for(var i = 0; i < list.length; i++){ if(list[i] === z) return { zone: list[i], mapped: false }; }
+    var k = z.toLowerCase().replace(/\s+/g, ' ');
+    for(var j = 0; j < list.length; j++){ if(String(list[j]).toLowerCase().replace(/\s+/g, ' ') === k) return { zone: list[j], mapped: true }; }
+    var base = k.replace(/[\s\-_]*zone$/, '').trim();   /* 'HENC Zone' → 'HENC' */
+    for(var m = 0; m < list.length; m++){ if(String(list[m]).toLowerCase().replace(/\s+/g, ' ') === base) return { zone: list[m], mapped: true }; }
+    if(D.zoneEn){
+      for(var key in D.zoneEn){ if(Object.prototype.hasOwnProperty.call(D.zoneEn, key) && String(D.zoneEn[key]).toLowerCase() === k && list.indexOf(key) >= 0) return { zone: key, mapped: true }; }
+    }
+    return null;
+  }
+  /* QR 배지에서 넘어왔을 때 상단 안내 배지 */
+  function renderQrNav(){
+    var el = $('#qrNav'); if(!el) return;
+    if(!QR_FROM){ el.hidden = true; el.innerHTML = ''; el.removeAttribute('data-qr-nav'); return; }
+    el.hidden = false;
+    el.setAttribute('data-qr-nav', '1');
+    el.setAttribute('data-panel-no', QR_FROM.panelNo || '');
+    el.setAttribute('data-zone', QR_FROM.zone || '');
+    var p = partByKey(QR_FROM.partKey) || { key: QR_FROM.partKey, en: QR_FROM.partKey, bn: QR_FROM.partKey };
+    var c = cycleByKey(QR_FROM.cycleKey) || { key: QR_FROM.cycleKey, ko: QR_FROM.cycleKey, en: QR_FROM.cycleKey, bn: QR_FROM.cycleKey };
+    var partTxt = isKr() ? (p.key || p.en) : (isEn() ? (p.en || p.key) : (p.bn || p.en || p.key));
+    var cycTxt = isKr() ? (c.ko || c.en || c.key) : (isEn() ? (c.en || c.key) : (c.bn || c.en || c.key));
+    var head = isKr() ? TXT.qrNavHead.ko : (isEn() ? TXT.qrNavHead.en : TXT.qrNavHead.bn);
+    var parts = [];
+    if(QR_FROM.panelNo) parts.push(QR_FROM.panelNo + (QR_FROM.zone ? ' (' + QR_FROM.zone + ')' : ''));
+    else if(QR_FROM.zone) parts.push(QR_FROM.zone);
+    parts.push(isKr() ? (partTxt + ' ' + cycTxt) : (partTxt + ' · ' + cycTxt));
+    el.textContent = head + ': ' + parts.join(' · ');
+  }
   function locsFor(part){ return D.locations[part] || []; }
   /* 주기별 장소 유형 — 정류기실·사우나처럼 월간 전용(loc.cycles) 장소는 해당 주기에만 표시 */
   function locsForCycle(part, cycle){ return locsFor(part).filter(function(l){ return !l.cycles || l.cycles.indexOf(cycle) >= 0; }); }
@@ -878,6 +940,7 @@ textarea.field{height:auto;min-height:78px;padding:11px 12px;resize:vertical;lin
 
   function renderAll(){
     applyStatic();
+    renderQrNav();
     renderPartChips();
     renderCycleChips();
     renderSelects();

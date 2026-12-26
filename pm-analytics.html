@@ -344,7 +344,20 @@ body.circ-open{overflow:hidden}
   body.circ-print .circ-body{padding:0 !important}
   body.circ-print .circ-canvas,body.circ-print .ce-preview-wrap{border:0 !important;padding:0 !important;background:#fff !important}
   body.circ-print .circ-svg{width:100% !important;height:auto !important;max-height:170mm}
+  .pager{display:none !important}
 }
+/* ---------- 2026-12-26: 숫자 페이지네이션 (‹ 1 2 3 … ›) ---------- */
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;min-width:0}
+.pager[hidden]{display:none}
+.pager .pg-info{font-size:12px;font-weight:800;color:var(--muted);line-height:1.35}
+.pager .pg-nav{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;max-width:100%}
+.pg-btn{min-width:34px;height:34px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #f3c9a2;background:#fff;border-radius:10px;font-family:inherit;font-size:13px;font-weight:900;line-height:1;color:#8f4210;cursor:pointer;transition:background .12s,border-color .12s}
+.pg-btn:hover:not(:disabled):not([aria-current="page"]){border-color:var(--accent);background:#fff7ef}
+.pg-btn:focus-visible{outline:3px solid rgba(243,115,33,.4);outline-offset:1px}
+.pg-btn[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 6px rgba(243,115,33,.28);cursor:default}
+.pg-btn:disabled{opacity:.4;cursor:default}
+.pg-dots{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:34px;font-size:13px;font-weight:900;color:#b45711;user-select:none}
+@media(max-width:640px){.pager{justify-content:center;text-align:center;gap:6px}.pager .pg-info{flex-basis:100%;text-align:center;font-size:11.5px}.pager .pg-nav{justify-content:center}.pg-btn{min-width:32px;height:32px;padding:0 8px;font-size:12.5px;border-radius:9px}.pg-dots{height:32px}}
 .base-notice{margin:0 0 14px;padding:9px 12px;border:1.5px solid #e6b26a;background:#fff3dc;color:#8a4d05;border-radius:12px;font-size:12px;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
 </style>
 </head>
@@ -430,11 +443,13 @@ body.circ-open{overflow:hidden}
   <section class="sec card">
     <h2>문제 분전함 집중 보기 <span class="cnt" id="focusCnt">0</span><span class="hint">조치필요·주의 항목이 있는 분전함 · 위험도 순</span></h2>
     <div class="focus-grid" id="focusList"></div>
+    <div class="pager" id="focusPager" data-pager="focus" hidden></div>
   </section>
 
   <section class="sec card" id="listSection">
     <h2>전체 기록 <span class="cnt" id="listCnt">0</span><span class="hint" id="listHint"></span></h2>
     <div class="rec-list" id="recordList"></div>
+    <div class="pager" id="listPager" data-pager="list" hidden></div>
   </section>
 </main>
 
@@ -465,6 +480,7 @@ var st = {
   f: { q:'', type:'all', ptype:'all', area:'all', zone:'', cycle:'', overall:'', from:'', to:'', problemNo:null, itemFilter:'' },
   sort: 'risk',
   sortAuto: '',
+  page: { focus:1, list:1 },
   src: { baseline:0, sheet:0, local:0, sheetFailed:false, sheetLoading:true }
 };
 var ITEM_FILTER_LABEL = {
@@ -927,6 +943,48 @@ function renderTopItems(list){
   box.innerHTML = h;
 }
 
+/* ---------- 2026-12-26: 숫자 페이지네이션 유틸 (한 페이지 10건) ---------- */
+var PAGE_SIZE = 10;
+function pageCount(total, size){ return Math.max(1, Math.ceil((total || 0) / (size || PAGE_SIZE))); }
+function clampPage(cur, total, size){
+  var pages = pageCount(total, size);
+  cur = parseInt(cur, 10); if(!(cur >= 1)) cur = 1; if(cur > pages) cur = pages;
+  return cur;
+}
+function pagerPages(cur, total){
+  var out = [], i;
+  if(total <= 9){ for(i = 1; i <= total; i++) out.push(i); return out; }
+  var lo = Math.max(2, cur - 1), hi = Math.min(total - 1, cur + 1);
+  if(cur <= 2){ lo = 2; hi = 3; }
+  if(cur >= total - 1){ lo = total - 2; hi = total - 1; }
+  out.push(1);
+  if(lo > 2) out.push('…');
+  for(i = lo; i <= hi; i++) out.push(i);
+  if(hi < total - 1) out.push('…');
+  out.push(total);
+  return out;
+}
+function pagerHtml(key, total, page, size, unit){
+  var pages = pageCount(total, size);
+  if(pages <= 1) return '';
+  var from = (page - 1) * size + 1, to = Math.min(total, page * size);
+  var h = '<span class="pg-info" aria-live="polite">총 ' + total + (unit || '건') + ' 중 ' + from + '–' + to + ' 표시 · ' + page + '/' + pages + ' 페이지</span><div class="pg-nav">';
+  h += '<button type="button" class="pg-btn pg-arrow" data-pg="' + key + '" data-page="' + (page - 1) + '" aria-label="이전 페이지"' + (page <= 1 ? ' disabled' : '') + '>‹</button>';
+  pagerPages(page, pages).forEach(function(x){
+    if(x === '…') h += '<span class="pg-dots" aria-hidden="true">…</span>';
+    else h += '<button type="button" class="pg-btn" data-pg="' + key + '" data-page="' + x + '" aria-label="' + x + '페이지"' + (x === page ? ' aria-current="page"' : '') + '>' + x + '</button>';
+  });
+  h += '<button type="button" class="pg-btn pg-arrow" data-pg="' + key + '" data-page="' + (page + 1) + '" aria-label="다음 페이지"' + (page >= pages ? ' disabled' : '') + '>›</button></div>';
+  return h;
+}
+function renderPager(box, key, total, page, size, unit){
+  if(!box) return;
+  var h = pagerHtml(key, total, page, size || PAGE_SIZE, unit);
+  box.innerHTML = h;
+  box.hidden = !h;
+}
+function resetPages(){ st.page.focus = 1; st.page.list = 1; }
+
 /* ---------- 렌더: 문제 분전함 집중 보기 ---------- */
 function renderFocus(list){
   var box = $('#focusList'); if(!box) return;
@@ -935,8 +993,11 @@ function renderFocus(list){
     return String(b.date || '').localeCompare(String(a.date || ''));
   });
   $('#focusCnt').textContent = probs.length;
-  if(!probs.length){ box.innerHTML = '<p class="empty">조건에 맞는 문제 분전함이 없습니다.</p>'; return; }
-  var show = probs.slice(0, 8);
+  var pagerBox = $('#focusPager');
+  if(!probs.length){ box.innerHTML = '<p class="empty">조건에 맞는 문제 분전함이 없습니다.</p>'; renderPager(pagerBox, 'focus', 0, 1, PAGE_SIZE); return; }
+  st.page.focus = clampPage(st.page.focus, probs.length, PAGE_SIZE);
+  var start = (st.page.focus - 1) * PAGE_SIZE;
+  var show = probs.slice(start, start + PAGE_SIZE);
   box.innerHTML = show.map(function(r){
     var pis = problemItems(r).slice(0, 4);
     var more = problemItems(r).length - pis.length;
@@ -953,6 +1014,7 @@ function renderFocus(list){
       '<div class="fc-acts"><a class="btn sm primary" href="tcn-db-inspection.html?id=' + encodeURIComponent(r.id) + '" target="_blank" rel="noopener">열기</a>' +
       '<a class="btn sm" href="tcn-db-inspection.html?id=' + encodeURIComponent(r.id) + '&print=1" target="_blank" rel="noopener">A4 인쇄</a></div></div>';
   }).join('');
+  renderPager(pagerBox, 'focus', probs.length, st.page.focus, PAGE_SIZE);
 }
 
 function ovCls(ov){ return ov === '양호' ? 'ov-ok' : ov === '주의' ? 'ov-warn' : ov === '조치 필요' ? 'ov-bad' : 'ov-none'; }
@@ -1007,8 +1069,12 @@ function renderList(list){
   var box = $('#recordList'); if(!box) return;
   $('#listCnt').textContent = list.length;
   $('#listHint').textContent = list.length ? ('정렬: ' + ({ risk:'위험도 높은 순', date:'최신 날짜 순', panel:'분전함 번호 순', 'rate-asc':'준수율 낮은 순', 'rate-desc':'준수율 높은 순' })[st.sort]) : '';
-  if(!list.length){ box.innerHTML = '<p class="empty">조건에 맞는 점검 기록이 없습니다. 필터를 초기화해 보세요.</p>'; return; }
-  box.innerHTML = list.map(function(r){
+  var pagerBox = $('#listPager');
+  if(!list.length){ box.innerHTML = '<p class="empty">조건에 맞는 점검 기록이 없습니다. 필터를 초기화해 보세요.</p>'; renderPager(pagerBox, 'list', 0, 1, PAGE_SIZE); return; }
+  st.page.list = clampPage(st.page.list, list.length, PAGE_SIZE);
+  var pstart = (st.page.list - 1) * PAGE_SIZE;
+  var pageRows = list.slice(pstart, pstart + PAGE_SIZE);
+  box.innerHTML = pageRows.map(function(r){
     var c = r.counts; var bad = c.action + c.defect; var done = c.total - c.unchecked;
     var badges = ptBadge(r) + areaBadge(r) + circuitBtn(r);
     badges += circSourceBadge(r);
@@ -1032,6 +1098,7 @@ function renderList(list){
       '<div class="rc-acts"><a class="btn sm primary" href="tcn-db-inspection.html?id=' + encodeURIComponent(r.id) + '" target="_blank" rel="noopener">열기</a>' +
       '<a class="btn sm" href="tcn-db-inspection.html?id=' + encodeURIComponent(r.id) + '&print=1" target="_blank" rel="noopener">A4 인쇄</a></div></div>';
   }).join('');
+  renderPager(pagerBox, 'list', list.length, st.page.list, PAGE_SIZE);
 }
 
 /* ---------- 활성 필터 칩 ---------- */
@@ -1248,19 +1315,19 @@ function renderFilterSelects(){
 /* ---------- 이벤트 ---------- */
 $('#typeTabs').addEventListener('click', function(e){
   var b = e.target.closest('[data-type]'); if(!b) return;
-  st.f.type = b.getAttribute('data-type'); renderFilterSelects(); renderAll();
+  st.f.type = b.getAttribute('data-type'); resetPages(); renderFilterSelects(); renderAll();
 });
-$('#fq').addEventListener('input', function(e){ st.f.q = e.target.value; renderAll(); });
-$('#fType').addEventListener('change', function(e){ st.f.type = e.target.value; renderAll(); });
-$('#fZone').addEventListener('change', function(e){ st.f.zone = e.target.value; renderAll(); });
-$('#fCycle').addEventListener('change', function(e){ st.f.cycle = e.target.value; renderAll(); });
-$('#fOverall').addEventListener('change', function(e){ st.f.overall = e.target.value; renderAll(); });
-$('#fFrom').addEventListener('change', function(e){ st.f.from = e.target.value; renderAll(); });
-$('#fTo').addEventListener('change', function(e){ st.f.to = e.target.value; renderAll(); });
-$('#fSort').addEventListener('change', function(e){ st.sort = e.target.value; st.sortAuto = ''; renderAll(); });
+$('#fq').addEventListener('input', function(e){ st.f.q = e.target.value; resetPages(); renderAll(); });
+$('#fType').addEventListener('change', function(e){ st.f.type = e.target.value; resetPages(); renderAll(); });
+$('#fZone').addEventListener('change', function(e){ st.f.zone = e.target.value; resetPages(); renderAll(); });
+$('#fCycle').addEventListener('change', function(e){ st.f.cycle = e.target.value; resetPages(); renderAll(); });
+$('#fOverall').addEventListener('change', function(e){ st.f.overall = e.target.value; resetPages(); renderAll(); });
+$('#fFrom').addEventListener('change', function(e){ st.f.from = e.target.value; resetPages(); renderAll(); });
+$('#fTo').addEventListener('change', function(e){ st.f.to = e.target.value; resetPages(); renderAll(); });
+$('#fSort').addEventListener('change', function(e){ st.sort = e.target.value; st.sortAuto = ''; resetPages(); renderAll(); });
 $('#resetBtn').addEventListener('click', function(){
   st.f = { q:'', type:'all', ptype:'all', area:'all', zone:'', cycle:'', overall:'', from:'', to:'', problemNo:null, itemFilter:'' };
-  st.sort = 'risk'; st.sortAuto = ''; renderFilterSelects(); renderAll(); toast('필터를 초기화했습니다.', 'ok');
+  st.sort = 'risk'; st.sortAuto = ''; resetPages(); renderFilterSelects(); renderAll(); toast('필터를 초기화했습니다.', 'ok');
 });
 $('#csvBtn').addEventListener('click', exportCsv);
 $('#importBtn').addEventListener('click', importToSheet);
@@ -1268,14 +1335,25 @@ $('#zoneBars').addEventListener('click', function(e){
   var b = e.target.closest('[data-zone]'); if(!b) return;
   var z = b.getAttribute('data-zone'); if(z === '(미표기)') z = '';
   st.f.zone = (st.f.zone === z) ? '' : z;
-  renderFilterSelects(); renderAll();
+  resetPages(); renderFilterSelects(); renderAll();
 });
 $('#topItems').addEventListener('click', function(e){
   var b = e.target.closest('[data-problem]'); if(!b) return;
   var no = parseInt(b.getAttribute('data-problem'), 10);
   st.f.problemNo = (st.f.problemNo === no) ? null : no;
-  renderAll();
+  resetPages(); renderAll();
   if(st.f.problemNo) toast(no + '번 항목이 주의·조치필요인 분전함만 표시합니다.', 'ok');
+});
+/* ---------- 숫자 페이지네이션 버튼 클릭 ---------- */
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('.pg-btn[data-pg]') : null;
+  if(!b || b.disabled) return;
+  var key = b.getAttribute('data-pg');
+  var p = parseInt(b.getAttribute('data-page'), 10);
+  if(!(p >= 1)) return;
+  var list = sortRecords(filtered());
+  if(key === 'focus'){ st.page.focus = p; renderFocus(list); }
+  else if(key === 'list'){ st.page.list = p; renderList(list); }
 });
 function scrollToList(){
   var el = document.getElementById('listSection');
@@ -1288,7 +1366,7 @@ function toggleItemFilter(k, msgOn){
     if(st.sortAuto === 'good' && k !== 'good'){ st.sort = 'risk'; st.sortAuto = ''; }
     if(msgOn) toast(msgOn, 'ok');
   }
-  renderFilterSelects(); renderAll(); scrollToList();
+  resetPages(); renderFilterSelects(); renderAll(); scrollToList();
 }
 function handleKpi(kind){
   var msg = '';
@@ -1319,7 +1397,7 @@ function handleKpi(kind){
     st.sortAuto = 'rate';
     msg = (st.sort === 'rate-asc') ? '준수율 낮은 순으로 정렬했습니다. (다시 클릭: 높은 순)' : '준수율 높은 순으로 정렬했습니다. (다시 클릭: 낮은 순)';
   }
-  renderFilterSelects(); renderAll(); scrollToList();
+  resetPages(); renderFilterSelects(); renderAll(); scrollToList();
   if(msg) toast(msg, 'ok');
 }
 $('#kpiGrid').addEventListener('click', function(e){
@@ -1336,7 +1414,7 @@ $('#ovStrip').addEventListener('click', function(e){
   if(b){
     var v = b.getAttribute('data-ov');
     st.f.overall = (st.f.overall === v) ? '' : v;
-    renderFilterSelects(); renderAll(); scrollToList();
+    resetPages(); renderFilterSelects(); renderAll(); scrollToList();
     toast(st.f.overall ? ('종합판정 "' + st.f.overall + '" 기록만 표시합니다. (다시 클릭 = 해제)') : '종합판정 필터를 해제했습니다.', 'ok');
     return;
   }
@@ -1349,12 +1427,12 @@ $('#ovStrip').addEventListener('click', function(e){
 $('#ptypeSeg').addEventListener('click', function(e){
   var b = e.target.closest('[data-ptype]'); if(!b) return;
   st.f.ptype = b.getAttribute('data-ptype');
-  renderAll();
+  resetPages(); renderAll();
 });
 $('#areaSeg').addEventListener('click', function(e){
   var b = e.target.closest('[data-area]'); if(!b) return;
   st.f.area = b.getAttribute('data-area');
-  renderAll();
+  resetPages(); renderAll();
   if(st.f.area !== 'all') toast('계통 구분: ' + st.f.area + ' — ' + filtered().length + '건 표시 (다른 필터와 AND 결합)', 'ok');
 });
 $('#activeFilters').addEventListener('click', function(e){
@@ -1369,7 +1447,7 @@ $('#activeFilters').addEventListener('click', function(e){
   }
   else if(k === 'sort'){ st.sort = 'risk'; st.sortAuto = ''; }
   else st.f[k] = '';
-  renderFilterSelects(); renderAll();
+  resetPages(); renderFilterSelects(); renderAll();
 });
 
 /* ============================================================

@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d4560f">
+<title>Boler Diesel Oil list · বয়লার ডিজেল তেল রেকর্ড · TCN</title>
+<link rel="stylesheet" href="assets/common.css?v=20261226">
+<script src="assets/common.js?v=20261226"></script>
+<style>
+:root{
+  --accent:#f37321; --accent-d:#cf5c10; --accent-soft:#fff3e8;
+  --navy:#1c2f4a; --ink:#1b2432; --muted:#68758a; --line:#e3e7ee; --bg:#f3f0ea; --card:#fff;
+  --ok:#1c7449; --warn:#b45a09; --bad:#b3261e; --na:#5d6b80; --b:#d4560f; --b-d:#a63f06;
+  --r:16px; --shadow:0 1px 2px rgba(40,30,10,.06),0 6px 18px rgba(40,30,10,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans Bengali','Hind Siliguri','Pretendard','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;padding-bottom:calc(118px + env(safe-area-inset-bottom));overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 14px}
+
+/* ---------- unified chrome ---------- */
+.top{background:linear-gradient(140deg,#d4560f 0%,#8f3705 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;box-shadow:0 6px 20px rgba(120,50,0,.28)}
+.top-in{max-width:680px;margin:0 auto;padding:0 14px}
+.top-row{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.3px;flex:none;color:#fff}
+.tt{flex:1;min-width:0;line-height:1.25}
+.tt h1{font-size:17.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt .sub{font-size:11.5px;color:#ffe4d2;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-seg{flex:none;display:flex;align-items:center;gap:3px;padding:3px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.32)}
+.lang-btn{flex:none;min-width:34px;height:28px;border-radius:999px;border:0;background:transparent;color:#fff0e5;font-size:11.5px;font-weight:900;letter-spacing:.3px;padding:0 8px;line-height:1;cursor:pointer}
+.lang-btn.on{background:#fff;color:var(--b-d)}
+.state{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.17);border-radius:999px;padding:5px 11px;width:fit-content;max-width:100%;font-weight:700}
+.state i{width:8px;height:8px;border-radius:50%;background:#ffe0a8;flex:none}
+.state.ok i{background:#8ef0b8}
+
+/* 4-tab nav */
+.mode-bar{background:#fff;border-bottom:2px solid var(--b);position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(16,36,70,.08)}
+.mode-in{max-width:680px;margin:0 auto;padding:0 10px;display:flex;gap:4px}
+.mode-tab{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:1.5px solid #e6e2dc;border-bottom:0;border-radius:12px 12px 0 0;background:#f7f6f3;color:#5b6472;padding:6px 3px;text-decoration:none;line-height:1.18;min-width:0;text-align:center}
+.mode-tab b{font-size:11.8px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mode-tab span{font-size:9.2px;font-weight:700;color:#8a93a3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mode-tab.on{background:var(--b);border-color:var(--b);color:#fff;box-shadow:0 -2px 10px rgba(212,86,15,.25)}
+.mode-tab.on span{color:#ffe3d1}
+@media(max-width:430px){.top-in{padding:0 10px}.top-row{gap:8px}.tt h1{font-size:15.5px}.tt .sub{font-size:10.5px}.lang-btn{min-width:30px;padding:0 6px;font-size:11px}}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 13px 14px;box-shadow:var(--shadow);margin-top:11px}
+.card h2{font-size:14.5px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card h2 .cnt{margin-left:auto;font-size:11px;font-weight:800;color:#8a4a12;background:#fff1e2;border:1px solid #f3d3b3;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.hint{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45;font-weight:700}
+.field{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 11px;font-size:15px;background:#fff;min-width:0}
+.field:focus{outline:0;border-color:var(--b);box-shadow:0 0 0 3px rgba(212,86,15,.16)}
+textarea.field{height:auto;min-height:70px;padding:9px 11px;resize:vertical;line-height:1.45;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+label.fl{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:800;color:#3e4b5d;min-width:0}
+label.fl small{font-weight:700;color:var(--muted);font-size:10.5px;display:block}
+
+/* zone chips */
+.zchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.zchip{border:1.5px solid #dcd5c7;background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:900;color:#3d4757;line-height:1.2;white-space:nowrap}
+.zchip.on{background:var(--b);border-color:var(--b);color:#fff;box-shadow:0 2px 8px rgba(212,86,15,.25)}
+.zchip small{font-size:9.5px;font-weight:800;opacity:.7;margin-left:2px}
+.zchip.on small{color:#ffe4d2}
+
+/* building cards */
+.bld{border:1.5px solid #e9e1d2;border-radius:14px;background:#fffdf9;padding:10px 11px;margin-top:9px}
+.bld.filled{border-color:#e6b26a;background:#fffaf1}
+.bld.bad{border-color:#e08a82;background:#fff8f7}
+.bld-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.bld-h b{font-size:14.5px;font-weight:900;color:var(--navy);min-width:0;overflow-wrap:anywhere}
+.bld-h .st{margin-left:auto;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px;border:1px solid #cfd8e4;background:#f2f5f9;color:#4b586b;white-space:nowrap}
+.bld-h .st.ok{background:#e8f5ec;border-color:#a9d9bd;color:#145c39}
+.bld-h .st.warn{background:#fff3dc;border-color:#e6b26a;color:#7a4404}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.bgrid label.fl input{height:42px;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.bgrid label.fl input.auto{background:#fff8ec}
+.bgrid label.fl input.over{border-color:#d98a3a}
+.trow{margin-top:7px;border-top:1px dashed #e6ddcb;padding-top:7px}
+.trow>label.fl input{height:42px;font-size:14px;font-weight:800}
+.qks{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.qk{border:1px solid #e6d8c2;background:#fff8ee;color:#7a4b08;font-size:11px;font-weight:900;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.qk:active{background:#ffefdc}
+.qk.on{background:var(--b);border-color:var(--b);color:#fff}
+.qk.blue{background:#eef4ff;border-color:#bcd0f0;color:#1e4a9c}
+
+/* header actions */
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.abtn{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #e2d5c2;background:#fff;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:900;color:#5a4a30;white-space:nowrap}
+.abtn.blue{border-color:#bcd0f0;background:#f4f8ff;color:#1e4a9c}
+.abtn.warn{border-color:#f0b384;background:#fff7ef;color:#8a3c06}
+
+/* saved chips */
+.saved{display:flex;flex-direction:column;gap:5px;margin-top:7px}
+.savedrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid #e9e1d2;border-radius:10px;background:#fff;padding:6px 9px;font-size:12px;font-weight:800;color:#3d4757;text-align:left;width:100%}
+.savedrow.on{border-color:var(--b);background:#fff4ea}
+.savedrow .d{font-variant-numeric:tabular-nums;font-weight:900;color:var(--navy)}
+.savedrow .u{margin-left:auto;font-variant-numeric:tabular-nums}
+.empty{padding:14px 6px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700}
+
+/* summary + bottom bar */
+.sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.sumgrid div{background:#f8f4ec;border:1px solid #eee5d5;border-radius:10px;padding:6px 8px;font-size:10.5px;font-weight:800;color:#5a6472;min-width:0}
+.sumgrid div b{display:block;font-size:15px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1.5px solid #e8dfcf;box-shadow:0 -6px 20px rgba(40,25,5,.12);padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+.bar-in{max-width:680px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar-sum{font-size:11.5px;font-weight:800;color:#4b586b;min-width:0;flex:1 1 120px;overflow-wrap:anywhere}
+.bar-sum b{color:var(--navy);font-size:14px;font-variant-numeric:tabular-nums}
+.bar-btn{flex:none;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:900;white-space:nowrap}
+.bar-btn.save{background:var(--b);color:#fff;box-shadow:0 4px 12px rgba(212,86,15,.28)}
+.bar-btn.csv{border:1.5px solid #d9d2c4;background:#fff;color:#34405a}
+.bar-btn:disabled{opacity:.5}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:120;max-width:min(92vw,520px);padding:10px 15px;border-radius:12px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;text-align:center;box-shadow:0 12px 30px rgba(9,25,50,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok{background:#145c39}.toast.warn{background:#8a4d05}
+.srcline{margin-top:7px;font-size:11px;font-weight:800;color:#1e4a9c;background:#f2f7ff;border:1px solid #c9d9f2;border-radius:10px;padding:6px 9px;overflow-wrap:anywhere}
+.srcline.local{color:#7a4404;background:#fff6e3;border-color:#e6b26a}
+.syncnote{font-size:10.5px;font-weight:700;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+/* desktop */
+@media(min-width:700px){body{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="top-row">
+      <div class="logo" aria-hidden="true">DSL</div>
+      <div class="tt">
+        <h1 id="hTitle">বয়লার ডিজেল তেল রেকর্ড</h1>
+        <div class="sub" id="hSub">Boiler Diesel Oil list · সাপ্তাহিক তেল রিডিং (মঙ্গল–বুধ)</div>
+      </div>
+      <div class="lang-seg" id="langSeg" role="group" aria-label="Language / ভাষা / 언어">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn on" data-lang="bn" aria-pressed="true">BN</button>
+        <button type="button" class="lang-btn" data-lang="kr" aria-pressed="false">KR</button>
+      </div>
+    </div>
+    <div class="state ok" id="stateLine"><i></i><span id="stateTxt">এই ডিভাইসে সংরক্ষিত</span></div>
+  </div>
+</header>
+
+<nav class="mode-bar" aria-label="Record mode / রেকর্ড মোড / 기록 작성 모드">
+  <div class="mode-in">
+    <a class="mode-tab" id="tabPm" href="tcn-pm-input.html"><b>পিএম চেকলিস্ট</b><span>PM Checklist</span></a>
+    <a class="mode-tab" id="tabSauna" href="tcn-sauna-boiler.html"><b>সওনা বয়লার</b><span>Sauna Boiler</span></a>
+    <a class="mode-tab" id="tabDb" href="tcn-db-inspection.html"><b>ডিবি চেকলিস্ট</b><span>DB Inspection</span></a>
+    <a class="mode-tab on" id="tabDiesel" href="tcn-diesel-oil.html" aria-current="page"><b>ডিজেল তেল</b><span>Diesel Oil</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- date & inspector -->
+  <section class="card">
+    <h2><span id="ttlInfo">১. তারিখ ও পরিদর্শক</span></h2>
+    <div class="row2">
+      <label class="fl"><span id="lblDate">তারিখ</span><small id="lblDateHint">সাপ্তাহিক: মঙ্গল–বুধ</small><input class="field" type="date" id="date"></label>
+      <label class="fl"><span id="lblInspector">পরিদর্শকের নাম</span><input class="field" type="text" id="inspector" autocomplete="name" placeholder="Name"></label>
+    </div>
+    <div class="hint" id="hintWeekly">প্রতি মঙ্গল–বুধবার জ্বালানি তেলের রিডিং নেওয়া হয়। Before − Check = Used স্বয়ংক্রিয়ভাবে হিসাব হবে।</div>
+  </section>
+
+  <!-- zone + buildings -->
+  <section class="card">
+    <h2><span id="ttlZone">২. জোন ও বিল্ডিং</span><span class="cnt" id="zoneCnt"></span></h2>
+    <div class="zchips" id="zoneChips"></div>
+    <div class="actions">
+      <button type="button" class="abtn blue" id="btnPrevLoad">↺ <span id="txtPrev">আগের রিডিং (Check)→Before</span></button>
+      <button type="button" class="abtn" id="btnFill1200">1200 Before</button>
+      <button type="button" class="abtn" id="btnClearZone">✕ <span id="txtClear">Clear zone</span></button>
+    </div>
+    <div id="bldList"></div>
+  </section>
+
+  <!-- notes & summary -->
+  <section class="card">
+    <h2><span id="ttlNotes">৩. মন্তব্য / সমস্যা</span></h2>
+    <textarea class="field" id="notes" placeholder="লিক, পাম্প সমস্যা, বয়লার বন্ধ..."></textarea>
+    <h2 style="margin-top:11px"><span id="ttlSum">এই তারিখের মোট</span><span class="cnt" id="sumCnt"></span></h2>
+    <div class="sumgrid">
+      <div>Before<b id="sBefore">0</b></div>
+      <div>Check<b id="sCheck">0</b></div>
+      <div>Used<b id="sUsed">0</b></div>
+      <div>After<b id="sAfter">0</b></div>
+    </div>
+    <div class="srcline" id="srcLine">💾</div>
+    <div class="syncnote" id="syncNote"></div>
+  </section>
+
+  <!-- saved records -->
+  <section class="card">
+    <h2><span id="ttlSaved">সংরক্ষিত রেকর্ড</span><span class="cnt" id="savedCnt">0</span></h2>
+    <div class="saved" id="savedList"></div>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="bar-sum" id="barSum"></div>
+    <button type="button" class="bar-btn csv" id="btnCsv">⬇ CSV</button>
+    <button type="button" class="bar-btn save" id="btnSave">💾 <span id="txtSave">সংরক্ষণ</span></button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.DIESEL_TCN_META = {"zones":["HENC","Junior","T1","T2","T3","T4","PC","Korea","Main laundry","Yeong bin gwan"],"bmap":{"HENC":["Sauna","Canteen1"],"Junior":["1","3","7","9","11","Canteen"],"T1":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","Canteen"],"T2":["1","2","3","7","8","9","10","12","13","14","15","16","Canteen"],"T3":["1","2","3","7","8","9","10","12","13","14","15","16","Canteen"],"T4":["1","2","4","6","7","8","9","13","14","15","Canteen"],"PC":["2","3","5","Canteen"],"Korea":["Canteen"],"Main laundry":[""],"Yeong bin gwan":[""]},"prev":{"T1|1":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|2":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|3":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|4":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|5":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|6":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|7":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|8":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|9":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|10":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|11":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|12":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|13":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|14":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|15":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|16":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T1|Canteen":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|1":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|2":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|3":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|7":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|8":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|9":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|10":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|12":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|13":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|14":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|15":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|16":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T3|Canteen":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"Junior|1":{"d":"2026-12-15","b":1200,"c":586,"u":614,"a":614,"t":50},"Junior|3":{"d":"2026-12-15","b":1200,"c":411,"u":789,"a":789,"t":50},"Junior|5":{"d":"2019-12-27","b":1200,"c":null,"u":null,"a":null,"t":null},"Junior|7":{"d":"2026-12-15","b":null,"c":null,"u":null,"a":null,"t":"Closed"},"Junior|9":{"d":"2026-12-15","b":null,"c":null,"u":null,"a":null,"t":"Closed"},"Junior|11":{"d":"2026-12-15","b":null,"c":null,"u":null,"a":null,"t":"Closed"},"Junior|Canteen":{"d":"2026-12-15","b":1200,"c":596,"u":604,"a":604,"t":45},"T2|1":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|2":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|3":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|7":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|8":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|9":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|10":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|12":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|13":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|14":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|15":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|16":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T2|Canteen":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"PC|2":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"PC|3":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"PC|5":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"PC|Canteen":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"HENC|Sauna":{"d":"2026-12-15","b":1200,"c":507,"u":693,"a":693,"t":null},"HENC|Canteen1":{"d":"2026-12-15","b":1200,"c":264,"u":936,"a":936,"t":50},"HENC|Canteen2":{"d":"2019-12-27","b":1130,"c":null,"u":null,"a":null,"t":null},"Main laundry|":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"정비"},"Korea|Canteen":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":null},"Yeong bin gwan|":{"d":"2026-12-15","b":0,"c":null,"u":0,"a":null,"t":null},"T4|1":{"d":"2026-12-15","b":null,"c":null,"u":null,"a":null,"t":"Closed"},"T4|2":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Boiler drum"},"T4|4":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T4|6":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T4|7":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T4|8":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T4|9":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T4|13":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T4|14":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T4|15":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"T4|Canteen":{"d":"2026-12-15","b":null,"c":null,"u":0,"a":null,"t":"Closed"},"Korea|":{"d":"2019-07-12","b":null,"c":null,"u":null,"a":null,"t":1200},"T2|":{"d":"2019-11-22","b":null,"c":null,"u":null,"a":null,"t":50}}};
+</script>
+<script>
+(function(){
+'use strict';
+var TN_LANG_KEY='bncp.tcnLang';
+var LS='bncp-diesel-tcn-v1';
+var LS_NAME='bncp-diesel-tcn-name-v1';
+var META=window.DIESEL_TCN_META||{zones:[],bmap:{},prev:{}};
+var ZONES=META.zones||[]; var BMAP=META.bmap||{}; var PREV=META.prev||{};
+var SHEET_SYNC_READY=false; /* Code.gs v15 에서 submitDieselOil 엔드포인트가 생기면 true 로 전환 */
+var SHEET_URL=(window.BNCP_PM && window.BNCP_PM.SHEET_URL) || 'https://script.google.com/macros/s/AKfycbwH_ZGP84e5fVUfs0VCK4dsQnN2zKbi5DwQfkwR_cFUPOI4bgQ3TgYdJw5wlY0YY3RH/exec';
+
+/* ---------- i18n ---------- */
+var L={
+  title:{en:'Boiler Diesel Oil',bn:'বয়লার ডিজেল তেল রেকর্ড',kr:'보일러 유류 수급 기록'},
+  sub:{en:'Weekly fuel reading (Tue–Wed)',bn:'সাপ্তাহিক তেল রিডিং (মঙ্গল–বুধ)',kr:'매주 화~수요일 유류 수급 기록'},
+  state:{en:'Saved on this device',bn:'এই ডিভাইসে সংরক্ষিত',kr:'이 기기에 저장됨'},
+  sec1:{en:'1. Date & inspector',bn:'১. তারিখ ও পরিদর্শক',kr:'1. 날짜 · 점검자'},
+  date:{en:'Date',bn:'তারিখ',kr:'점검 날짜'},
+  dateHint:{en:'Weekly: Tue–Wed',bn:'সাপ্তাহিক: মঙ্গল–বুধ',kr:'매주 화~수요일'},
+  inspector:{en:'Inspector name',bn:'পরিদর্শকের নাম',kr:'점검자명'},
+  hintWeekly:{en:'Fuel readings are taken every Tue–Wed. Used is calculated automatically (Before − Check).',bn:'প্রতি মঙ্গল–বুধবার জ্বালানি তেলের রিডিং নেওয়া হয়। Before − Check = Used স্বয়ংক্রিয়ভাবে হিসাব হবে।',kr:'매주 화~수요일 유류 수급을 받습니다. Before − Check로 Used가 자동 계산됩니다.'},
+  sec2:{en:'2. Zone & building',bn:'২. জোন ও বিল্ডিং',kr:'2. 구역 · 건물'},
+  prevLoad:{en:'Load previous Check → Before',bn:'আগের রিডিং (Check)→Before',kr:'이전 잔량(Check) → Before 불러오기'},
+  fill1200:{en:'1200 Before',bn:'1200 Before',kr:'Before 1200'},
+  clearZone:{en:'Clear zone',bn:'Clear zone',kr:'구역 비우기'},
+  sec3:{en:'3. Notes / issues',bn:'৩. মন্তব্য / সমস্যা',kr:'3. 특이사항 · 고장 메모'},
+  notesPh:{en:'Leak, pump problem, boiler stopped...',bn:'লিক, পাম্প সমস্যা, বয়লার বন্ধ...',kr:'누수 · 펌프 이상 · 보일러 정지 등'},
+  sumTitle:{en:'Totals for this date',bn:'এই তারিখের মোট',kr:'이 날짜 합계'},
+  savedTitle:{en:'Saved records',bn:'সংরক্ষিত রেকর্ড',kr:'저장된 기록'},
+  save:{en:'Save',bn:'সংরক্ষণ',kr:'저장'},
+  savedOk:{en:'Saved on this device',bn:'এই ডিভাইসে সংরক্ষিত হয়েছে',kr:'이 기기에 저장했습니다'},
+  loaded:{en:'Loaded',bn:'লোড হয়েছে',kr:'불러왔습니다'},
+  prevDone:{en:'Previous values filled: {n}',bn:'আগের মান বসানো হয়েছে: {n}',kr:'이전 값 {n}건을 불러왔습니다'},
+  prevNone:{en:'No previous value to load',bn:'লোড করার আগের মান নেই',kr:'불러올 이전 값이 없습니다'},
+  csvNone:{en:'Nothing to export',bn:'এক্সপোর্ট করার কিছু নেই',kr:'내보낼 기록이 없습니다'},
+  csvDone:{en:'CSV exported',bn:'CSV এক্সপোর্ট হয়েছে',kr:'CSV를 저장했습니다'},
+  before:{en:'Before(ℓ)',bn:'Before(ℓ)',kr:'Before(ℓ)'},
+  check:{en:'Check(ℓ)',bn:'Check(ℓ)',kr:'Check(ℓ)'},
+  used:{en:'Used(ℓ)',bn:'Used(ℓ)',kr:'Used(ℓ)'},
+  after:{en:'After(ℓ)',bn:'After(ℓ)',kr:'After(ℓ)'},
+  temp:{en:'Hot water tank temp / status',bn:'গরম পানির ট্যাংক তাপমাত্রা / অবস্থা',kr:'온수탱크 온도/상태'},
+  tempPh:{en:'e.g. 50 · Closed · 정비 · Boiler drum',bn:'যেমন 50 · Closed · 정비 · Boiler drum',kr:'예: 50 · Closed · 정비 · Boiler drum'},
+  auto:{en:'auto',bn:'auto',kr:'자동'},
+  usedAuto:{en:'Auto = Before − Check',bn:'Auto = Before − Check',kr:'자동 = Before − Check'},
+  usedManual:{en:'manual',bn:'manual',kr:'수동'},
+  noData:{en:'No record saved yet',bn:'এখনো কোনো রেকর্ড নেই',kr:'저장된 기록이 없습니다'},
+  today:{en:'Today',bn:'আজ',kr:'오늘'},
+  newBlank:{en:'New (clear all)',bn:'নতুন (সব মুছুন)',kr:'새로 작성'},
+  syncedLocal:{en:'💾 Saved on this device · Sheet sync will connect when Code.gs v15 (submitDieselOil) is ready.',bn:'💾 এই ডিভাইসে সংরক্ষিত · Code.gs v15 (submitDieselOil) প্রস্তুত হলে শিটে যাবে।',kr:'💾 이 기기에 저장됨 · 시트 전송은 Code.gs v15(submitDieselOil) 준비 후 연결됩니다.'},
+  syncedSheet:{en:'☁ Saved to sheet',bn:'☁ শিটে সংরক্ষিত',kr:'☁ 시트에 저장됨'},
+  syncFailLocal:{en:'Sheet sync failed → kept on this device',bn:'শিট সিঙ্ক ব্যর্থ → ডিভাইসে রাখা হয়েছে',kr:'시트 전송 실패 → 이 기기에 보관'},
+  zone:{en:'Zone',bn:'জোন',kr:'구역'},
+  buildings:{en:'buildings',bn:'বিল্ডিং',kr:'건물'},
+  unitTxt:{en:'EA',bn:'EA',kr:'대'},
+  filledTxt:{en:'{n} buildings · Used {u}ℓ',bn:'{n} বিল্ডিং · Used {u}ℓ',kr:'{n}개 건물 · Used {u}ℓ'},
+  deleteTxt:{en:'Delete',bn:'মুছে ফেলুন',kr:'삭제'},
+  cfmDelete:{en:'Delete this record?',bn:'এই রেকর্ড মুছে ফেলবেন?',kr:'이 기록을 삭제할까요?'},
+  unitCount:{HENC:2,Junior:7,T1:17,T2:13,T3:13,T4:11,PC:4,Korea:1,'Main laundry':1,'Yeong bin gwan':1}
+};
+var lang='bn';
+function tr(k){ var o=L[k]; if(!o) return k; if(lang==='kr') return o.kr||o.en; if(lang==='en') return o.en; return o.bn||o.en; }
+function trShort(k){ var o=L[k]; if(!o) return k; return o.en; }
+function tt(k, rep){ var s=tr(k); for(var key in rep){ s=s.split('{'+key+'}').join(rep[key]); } return s; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
+function $(id){ return document.getElementById(id); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function todayBaghdad(){ try{ var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); if(/^\d{4}-\d{2}-\d{2}$/.test(p)) return p; }catch(e){} var d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function fmt0(n){ if(n==null||isNaN(n)) return '–'; return Math.round(n*10)/10===Math.round(n)? Math.round(n).toLocaleString('en-US') : (Math.round(n*10)/10).toLocaleString('en-US',{maximumFractionDigits:1}); }
+function toast(msg, cls){ var el=$('toast'); el.textContent=msg; el.className='toast show'+(cls?(' '+cls):''); clearTimeout(toast._t); toast._t=setTimeout(function(){ el.className='toast'; },2600); }
+
+/* ---------- language memory (shared bncp.tcnLang) ---------- */
+function tnNormLang(v){ if(v==='en'||v==='bn'||v==='kr') return v; if(v==='bi') return 'bn'; if(v==='ko') return 'kr'; return 'bn'; }
+function tnReadLang(){ try{ var v=localStorage.getItem(TN_LANG_KEY); if(v) return tnNormLang(v); }catch(e){} return 'bn'; }
+function tnSaveLang(l){ try{ localStorage.setItem(TN_LANG_KEY,l); }catch(e){} }
+
+/* ---------- state ---------- */
+var st={ date: todayBaghdad(), inspector:'', zone: ZONES[0]||'HENC', notes:'', data:{} };
+/* data[zone][building] = {before:'',check:'',used:'',after:'',temp:'',manual:false} */
+function ensureZone(z){ if(!st.data[z]) st.data[z]={}; return st.data[z]; }
+function cell(z,b){ var zz=ensureZone(z); if(!zz[b]) zz[b]={before:'',check:'',used:'',after:'',temp:'',manual:false}; return zz[b]; }
+function num(v){ if(v===''||v==null) return null; var n=Number(String(v).replace(/,/g,'')); return isFinite(n)? n : null; }
+function bLabel(z,b){ return b===''? z : b; }
+
+/* ---------- storage ---------- */
+function readAll(){ try{ var a=JSON.parse(localStorage.getItem(LS)||'[]'); return Array.isArray(a)? a : []; }catch(e){ return []; } }
+function writeAll(a){ try{ localStorage.setItem(LS, JSON.stringify(a)); return true; }catch(e){ toast('localStorage error: '+e.message,'warn'); return false; } }
+function findEntry(date){ var a=readAll(); for(var i=0;i<a.length;i++){ if(a[i].date===date) return a[i]; } return null; }
+
+/* ---------- render ---------- */
+function applyChrome(){
+  document.documentElement.lang=(lang==='bn')?'bn':(lang==='kr'?'ko':'en');
+  $('hTitle').textContent=tr('title'); $('hSub').textContent=tr('sub'); $('stateTxt').textContent=tr('state');
+  $('ttlInfo').textContent=tr('sec1'); $('lblDate').textContent=tr('date'); $('lblDateHint').textContent=tr('dateHint'); $('lblInspector').textContent=tr('inspector'); $('hintWeekly').textContent=tr('hintWeekly');
+  $('ttlZone').textContent=tr('sec2'); $('txtPrev').textContent=tr('prevLoad'); $('txtClear').textContent=tr('clearZone'); $('btnFill1200').textContent=tr('fill1200');
+  $('ttlNotes').textContent=tr('sec3'); $('ttlSum').textContent=tr('sumTitle'); $('ttlSaved').textContent=tr('savedTitle'); $('txtSave').textContent=tr('save');
+  $('notes').placeholder=tr('notesPh'); $('syncNote').textContent=tr('syncedLocal'); $('syncNote').title='submitDieselOil · '+SHEET_URL;
+  document.title=tr('title')+' · TCN';
+  var lb=document.querySelectorAll('#langSeg [data-lang]');
+  for(var i=0;i<lb.length;i++){ var on=lb[i].getAttribute('data-lang')===lang; lb[i].className='lang-btn'+(on?' on':''); lb[i].setAttribute('aria-pressed',on?'true':'false'); }
+  // tabs
+  var tabs=[['tabPm','tcn-pm-input.html','PM Checklist','পিএম চেকলিস্ট','PM 점검'],['tabSauna','tcn-sauna-boiler.html','Sauna Boiler','সওনা বয়লার','사우나 보일러'],['tabDb','tcn-db-inspection.html','DB Inspection','ডিবি চেকলিস্ট','분전함 점검'],['tabDiesel','tcn-diesel-oil.html','Diesel Oil','ডিজেল তেল','유류 대장']];
+  tabs.forEach(function(tb){ var a=$(tb[0]); if(!a) return; var main=lang==='kr'?tb[4]:(lang==='en'?tb[2]:tb[3]); var sub=lang==='kr'?tb[2]:(lang==='en'?tb[4]:tb[2]); var b=a.querySelector('b'), sp=a.querySelector('span'); if(b) b.textContent=main; if(sp) sp.textContent=sub; var on=(tb[0]==='tabDiesel'); a.className='mode-tab'+(on?' on':''); });
+}
+function renderZones(){
+  var h=''; ZONES.forEach(function(z){ var n=0; var zz=st.data[z]||{}; Object.keys(zz).forEach(function(b){ if(hasVal(zz[b])) n++; }); h+='<button type="button" class="zchip'+(st.zone===z?' on':'')+'" data-z="'+esc(z)+'">'+esc(z)+(n?' <small>'+n+'</small>':'')+'</button>'; });
+  $('zoneChips').innerHTML=h;
+  $('zoneCnt').textContent=st.zone+' · '+(BMAP[st.zone]||[]).length+' '+tr('buildings');
+}
+function hasVal(c){ if(!c) return false; return ['before','check','used','after','temp'].some(function(k){ return c[k]!=='' && c[k]!=null; }); }
+function renderBuildings(){
+  var z=st.zone; var list=BMAP[z]||[]; var h='';
+  list.forEach(function(b){
+    var c=cell(z,b);
+    var status=''; var cls='';
+    if(c.temp==='Closed'||c.temp==='정비'||c.temp==='Boiler drum'){ status=c.temp; cls=(c.temp==='Closed'?'':'warn'); }
+    if(c.used!=='' && c.used!=null && num(c.used)!==null){ if(num(c.used)>0) status=(status?status+' · ':'')+fmt0(num(c.used))+'ℓ'; }
+    h+='<div class="bld'+(hasVal(c)?' filled':'')+'" data-b="'+esc(b)+'">';
+    h+='<div class="bld-h"><b>'+esc(bLabel(z,b))+'</b><span class="st'+(cls?' '+cls:(status?' ok':''))+'">'+(status?esc(status):'—')+'</span></div>';
+    h+='<div class="bgrid">';
+    h+=fld('before',c.before); h+=fld('check',c.check); h+=fld('used',c.used, c.manual? 'manual':'auto'); h+=fld('after',c.after);
+    h+='</div>';
+    h+='<div class="trow"><label class="fl"><span>'+esc(tr('temp'))+'</span><input class="field" data-f="temp" value="'+esc(c.temp)+'" placeholder="'+esc(tr('tempPh'))+'" autocomplete="off" list="tempList"></label>';
+    h+='<div class="qks">';
+    h+='<button type="button" class="qk" data-q="temp:50">50℃</button><button type="button" class="qk" data-q="temp:45">45℃</button><button type="button" class="qk" data-q="temp:40">40℃</button><button type="button" class="qk" data-q="temp:Closed">Closed</button><button type="button" class="qk" data-q="temp:정비">정비</button><button type="button" class="qk" data-q="temp:Boiler drum">Boiler drum</button>';
+    h+='<button type="button" class="qk blue" data-q="after:1200">After 1200ℓ</button>';
+    h+='<button type="button" class="qk" data-q="usedAuto">↺ auto</button>';
+    h+='</div></div></div>';
+  });
+  h+='<datalist id="tempList"><option value="Closed"></option><option value="정비"></option><option value="Boiler drum"></option></datalist>';
+  $('bldList').innerHTML=h||'<div class="empty">—</div>';
+}
+function fld(f, v, mode){
+  var lbl=tr(f);
+  var extra = f==='used'? ('<small data-usedmode>'+esc(mode==='manual'? tr('usedManual') : (lang==='kr'? '자동 = Before − Check':'auto = Before − Check'))+'</small>') : '';
+  return '<label class="fl"><span>'+esc(lbl)+'</span>'+extra+'<input class="field'+(f==='used'&&mode!=='manual'?' auto':'')+'" inputmode="decimal" data-f="'+f+'" value="'+esc(v==null?'':v)+'" autocomplete="off"></label>';
+}
+function renderTop(){
+  $('date').value=st.date;
+  if($('inspector').value!==st.inspector) $('inspector').value=st.inspector;
+  if($('notes').value!==st.notes) $('notes').value=st.notes;
+}
+function renderSummary(){
+  var tot={before:0,check:0,used:0,after:0}; var nFilled=0;
+  ZONES.forEach(function(z){ var zz=st.data[z]||{}; Object.keys(zz).forEach(function(b){ var c=zz[b]; if(hasVal(c)){ nFilled++; ['before','check','used','after'].forEach(function(k){ var v=num(c[k]); if(v!=null) tot[k]+=v; }); } }); });
+  $('sBefore').textContent=fmt0(tot.before); $('sCheck').textContent=fmt0(tot.check); $('sUsed').textContent=fmt0(tot.used); $('sAfter').textContent=fmt0(tot.after);
+  $('sumCnt').textContent=nFilled+' / '+allBuildingsCount();
+  $('barSum').innerHTML=tt('filledTxt',{n:nFilled, u:fmt0(tot.used)});
+  // srcLine
+  var e=findEntry(st.date);
+  $('srcLine').className='srcline'+(e?'':' local');
+  $('srcLine').textContent=(e? '💾 '+tr('date')+' '+st.date+' — '+(lang==='kr'?'저장된 기록 불러오는 중 · 수정 후 다시 저장':'saved record loaded · edit and save again') : '💾 '+tr('date')+' '+st.date+' — '+(lang==='kr'?'아직 저장 전 (이 기기에만 저장됩니다)':'not saved yet (local device only)'));
+}
+function allBuildingsCount(){ var n=0; ZONES.forEach(function(z){ n+=(BMAP[z]||[]).length; }); return n; }
+function renderSaved(){
+  var a=readAll().slice().sort(function(x,y){ return (x.date||'')<(y.date||'')?1:-1; });
+  $('savedCnt').textContent=a.length;
+  if(!a.length){ $('savedList').innerHTML='<div class="empty">'+esc(tr('noData'))+'</div>'; return; }
+  var h='';
+  a.forEach(function(e){
+    var used=0, cnt=0;
+    (e.items||[]).forEach(function(it){ if(typeof it.used==='number') used+=it.used; if(it&&it.zone) cnt++; });
+    h+='<button type="button" class="savedrow'+(e.date===st.date?' on':'')+'" data-date="'+esc(e.date)+'"><span class="d">'+esc(e.date)+'</span><span>'+esc(e.inspector||'—')+'</span><span class="mut">'+cnt+' '+(lang==='kr'?'건물':'bldgs')+'</span><span class="u">'+fmt0(used)+'ℓ</span> <span class="u" data-del="'+esc(e.date)+'" style="margin-left:4px;color:#b3261e">✕</span></button>';
+  });
+  $('savedList').innerHTML=h;
+}
+function renderAll(){ applyChrome(); renderTop(); renderZones(); renderBuildings(); renderSummary(); renderSaved(); }
+
+/* ---------- loading an entry ---------- */
+function loadEntry(date){
+  st.date=date || st.date;
+  var e=findEntry(st.date);
+  st.data={}; st.notes=e? (e.notes||''):''; st.inspector=e? (e.inspector||st.inspector):st.inspector;
+  if(e){
+    (e.items||[]).forEach(function(it){ if(!it||!it.zone) return; var c=cell(it.zone, it.building==null?'':String(it.building));
+      ['before','check','used','after'].forEach(function(k){ c[k]=(typeof it[k]==='number')? it[k] : ''; });
+      c.temp=(it.temp==null?'':it.temp); c.manual=!!it.manualUsed; });
+  }
+  renderAll();
+}
+/* ---------- field events (delegated) ---------- */
+function onFieldInput(el){
+  var card=el.closest('.bld'); var b=card? card.getAttribute('data-b'):null; if(b===null) return;
+  var f=el.getAttribute('data-f'); var c=cell(st.zone,b); var v=el.value.trim();
+  if(f==='temp'){ c.temp=v; }
+  else if(f==='used'){ c.used=v===''?'':Number(v); c.manual=(v!==''); if(v==='') c.manual=false; }
+  else { c[f]= v===''?'':Number(v); if(!c.manual) recalc(c); }
+  updateCard(card, c);
+  renderZones(); renderSummary();
+}
+function recalc(c){
+  var bf=num(c.before), ck=num(c.check);
+  if(bf!=null && ck!=null){ c.used=Math.max(0, bf-ck); } else { c.used=''; }
+}
+function updateCard(card, c){
+  if(!card) return;
+  var ui=card.querySelector('[data-f="before"]'), uc=card.querySelector('[data-f="check"]'), uu=card.querySelector('[data-f="used"]'), ua=card.querySelector('[data-f="after"]'), ut=card.querySelector('[data-f="temp"]');
+  if(ui && String(c.before)!==ui.value && document.activeElement!==ui) ui.value=(c.before===''||c.before==null?'':c.before);
+  if(uc && String(c.check)!==uc.value && document.activeElement!==uc) uc.value=(c.check===''||c.check==null?'':c.check);
+  if(uu){ uu.value=(c.used===''||c.used==null?'':c.used); uu.classList.toggle('auto', !c.manual); uu.classList.toggle('over', !c.manual && num(c.before)!=null && num(c.check)!=null && num(c.check)>num(c.before)); var sm=uu.parentNode.querySelector('[data-usedmode]'); if(sm) sm.textContent=(c.manual? (lang==='kr'?'수동':tr('usedManual')) : (lang==='kr'?'자동 = Before − Check':'auto = Before − Check')); }
+  if(ua && String(c.after)!==ua.value && document.activeElement!==ua) ua.value=(c.after===''||c.after==null?'':c.after);
+  if(ut && c.temp!==ut.value && document.activeElement!==ut) ut.value=c.temp||'';
+  card.classList.toggle('filled', hasVal(c));
+  var stEl=card.querySelector('.bld-h .st'); if(stEl){
+    var status=''; if(c.temp==='Closed'||c.temp==='정비'||c.temp==='Boiler drum') status=c.temp;
+    if(num(c.used)!=null && num(c.used)>0) status=(status?status+' · ':'')+fmt0(num(c.used))+'ℓ';
+    stEl.textContent=status||'—'; stEl.className='st '+(status? ((c.temp==='정비')?'warn':'ok'):'');
+  }
+}
+/* ---------- quick actions ---------- */
+function quick(card, q){
+  var b=card.getAttribute('data-b'); var c=cell(st.zone,b);
+  if(q==='usedAuto'){ c.manual=false; recalc(c); }
+  else if(q.indexOf('temp:')===0){ c.temp=q.slice(5); }
+  else if(q.indexOf('after:')===0){ c.after=Number(q.slice(6)); }
+  updateCard(card,c); renderSummary(); renderZones();
+}
+/* ---------- previous-value load ---------- */
+function latestPrevFor(z,b){
+  // 1) saved local entries for same zone+building with date < st.date: use check (or after)
+  var a=readAll().filter(function(e){ return (e.date||'')<st.date; }).sort(function(x,y){ return (x.date||'')<(y.date||'')?1:-1; });
+  for(var i=0;i<a.length;i++){
+    var its=a[i].items||[];
+    for(var j=0;j<its.length;j++){
+      if(its[j].zone===z && (its[j].building||'')===b){
+        var v=(typeof its[j].check==='number'? its[j].check : (typeof its[j].after==='number'? its[j].after : null));
+        if(v!=null) return v;
+      }
+    }
+  }
+  var p=PREV[z+'|'+b]; if(p){ var vv=(typeof p.c==='number'? p.c : (typeof p.a==='number'? p.a : null)); if(vv!=null) return vv; }
+  return null;
+}
+function prevLoadAll(){
+  var z=st.zone; var n=0;
+  (BMAP[z]||[]).forEach(function(b){ var c=cell(z,b); if(c.before===''||c.before==null){ var v=latestPrevFor(z,b); if(v!=null){ c.before=v; if(!c.manual) recalc(c); n++; } } });
+  renderBuildings(); renderSummary(); renderZones();
+  toast(n? tt('prevDone',{n:n}) : tr('prevNone'), n?'ok':'warn');
+}
+/* ---------- collect & save ---------- */
+function collectItems(){
+  var items=[]; var err=[];
+  ZONES.forEach(function(z){ var zz=st.data[z]||{}; Object.keys(zz).forEach(function(b){ var c=zz[b]; if(!hasVal(c)) return;
+    var bf=num(c.before), ck=num(c.check); var us=(num(c.used)!=null? num(c.used) : (bf!=null&&ck!=null? Math.max(0,bf-ck) : null));
+    if(bf!=null && ck!=null && ck>bf && !c.manual) err.push(z+' '+bLabel(z,b));
+    items.push({zone:z, building:(b===''?null:b), before:bf, check:ck, used:us, after:num(c.after), temp:(c.temp===''?null:(isFinite(Number(c.temp)) && /^-?\d+(\.\d+)?$/.test(String(c.temp).trim()) ? Number(c.temp) : String(c.temp).trim())), manualUsed:!!c.manual});
+  }); });
+  return {items:items, err:err};
+}
+function buildPayload(){
+  var col=collectItems();
+  return { action:'submitDieselOil', date:st.date, inspector:st.inspector, notes:st.notes, items:col.items, client:'bncp-pm-tcn-diesel-oil', schema:1, savedAt:new Date().toISOString() };
+}
+window.bncpDieselPayload=buildPayload;
+function saveEntry(){
+  if(!st.date){ toast('date ?','warn'); return; }
+  var col=collectItems(); if(!col.items.length){ toast(lang==='kr'?'입력된 건물이 없습니다':'Nothing entered','warn'); return; }
+  var a=readAll(); var idx=-1; for(var i=0;i<a.length;i++){ if(a[i].date===st.date){ idx=i; break; } }
+  var now=new Date().toISOString();
+  var entry={ id:'diesel-'+st.date+(idx>=0&&a[idx].id? '-'+String(a[idx].id).slice(-4):''), date:st.date, inspector:st.inspector.trim(), notes:st.notes.trim(), items:col.items, savedAt:(idx>=0&&a[idx].savedAt)?a[idx].savedAt:now, updatedAt:now };
+  entry.id='diesel-'+st.date;
+  if(idx>=0) a[idx]=entry; else a.push(entry);
+  if(!writeAll(a)) return;
+  try{ localStorage.setItem(LS_NAME, st.inspector.trim()); }catch(e){}
+  renderSaved(); renderSummary();
+  // optional sheet sync (Code.gs v15) — graceful local save note
+  if(SHEET_SYNC_READY && typeof fetch==='function'){
+    fetch(SHEET_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(buildPayload())})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(j && (j.ok||j.result==='ok')){ $('syncNote').textContent=tr('syncedSheet'); toast(tr('syncedSheet'),'ok'); } else { toast(tr('syncFailLocal'),'warn'); } })
+      .catch(function(){ toast(tr('syncFailLocal'),'warn'); });
+  }
+  toast(tr('savedOk'),'ok');
+  if(col.err.length) toast((lang==='kr'?'Check>Before 행: ':'Check>Before: ')+col.err.slice(0,3).join(', '),'warn');
+}
+/* ---------- csv ---------- */
+function csvCell(v){ if(v==null) return ''; var s=String(v); if(/[",\r\n]/.test(s)) return '"'+s.replace(/"/g,'""')+'"'; return s; }
+function exportCsv(){
+  var e=findEntry(st.date); var col=collectItems(); var items=col.items;
+  if(!items.length && (!e||!e.items||!e.items.length)){ toast(tr('csvNone'),'warn'); return; }
+  if(!items.length) items=e.items;
+  var head=(lang==='kr'? ['날짜','구역','건물','Before(ℓ)','Check(ℓ)','Used(ℓ)','After(ℓ)','온수탱크 온도/상태','점검자','메모'] : ['Date','Zone','Building','Before(L)','Check(L)','Used(L)','After(L)','Tank temp/status','Inspector','Notes']);
+  var lines=[head.map(csvCell).join(',')];
+  items.forEach(function(it){ lines.push([st.date, it.zone, bLabel(it.zone, it.building==null?'':String(it.building)), it.before, it.check, it.used, it.after, it.temp, st.inspector, st.notes].map(csvCell).join(',')); });
+  var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a'); var url=URL.createObjectURL(blob); a.href=url; a.download='TCN_diesel_oil_'+st.date+'.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(url); a.remove();},300);
+  toast(tr('csvDone'),'ok');
+}
+/* ---------- wiring ---------- */
+function initEvents(){
+  Array.prototype.forEach.call(document.querySelectorAll('#langSeg [data-lang]'), function(b){
+    b.addEventListener('click', function(){ var l=b.getAttribute('data-lang'); if(l===lang) return; lang=l; tnSaveLang(l); renderAll(); });
+  });
+  window.addEventListener('storage', function(e){ if(e.key===TN_LANG_KEY){ var nl=tnReadLang(); if(nl!==lang){ lang=nl; renderAll(); } } });
+  $('date').addEventListener('change', function(){ if(!this.value) return; loadEntry(this.value); });
+  $('inspector').addEventListener('input', function(){ st.inspector=this.value; try{ localStorage.setItem(LS_NAME, this.value.trim()); }catch(e){} });
+  $('notes').addEventListener('input', function(){ st.notes=this.value; });
+  // zone chips
+  $('zoneChips').addEventListener('click', function(e){ var b=e.target.closest('[data-z]'); if(!b) return; st.zone=b.getAttribute('data-z'); renderZones(); renderBuildings(); });
+  // building fields
+  var bl=$('bldList');
+  bl.addEventListener('input', function(e){ if(e.target.matches('[data-f]')) onFieldInput(e.target); });
+  bl.addEventListener('change', function(e){ if(e.target.matches('[data-f]')) onFieldInput(e.target); });
+  bl.addEventListener('click', function(e){
+    var q=e.target.closest('[data-q]'); if(q){ var card=q.closest('.bld'); if(card) quick(card, q.getAttribute('data-q')); return; }
+  });
+  $('btnPrevLoad').addEventListener('click', prevLoadAll);
+  $('btnFill1200').addEventListener('click', function(){ (BMAP[st.zone]||[]).forEach(function(b){ var c=cell(st.zone,b); c.before=1200; if(!c.manual) recalc(c); }); renderBuildings(); renderSummary(); });
+  $('btnClearZone').addEventListener('click', function(){ st.data[st.zone]={}; renderBuildings(); renderZones(); renderSummary(); });
+  $('btnSave').addEventListener('click', saveEntry);
+  $('btnCsv').addEventListener('click', exportCsv);
+  // saved list
+  $('savedList').addEventListener('click', function(e){
+    var del=e.target.closest('[data-del]'); if(del){ var d=del.getAttribute('data-del'); if(window.confirm(tr('cfmDelete'))){ var a=readAll().filter(function(x){ return x.date!==d; }); writeAll(a); if(d===st.date) loadEntry(st.date); else renderSaved(); toast(tr('savedTitle')+' ✓','ok'); } e.stopPropagation(); return; }
+    var row=e.target.closest('[data-date]'); if(row){ loadEntry(row.getAttribute('data-date')); toast(tr('loaded')+' '+st.date,'ok'); window.scrollTo({top:0,behavior:'smooth'}); }
+  });
+}
+function start(){
+  lang=tnReadLang();
+  st.date=todayBaghdad();
+  try{ var nm=localStorage.getItem(LS_NAME); if(nm) st.inspector=nm; }catch(e){}
+  // preload today's saved entry if exists
+  var e=findEntry(st.date);
+  initEvents();
+  if(e){ loadEntry(st.date); } else { st.zone=ZONES[0]||'HENC'; renderAll(); }
+}
+start();
+})();
+</script>
+</body>
+</html>

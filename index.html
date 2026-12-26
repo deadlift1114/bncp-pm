@@ -1614,6 +1614,10 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       scSaunaTitle:'Sauna boiler 기록',
       scSaunaDesc:'보일러 · 사우나 증기보일러 일일 기록 · A3 가로 대칭 인쇄 (tcn-sauna-boiler.html)',
       scSaunaOpenBtn:'기록 작성 · 열기 ↗',
+      scDieselTitle:'보일러 유류 수급 대장',
+      scDieselDesc:'보일러 · 2019~2026년 주간 급유·사용량 검색 및 집계 (diesel-oil.html)',
+      scDieselOpenBtn:'유류 수급 대장 열기 ↗',
+      scDieselTcnBtn:'TCN 현장 입력 ↗',
       scReportTitle:'공용부 하자보수 리포트',
       scReportDesc:'7개 공종 하자보수 리포트 작성 · 목록 · A4 인쇄',
       scReportPartDesc:'{part} 공종 하자보수 리포트 작성 · 목록 · A4 인쇄',
@@ -1797,6 +1801,10 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       scSaunaTitle:'Sauna boiler record',
       scSaunaDesc:'Boiler · sauna steam boiler daily record · A3 landscape symmetric print (tcn-sauna-boiler.html)',
       scSaunaOpenBtn:'New / open record ↗',
+      scDieselTitle:'Boiler Diesel Oil Ledger',
+      scDieselDesc:'Boiler · 2019–2026 weekly refill & usage search and analytics (diesel-oil.html)',
+      scDieselOpenBtn:'Open diesel ledger ↗',
+      scDieselTcnBtn:'TCN field input ↗',
       scReportTitle:'Public-area defect repair report',
       scReportDesc:'Defect repair reports for 7 trades · list · A4 print',
       scReportPartDesc:'{part} defect repair report · list · A4 print',
@@ -3041,7 +3049,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   }
   /* ===== v12: 정밀 점검 · 리포트 센터 (관리자 전용 통합 진입) ===== */
   var scTab = 'all';
-  var SC_PART_TOOLS = { '전기': ['db', 'analytics'], '보일러': ['sauna'] };   // 공종별 전용 점검표 슬롯 — 여기에 도구 키를 추가하면 해당 탭에 카드가 바로 붙음
+  var SC_PART_TOOLS = { '전기': ['db', 'analytics'], '보일러': ['sauna', 'diesel'] };   // 공종별 전용 점검표 슬롯 — 여기에 도구 키를 추가하면 해당 탭에 카드가 바로 붙음
   function scOpen(){ var b = $('#specialCenterBackdrop'); return !!b && !b.hidden; }
   function scDbStats(){
     var issue = 0, action = 0;
@@ -3121,6 +3129,13 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       chips: scC('🔥', esc(u.scSaunaSaved.replace('{n}', st.sauna.total))) + scC('⚠', esc(u.scSaunaFault.replace('{n}', st.sauna.faults))) + (st.sauna.latest ? scC('🗓', esc(u.scSaunaLatest.replace('{d}', st.sauna.latest))) : '') + scPartDoneChip('보일러'),
       act: '<a class="sc-btn orange" href="tcn-sauna-boiler.html" target="_blank" rel="noopener">🔥 ' + esc(u.scSaunaOpenBtn) + '</a>' });
   }
+  function scCardDiesel(st){
+    var u = ui();
+    return scCard({ kind:'diesel', icon:'🛢️', icCls:'o', title:u.scDieselTitle, desc:u.scDieselDesc,
+      chips: scC('📅', '2019 · 2023 · 2024 · 2025 · 2026') + scC('📊', esc(state.lang === 'en' ? 'Weekly Tue–Wed records · usage search & analytics' : '주간 화~수요일 기록 · 사용량 검색·집계')) + scPartDoneChip('보일러'),
+      act: '<a class="sc-btn orange" href="diesel-oil.html" target="_blank" rel="noopener">🛢️ ' + esc(u.scDieselOpenBtn) + '</a>'
+         + '<a class="sc-btn" href="tcn-diesel-oil.html" target="_blank" rel="noopener">📱 ' + esc(u.scDieselTcnBtn) + '</a>' });
+  }
   function scCardReport(st, partKey){
     var u = ui(); var p = partKey ? partByKey(partKey) : null;
     var desc = partKey ? u.scReportPartDesc.replace('{part}', p ? partName(p) : partKey) : u.scReportDesc;
@@ -3151,6 +3166,7 @@ button.cc-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
       if(tk === 'db') html += scCardDb(st);
       else if(tk === 'analytics') html += scCardDbAnalytics(st);
       else if(tk === 'sauna') html += scCardSauna(st);
+      else if(tk === 'diesel') html += scCardDiesel(st);
     });
     html += scCardReport(st, tab);
     if(!tools.length) html += scCardSlot(tab);

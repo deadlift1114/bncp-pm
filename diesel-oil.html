@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d4560f">
+<title>보일러 유류 수급 대장 · Boiler Diesel Oil Ledger · BNCP PM</title>
+<link rel="stylesheet" href="assets/common.css?v=20261226">
+<script src="assets/common.js?v=20261226"></script>
+<style>
+:root{
+  --b:#d4560f; --b-d:#a63f06; --b-soft:#fff1e6; --b-line:#f1c9a8;
+  --ink:#1b2432; --muted:#6b7280; --line:#e6dfd2; --bg:#f4f0e8; --card:#fffdf9;
+  --navy:#1f3152; --ok:#1c7449; --warn:#b45a09; --bad:#b3261e;
+  --shadow:0 1px 2px rgba(40,25,5,.06),0 6px 18px rgba(40,25,5,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Pretendard','Noto Sans KR','Segoe UI',system-ui,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+.top{background:linear-gradient(140deg,#d4560f 0%,#8f3705 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 12px;box-shadow:0 6px 20px rgba(90,35,0,.28)}
+.top-in{max-width:1240px;margin:0 auto;padding:0 16px}
+.top-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:22px;flex:none}
+.tt{flex:1;min-width:180px;line-height:1.22}
+.tt h1{font-size:20px;font-weight:900;letter-spacing:-.2px;overflow-wrap:anywhere}
+.tt .sub{font-size:11.5px;color:#ffe2d0;font-weight:800;margin-top:3px;overflow-wrap:anywhere}
+.lang-seg{flex:none;display:flex;align-items:center;gap:3px;padding:3px;border-radius:999px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.32)}
+.lang-btn{flex:none;min-width:40px;height:30px;border-radius:999px;border:0;background:transparent;color:#ffe8da;font-size:12px;font-weight:900;padding:0 10px;line-height:1}
+.lang-btn.on{background:#fff;color:var(--b-d)}
+.top-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.top-links a{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.top-links a:hover{background:rgba(255,255,255,.28)}
+.top-links a.hl{background:#fff;color:var(--b-d);border-color:#fff}
+.ext-note{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;font-size:11.5px;font-weight:700;color:#fff3ea}
+.ext-note span{background:rgba(0,0,0,.17);border-radius:999px;padding:4px 10px;overflow-wrap:anywhere}
+.ext-note .lnk{background:#fff;color:var(--b-d);font-weight:900;cursor:pointer}
+.warn-file{margin-top:8px;background:#fff3dc;border:1.5px solid #e6b26a;color:#7a4404;border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:800;overflow-wrap:anywhere}
+
+main{padding:14px 0 36px}
+.card{background:var(--card);border:1px solid #ece4d6;border-radius:16px;box-shadow:var(--shadow);padding:15px 17px;margin-top:12px}
+.card h2{font-size:15px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.card h2 .cnt{font-size:11px;font-weight:900;color:#a1501a;background:var(--b-soft);border:1px solid #f4cda9;border-radius:999px;padding:1px 9px}
+.card h2 .hint{font-size:11px;font-weight:700;color:var(--muted);margin-left:auto}
+@media(max-width:640px){.card{padding:13px 12px;border-radius:14px}.card h2{font-size:14px}.card h2 .hint{margin-left:0;flex-basis:100%}}
+
+.err-box{margin-top:12px;background:#fde8e5;border:1.5px solid #e08a82;color:#8f1d16;border-radius:12px;padding:12px 14px;font-size:12.5px;font-weight:800;line-height:1.6;overflow-wrap:anywhere}
+.err-box .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.err-box button,.err-box label{background:#fff;border:1.5px solid #d9a39a;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;cursor:pointer}
+.err-box input[type=file]{font-size:12px;max-width:100%}
+
+/* ---------- filter ---------- */
+.filter-card{padding:12px 14px}
+.frow{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:flex-end}
+.fgrp{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fgrp>.lb{font-size:10.5px;font-weight:900;color:var(--muted);letter-spacing:.2px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #dcd5c7;background:#fff;color:#3d4757;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;white-space:nowrap;line-height:1.2}
+.chip:hover{border-color:var(--b)}
+.chip.on{background:var(--b);border-color:var(--b);color:#fff;box-shadow:0 2px 8px rgba(212,86,15,.25)}
+.chip small{font-size:10px;font-weight:800;opacity:.75}
+.chip.on small{color:#ffe4d2}
+select.fsel,input.finp{height:36px;border:1.5px solid #d9d2c4;border-radius:10px;padding:0 10px;background:#fff;font-size:13px;font-weight:700;min-width:0;max-width:100%}
+select.fsel:focus,input.finp:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px rgba(212,86,15,.14)}
+select.fsel{min-width:120px}
+select.fsel.zonesel{min-width:190px;max-width:260px}
+input.finp{width:210px;max-width:100%}
+.switch{display:inline-flex;align-items:center;gap:7px;height:36px;border:1.5px solid #d9d2c4;border-radius:10px;padding:0 11px;background:#fff;font-size:12px;font-weight:800;color:#3d4757;white-space:nowrap;cursor:pointer;user-select:none}
+.switch input{appearance:none;-webkit-appearance:none;width:34px;height:18px;border-radius:999px;background:#cfd5de;position:relative;transition:background .15s;flex:none;cursor:pointer}
+.switch input::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+.switch input:checked{background:var(--b)}
+.switch input:checked::after{left:18px}
+.fsum{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:9px;font-size:11.5px;font-weight:800;color:#5a6472}
+.fsum .pill{background:#f4efe5;border:1px solid #e4dac8;border-radius:999px;padding:3px 10px}
+.fsum .reset{margin-left:auto;border:1.5px solid var(--b-line);background:var(--b-soft);color:var(--b-d);border-radius:999px;padding:4px 12px;font-size:11.5px;font-weight:900}
+
+/* ---------- KPI ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.kpi{background:var(--card);border:1px solid #ece4d6;border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;min-width:0;position:relative;overflow:hidden;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s}
+.kpi:hover{border-color:var(--b);transform:translateY(-1px)}
+.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--b)}
+.kpi.k2::before{background:#1f3152}.kpi.k3::before{background:#e0a100}.kpi.k4::before{background:#1c7449}.kpi.k5::before{background:#7a3a12}
+.kpi .lab{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .val{font-size:23px;font-weight:900;color:var(--ink);letter-spacing:-.5px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .val small{font-size:12px;font-weight:800;color:var(--muted);margin-left:2px}
+.kpi .val.nm{font-size:17px;line-height:1.3}
+.kpi .sub{font-size:10.5px;font-weight:700;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+@media(max-width:1000px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.kpi-grid{grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:10px 11px}.kpi .val{font-size:20px}.kpi.k5{grid-column:span 2}}
+
+/* ---------- tabs & toolbar ---------- */
+.view-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.vtab{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #d9d2c4;background:#fff;color:#3d4757;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:900;white-space:nowrap}
+.vtab.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 3px 10px rgba(31,49,82,.25)}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tbtn{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #d9d2c4;background:#fff;color:#2f3a4c;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:900;white-space:nowrap}
+.tbtn:hover{border-color:var(--b);color:var(--b-d)}
+.tbtn.primary{background:var(--b);border-color:var(--b);color:#fff}
+.tbtn.primary:hover{background:var(--b-d);color:#fff}
+.res-chip{margin-left:auto;font-size:11.5px;font-weight:800;color:#4b586b;background:#f4efe5;border:1px solid #e4dac8;border-radius:999px;padding:4px 11px}
+@media(max-width:640px){.res-chip{margin-left:0}}
+.tab-panel{display:none}
+.tab-panel.on{display:block}
+
+/* ---------- charts / bars ---------- */
+.chart-wrap{width:100%;overflow:hidden}
+.chart-svg{display:block;width:100%;height:auto}
+.chart-svg .bar{cursor:pointer}
+.chart-svg .bar:hover{opacity:.82}
+.chart-svg text{font-family:inherit}
+.legend{display:flex;gap:5px 10px;flex-wrap:wrap;margin:2px 0 8px;font-size:11.5px;font-weight:800;color:#4b586b}
+.lg{display:inline-flex;align-items:center;gap:5px;border:1px solid #e4dac8;background:#fff;border-radius:999px;padding:2px 9px 2px 6px;cursor:pointer;user-select:none}
+.lg.off{opacity:.38;text-decoration:line-through}
+.lg i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.lg b{font-weight:900;color:#1b2432}
+.chart-empty{padding:26px 8px;text-align:center;font-size:12.5px;font-weight:800;color:var(--muted)}
+.ybars{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ybar{display:grid;grid-template-columns:54px 1fr 110px;gap:8px;align-items:center;font-size:12px;font-weight:800;color:#3a4658;cursor:pointer;border-radius:8px;padding:2px 4px}
+.ybar:hover{background:#fbf5ee}
+.ybar .tr{height:16px;border-radius:6px;background:#f0ebe2;overflow:hidden;position:relative}
+.ybar .fl{height:100%;border-radius:6px;background:linear-gradient(90deg,#d4560f,#f08a3c);min-width:2px}
+.ybar.on .fl{background:linear-gradient(90deg,#1f3152,#3f5f93)}
+.ybar .vv{text-align:right;font-variant-numeric:tabular-nums}
+.ybar .vv small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+@media(max-width:640px){.ybar{grid-template-columns:44px 1fr 96px;font-size:11.5px}}
+
+/* ---------- tables ---------- */
+.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+table.tbl th{background:#f6f1e8;color:#4b5564;font-weight:900;font-size:11.5px;text-align:left;padding:7px 9px;border-bottom:1.5px solid #e2d8c7;white-space:nowrap}
+table.tbl td{padding:7px 9px;border-bottom:1px solid #efe9dd;vertical-align:middle}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl tr.click{cursor:pointer}
+table.tbl tr.click:hover td{background:#fdf3e8}
+table.tbl tr.sum td{font-weight:900;background:#fbf7f0;border-top:1.5px solid #e2d8c7}
+table.tbl .zpill{display:inline-block;font-size:10.5px;font-weight:900;background:#f1ede4;border-radius:999px;padding:1px 8px;color:#4b586b;white-space:nowrap}
+table.tbl .bviz{display:inline-block;height:6px;border-radius:3px;background:var(--b);vertical-align:middle;margin-left:5px;max-width:70px}
+.rank-no{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:7px;background:#f1ede4;color:#4b5564;font-weight:900;font-size:11.5px}
+.rank-no.r1{background:#ffe2c2;color:#8a3a04}.rank-no.r2{background:#ece7dc;color:#4b5564}.rank-no.r3{background:#f3ddc4;color:#6b4a22}
+.rowbtn{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.rb{border:1.5px solid #d9d2c4;background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;color:#3d4757}
+.rb.on{background:var(--b);border-color:var(--b);color:#fff}
+.neg{color:var(--bad)}
+.mut{color:var(--muted)}
+@media(max-width:640px){.hide-sm{display:none} table.tbl{font-size:12px} table.tbl th,table.tbl td{padding:6px 7px}}
+
+/* ---------- badges ---------- */
+.bdg{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 8px;white-space:nowrap;border:1px solid transparent;line-height:1.6}
+.bdg.ok{background:#e8f5ec;border-color:#a9d9bd;color:#145c39}
+.bdg.warn{background:#fff3dc;border-color:#e6b26a;color:#7a4404}
+.bdg.bad{background:#fde8e5;border-color:#e08a82;color:#8f1d16}
+.bdg.info{background:#eef2fb;border-color:#b9c8e6;color:#1e3f7a}
+.bdg.tcn{background:#e8f0fe;border-color:#a9c0f5;color:#1c3f9c}
+
+/* ---------- weekly tab ---------- */
+.callout{border:1.5px solid #e6b26a;background:#fff6e3;color:#7a4404;border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:800;line-height:1.55;overflow-wrap:anywhere}
+.callout b{color:#5e3302}
+.callout.blue{border-color:#b9c8e6;background:#f2f6fd;color:#1e3f7a}
+.wk-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.wk-title{font-size:16px;font-weight:900;color:var(--navy)}
+.wk-meta{font-size:11px;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+.wk-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.wk-nav select{flex:1;min-width:0;max-width:460px}
+.wk-btn{border:1.5px solid #d9d2c4;background:#fff;border-radius:10px;height:36px;padding:0 12px;font-weight:900;font-size:12.5px;color:#33405a;white-space:nowrap}
+.wk-btn:hover{border-color:var(--b)}
+.wk-btn:disabled{opacity:.4;cursor:not-allowed}
+.wksum{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.wksum .s{background:#f7f2ea;border:1px solid #e6ddcc;border-radius:10px;padding:5px 10px;font-size:11.5px;font-weight:800;color:#4b586b}
+.wksum .s b{font-size:13px;color:var(--navy);font-variant-numeric:tabular-nums}
+table.wk-table{width:100%;border-collapse:collapse;font-size:12.5px}
+table.wk-table th{background:#f6f1e8;color:#4b5564;font-weight:900;font-size:11px;text-align:left;padding:7px 8px;border-bottom:1.5px solid #e2d8c7;white-space:nowrap}
+table.wk-table td{padding:6px 8px;border-bottom:1px solid #efe9dd;vertical-align:middle}
+table.wk-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.wk-table tr.zstart td{border-top:1.5px solid #e4dac8}
+table.wk-table tr.zero td{color:#9aa3af}
+table.wk-table tr.isum td{font-weight:900;background:#fbf7f0;border-top:1.5px solid #e2d8c7}
+table.wk-table .zname{font-weight:900;color:var(--navy);white-space:nowrap}
+table.wk-table .zname small{display:block;font-size:9.5px;color:var(--muted);font-weight:800}
+.wk-cards{display:none}
+@media(max-width:640px){
+  .tbl-wrap.wk-wrap{overflow:visible}
+  table.wk-table{display:none}
+  .wk-cards{display:flex;flex-direction:column;gap:6px}
+  .wkc{border:1px solid #e9e1d3;border-radius:12px;padding:8px 10px;background:#fff}
+  .wkc.zero{opacity:.62}
+  .wkc .top{display:flex;justify-content:space-between;gap:8px;align-items:center;border:0;background:none;box-shadow:none;padding:0;color:var(--ink)}
+  .wkc .top b{font-size:13px;color:var(--navy)}
+  .wkc .top .u{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
+  .wkc .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:5px}
+  .wkc .grid div{background:#f8f4ec;border-radius:7px;padding:3px 6px;font-size:10.5px;font-weight:800;color:#5a6472}
+  .wkc .grid div b{display:block;font-size:12.5px;color:#1b2432;font-variant-numeric:tabular-nums}
+}
+.wklist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.wkl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid #e9e1d3;background:#fff;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;color:#3a4658;text-align:left;cursor:pointer}
+.wkl:hover{border-color:var(--b)}
+.wkl.on{border-color:var(--b);background:var(--b-soft)}
+.wkl .d{font-variant-numeric:tabular-nums;color:var(--navy);font-weight:900}
+.wkl .u{margin-left:auto;font-variant-numeric:tabular-nums}
+.wkl .mut{font-weight:700}
+
+/* ---------- audit details ---------- */
+details.audit{margin-top:12px}
+details.audit>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;font-weight:900;color:var(--navy);padding:10px 14px;border:1px solid #e6ddcc;border-radius:12px;background:#fbf7f0}
+details.audit>summary::-webkit-details-marker{display:none}
+details.audit>summary::before{content:'▸';transition:transform .15s;display:inline-block}
+details.audit[open]>summary::before{transform:rotate(90deg)}
+details.audit .abody{padding:4px 2px 2px}
+details.sub{margin-top:8px}
+details.sub>summary{cursor:pointer;font-size:12.5px;font-weight:900;color:var(--b-d);padding:5px 2px}
+.audit h4{font-size:12.5px;font-weight:900;color:var(--navy);margin:12px 0 5px}
+.audit p.note{font-size:11.5px;font-weight:700;color:#5a6472;line-height:1.6;overflow-wrap:anywhere}
+.audit ul{margin:4px 0 0 16px;font-size:11.5px;font-weight:700;color:#4b586b;line-height:1.6}
+.audit li{overflow-wrap:anywhere;margin-bottom:2px}
+code.k{background:#f1ede4;border-radius:5px;padding:0 5px;font-size:11px}
+
+/* ---------- footer & toast ---------- */
+.bncp-footer{gap:6px 10px !important}
+.bncp-footer .fmeta{font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:120;max-width:min(92vw,560px);padding:10px 16px;border-radius:12px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;text-align:center;box-shadow:0 12px 30px rgba(9,25,50,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.no-data{padding:24px 10px;text-align:center;font-size:12.5px;font-weight:800;color:var(--muted)}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4 portrait;margin:11mm 10mm}
+  body{background:#fff;font-size:11px}
+  .top{background:#fff !important;color:#111;box-shadow:none;border-bottom:2px solid var(--b);padding:0 0 6px}
+  .top .logo{background:#fff1e6;border-color:var(--b);color:#a63f06}
+  .top .tt .sub{color:#555}
+  .top .lang-seg,.top-links,.ext-note,.warn-file,.no-print,.view-tabs,.toolbar,.filter-card,.wk-nav,.wklist,.toast,#loadErr{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .kpi-grid{grid-template-columns:repeat(5,1fr);gap:6px}
+  .kpi{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .tab-panel{display:none !important}
+  .tab-panel.on{display:block !important}
+  .hide-print{display:none !important}
+  .tbl-wrap{overflow:visible}
+  table.tbl,table.wk-table{font-size:10px}
+  table.wk-table{display:table !important}
+  .wk-cards{display:none !important}
+  a[href]:after{content:''}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="top-row">
+      <div class="logo" aria-hidden="true">🛢️</div>
+      <div class="tt">
+        <h1 data-i18n="hdTitle">보일러 유류 수급 대장</h1>
+        <div class="sub" data-i18n="hdSub">BNCP Camp · 2019 ~ 2026 주간 유류 수급·사용량 검색 및 집계</div>
+      </div>
+      <div class="lang-seg" id="langSeg" role="group" aria-label="Language / 언어">
+        <button type="button" class="lang-btn on" data-lang="kr" aria-pressed="true">KR</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <nav class="top-links">
+      <a href="index.html">← <span data-i18n="lnkPm">PM 메인</span></a>
+      <a href="index.html#specialCenter" class="hide-sm-link"><span data-i18n="lnkCenter">정밀 점검 · 리포트 센터</span></a>
+      <a href="tcn-diesel-oil.html" class="hl">📱 <span data-i18n="lnkTcn">TCN 현장 입력</span></a>
+    </nav>
+    <div class="ext-note" id="extNote"></div>
+    <div class="warn-file" id="fileWarn" hidden data-i18n="fileWarn">file:// 로 열었습니다. JSON 자동 로드가 차단되면 아래에서 diesel-oil-records.json 파일을 직접 선택하세요.</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="loadErr" class="err-box" hidden>
+    <div id="loadErrMsg"></div>
+    <div class="row">
+      <label for="jsonFile">📂 <span data-i18n="pickJson">diesel-oil-records.json 직접 선택</span></label>
+      <input type="file" id="jsonFile" accept=".json,application/json">
+    </div>
+  </div>
+
+  <!-- filter -->
+  <section class="card filter-card no-print" id="filterCard" aria-label="Filters">
+    <div class="frow">
+      <div class="fgrp">
+        <span class="lb" data-i18n="fYear">연도</span>
+        <div class="chips" id="yearChips"></div>
+      </div>
+      <div class="fgrp">
+        <span class="lb" data-i18n="fMonth">월</span>
+        <select class="fsel" id="monthSel" aria-label="Month"></select>
+      </div>
+      <div class="fgrp">
+        <span class="lb" data-i18n="fBuilding">건물 (구역 연동)</span>
+        <select class="fsel zonesel" id="bldSel" aria-label="Building"></select>
+      </div>
+      <div class="fgrp">
+        <span class="lb" data-i18n="fSearch">키워드 검색</span>
+        <input class="finp" id="qInp" type="search" autocomplete="off" placeholder="구역 · 건물 · 날짜 · Closed · 정비">
+      </div>
+      <div class="fgrp">
+        <span class="lb">&nbsp;</span>
+        <label class="switch" for="zeroChk"><input type="checkbox" id="zeroChk" checked><span data-i18n="fZero">가동/급유분만 보기 (0ℓ 제외)</span></label>
+      </div>
+    </div>
+    <div class="frow" style="margin-top:10px">
+      <div class="fgrp" style="flex:1">
+        <span class="lb" data-i18n="fZone">구역 (Zone)</span>
+        <div class="chips" id="zoneChips"></div>
+      </div>
+    </div>
+    <div class="fsum" id="fsum"></div>
+  </section>
+
+  <!-- KPI -->
+  <section class="kpi-grid" id="kpiGrid" aria-label="KPI"></section>
+
+  <!-- tabs + tools -->
+  <div class="view-tabs" role="tablist" id="viewTabs">
+    <button type="button" class="vtab on" id="tabBtnOverview" data-tab="overview" role="tab" aria-selected="true">📊 <span data-i18n="tabOverview">집계 현황</span></button>
+    <button type="button" class="vtab" id="tabBtnWeekly" data-tab="weekly" role="tab" aria-selected="false">📅 <span data-i18n="tabWeekly">주간 수급 상세 (화~수요일 기록)</span></button>
+  </div>
+  <div class="toolbar no-print">
+    <button type="button" class="tbtn" id="btnCsv">⬇ <span data-i18n="btnCsv">현재 필터 결과 CSV</span></button>
+    <button type="button" class="tbtn" id="btnPrint">🖨 <span data-i18n="btnPrint">A4 인쇄</span></button>
+    <span class="res-chip" id="resChip"></span>
+  </div>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="tab-panel on" id="tabOverview">
+    <div class="card" id="chartCard">
+      <h2>📊 <span data-i18n="chTitle">월별 유류 사용량</span> <span class="cnt" id="chCnt"></span> <span class="hint" data-i18n="chHint">막대를 누르면 해당 월로 필터 · 범례를 누르면 연도 표시를 켜고 끕니다</span></h2>
+      <div class="legend" id="chartLegend"></div>
+      <div class="chart-wrap" id="chartWrap"></div>
+      <div class="hint" style="font-size:11px;color:var(--muted);font-weight:700;margin-top:6px" data-i18n="chNote">※ 주간 상세가 없는 달(2025년 1월)은 연간 집계표 값을 사용합니다. 2019년 2월 초 3주 등 Check 미기재 주차는 사용량에서 제외됩니다.</div>
+    </div>
+
+    <div class="card" id="yearBarsCard">
+      <h2>🏷️ <span data-i18n="ybTitle">연도별 총 사용량</span> <span class="hint" data-i18n="ybHint">연도를 누르면 그 해로 필터</span></h2>
+      <div class="ybars" id="yearBars"></div>
+    </div>
+
+    <div class="card" id="rankCard">
+      <h2>📍 <span data-i18n="rkTitle">어디에 얼마나</span> <span class="cnt" id="rkCnt"></span> <span class="hint" data-i18n="rkHint">행을 누르면 해당 구역·건물 상세(주간 기록)로 드릴다운</span></h2>
+      <div class="rowbtn" id="rankModeBtns">
+        <button type="button" class="rb on" data-rm="building" data-i18n="rkBuilding">건물별 랭킹</button>
+        <button type="button" class="rb" data-rm="zone" data-i18n="rkZone">구역별 랭킹</button>
+      </div>
+      <div class="tbl-wrap" id="rankWrap"></div>
+    </div>
+
+    <div class="card" id="yearCmpCard">
+      <h2>📋 <span data-i18n="ycTitle">연도 비교 요약표</span> <span class="hint" data-i18n="ycHint">연도 필터와 무관하게 구역·건물·검색 필터 기준</span></h2>
+      <div class="tbl-wrap" id="yearCmpWrap"></div>
+    </div>
+
+    <details class="audit card" id="auditBox">
+      <summary>🔎 <span data-i18n="auTitle">데이터 검증 메모 · 주간 합계 vs 연간 집계 교차검증 · 품질 이슈</span> <span class="cnt" id="auCnt"></span></summary>
+      <div class="abody" id="auditBody"></div>
+    </details>
+  </section>
+
+  <!-- ============ WEEKLY ============ -->
+  <section class="tab-panel" id="tabWeekly">
+    <div class="card" id="jan2025Card" hidden></div>
+    <div class="card" id="weeklyCard">
+      <h2>📅 <span data-i18n="wkTitle">주간 수급 상세</span> <span class="cnt" id="wkCnt"></span></h2>
+      <div class="wk-nav no-print">
+        <button type="button" class="wk-btn" id="wkPrev">◀</button>
+        <select class="fsel" id="weekSel" aria-label="Week"></select>
+        <button type="button" class="wk-btn" id="wkNext">▶</button>
+      </div>
+      <div id="weekDetail"></div>
+      <div class="wklist no-print" id="weekList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="bncp-footer">
+  <span class="fmeta" id="footMeta">BNCP PM · 보일러 유류 수급 대장 · 2019~2026</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DATA_URL = './diesel-oil-records.json';
+var LS_LANG = 'bncp-pm-diesel-lang-v1';
+var LS_TCN = 'bncp-diesel-tcn-v1';
+var PALETTE = {2019:'#5d6b7f',2020:'#2f7d5a',2021:'#7a4fb0',2022:'#b0602f',2023:'#d4560f',2024:'#ef9a4d',2025:'#7c2d12',2026:'#e0a100'};
+var FALLBACK_COLORS = ['#d4560f','#1f3152','#e0a100','#1c7449','#7a3a12','#5d6b7f','#7a4fb0','#b0602f'];
+
+var T = {
+  hdTitle:{ko:'🛢️ 보일러 유류 수급 대장',en:'🛢️ Boiler Diesel Oil Ledger'},
+  hdSub:{ko:'BNCP Camp · 2019 ~ 2026 주간 유류 수급·사용량 검색 및 집계',en:'BNCP Camp · 2019–2026 weekly diesel refill & usage search and analytics'},
+  lnkPm:{ko:'PM 메인',en:'PM home'}, lnkCenter:{ko:'정밀 점검 · 리포트 센터',en:'Special Inspection & Reports'},
+  lnkTcn:{ko:'TCN 현장 입력',en:'TCN field input'},
+  fileWarn:{ko:'file:// 로 열었습니다. JSON 자동 로드가 차단되면 아래에서 diesel-oil-records.json 파일을 직접 선택하세요.',en:'Opened via file://. If the JSON cannot be fetched automatically, choose diesel-oil-records.json below.'},
+  pickJson:{ko:'diesel-oil-records.json 직접 선택',en:'Choose diesel-oil-records.json'},
+  fYear:{ko:'연도',en:'Year'}, fMonth:{ko:'월',en:'Month'}, fBuilding:{ko:'건물 (구역 연동)',en:'Building (by zone)'}, fSearch:{ko:'키워드 검색',en:'Keyword search'},
+  fZero:{ko:'가동/급유분만 보기 (0ℓ 제외)',en:'Active / refilled only (exclude 0ℓ)'}, fZone:{ko:'구역 (Zone)',en:'Zone'},
+  all:{ko:'전체',en:'All'}, allYears:{ko:'전체',en:'All'},
+  monthN:{ko:'{n}월',en:'{m}'},
+  tabOverview:{ko:'집계 현황',en:'Overview'}, tabWeekly:{ko:'주간 수급 상세 (화~수요일 기록)',en:'Weekly detail (Tue–Wed records)'},
+  btnCsv:{ko:'현재 필터 결과 CSV',en:'Filtered CSV'}, btnPrint:{ko:'A4 인쇄',en:'A4 print'},
+  chTitle:{ko:'월별 유류 사용량',en:'Monthly diesel usage'}, chHint:{ko:'막대를 누르면 해당 월로 필터 · 범례를 누르면 연도 표시를 켜고 끕니다',en:'Click a bar to filter that month · click the legend to toggle a year'},
+  chNote:{ko:'※ 주간 상세가 없는 달(2025년 1월)은 연간 집계표 값을 사용합니다. 2019년 2월 초 3주 등 Check 미기재 주차는 사용량에서 제외됩니다.',en:'※ Months without weekly detail (Jan 2025) use the annual summary value. Weeks without Check (early Feb 2019) are excluded from usage.'},
+  ybTitle:{ko:'연도별 총 사용량',en:'Total usage by year'}, ybHint:{ko:'연도를 누르면 그 해로 필터',en:'Click a year to filter'},
+  rkTitle:{ko:'어디에 얼마나',en:'Where & how much'}, rkHint:{ko:'행을 누르면 해당 구역·건물 상세(주간 기록)로 드릴다운',en:'Click a row to drill down to that zone·building weekly records'},
+  rkBuilding:{ko:'건물별 랭킹',en:'By building'}, rkZone:{ko:'구역별 랭킹',en:'By zone'},
+  ycTitle:{ko:'연도 비교 요약표',en:'Year comparison'}, ycHint:{ko:'연도 필터와 무관하게 구역·건물·검색 필터 기준',en:'Applies zone·building·search filters, independent of the year filter'},
+  auTitle:{ko:'데이터 검증 메모 · 주간 합계 vs 연간 집계 교차검증 · 품질 이슈',en:'Data audit · weekly vs annual cross-check · quality notes'},
+  wkTitle:{ko:'주간 수급 상세',en:'Weekly refill detail'},
+  jan2025:{ko:'2025년 1월: 주간 상세 미첨부 · 연간 합계 기준',en:'Jan 2025: weekly detail not attached · annual summary basis'},
+  jan2025d:{ko:'2025년 1월 주간 파일(01월)이 없어 연간 집계표(Camp Diesel oil list 2025)의 1월 값으로 표시합니다.',en:'The Jan 2025 weekly file is missing, so the January column of the annual summary (Camp Diesel oil list 2025) is shown.'},
+  kpi1:{ko:'총 유류 사용량',en:'Total diesel used'}, kpi2y:{ko:'연평균 사용량',en:'Avg per year'}, kpi2m:{ko:'월평균 사용량',en:'Avg per month'},
+  kpi3:{ko:'최다 소비 구역 · 건물',en:'Top zone · building'}, kpi4:{ko:'주간 기록 주차 수',en:'Weekly records (weeks)'}, kpi5:{ko:'가동 건물 수',en:'Active buildings'},
+  kpi1s:{ko:'{n}행 합산 · {y}',en:'{n} rows · {y}'}, kpi2ys:{ko:'{y}개 연도 · 월평균 {m}',en:'{y} years · monthly avg {m}'}, kpi2ms:{ko:'{m}개월 기준',en:'over {m} months'},
+  kpi3s:{ko:'전체의 {p}% · {v}ℓ',en:'{p}% of total · {v}ℓ'}, kpi4s:{ko:'{y} ~ {z} · 빈 양식 {t}주 제외',en:'{y}–{z} · excludes {t} blank templates'}, kpi5s:{ko:'기록된 건물 {n}개 중',en:'of {n} recorded buildings'},
+  rkColRank:{ko:'순위',en:'#',}, rkColZone:{ko:'구역',en:'Zone'}, rkColBld:{ko:'건물',en:'Building'}, rkColTotal:{ko:'총 사용량(ℓ)',en:'Total (ℓ)'}, rkColShare:{ko:'비중 %',en:'Share %'}, rkColAvg:{ko:'월평균(ℓ)',en:'Avg / month'}, rkColCnt:{ko:'가동 주차',en:'Active weeks'}, rkColMax:{ko:'최고 주간',en:'Peak week'},
+  ycColYear:{ko:'연도',en:'Year'}, ycColWeeks:{ko:'주간 주차',en:'Weeks'}, ycColWeekly:{ko:'주간 합계(ℓ)',en:'Weekly sum (ℓ)'}, ycColAnnual:{ko:'연간 집계표(ℓ)',en:'Annual sheet (ℓ)'}, ycColDiff:{ko:'차이(주간−연간)',en:'Diff (weekly−annual)'}, ycColAvg:{ko:'월평균(ℓ)',en:'Avg / month'}, ycColMax:{ko:'최고월',en:'Peak month'}, ycColNote:{ko:'비고',en:'Note'},
+  ycNoAnnual:{ko:'연간 집계표 없음 (2019)',en:'No annual sheet (2019)'}, ycMatch:{ko:'일치',en:'Match'}, ycDiff:{ko:'불일치',en:'Mismatch'}, ycNoWeekly:{ko:'주간 미첨부',en:'No weekly'}, ycNotUpdated:{ko:'연간 미갱신',en:'Annual not updated'},
+  wkBefore:{ko:'Before(ℓ)',en:'Before(ℓ)'}, wkCheck:{ko:'Check(ℓ)',en:'Check(ℓ)'}, wkUsed:{ko:'Used(ℓ)',en:'Used(ℓ)'}, wkAfter:{ko:'After(ℓ)',en:'After(ℓ)'}, wkTemp:{ko:'온수탱크 온도/상태',en:'Hot-water tank temp/status'},
+  wkSumBefore:{ko:'Before 합계',en:'Before total'}, wkSumCheck:{ko:'Check 합계',en:'Check total'}, wkSumUsed:{ko:'Used 합계',en:'Used total'}, wkSumAfter:{ko:'After 합계',en:'After total'},
+  wkNone:{ko:'이 필터에 해당하는 주간 기록이 없습니다.',en:'No weekly records match these filters.'},
+  wkHiddenZero:{ko:'0ℓ 비가동 {n}행은 숨김 (상단 “0ℓ 제외” 토글을 끄면 전체 표시)',en:'{n} zero-ℓ rows hidden (turn off “exclude 0ℓ” to show all)'},
+  wkRecTot:{ko:'원본 합계행 Used: {v}ℓ',en:'Source total row Used: {v}ℓ'},
+  wkPrev:{ko:'이전 주',en:'Prev'}, wkNext:{ko:'다음 주',en:'Next'}, wkSelect:{ko:'주차 선택',en:'Select week'},
+  csvName:{ko:'BNCP_보일러_유류_수급',en:'BNCP_boiler_diesel_oil'},
+  tplBadge:{ko:'빈 양식',en:'Blank template'},
+  toastDrill:{ko:'드릴다운: {z} · {b}',en:'Drill-down: {z} · {b}'}, toastReset:{ko:'필터를 초기화했습니다',en:'Filters reset'},
+  toastCsv:{ko:'CSV {n}행을 저장했습니다',en:'Saved CSV with {n} rows'},
+  noData:{ko:'조건에 맞는 기록이 없습니다.',en:'No records match.'},
+  auditExtraTitle:{ko:'추가 연도 자동 연동',en:'Adding future years'},
+  auditExtra:{ko:'2019~2026년 기준 데이터입니다. 2020~2022년 등 추가 연도는 diesel-oil-records.json의 weeks·records 배열에 같은 형식으로 이어 붙이면 이 화면의 연도 칩·차트·랭킹이 수정 없이 자동으로 늘어납니다.',en:'Data covers 2019 and 2023–2026. Append future years (e.g. 2020–2022) to the weeks and records arrays of diesel-oil-records.json in the same format; the year chips, charts and rankings update automatically.'},
+  scanTitle:{ko:'손글씨 스캔 사진 (미입력)',en:'Handwritten scans (not entered)'},
+  otherTitle:{ko:'유류 외 자료 — Maintenance In-Out List(Boiler)_2019',en:'Non-fuel file — Maintenance In-Out List(Boiler)_2019'},
+  auMonthly:{ko:'주간 합계 vs 연간 집계표 (월별) — 불일치·누락',en:'Weekly sum vs annual sheet (monthly) — mismatches & gaps'},
+  auBuilding:{ko:'건물별 불일치 상세',en:'Building-level differences'},
+  auQuality:{ko:'데이터 품질 이슈',en:'Data quality issues'},
+  auDup:{ko:'중복·복사 시트 제외',en:'Duplicate / copy sheets excluded'},
+  auTpl:{ko:'빈 양식 시트 (5주, 사용량 0)',en:'Blank template sheets (5 weeks, 0ℓ)'},
+  auDerived:{ko:'Used 자동계산 주차 (Before − Check)',en:'Weeks with Used derived (Before − Check)'},
+  auNeg:{ko:'음수 사용량 기록 주차',en:'Weeks with negative usage'},
+  auAnom:{ko:'세부 이상치 목록',en:'Detailed anomalies'}
+};
+var lang='kr';
+function t(k){ var o=T[k]; if(!o) return k; return o[lang]||o.ko; }
+function tf(k, rep){ var s=t(k); for(var key in rep){ s=s.split('{'+key+'}').join(rep[key]); } return s; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
+function fmt(n){ if(n==null||isNaN(n)) return '–'; var v=Math.round(n*10)/10; var p=Math.abs(v-Math.round(v))<0.05? Math.round(v).toLocaleString('en-US') : v.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}); return p; }
+function fmt0(n){ if(n==null||isNaN(n)) return '–'; return Math.round(n).toLocaleString('en-US'); }
+function $(id){ return document.getElementById(id); }
+function toast(msg){ var el=$('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){el.classList.remove('show');},2200); }
+function pad2(n){ return (n<10?'0':'')+n; }
+var DOW=['일','월','화','수','목','금','토'];
+function dateWD(iso){ if(!iso) return ''; var p=iso.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]); return lang==='kr'? (' ('+DOW[d.getDay()]+')') : ' ('+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+')'; }
+function langMonth(m){ return lang==='kr'? (m+'월') : (['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]); }
+
+/* ---------------- state ---------------- */
+var RAW=null, D=null;
+var S={ year:'all', month:'all', zone:'all', bld:'', q:'', excludeZero:true, tab:'overview', weekI:null, rank:'building' };
+var hiddenSeries={}; // year -> true (legend toggled off)
+
+/* ---------------- build model ---------------- */
+function readTcn(){
+  try{ var a=JSON.parse(localStorage.getItem(LS_TCN)||'[]'); return Array.isArray(a)? a : []; }catch(e){ return []; }
+}
+function buildModel(raw){
+  var zones=(raw.meta&&raw.meta.zoneOrder? raw.meta.zoneOrder.slice() : []);
+  var weeks=[]; var byI={};
+  (raw.weeks||[]).forEach(function(w){
+    var q=(w.q||[]).slice();
+    var o={i:w.i,date:w.d||null,year:w.y,month:w.m,label:w.w||w.sh||'',file:w.f||'',sheet:w.sh||'',q:q,tpl:q.indexOf('template')>=0,u:(typeof w.u==='number'? w.u:0),t:w.t||{},tcn:false};
+    weeks.push(o); byI[o.i]=o;
+  });
+  var recs=[];
+  (raw.records||[]).forEach(function(r){
+    var z=zones[r[1]]||('Z'+r[1]);
+    recs.push({wi:r[0],z:z,b:(r[2]==null?'':String(r[2])),before:r[3],check:r[4],used:r[5],after:r[6],temp:r[7],tcn:false});
+  });
+  // ---- TCN local entries (mobile field input) ----
+  var tcn=readTcn(); var tcnAdded=0;
+  tcn.forEach(function(e,k){
+    if(!e || !e.date) return;
+    var y=+String(e.date).slice(0,4), m=+String(e.date).slice(5,7);
+    if(!y||!m) return;
+    var wi=100000+k;
+    var items=Array.isArray(e.items)? e.items : [];
+    var sum=0;
+    var o={i:wi,date:e.date,year:y,month:m,label:'TCN '+e.date+(e.inspector?(' · '+e.inspector):''),file:'TCN 현장 입력',sheet:'TCN',q:['tcn'],tpl:false,u:0,t:{b:0,c:0,u:0,a:0},tcn:true,entryId:e.id||('tcn-'+k),inspector:e.inspector||'',notes:e.notes||'',savedAt:e.savedAt||''};
+    weeks.push(o); byI[wi]=o;
+    items.forEach(function(it){
+      if(!it||!it.zone) return;
+      var z=it.zone; var b=it.building==null?'':String(it.building);
+      var bf=(typeof it.before==='number'? it.before:null), ck=(typeof it.check==='number'? it.check:null);
+      var us=(typeof it.used==='number'? it.used:null), af=(typeof it.after==='number'? it.after:null);
+      if(us==null && bf!=null && ck!=null) us=Math.max(0,bf-ck);
+      recs.push({wi:wi,z:z,b:b,before:bf,check:ck,used:us,after:af,temp:(it.temp==null||it.temp===''?null:it.temp),tcn:true});
+      if(us) sum+=us;
+      if(bf!=null) o.t.b+=bf; if(ck!=null) o.t.c+=ck; if(af!=null) o.t.a+=af;
+    });
+    o.u=sum; o.t.u=sum;
+    tcnAdded++;
+  });
+  // years
+  var yset={}; weeks.forEach(function(w){ if(w.tpl) return; yset[w.year]=true; });
+  var years=Object.keys(yset).map(Number).sort();
+  // zones: meta order first, then any extra zone found in records (e.g. TCN)
+  var zoneList=[]; zones.forEach(function(z){ if(zoneList.indexOf(z)<0) zoneList.push(z); });
+  recs.forEach(function(r){ if(zoneList.indexOf(r.z)<0) zoneList.push(r.z); });
+  // building sets per zone (original ledger order: HENC Sauna → Canteen1 → Canteen2, otherwise numeric then name)
+  var bmap={};
+  recs.forEach(function(r){ if(!r.b) return; if(!bmap[r.z]) bmap[r.z]={}; bmap[r.z][r.b]=true; });
+  var BORD={HENC:{'Sauna':1,'Canteen1':2,'Canteen2':3}};
+  Object.keys(bmap).forEach(function(z){ bmap[z]=Object.keys(bmap[z]).sort(function(a,b){
+    if(BORD[z]){ var ia=BORD[z][a]||99, ib=BORD[z][b]||99; if(ia!==ib) return ia-ib; }
+    var na=+a, nb=+b; if(!isNaN(na)&&!isNaN(nb)) return na-nb; return a.localeCompare(b); }); });
+  // annual summaries indexed
+  var annualByYear={}; (raw.annualSummaries||[]).forEach(function(a){ annualByYear[a.year]=a; });
+  // no-weekly months (annual-only) -> virtual records
+  var virtuals=[]; var noWeekly={};
+  var mc=(raw.audit&&raw.audit.monthlyComparison)||[];
+  mc.forEach(function(c){
+    if(c.status==='noWeekly'){
+      noWeekly[c.year+'-'+c.month]=c;
+      var a=annualByYear[c.year]; if(!a) return;
+      (a.rows||[]).forEach(function(row){
+        var v=row.months&&row.months[c.month-1]; if(!v) return;
+        var z=String(row.zone||'').trim(); var b=row.building==null?'':String(row.building).trim();
+        if(/^total/i.test(z)) return;
+        if(z==='HENC' && /^canteen/i.test(b)) b='Canteen1';
+        if(b==='영빈관'){ z='Yeong bin gwan'; b=''; }
+        if(/^main\s*laundry$/i.test(z)) z='Main laundry';
+        virtuals.push({y:c.year,m:c.month,z:z,b:b,used:v});
+      });
+    }
+  });
+  return {raw:raw, meta:raw.meta||{}, audit:raw.audit||{}, zones:zoneList, years:years, weeks:weeks, byI:byI, recs:recs, bmap:bmap, annualByYear:annualByYear, virtuals:virtuals, noWeekly:noWeekly, tcnCount:tcnAdded};
+}
+
+/* ---------------- filter engine ---------------- */
+function recText(r,w){
+  var s=[w.date||'', w.label, w.sheet, r.z, r.b, (r.temp==null?'':String(r.temp))].join(' ');
+  if(r.temp==='Closed') s+=' closed 닫힘';
+  if(r.temp==='정비') s+=' 정비 maintenance';
+  if(r.temp==='Boiler drum') s+=' boiler drum 보일러드럼';
+  if(w.tcn) s+=' tcn 현장입력';
+  return s.toLowerCase();
+}
+function globalPass(r,w){
+  if(w.tpl) return false;
+  if(S.zone!=='all' && r.z!==S.zone) return false;
+  if(S.bld && (r.z+'||'+r.b)!==S.bld) return false;
+  if(S.excludeZero && !(r.used>0 || r.used<0)) return false;
+  if(S.q && recText(r,w).indexOf(S.q.toLowerCase())<0) return false;
+  return true;
+}
+function pass(r){
+  var w=D.byI[r.wi]; if(!w) return false;
+  if(S.year!=='all' && w.year!==+S.year) return false;
+  if(S.month!=='all' && w.month!==+S.month) return false;
+  return globalPass(r,w);
+}
+function vpass(v){
+  if(S.year!=='all' && v.y!==+S.year) return false;
+  if(S.month!=='all' && v.m!==+S.month) return false;
+  if(S.zone!=='all' && v.z!==S.zone) return false;
+  if(S.bld && (v.z+'||'+v.b)!==S.bld) return false;
+  if(S.excludeZero && !(v.used>0)) return false;
+  if(S.q){ var s=(v.y+'-'+pad2(v.m)+'-01 '+v.z+' '+v.b+' 연간 annual').toLowerCase(); if(s.indexOf(S.q.toLowerCase())<0) return false; }
+  return true;
+}
+function fRecs(){ var a=[]; for(var i=0;i<D.recs.length;i++){ if(pass(D.recs[i])) a.push(D.recs[i]); } return a; }
+function fVirts(){ var a=[]; for(var i=0;i<D.virtuals.length;i++){ if(vpass(D.virtuals[i])) a.push(D.virtuals[i]); } return a; }
+function inYearMonth(y,m){ return (S.year==='all'||+S.year===y) && (S.month==='all'||+S.month===m); }
+
+/* ---------------- static texts ---------------- */
+function applyStatic(){
+  var els=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<els.length;i++){ var el=els[i]; var k=el.getAttribute('data-i18n'); if(T[k]){ el.textContent=t(k); } }
+  var q=$('qInp'); if(q) q.placeholder=(lang==='kr'?'구역 · 건물 · 날짜 · Closed · 정비':'Zone · building · date · Closed · maintenance');
+  document.documentElement.lang=(lang==='kr')?'ko':'en';
+  document.title=(lang==='kr'?'보일러 유류 수급 대장 · Boiler Diesel Oil Ledger · BNCP PM':'Boiler Diesel Oil Ledger · BNCP PM');
+  $('footMeta').textContent=(lang==='kr'?'BNCP PM · 보일러 유류 수급 대장 · 2019~2026':'BNCP PM · Boiler Diesel Oil Ledger · 2019–2026');
+  var lb=document.querySelectorAll('#langSeg [data-lang]');
+  for(var j=0;j<lb.length;j++){ var on=lb[j].getAttribute('data-lang')===lang; lb[j].className='lang-btn'+(on?' on':''); lb[j].setAttribute('aria-pressed',on?'true':'false'); }
+  renderExtNote();
+}
+function renderExtNote(){
+  var el=$('extNote'); if(!el||!D) return;
+  var a=D.audit; var tcn=D.tcnCount;
+  var years=D.years;
+  var s=(lang==='kr'? '2023~2026년 주간 화~수요일 수급 대장 + 2019년 월별 대장 · 추가 연도(예: 2020~2022)는 JSON 합산으로 자동 연동' : '2023–2026 weekly (Tue–Wed) ledger + 2019 monthly ledger · extra years (e.g. 2020–2022) extend automatically via the JSON');
+  var html='<span>📅 '+esc(years.join(' · '))+'</span><span>'+esc(s)+'</span>';
+  if(tcn>0) html+='<span style="background:#fff;color:#1c3f9c;font-weight:900">📱 TCN 현장 입력 '+tcn+'일 반영</span>';
+  el.innerHTML=html;
+}
+
+/* ---------------- filter UI ---------------- */
+function renderFilterUI(){
+  // years
+  var yc=$('yearChips'); var yh='<button type="button" class="chip'+(S.year==='all'?' on':'')+'" data-y="all">'+esc(t('allYears'))+'</button>';
+  D.years.forEach(function(y){ yh+='<button type="button" class="chip'+(String(S.year)===String(y)?' on':'')+'" data-y="'+y+'">'+y+'</button>'; });
+  yc.innerHTML=yh;
+  // month
+  var ms=$('monthSel'); var mh='<option value="all">'+(lang==='kr'?'전체':'All months')+'</option>';
+  for(var m=1;m<=12;m++){ mh+='<option value="'+m+'">'+esc(langMonth(m))+'</option>'; }
+  ms.value=String(S.month);
+  ms.innerHTML=mh; ms.value=String(S.month);
+  // zone chips
+  var zc=$('zoneChips'); var zh='<button type="button" class="chip'+(S.zone==='all'?' on':'')+'" data-z="all">'+esc(t('all'))+'</button>';
+  var ztot={}; D.recs.forEach(function(r){ var w=D.byI[r.wi]; if(w&&!w.tpl && (r.used>0)) ztot[r.z]=(ztot[r.z]||0)+r.used; });
+  D.zones.forEach(function(z){ zh+='<button type="button" class="chip'+(S.zone===z?' on':'')+'" data-z="'+esc(z)+'">'+esc(z)+' <small>'+fmt0(ztot[z]||0)+'</small></button>'; });
+  zc.innerHTML=zh;
+  // building select
+  var bs=$('bldSel'); var bh='<option value="">'+(lang==='kr'?'전체 건물':'All buildings')+'</option>';
+  if(S.zone==='all'){
+    D.zones.forEach(function(z){ (D.bmap[z]||[]).forEach(function(b){ bh+='<option value="'+esc(z+'||'+b)+'">'+esc(z+' · '+b)+'</option>'; }); });
+  }else{
+    (D.bmap[S.zone]||[]).forEach(function(b){ bh+='<option value="'+esc(S.zone+'||'+b)+'">'+esc(b)+'</option>'; });
+  }
+  bs.innerHTML=bh;
+  if(S.bld){ bs.value=S.bld; if(bs.value!==S.bld){ S.bld=''; bs.value=''; } } else bs.value='';
+  // q / zero
+  if($('qInp').value!==S.q) $('qInp').value=S.q;
+  $('zeroChk').checked=S.excludeZero;
+  // filter summary
+  var fs=$('fsum'); var parts=[];
+  parts.push((lang==='kr'?'연도 ':'Year ')+(S.year==='all'?t('all'):S.year));
+  if(S.month!=='all') parts.push(langMonth(+S.month));
+  if(S.zone!=='all') parts.push('Zone '+S.zone);
+  if(S.bld) parts.push('Bld '+S.bld.split('||')[1]);
+  if(S.q) parts.push('“'+S.q+'”');
+  if(!S.excludeZero) parts.push(lang==='kr'?'0ℓ 포함':'incl. 0ℓ');
+  fs.innerHTML=parts.map(function(p){ return '<span class="pill">'+esc(p)+'</span>'; }).join('')+'<button type="button" class="reset" id="btnReset">↺ '+(lang==='kr'?'초기화':'Reset')+'</button>';
+  var rb=$('btnReset'); if(rb) rb.addEventListener('click', resetFilters);
+}
+function resetFilters(){ S.year='all'; S.month='all'; S.zone='all'; S.bld=''; S.q=''; S.excludeZero=true; S.weekI=null; refresh(); toast(t('toastReset')); }
+function refresh(){
+  renderFilterUI();
+  renderKpi();
+  renderOverview();
+  renderWeekly();
+  renderResChip();
+}
+function renderResChip(){
+  var recs=fRecs();
+  $('resChip').textContent=(lang==='kr'? '필터 결과 '+fmt0(recs.length)+'행' : recs.length+' rows in filter');
+}
+
+/* ---------------- stats ---------------- */
+function aggregate(recs, virts, mode){
+  // returns sorted list
+  var m={};
+  function add(z,b,v,w,y,mo){
+    var key=(mode==='zone')? z : (z+'||'+b);
+    var g=m[key]||(m[key]={z:z,b:b,mode:mode,total:0,months:{},count:0,max:null,maxDate:'',maxYm:''});
+    g.total+=v;
+    if(g.months[y+'-'+mo]!==undefined) g.months[y+'-'+mo]++; else g.months[y+'-'+mo]=1;
+    if(v>0){ g.count++; if(!g.max || v>g.max){ g.max=v; g.maxDate=w? (w.date||w.label||'') : (y+'-'+pad2(mo)+' (연간)'); g.maxYm=y+'-'+pad2(mo); } }
+  }
+  recs.forEach(function(r){ var w=D.byI[r.wi]; add(r.z,r.b,r.used||0,w,w.year,w.month); });
+  virts.forEach(function(v){ add(v.z,v.b,v.used||0,null,v.y,v.m); });
+  var list=Object.keys(m).map(function(k){ return m[k]; });
+  list.forEach(function(g){ g.monthsN=Object.keys(g.months).length; g.avg=g.monthsN? g.total/g.monthsN : 0; });
+  list.sort(function(a,b){ return b.total-a.total; });
+  return list;
+}
+function kpiData(){
+  var recs=fRecs(), virts=fVirts();
+  var total=0, weeksSet={}, monthsSet={}, yearsSet={}, bldsSet={}, activeSet={};
+  recs.forEach(function(r){ var w=D.byI[r.wi]; total+=(r.used||0); weeksSet[r.wi]=1; monthsSet[w.year+'-'+w.month]=1; yearsSet[w.year]=1; bldsSet[r.z+'||'+r.b]=1; if(r.used>0) activeSet[r.z+'||'+r.b]=1; });
+  virts.forEach(function(v){ total+=v.used; monthsSet[v.y+'-'+v.m]=1; yearsSet[v.y]=1; bldsSet[v.z+'||'+v.b]=1; if(v.used>0) activeSet[v.z+'||'+v.b]=1; });
+  var rank=aggregate(recs,virts,'building');
+  var yN=Object.keys(yearsSet).length, mN=Object.keys(monthsSet).length;
+  return {recs:recs, virts:virts, total:total, weeksN:Object.keys(weeksSet).length, monthsN:mN, yearsN:yN, bldsN:Object.keys(bldsSet).length, activeN:Object.keys(activeSet).length, top:rank[0]||null, rank:rank};
+}
+function renderKpi(){
+  var k=kpiData();
+  var grid=$('kpiGrid');
+  if(!k.recs.length && !k.virts.length){ grid.innerHTML='<div class="card" style="grid-column:1/-1"><div class="no-data">'+esc(t('noData'))+'</div></div>'; return; }
+  var singleYear=(S.year!=='all');
+  var avgMain = singleYear? (k.monthsN? k.total/k.monthsN : 0) : (k.yearsN? k.total/k.yearsN : 0);
+  var avgSub  = singleYear? tf('kpi2ms',{m:k.monthsN}) : tf('kpi2ys',{y:k.yearsN, m:fmt0(k.monthsN? k.total/k.monthsN:0)});
+  var top=k.top;
+  var topName = top? (top.z + (top.b? ' · '+top.b : '')) : '–';
+  var yearsMin=D.years[0], yearsMax=D.years[D.years.length-1];
+  var tplCount=D.weeks.filter(function(w){ return w.tpl; }).length;
+  var html='';
+  html+='<button type="button" class="kpi k1" data-kpi="total"><div class="lab">🛢️ '+esc(t('kpi1'))+'</div><div class="val">'+fmt0(k.total)+'<small>ℓ</small></div><div class="sub">'+esc(tf('kpi1s',{n:fmt0(k.recs.length), y:singleYear? S.year : (yearsMin+'–'+yearsMax)}))+'</div></button>';
+  html+='<button type="button" class="kpi k2" data-kpi="avg"><div class="lab">📐 '+esc(singleYear? t('kpi2m') : t('kpi2y'))+'</div><div class="val">'+fmt0(avgMain)+'<small>ℓ</small></div><div class="sub">'+esc(avgSub)+'</div></button>';
+  html+='<button type="button" class="kpi k3" data-kpi="top"><div class="lab">🏆 '+esc(t('kpi3'))+'</div><div class="val nm">'+esc(topName)+'</div><div class="sub">'+(top? esc(tf('kpi3s',{p:(k.total? (top.total/k.total*100).toFixed(1):'0.0'), v:fmt0(top.total)})) : '–')+'</div></button>';
+  html+='<button type="button" class="kpi k4" data-kpi="weeks"><div class="lab">🗓️ '+esc(t('kpi4'))+'</div><div class="val">'+fmt0(k.weeksN)+'<small>'+(lang==='kr'?'주':'wk')+'</small></div><div class="sub">'+esc(tf('kpi4s',{y:yearsMin, z:yearsMax, t:tplCount}))+'</div></button>';
+  html+='<button type="button" class="kpi k5" data-kpi="blds"><div class="lab">🔥 '+esc(t('kpi5'))+'</div><div class="val">'+fmt0(k.activeN)+'<small>'+(lang==='kr'?'개 건물':'bldgs')+'</small></div><div class="sub">'+esc(tf('kpi5s',{n:k.bldsN}))+'</div></button>';
+  grid.innerHTML=html;
+  // click handlers
+  Array.prototype.forEach.call(grid.querySelectorAll('.kpi'), function(el){
+    el.addEventListener('click', function(){
+      var kk=el.getAttribute('data-kpi');
+      if(kk==='total'){ setTab('overview'); scrollToEl('rankCard'); }
+      else if(kk==='avg'){ setTab('overview'); scrollToEl('yearCmpCard'); }
+      else if(kk==='top'){ if(top){ drillTo(top.z, top.b); } }
+      else if(kk==='weeks'){ setTab('weekly'); }
+      else if(kk==='blds'){ S.rank='building'; setTab('overview'); scrollToEl('rankCard'); renderOverview(); }
+    });
+  });
+}
+function scrollToEl(id){ var el=$(id); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+
+/* ---------------- overview ---------------- */
+function setTab(tb){
+  S.tab=tb;
+  $('tabBtnOverview').classList.toggle('on', tb==='overview'); $('tabBtnOverview').setAttribute('aria-selected', tb==='overview'?'true':'false');
+  $('tabBtnWeekly').classList.toggle('on', tb==='weekly'); $('tabBtnWeekly').setAttribute('aria-selected', tb==='weekly'?'true':'false');
+  $('tabOverview').classList.toggle('on', tb==='overview');
+  $('tabWeekly').classList.toggle('on', tb==='weekly');
+}
+function niceMax(v){
+  if(v<=0) return 10;
+  var p=Math.pow(10, Math.floor(Math.log10(v)));
+  var n=v/p;
+  var m = n<=1?1 : n<=1.5?1.5 : n<=2?2 : n<=2.5?2.5 : n<=3?3 : n<=4?4 : n<=5?5 : n<=6?6 : n<=8?8 : 10;
+  return m*p;
+}
+function renderOverview(){
+  renderChart();
+  renderYearBars();
+  renderRank();
+  renderYearCmp();
+  renderAudit();
+}
+function monthlySeries(){
+  var recs=fRecs(), virts=fVirts();
+  var seriesYears = (S.year==='all')? D.years.slice() : [+S.year];
+  var data={}; seriesYears.forEach(function(y){ data[y]=[0,0,0,0,0,0,0,0,0,0,0,0]; });
+  recs.forEach(function(r){ var w=D.byI[r.wi]; if(data[w.year]) data[w.year][w.month-1]+=(r.used||0); });
+  virts.forEach(function(v){ if(data[v.y]) data[v.y][v.m-1]+=(v.used||0); });
+  return {years:seriesYears, data:data};
+}
+function renderChart(){
+  var ms=monthlySeries();
+  var W=1000,H=320, L=58,R=14,Tp=14,B=36;
+  var pw=W-L-R, ph=H-Tp-B;
+  var visible=ms.years.filter(function(y){ return !hiddenSeries[y]; });
+  var maxV=0; visible.forEach(function(y){ ms.data[y].forEach(function(v){ if(v>maxV) maxV=v; }); });
+  // legend
+  var lg=$('chartLegend'); var lh='';
+  ms.years.forEach(function(y,i){
+    var col=PALETTE[y]||FALLBACK_COLORS[i%FALLBACK_COLORS.length];
+    var tot=ms.data[y].reduce(function(a,b){return a+b;},0);
+    lh+='<span class="lg'+(hiddenSeries[y]?' off':'')+'" data-sy="'+y+'" role="button" tabindex="0"><i style="background:'+col+'"></i><b>'+y+'</b> '+fmt0(tot)+'ℓ</span>';
+  });
+  lg.innerHTML=lh;
+  Array.prototype.forEach.call(lg.querySelectorAll('.lg'), function(el){
+    el.addEventListener('click', function(){ var y=el.getAttribute('data-sy'); if(hiddenSeries[y]) delete hiddenSeries[y]; else hiddenSeries[y]=true; renderChart(); });
+  });
+  var wrap=$('chartWrap');
+  if(!visible.length || maxV<=0){ wrap.innerHTML='<div class="chart-empty">'+esc(t('noData'))+'</div>'; return; }
+  var yMax=niceMax(maxV);
+  var gw=pw/12;
+  var n=visible.length; var inner=Math.min(gw-14, n*18); var bw=Math.max(3, Math.min(16, inner/n));
+  var svg='<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="monthly usage chart">';
+  // grid
+  for(var g=0; g<=4; g++){
+    var gy=Tp+ph-(ph*g/4); var gv=yMax*g/4;
+    svg+='<line x1="'+L+'" y1="'+gy.toFixed(1)+'" x2="'+(W-R)+'" y2="'+gy.toFixed(1)+'" stroke="#e9e2d6" stroke-width="1"/>';
+    svg+='<text x="'+(L-6)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end" font-size="11" font-weight="700" fill="#7b8494">'+(gv>=1000? (Math.round(gv/100)/10)+'k' : Math.round(gv))+'</text>';
+  }
+  // month highlight + labels
+  for(var m=0;m<12;m++){
+    var gx=L+m*gw;
+    if(S.month!=='all' && (+S.month-1)===m){ svg+='<rect x="'+(gx+1).toFixed(1)+'" y="'+Tp+'" width="'+(gw-2).toFixed(1)+'" height="'+ph+'" fill="#fdf0e3" rx="4"/>'; }
+    svg+='<text x="'+(gx+gw/2).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11.5" font-weight="800" fill="'+(S.month!=='all' && (+S.month-1)===m?'#a63f06':'#5a6472')+'">'+esc(lang==='kr'? (m+1)+'월' : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m])+'</text>';
+  }
+  // bars
+  var startX=gw/2-inner/2;
+  visible.forEach(function(y, si){
+    var col=PALETTE[y]||FALLBACK_COLORS[ms.years.indexOf(y)%FALLBACK_COLORS.length];
+    for(var m=0;m<12;m++){
+      var v=ms.data[y][m]; if(v<=0) continue;
+      var h=ph*v/yMax; if(h<1.5) h=1.5;
+      var x=L+m*gw+startX+si*bw; var yy=Tp+ph-h;
+      svg+='<rect class="bar" data-ym="'+y+'-'+(m+1)+'" x="'+x.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+(Math.max(2,bw-1.5)).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="'+col+'"><title>'+y+' '+esc(langMonth(m+1))+': '+fmt0(v)+'ℓ</title></rect>';
+    }
+  });
+  svg+='</svg>';
+  wrap.innerHTML=svg;
+  Array.prototype.forEach.call(wrap.querySelectorAll('.bar'), function(el){
+    el.addEventListener('click', function(){
+      var p=el.getAttribute('data-ym').split('-'); var y=+p[0], m=+p[1];
+      if(S.year==='all'){ S.year=String(y); } else if(+S.year!==y){ S.year=String(y); }
+      S.month=String(m); S.weekI=null; refresh();
+    });
+  });
+  $('chCnt').textContent=(lang==='kr'? visible.join('·')+' · 최대 '+fmt0(maxV)+'ℓ' : visible.join('·')+' · max '+fmt0(maxV)+'ℓ');
+}
+function renderYearBars(){
+  var totByY={}; D.years.forEach(function(y){ totByY[y]=0; });
+  for(var i=0;i<D.recs.length;i++){ var r=D.recs[i]; var w=D.byI[r.wi]; if(!w||!globalPass(r,w)) continue; if(totByY[w.year]!==undefined) totByY[w.year]+=(r.used||0); }
+  for(var j=0;j<D.virtuals.length;j++){ var v=D.virtuals[j]; if(!vpassIgnoreYM(v)) continue; if(totByY[v.y]!==undefined) totByY[v.y]+=v.used; }
+  var max=0; D.years.forEach(function(y){ if(totByY[y]>max) max=totByY[y]; });
+  var h='';
+  D.years.forEach(function(y){
+    var v=totByY[y]; var w=max? (v/max*100):0;
+    h+='<div class="ybar'+(String(S.year)===String(y)?' on':'')+'" data-yb="'+y+'" role="button" tabindex="0"><span>'+y+'</span><span class="tr"><span class="fl" style="width:'+w.toFixed(1)+'%"></span></span><span class="vv">'+fmt0(v)+'ℓ</span></div>';
+  });
+  $('yearBars').innerHTML=h||'<div class="no-data">'+esc(t('noData'))+'</div>';
+  Array.prototype.forEach.call($('yearBars').querySelectorAll('.ybar'), function(el){
+    el.addEventListener('click', function(){ var y=el.getAttribute('data-yb'); S.year=(String(S.year)===String(y))?'all':String(y); S.weekI=null; refresh(); });
+  });
+}
+function fmt1(n){ return fmt(n); }
+function renderRank(){
+  var recs=fRecs(), virts=fVirts();
+  var list=aggregate(recs,virts,S.rank);
+  var total=list.reduce(function(a,g){return a+g.total;},0);
+  $('rkCnt').textContent=(lang==='kr'? '구역 '+D.zones.length+' · 그룹 '+list.length : D.zones.length+' zones · '+list.length+' groups');
+  Array.prototype.forEach.call($('rankModeBtns').querySelectorAll('.rb'), function(b){ b.classList.toggle('on', b.getAttribute('data-rm')===S.rank); });
+  if(!list.length){ $('rankWrap').innerHTML='<div class="no-data">'+esc(t('noData'))+'</div>'; return; }
+  var maxT=list[0].total||1;
+  var h='<table class="tbl"><thead><tr>';
+  h+='<th>'+esc(t('rkColRank'))+'</th>';
+  if(S.rank==='building') h+='<th>'+esc(t('rkColZone'))+'</th>';
+  h+='<th>'+esc(S.rank==='building'? t('rkColBld') : t('rkColZone'))+'</th>';
+  h+='<th class="num">'+esc(t('rkColTotal'))+'</th><th class="num">'+esc(t('rkColShare'))+'</th><th class="num hide-sm">'+esc(t('rkColAvg'))+'</th><th class="num hide-sm">'+esc(t('rkColCnt'))+'</th><th class="num hide-sm">'+esc(t('rkColMax'))+'</th></tr></thead><tbody>';
+  list.forEach(function(g, i){
+    var share=total? (g.total/total*100):0;
+    var lbl=(S.rank==='building')? (g.b||'—') : g.z;
+    h+='<tr class="click" data-rz="'+esc(g.z)+'" data-rb="'+esc(g.b||'')+'">';
+    h+='<td><span class="rank-no'+(i<3?(' r'+(i+1)):'')+'">'+(i+1)+'</span></td>';
+    if(S.rank==='building') h+='<td><span class="zpill">'+esc(g.z)+'</span></td>';
+    h+='<td><b>'+esc(lbl)+'</b><span class="bviz hide-sm" style="width:'+Math.max(2,Math.round(g.total/maxT*60))+'px"></span></td>';
+    h+='<td class="num"><b>'+fmt0(g.total)+'</b> ℓ</td>';
+    h+='<td class="num">'+share.toFixed(1)+'%</td>';
+    h+='<td class="num hide-sm">'+fmt0(g.avg)+' ℓ <span class="mut" style="font-size:10px">('+g.monthsN+(lang==='kr'?'개월':'mo')+')</span></td>';
+    h+='<td class="num hide-sm">'+fmt0(g.count)+(lang==='kr'?'주':'wk')+'</td>';
+    h+='<td class="num hide-sm">'+(g.max? fmt0(g.max)+'ℓ <span class="mut" style="font-size:10px">'+esc(g.maxDate)+'</span>' : '–')+'</td>';
+    h+='</tr>';
+  });
+  h+='</tbody></table>';
+  if(virts.length) h+='<div class="hint" style="font-size:10.5px;color:var(--muted);font-weight:700;margin-top:5px">※ '+(lang==='kr'?'주간 상세가 없는 2025년 1월 값은 연간 집계표에서 가져와 합산했습니다.':'Jan 2025 (no weekly detail) is taken from the annual summary and included.')+'</div>';
+  $('rankWrap').innerHTML=h;
+  Array.prototype.forEach.call($('rankWrap').querySelectorAll('tr.click'), function(tr){
+    tr.addEventListener('click', function(){ drillTo(tr.getAttribute('data-rz'), tr.getAttribute('data-rb')); });
+  });
+}
+function drillTo(z, b){
+  S.zone=z||'all'; S.bld=b? (z+'||'+b) : '';
+  S.weekI=null;
+  refresh();
+  setTab('weekly');
+  toast(tf('toastDrill',{z:(z||t('all')), b:(b||'—')}));
+  scrollToEl('tabWeekly');
+}
+function passIgnoreYM(r){
+  var w=D.byI[r.wi]; if(!w) return false;
+  return globalPass(r,w);
+}
+function vpassIgnoreYM(v){
+  if(S.zone!=='all' && v.z!==S.zone) return false;
+  if(S.bld && (v.z+'||'+v.b)!==S.bld) return false;
+  if(S.excludeZero && !(v.used>0)) return false;
+  if(S.q){ var s=(v.y+'-'+pad2(v.m)+'-01 '+v.z+' '+v.b+' 연간 annual').toLowerCase(); if(s.indexOf(S.q.toLowerCase())<0) return false; }
+  return true;
+}
+function yearStats(year){
+  // apply zone/bld/q/excludeZero filters, fixed year, all months
+  var recs=[], virts=[];
+  for(var i=0;i<D.recs.length;i++){ var r=D.recs[i]; var w=D.byI[r.wi]; if(!w||w.year!==year) continue; if(globalPass(r,w)) recs.push(r); }
+  for(var j=0;j<D.virtuals.length;j++){ var v=D.virtuals[j]; if(v.y!==year) continue; if(vpassIgnoreYM(v)) virts.push(v); }
+  var weeklyTotal=0, virtTotal=0, months={}, weeks={};
+  recs.forEach(function(r){ var w=D.byI[r.wi]; weeklyTotal+=(r.used||0); months[w.month]=1; weeks[r.wi]=1; });
+  virts.forEach(function(v){ virtTotal+=v.used; months[v.m]=1; });
+  var mN=Object.keys(months).length;
+  var total=weeklyTotal+virtTotal;
+  var best=null;
+  var mt={}; recs.forEach(function(r){ var w=D.byI[r.wi]; mt[w.month]=(mt[w.month]||0)+(r.used||0); }); virts.forEach(function(v){ mt[v.m]=(mt[v.m]||0)+v.used; });
+  Object.keys(mt).forEach(function(m){ if(!best||mt[m]>best.v) best={m:+m,v:mt[m]}; });
+  // annual row filter (zone/bld) — sum all 12 months
+  var a=D.annualByYear[year]; var annTotal=null, annMonth=null;
+  if(a){
+    annTotal=0; annMonth=[0,0,0,0,0,0,0,0,0,0,0,0];
+    (a.rows||[]).forEach(function(row){
+      var z=String(row.zone||'').trim(); var b=row.building==null?'':String(row.building).trim();
+      if(/^total/i.test(z)) return;
+      if(z==='HENC' && /^canteen/i.test(b)) b='Canteen1';
+      if(b==='영빈관'){ z='Yeong bin gwan'; b=''; }
+      if(/^main\s*laundry$/i.test(z)) z='Main laundry';
+      if(!globalPass({z:z,b:b,used:(row.total||0),temp:null},{year:year,month:1,date:null,label:'',sheet:'',tpl:false})) return;
+      row.months.forEach(function(v,ix){ annMonth[ix]+=v; });
+      annTotal+=row.total;
+    });
+  }
+  return {year:year, weeklyTotal:weeklyTotal, virtTotal:virtTotal, total:total, weeks:Object.keys(weeks).length, monthsN:mN, avg:mN? total/mN:0, best:best, annTotal:annTotal, annMonth:annMonth, recsN:recs.length};
+}
+function renderYearCmp(){
+  var h='<table class="tbl"><thead><tr><th>'+esc(t('ycColYear'))+'</th><th class="num">'+esc(t('ycColWeeks'))+'</th><th class="num">'+esc(t('ycColWeekly'))+'</th><th class="num">'+esc(t('ycColAnnual'))+'</th><th class="num">'+esc(t('ycColDiff'))+'</th><th class="num hide-sm">'+esc(t('ycColAvg'))+'</th><th class="hide-sm">'+esc(t('ycColMax'))+'</th><th>'+esc(t('ycColNote'))+'</th></tr></thead><tbody>';
+  D.years.forEach(function(y){
+    var st=yearStats(y);
+    var diff=(st.annTotal==null)? null : (st.total-st.annTotal);
+    var note='', badge='';
+    if(st.annTotal==null){ badge='<span class="bdg info">'+esc(t('ycNoAnnual'))+'</span>'; }
+    else if(y===2026 && st.annMonth && st.annMonth[11]===0 && st.total>0){ badge='<span class="bdg warn">'+esc(t('ycNotUpdated'))+'</span>'; note=(lang==='kr'?'12월 연간 집계표가 0(미갱신) — 주간 12월 '+fmt0(st.total-st.annTotal)+'ℓ 미반영':'Dec annual sheet is 0 (not updated) — '+fmt0(st.total-st.annTotal)+'ℓ weekly not included'); }
+    else if(y===2025){ badge=(Math.abs(diff)<0.5)? '<span class="bdg ok">'+esc(t('ycMatch'))+'</span>' : '<span class="bdg warn">'+esc(t('ycDiff'))+'</span>'; note=(lang==='kr'?'1월 주간 미첨부 → 연간 1월 '+fmt0(st.virtTotal)+'ℓ 보충 후 잔차 '+(diff>0?'+':'')+fmt0(diff)+'ℓ':'Jan weekly missing → annual Jan '+fmt0(st.virtTotal)+'ℓ added; residual '+(diff>0?'+':'')+fmt0(diff)+'ℓ'); }
+    else if(Math.abs(diff)<0.5){ badge='<span class="bdg ok">'+esc(t('ycMatch'))+'</span>'; }
+    else { badge='<span class="bdg warn">'+esc(t('ycDiff'))+'</span>'; note=(lang==='kr'?'주간 vs 연간 '+(diff>0?'+':'')+fmt0(diff)+'ℓ 차이 (검증 메모 참조)':'weekly vs annual '+(diff>0?'+':'')+fmt0(diff)+'ℓ difference (see audit)'); }
+    var wtxt=fmt0(st.weeklyTotal)+(st.virtTotal? '<div class="mut" style="font-size:10px;font-weight:700">+'+fmt0(st.virtTotal)+' (연간 1월)</div>':'');
+    h+='<tr><td><b>'+y+'</b></td><td class="num">'+st.weeks+'</td><td class="num"><b>'+wtxt+'</b></td><td class="num">'+(st.annTotal==null?'–':fmt0(st.annTotal))+'</td><td class="num'+(diff&&Math.abs(diff)>=0.5?' neg':'')+'">'+(diff==null?'–':((diff>0?'+':'')+fmt0(diff)))+'</td>';
+    h+='<td class="num hide-sm">'+fmt0(st.avg)+'</td><td class="hide-sm">'+(st.best? (lang==='kr'? st.best.m+'월 ':'M'+st.best.m+' ')+fmt0(st.best.v)+'ℓ':'–')+'</td><td>'+badge+(note?'<div class="mut" style="font-size:10.5px;font-weight:700;margin-top:2px">'+esc(note)+'</div>':'')+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  $('yearCmpWrap').innerHTML=h;
+}
+
+/* ---------------- audit ---------------- */
+function qLabel(q){
+  var M={template:{ko:'빈 양식',en:'blank template'},noUsageRecorded:{ko:'사용량 미기재',en:'no usage recorded'},checkMissing:{ko:'Check 미기재',en:'Check missing'},beforeMissing:{ko:'Before 미기재',en:'Before missing'},usedDerived:{ko:'Used 자동계산',en:'Used derived'},usedOutlier:{ko:'이상치 제외',en:'outlier excluded'},usedArtifact:{ko:'Used 무효',en:'Used invalid'},usedArtifactRow:{ko:'일부 행 무효',en:'row invalid'},negativeUsed:{ko:'음수 사용량',en:'negative used'},headerDateMismatch:{ko:'헤더 날짜 불일치',en:'header date differs'},dateMismatch:{ko:'헤더 날짜 불일치',en:'sheet vs header date'},dateFromHeader:{ko:'상단 날짜 기준',en:'date from header'},nonNumericCell:{ko:'비숫자 셀',en:'non-numeric cell'},beforeOutlier:{ko:'Before 이상값',en:'Before outlier'},tempOutlier:{ko:'온도 이상값',en:'temp outlier'},tempDash:{ko:'온도 “—”',en:'temp "—"'},statusNote:{ko:'탱크 상태 메모',en:'tank status note'},buildingLabelNormalized:{ko:'건물명 정규화',en:'building label normalized'},tcn:{ko:'TCN 현장 입력',en:'TCN field input'}};
+  var o=M[q]; return o? (o[lang]||o.ko) : q;
+}
+function renderAudit(){
+  var A=D.audit; var body=$('auditBody');
+  var anom=A.anomalies||[], mc=A.monthlyComparison||[], bc=A.buildingComparison||[], dup=A.duplicates||[], tpl=A.templates||[], der=A.derivedUsedWeeks||[], neg=A.negativeUsedWeeks||[];
+  $('auCnt').textContent=(lang==='kr'? '불일치 '+mc.filter(function(x){return x.status==='mismatch';}).length+'건 · 이상치 '+anom.length+'건' : mc.filter(function(x){return x.status==='mismatch';}).length+' mismatches · '+anom.length+' anomalies');
+  var h='';
+  h+='<p class="note">'+esc(t('auditExtra'))+'</p>';
+  // monthly comparison table
+  h+='<h4>'+esc(t('auMonthly'))+'</h4>';
+  h+='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+esc(t('ycColYear'))+'</th><th>'+esc(t('fMonth'))+'</th><th class="num">'+(lang==='kr'?'주간 합계(ℓ)':'Weekly (ℓ)')+'</th><th class="num">'+(lang==='kr'?'연간 집계표(ℓ)':'Annual (ℓ)')+'</th><th class="num">'+(lang==='kr'?'차이':'Diff')+'</th><th>'+(lang==='kr'?'비고':'Note')+'</th></tr></thead><tbody>';
+  mc.forEach(function(c){
+    if(c.status==='match') return;
+    var note = c.status==='noWeekly' ? t('ycNoWeekly')+' — '+(lang==='kr'? '2025년 1월 주간 파일 누락, 연간 합계 사용':'Jan 2025 weekly file missing; annual used')
+      : (c.year===2026&&c.month===12? t('ycNotUpdated')+' — '+(lang==='kr'?'연간 집계표 12월 0, 주간 2주 5,753ℓ 기록':'annual Dec is 0; weekly has 5,753ℓ') : t('ycDiff'));
+    h+='<tr><td><b>'+c.year+'</b></td><td>'+c.month+(lang==='kr'?'월':'')+'</td><td class="num">'+(c.weekly==null?'–':fmt0(c.weekly))+'</td><td class="num">'+fmt0(c.annual)+'</td><td class="num'+(c.diff&&Math.abs(c.diff)>=0.5?' neg':'')+'">'+(c.diff==null?'–':((c.diff>0?'+':'')+fmt0(c.diff)))+'</td><td><span class="bdg '+(c.status==='noWeekly'?'info':'warn')+'">'+esc(c.status==='noWeekly'? t('ycNoWeekly') : (c.year===2026&&c.month===12? t('ycNotUpdated'):t('ycDiff')))+'</span> <span class="mut" style="font-weight:700">'+esc(note)+'</span></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  // building-level detail
+  h+='<h4>'+esc(t('auBuilding'))+'</h4>';
+  h+='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+esc(t('ycColYear'))+'</th><th>'+esc(t('fMonth'))+'</th><th>'+esc(t('rkColZone'))+' · '+esc(t('rkColBld'))+'</th><th class="num">'+(lang==='kr'?'연간(ℓ)':'Annual (ℓ)')+'</th><th class="num">'+(lang==='kr'?'주간(ℓ)':'Weekly (ℓ)')+'</th><th class="num">'+(lang==='kr'?'차이':'Diff')+'</th></tr></thead><tbody>';
+  bc.forEach(function(c){
+    var bdisp=(c.building==='sauna'?'Sauna':(c.building==='canteen'? (String(c.zone).toLowerCase()==='henc'?'Canteen1':'Canteen'):c.building));
+    h+='<tr><td>'+c.year+'</td><td>'+c.month+(lang==='kr'?'월':'')+'</td><td>'+esc(String(c.zone||'').toUpperCase())+' · '+esc(bdisp)+'</td><td class="num">'+fmt0(c.annual)+'</td><td class="num">'+fmt0(c.weekly)+'</td><td class="num neg">'+((c.diff>0?'+':'')+fmt0(c.diff))+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  // quality summary
+  h+='<h4>'+esc(t('auQuality'))+'</h4>';
+  var ctype={}; anom.forEach(function(a){ ctype[a.type]=(ctype[a.type]||0)+1; });
+  var cmap={headerDateMismatch:'헤더 날짜 불일치',dateMismatch:'헤더 날짜 불일치',dateFromHeader:'상단 날짜 기준',noUsageRecorded:'사용량 미기재 주차',checkMissing:'Check 미기재 주차',beforeMissing:'Before 미기재 주차',usedDerived:'Used 자동계산 주차',usedOutlier:'이상치(사용량 미산출) 행',usedArtifact:'Used 무효 처리 주차',usedArtifactRow:'일부 행 무효 처리',negativeUsed:'음수 사용량 주차',nonNumericCell:'비숫자 셀',beforeOutlier:'Before 이상값(오타 추정)',tempOutlier:'온수탱크 온도 이상값',tempDash:'온도 “—” 표기',statusNote:'탱크 상태 메모(X/Broken)',buildingLabelNormalized:'건물명 정규화(HENC Canteen→Canteen1)'};
+  var ckeys=Object.keys(ctype);
+  h+='<div class="chips" style="margin:4px 0 8px">';
+  ckeys.forEach(function(k){ h+='<span class="bdg info">'+esc(cmap[k]||k)+' '+ctype[k]+'</span>'; });
+  h+='</div>';
+  // duplicates
+  if(dup.length){
+    h+='<details class="sub"><summary>'+esc(t('auDup'))+' ('+dup.length+')</summary><div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+(lang==='kr'?'날짜':'Date')+'</th><th>'+(lang==='kr'?'유지':'Kept')+'</th><th>'+(lang==='kr'?'제외':'Dropped')+'</th><th>'+(lang==='kr'?'내용':'Note')+'</th></tr></thead><tbody>';
+    dup.forEach(function(d){ h+='<tr><td>'+esc(d.date||'')+'</td><td>'+esc(String(d.kept).split(' :: ').join(' › '))+'</td><td>'+esc(String(d.dropped).split(' :: ').join(' › '))+'</td><td>'+esc(d.note|| (d.sameContent? (lang==='kr'?'내용 동일(복사본) → 1개만 반영':'identical copy → counted once') : (lang==='kr'?'미완성(사용량 0) 사본 제외':'incomplete (0 usage) copy excluded')))+'</td></tr>'; });
+    h+='</tbody></table></div></details>';
+  }
+  // templates
+  if(tpl.length){
+    h+='<details class="sub"><summary>'+esc(t('auTpl'))+'</summary><ul>';
+    tpl.forEach(function(x){ h+='<li>'+x.year+' · 시트 <code class="k">'+esc(x.sheet)+'</code> · 헤더 날짜 <code class="k">'+esc(x.headerDate||'')+'</code> → 날짜 일(0) 오류의 빈 양식, 사용량 0</li>'; });
+    h+='</ul></details>';
+  }
+  // derived weeks
+  if(der.length){
+    h+='<details class="sub"><summary>'+esc(t('auDerived'))+' ('+der.length+')</summary><ul>';
+    der.forEach(function(x){ h+='<li>'+esc(x.date||'')+' <code class="k">'+esc(x.sheet)+'</code> · '+x.n+'행 합 '+fmt0(x.sum)+'ℓ'+(x.n<=2&&x.rows? ' — '+esc(x.rows.map(function(r){return r.zone+' '+r.building+' ('+r.before+'−'+r.check+'='+r.used+')';}).join(', ')) : '')+'</li>'; });
+    h+='</ul></details>';
+  }
+  if(neg.length){
+    h+='<details class="sub"><summary>'+esc(t('auNeg'))+' ('+neg.length+')</summary><ul>';
+    neg.forEach(function(x){ h+='<li>'+esc(x.date||'')+' <code class="k">'+esc(x.sheet)+'</code> · '+x.n+'행 (Check가 Before보다 커 음수로 기록) — 원본 값 그대로 반영</li>'; });
+    h+='</ul></details>';
+  }
+  // anomalies
+  h+='<details class="sub" open><summary>'+esc(t('auAnom'))+' ('+anom.length+')</summary><div class="tbl-wrap"><table class="tbl"><thead><tr><th>'+(lang==='kr'?'날짜':'Date')+'</th><th>'+(lang==='kr'?'주차/시트':'Week')+'</th><th>'+(lang==='kr'?'구분':'Type')+'</th><th>'+(lang==='kr'?'내용':'Detail')+'</th></tr></thead><tbody>';
+  anom.forEach(function(a){ h+='<tr><td>'+esc(a.date||'')+'</td><td>'+esc(a.week||'')+'</td><td>'+esc(qLabel(a.type))+'</td><td>'+esc(a.detail||'')+'</td></tr>'; });
+  h+='</tbody></table></div></details>';
+  // scanned notes
+  var sc=A.scannedNotes||[];
+  if(sc.length){ h+='<h4>'+esc(t('scanTitle'))+'</h4><ul>'; sc.forEach(function(s){ h+='<li><code class="k">'+esc(s.file)+'</code> — '+esc(s.date)+' · '+esc(s.note||'')+'</li>'; }); h+='</ul>'; }
+  // other sources
+  var oth=A.otherSources||[];
+  if(oth.length){ h+='<h4>'+esc(t('otherTitle'))+'</h4><ul>'; oth.forEach(function(o){ (o.sheets||[]).forEach(function(s){ h+='<li><code class="k">'+esc(s.name)+'</code> — '+esc(s.desc||'')+'</li>'; }); if(o.note) h+='<li class="mut">'+esc(o.note)+'</li>'; }); h+='</ul>'; }
+  body.innerHTML=h;
+}
+
+/* ---------------- weekly ---------------- */
+function weeksMatching(){
+  var recs=fRecs();
+  var map={};
+  recs.forEach(function(r){ var w=D.byI[r.wi]; if(w && !w.tpl) map[r.wi]=1; });
+  var list=Object.keys(map).map(Number).map(function(wi){ return D.byI[wi]; });
+  list.sort(function(a,b){ return (a.date||'')<(b.date||'')? -1 : (a.date||'')>(b.date||'')? 1 : (a.i-b.i); });
+  return list;
+}
+function renderWeekly(){
+  // ---- 2025-01 annual-only callout ----
+  var jc=$('jan2025Card');
+  var showJan=(S.year==='all'||+S.year===2025) && (S.month==='all'||+S.month===1) && D.annualByYear[2025];
+  if(showJan){
+    jc.hidden=false;
+    var a=D.annualByYear[2025]; var mIdx=0; var tot=0; var rows=[];
+    (a.rows||[]).forEach(function(row){
+      var z=String(row.zone||'').trim(); var b=row.building==null?'':String(row.building).trim();
+      if(/^total/i.test(z)) return;
+      if(z==='HENC' && /^canteen/i.test(b)) b='Canteen1';
+      if(b==='영빈관'){ z='Yeong bin gwan'; b=''; }
+      if(/^main\s*laundry$/i.test(z)) z='Main laundry';
+      var v=row.months[mIdx]||0; if(!v) return;
+      if(S.zone!=='all' && z!==S.zone) return;
+      if(S.bld && (z+'||'+b)!==S.bld) return;
+      rows.push({z:z,b:b,v:v}); tot+=v;
+    });
+    rows.sort(function(x,y){ return y.v-x.v; });
+    var jh='<h2>📌 <span>'+esc(t('jan2025'))+'</span> <span class="cnt">'+fmt0(tot)+'ℓ</span></h2><div class="callout"><b>'+esc(t('jan2025'))+'</b> — '+esc(t('jan2025d'))+'</div>';
+    if(rows.length){
+      jh+='<div class="tbl-wrap" style="margin-top:8px"><table class="tbl"><thead><tr><th>'+esc(t('rkColZone'))+'</th><th>'+esc(t('rkColBld'))+'</th><th class="num">'+esc(t('rkColTotal'))+'</th></tr></thead><tbody>';
+      rows.forEach(function(r){ jh+='<tr><td><span class="zpill">'+esc(r.z)+'</span></td><td><b>'+esc(r.b||'—')+'</b></td><td class="num">'+fmt0(r.v)+'</td></tr>'; });
+      jh+='</tbody></table></div>';
+    } else jh+='<div class="no-data">'+esc(t('noData'))+'</div>';
+    jc.innerHTML=jh;
+  } else { jc.hidden=true; jc.innerHTML=''; }
+
+  var list=weeksMatching();
+  $('wkCnt').textContent=(lang==='kr'? list.length+'주' : list.length+' weeks');
+  var sel=$('weekSel');
+  if(!list.length){
+    sel.innerHTML='<option value="">—</option>';
+    $('weekDetail').innerHTML='<div class="no-data">'+esc(t('wkNone'))+'</div>';
+    $('weekList').innerHTML='';
+    $('wkPrev').disabled=true; $('wkNext').disabled=true;
+    return;
+  }
+  // ensure selection valid
+  var idx=-1; for(var i=0;i<list.length;i++){ if(list[i].i===S.weekI) idx=i; }
+  if(idx<0){ idx=list.length-1; S.weekI=list[idx].i; }
+  var so='';
+  list.forEach(function(w){
+    so+='<option value="'+w.i+'">'+(w.date? (w.date+dateWD(w.date)) : w.label+' ('+t('tplBadge')+')')+' · '+(w.label||w.sheet)+' · '+fmt0(w.u)+'ℓ'+(w.tcn?' · 📱TCN':'')+'</option>';
+  });
+  sel.innerHTML=so; sel.value=String(S.weekI);
+  $('wkPrev').disabled=(idx<=0); $('wkNext').disabled=(idx>=list.length-1);
+  renderWeekDetail(D.byI[S.weekI]);
+  // week list (chips-like rows)
+  var lh='';
+  // show most recent 60 weeks in filter
+  var start=Math.max(0, list.length-60);
+  for(var k=list.length-1;k>=start;k--){ var w=list[k];
+    lh+='<button type="button" class="wkl'+(w.i===S.weekI?' on':'')+'" data-wi="'+w.i+'"><span class="d">'+(w.date||w.label)+'</span><span>'+(w.label||w.sheet)+'</span>'+(w.tcn?'<span class="bdg tcn">📱 TCN</span>':'')+(w.q&&w.q.length? '<span class="bdg warn">'+esc(qLabel(w.q[0]))+'</span>':'')+'<span class="u">'+fmt0(w.u)+'ℓ</span></button>';
+  }
+  $('weekList').innerHTML=lh;
+  Array.prototype.forEach.call($('weekList').querySelectorAll('.wkl'), function(b){ b.addEventListener('click', function(){ S.weekI=+b.getAttribute('data-wi'); renderWeekly(); }); });
+}
+function renderWeekDetail(w){
+  if(!w){ $('weekDetail').innerHTML=''; return; }
+  var allRows=D.recs.filter(function(r){ return r.wi===w.i; });
+  var rows=allRows.filter(function(r){ return globalPass(r,w); });
+  var hiddenZero=0;
+  allRows.forEach(function(r){ if(!globalPass(r,w) && (r.used===0||r.used==null) && (S.zone==='all'||r.z===S.zone) && (!S.bld||(r.z+'||'+r.b)===S.bld) && (!S.q || recText(r,w).indexOf(S.q.toLowerCase())>=0)) hiddenZero++; });
+  var title=(w.date? w.date+dateWD(w.date) : w.label+(w.date?'':' ('+t('tplBadge')+')'))+' · '+(w.label||w.sheet);
+  var h='';
+  h+='<div class="wk-head"><div class="wk-title">'+esc(title)+'</div>';
+  (w.q||[]).forEach(function(q){ h+='<span class="bdg '+(q==='tcn'?'tcn':(q==='template'?'info':'warn'))+'">'+esc(qLabel(q))+'</span>'; });
+  if(w.tcn && w.inspector) h+='<span class="bdg tcn">👤 '+esc(w.inspector)+'</span>';
+  h+='</div>';
+  h+='<div class="wk-meta">'+(w.tcn? '📱 '+esc(w.label)+' · '+(lang==='kr'?'이 기기 localStorage 저장분':'saved in this device localStorage')+' · '+esc(w.savedAt||'') : (lang==='kr'?'원본 파일 ':'Source file ')+esc(w.file)+' › '+esc(w.sheet))+'</div>';
+  // summary chips
+  var sb=0, sc=0, su=0, sa=0, cnt=0;
+  rows.forEach(function(r){ if(r.before!=null) sb+=r.before; if(r.check!=null) sc+=r.check; if(r.used!=null) su+=r.used; if(r.after!=null) sa+=r.after; if(r.used) cnt++; });
+  h+='<div class="wksum">';
+  h+='<span class="s">'+esc(t('wkSumBefore'))+' <b>'+fmt0(sb)+'</b></span><span class="s">'+esc(t('wkSumCheck'))+' <b>'+fmt0(sc)+'</b></span><span class="s">'+esc(t('wkSumUsed'))+' <b>'+fmt0(su)+'</b> ℓ</span><span class="s">'+esc(t('wkSumAfter'))+' <b>'+fmt0(sa)+'</b></span>';
+  h+='<span class="s">'+(lang==='kr'?'표시 행':'Rows')+' <b>'+rows.length+'</b></span></div>';
+  if(w.t && typeof w.t.u==='number' && Math.abs(w.t.u - w.u)>=0.5 && !w.tcn){ h+='<div class="wk-meta" style="margin:-4px 0 8px">'+esc(tf('wkRecTot',{v:fmt0(w.t.u)}))+'</div>'; }
+  if(w.tcn && w.notes){ h+='<div class="callout blue" style="margin-bottom:8px">📝 '+esc(w.notes)+'</div>'; }
+  if(!rows.length){
+    h+='<div class="no-data">'+esc(t('wkNone'))+'</div>';
+    $('weekDetail').innerHTML=h; return;
+  }
+  // table
+  h+='<div class="tbl-wrap wk-wrap"><table class="wk-table"><thead><tr><th>'+esc(t('rkColZone'))+'</th><th>'+esc(t('rkColBld'))+'</th><th class="num">'+esc(t('wkBefore'))+'</th><th class="num">'+esc(t('wkCheck'))+'</th><th class="num">'+esc(t('wkUsed'))+'</th><th class="num">'+esc(t('wkAfter'))+'</th><th>'+esc(t('wkTemp'))+'</th></tr></thead><tbody>';
+  var cards='<div class="wk-cards">';
+  var prevZ=null;
+  rows.forEach(function(r){
+    var zstart=(r.z!==prevZ); prevZ=r.z;
+    var zero=(r.used===0||r.used==null);
+    var tempTxt=(r.temp==null? '–' : (typeof r.temp==='number'? (r.temp+'℃') : r.temp));
+    h+='<tr class="'+(zstart?'zstart ':'')+(zero?'zero':'')+'">';
+    h+='<td>'+(zstart? '<span class="zname">'+esc(r.z)+'</span>':'')+'</td><td>'+esc(r.b||'—')+'</td>';
+    h+='<td class="num">'+(r.before==null?'–':fmt0(r.before))+'</td><td class="num">'+(r.check==null?'–':fmt0(r.check))+'</td>';
+    h+='<td class="num'+(r.used!=null&&r.used<0?' neg':'')+'">'+(r.used==null?'–':('<b>'+fmt0(r.used)+'</b>'))+'</td>';
+    h+='<td class="num">'+(r.after==null?'–':fmt0(r.after))+'</td><td>'+esc(tempTxt)+'</td></tr>';
+    cards+='<div class="wkc'+(zero?' zero':'')+'"><div class="top"><b>'+esc(r.z)+' · '+esc(r.b||'—')+'</b><span class="u">'+esc(r.used==null?'–':fmt0(r.used)+'ℓ')+'</span></div><div class="grid"><div>Before<b>'+(r.before==null?'–':fmt0(r.before))+'</b></div><div>Check<b>'+(r.check==null?'–':fmt0(r.check))+'</b></div><div>Used<b>'+(r.used==null?'–':fmt0(r.used))+'</b></div><div>After<b>'+(r.after==null?'–':fmt0(r.after))+'</b></div></div><div class="wk-meta" style="margin-top:4px">'+esc(t('wkTemp'))+': '+esc(tempTxt)+'</div></div>';
+  });
+  h+='<tr class="isum"><td colspan="2">'+(lang==='kr'?'합계 (표시 행)':'Total (shown)')+'</td><td class="num">'+fmt0(sb)+'</td><td class="num">'+fmt0(sc)+'</td><td class="num">'+fmt0(su)+'</td><td class="num">'+fmt0(sa)+'</td><td></td></tr>';
+  h+='</tbody></table>'+cards+'</div>';
+  if(hiddenZero>0) h+='<div class="wk-meta" style="margin-top:6px">'+esc(tf('wkHiddenZero',{n:hiddenZero}))+'</div>';
+  $('weekDetail').innerHTML=h;
+}
+
+/* ---------------- CSV ---------------- */
+function csvCell(v){ if(v==null) return ''; var s=String(v); if(/[",\r\n]/.test(s)) return '"'+s.replace(/"/g,'""')+'"'; return s; }
+function exportCsv(){
+  var recs=fRecs();
+  var lines=[];
+  var head=[ (lang==='kr'?'날짜':'Date'), (lang==='kr'?'연도':'Year'), (lang==='kr'?'월':'Month'), (lang==='kr'?'주차(시트)':'Week (sheet)'), (lang==='kr'?'구역':'Zone'), (lang==='kr'?'건물':'Building'), 'Before(ℓ)','Check(ℓ)','Used(ℓ)','After(ℓ)', (lang==='kr'?'온수탱크 온도/상태':'Tank temp/status'), (lang==='kr'?'원본파일':'Source file'), (lang==='kr'?'원본시트':'Source sheet'), (lang==='kr'?'품질 플래그':'Quality flags') ];
+  lines.push(head.map(csvCell).join(','));
+  recs.forEach(function(r){
+    var w=D.byI[r.wi];
+    var flags=(w.q||[]).slice(); if(r.tcn) flags.push('tcn'); if(r.used==null) flags.push('noUsed');
+    lines.push([w.date||'', w.year, w.month, w.label||w.sheet, r.z, r.b, r.before, r.check, r.used, r.after, r.temp, w.tcn?'TCN':w.file, w.sheet, flags.join('|')].map(csvCell).join(','));
+  });
+  var virts=fVirts();
+  if(virts.length){
+    virts.forEach(function(v){
+      lines.push([v.y+'-'+pad2(v.m)+' (annual)', v.y, v.m, '연간 집계표(주간 미첨부)', v.z, v.b, '', '', v.used, '', '', 'Camp Diesel oil list '+v.y, '', 'annualOnly'].map(csvCell).join(','));
+    });
+  }
+  var blob=new Blob(['\ufeff'+lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a'); var url=URL.createObjectURL(blob);
+  a.href=url; a.download=csvFileName(); document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 300);
+  toast(tf('toastCsv',{n:fmt0(recs.length)}));
+}
+function csvFileName(){
+  var p=[t('csvName')];
+  p.push(S.year==='all'? 'all' : S.year);
+  if(S.month!=='all') p.push('M'+pad2(+S.month));
+  if(S.zone!=='all') p.push(String(S.zone).replace(/\s+/g,''));
+  if(S.bld) p.push(String(S.bld.split('||')[1]).replace(/\s+/g,''));
+  p.push('2026-12-26');
+  return p.join('_')+'.csv';
+}
+
+/* ---------------- load & wiring ---------------- */
+function showLoadError(err){
+  $('loadErr').hidden=false;
+  $('loadErrMsg').textContent=(lang==='kr'?'데이터(diesel-oil-records.json)를 불러오지 못했습니다: ':'Could not load diesel-oil-records.json: ')+(err&&err.message? err.message : err);
+  $('fileWarn').hidden=(location.protocol!=='file:');
+}
+function handleJsonText(txt){
+  try{
+    var j=JSON.parse(txt);
+    RAW=j; D=buildModel(j);
+    $('loadErr').hidden=true;
+    hiddenSeries={};
+    refresh(); setTab(S.tab); renderExtNote();
+    return true;
+  }catch(e){ showLoadError(e); return false; }
+}
+function loadData(){
+  $('fileWarn').hidden=(location.protocol!=='file:');
+  if(typeof fetch!=='function'){ showLoadError(new Error('fetch unavailable')); return; }
+  fetch(DATA_URL, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).then(function(txt){ handleJsonText(txt); }).catch(function(err){ showLoadError(err); });
+}
+function initEvents(){
+  // lang
+  Array.prototype.forEach.call(document.querySelectorAll('#langSeg [data-lang]'), function(b){
+    b.addEventListener('click', function(){
+      var l=b.getAttribute('data-lang'); if(l===lang) return; lang=l;
+      try{ localStorage.setItem(LS_LANG,l); }catch(e){}
+      applyStatic(); refresh(); renderResChip(); if(D) renderExtNote();
+    });
+  });
+  // year chips (delegated)
+  $('yearChips').addEventListener('click', function(e){ var b=e.target.closest('[data-y]'); if(!b) return; S.year=b.getAttribute('data-y'); S.weekI=null; refresh(); });
+  $('zoneChips').addEventListener('click', function(e){ var b=e.target.closest('[data-z]'); if(!b) return; S.zone=b.getAttribute('data-z'); S.bld=''; S.weekI=null; refresh(); });
+  $('monthSel').addEventListener('change', function(){ S.month=this.value; S.weekI=null; refresh(); });
+  $('bldSel').addEventListener('change', function(){ S.bld=this.value||''; S.weekI=null; refresh(); });
+  var qt=null; $('qInp').addEventListener('input', function(){ var v=this.value; clearTimeout(qt); qt=setTimeout(function(){ S.q=v; S.weekI=null; refresh(); }, 120); });
+  $('zeroChk').addEventListener('change', function(){ S.excludeZero=this.checked; S.weekI=null; refresh(); });
+  // tabs
+  $('tabBtnOverview').addEventListener('click', function(){ setTab('overview'); });
+  $('tabBtnWeekly').addEventListener('click', function(){ setTab('weekly'); });
+  // rank mode
+  $('rankModeBtns').addEventListener('click', function(e){ var b=e.target.closest('[data-rm]'); if(!b) return; S.rank=b.getAttribute('data-rm'); renderRank(); });
+  // toolbar
+  $('btnCsv').addEventListener('click', exportCsv);
+  $('btnPrint').addEventListener('click', function(){ window.print(); });
+  // week nav
+  $('weekSel').addEventListener('change', function(){ S.weekI=+this.value; renderWeekly(); });
+  $('wkPrev').addEventListener('click', function(){ stepWeek(-1); });
+  $('wkNext').addEventListener('click', function(){ stepWeek(1); });
+  // file input fallback
+  $('jsonFile').addEventListener('change', function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var fr=new FileReader(); fr.onload=function(){ handleJsonText(String(fr.result)); }; fr.readAsText(f,'utf-8');
+  });
+  // storage (TCN update in another tab)
+  window.addEventListener('storage', function(e){ if(e.key===LS_TCN && RAW){ D=buildModel(RAW); refresh(); renderExtNote(); } });
+  // keyboard for year bars
+}
+function stepWeek(d){
+  var list=weeksMatching(); if(!list.length) return;
+  var idx=-1; for(var i=0;i<list.length;i++){ if(list[i].i===S.weekI) idx=i; }
+  var ni=idx+d; if(ni<0||ni>=list.length) return;
+  S.weekI=list[ni].i; renderWeekly();
+}
+function start(){
+  try{ var lv=localStorage.getItem(LS_LANG); if(lv==='en'||lv==='kr') lang=lv; }catch(e){}
+  applyStatic();
+  initEvents();
+  loadData();
+  // if TCN saved while page open
+}
+start();
+})();
+</script>
+</body>
+</html>
